@@ -48,6 +48,15 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
   ok(more.length === 3, `three further analyses listed (${more.join(', ')})`);
   ok(!/Eightfold/i.test(await p.locator('body').innerText()), 'no client is claimed that the club did not work with');
 
+  console.log('\n— the Berkeley banner and logo band —');
+  ok((await p.locator('.now-banner').getAttribute('href')) === 'life360.html', 'the "Now" banner links to the Life360 case study');
+  const logos = await p.locator('.logos li').evaluateAll(els => els.map(li => ({
+    name: li.querySelector('.who b').textContent,
+    img: li.querySelector('img') ? li.querySelector('img').complete && li.querySelector('img').naturalWidth > 0 : null })));
+  ok(logos.length === 5, `five organisations in the logo band (${logos.map(l => l.name).join(' · ')})`);
+  ok(logos.every(l => l.img !== false), 'every logo image loads');
+  ok(await p.evaluate(() => getComputedStyle(document.querySelector('.hero')).backgroundColor) === 'rgb(0, 38, 118)', 'the hero is Berkeley Blue');
+
   console.log('\n— a whole card is a single, named link —');
   const card = p.locator('#work .card').nth(3);
   await card.scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
@@ -59,7 +68,9 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
 
   console.log('\n— the navigation indicator follows the reader —');
   await p.evaluate(() => document.querySelector('#background').scrollIntoView());
-  await p.waitForTimeout(700);
+  /* Smooth scrolling takes longer the further it goes; wait for the result. */
+  await p.waitForFunction(() => document.querySelector('.nav-links a.is-active')?.textContent === 'Experience',
+    null, { timeout: 4000 }).catch(() => {});
   const active = await p.locator('.nav-links a.is-active').innerText().catch(() => '');
   ok(active === 'Experience', `scrolling to Experience marks it active (${active})`);
   /* The indicator glides, so wait for it to settle rather than guess a delay. */

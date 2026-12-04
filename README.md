@@ -34,7 +34,9 @@ Plain HTML and CSS — no build step. Deployed to GitHub Pages by `.github/workf
 ## Design system
 
 Every page shares `assets/site.css` and `assets/main.js` (loaded with `defer`).
-Off-white paper, black ink, one electric-blue accent; Archivo for display,
+Off-white paper and black ink, with Berkeley Blue (`#002676`) and California
+Gold (`#FDB515`). Gold is used as a fill or on blue, never as text on paper,
+where it is too faint to read. Archivo for display,
 IBM Plex Sans for text and IBM Plex Mono for labels, all self-hosted under
 `assets/fonts/` with their OFL licenses. No images are needed for the hero or
 the client-work covers; those are type and inline SVG.
@@ -62,6 +64,14 @@ Each page variant (`cs--ink`, `cs--blue`, `cs--grid`, `cs--court`) changes only
 the header's colours and art; the body, rail and type stay the same. The release
 simulator keeps its own controls and chart palette under `.tool` in
 `assets/obx.css`.
+
+**Logos.** `assets/logos/` holds the AI Solutions @ Berkeley mark (from
+aisberkeley.com) and the Life360 logo (from life360.com, plus a white copy for
+dark backgrounds). Organisations without a logo file here (RSM, Squarelink AI,
+DirectPath) are set in type. To add one, drop an SVG or PNG in `assets/logos/`
+and replace that tile's `<span class="type">` in `index.html` with an `<img>`.
+The UC Berkeley logo and seal are deliberately not used: the university limits
+them to official use, so the site uses its colours instead.
 
 **Link previews.** `tools/og-cards.js` renders the 1200×630 cards in
 `assets/og/` from the site's own fonts. Rerun it after changing a page title.
