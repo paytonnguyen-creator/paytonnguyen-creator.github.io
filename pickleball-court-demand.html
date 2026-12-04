@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#f7f6f2">
 <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0c'/><text x='50' y='67' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text><circle cx='80' cy='62' r='6' fill='%23fdb515'/></svg>">
 <script id="pn-boot">document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>
 </head>
@@ -26,6 +26,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav is-solid" id="nav">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="nav-inner">
     <a class="wordmark" href="index.html" aria-label="Payton Nguyen — home"><b>Payton Nguyen</b><small>UC Berkeley</small></a>
     <nav class="nav-links" id="primary-nav" aria-label="Primary">
@@ -33,11 +34,10 @@
       <a href="index.html#background">Experience</a>
       <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
-      <a href="index.html#contact">Contact</a>
-      <a class="nav-mobile-only" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3.2-3.2M8 10 4.8 6.8M3 13h10"/></svg></a>
+      <a class="nav-contact" href="index.html#contact">Contact</a>
       <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <a class="btn btn--ghost btn--small nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
@@ -80,6 +80,103 @@
         <li><h3>Results (in simulation)</h3><p>Routing advice cut a player's chance of going home without a game from 17.5% to 8.9% — 5.0% with a daylight guardrail. Switching to "all four off" rotation delivered 75% of what a 25% court expansion buys. These are modeled, not field, results.</p><a href="#recommendation">See the recommendation →</a></li>
         <li><h3>Key takeaways</h3><p>Herding breaks the advice as adoption grows, and one real paddle stack, instrumented for a season, would settle most of the behavioural claims.</p><a href="#differently">What I'd do differently →</a></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="explore" id="explore" aria-labelledby="explore-h">
+    <div class="wrap">
+      <span class="label">Explore the findings</span>
+      <h2 id="explore-h" class="display">The results, interactive<span class="accent">.</span></h2>
+      <p class="explore-lede">Four views of the simulation’s published results. Hover over or focus a bar for detail. All figures are modeled, not field, results.</p>
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Findings">
+          <button type="button" role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="true">The recommendation</button>
+          <button type="button" role="tab" id="tab-players" aria-controls="panel-players" aria-selected="false" tabindex="-1">Value to players</button>
+          <button type="button" role="tab" id="tab-daylight" aria-controls="panel-daylight" aria-selected="false" tabindex="-1">Daylight vs. congestion</button>
+          <button type="button" role="tab" id="tab-model" aria-controls="panel-model" aria-selected="false" tabindex="-1">Forecast accuracy</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-policy" aria-labelledby="tab-policy" tabindex="0">
+          <div class="finding"><h3>A rule change beats an app.</h3><p>Switching open play from “winners stay on” to “all four off” is worth 1.9 minutes of mean peak wait and 5.8 points of abandonment, at the cost of a sign on the fence. Shifting 15% of peak arrivals with an app barely moves the system.</p></div>
+          <figure class="bchart" style="--max:12">
+            <figcaption class="bchart-title">Mean peak wait by court rule and intervention</figcaption>
+            <ul class="bchart-legend" aria-label="Legend"><li><i class="sw sw--hi" aria-hidden="true"></i>★ Recommended</li><li><i class="sw sw--lo" aria-hidden="true"></i>Alternative considered</li></ul>
+            <ul class="bars">
+              <li class="bar bar--lo" tabindex="0" style="--v:11.9"><span class="bar-label">Winners stay on</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">11.9 min</span><span class="bar-tip">The usual open-play rule: winners keep the court.</span></li>
+              <li class="bar bar--hi" tabindex="0" style="--v:10.0"><span class="bar-label">All four off ★</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">10.0 min</span><span class="bar-tip">Effort: none — a sign on the fence. Verdict: recommended first.</span></li>
+              <li class="bar bar--lo" tabindex="0" style="--v:9.7"><span class="bar-label">App shifts 15% of peak arrivals</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">9.7 min</span><span class="bar-tip">Effort: medium. Verdict: rejected as congestion relief.</span></li>
+              <li class="bar bar--lo" tabindex="0" style="--v:7.5"><span class="bar-label">Build two more courts (+25%)</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">7.5 min</span><span class="bar-tip">Effort: high — capital, 12–18 months. Verdict: real, but expensive.</span></li>
+            </ul>
+            <div class="bars-axis" aria-hidden="true"><span class="bars-ticks"><span style="--t:0">0</span><span style="--t:3">3</span><span style="--t:6">6</span><span style="--t:9">9</span><span style="--t:12">12</span></span></div>
+            <p class="bars-axis-label">Mean peak wait, minutes · lower is better</p>
+          </figure>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-players" aria-labelledby="tab-players" tabindex="0">
+          <div class="finding"><h3>For a player, the advice is worth a lot.</h3><p>Routing cuts the chance of a wasted trip roughly in half, and one rule that needs no model — a daylight guardrail — takes it to 5.0%.</p></div>
+<div class="bchart-pair">
+          <figure class="bchart" style="--max:20">
+            <figcaption class="bchart-title">Chance of going home without a game</figcaption>
+            <ul class="bchart-legend" aria-label="Legend"><li><i class="sw sw--hi" aria-hidden="true"></i>★ Recommended</li><li><i class="sw sw--lo" aria-hidden="true"></i>Comparison</li></ul>
+            <ul class="bars">
+              <li class="bar bar--lo" tabindex="0" style="--v:17.5"><span class="bar-label">Turning up as planned</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">17.5%</span><span class="bar-tip">No advice: the unassisted baseline.</span></li>
+              <li class="bar bar--lo" tabindex="0" style="--v:8.9"><span class="bar-label">Following the model</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">8.9%</span><span class="bar-tip">Routed to the best slot within two hours either side.</span></li>
+              <li class="bar bar--hi" tabindex="0" style="--v:5.0"><span class="bar-label">Model + daylight guardrail ★</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">5.0%</span><span class="bar-tip">Never recommend a slot with under 90 minutes of light left. Verdict: ship first.</span></li>
+            </ul>
+            <div class="bars-axis" aria-hidden="true"><span class="bars-ticks"><span style="--t:0">0</span><span style="--t:5">5</span><span style="--t:10">10</span><span style="--t:15">15</span><span style="--t:20">20</span></span></div>
+            <p class="bars-axis-label">Share of visits, % · lower is better</p>
+          </figure>
+          <figure class="bchart" style="--max:8">
+            <figcaption class="bchart-title">Expected wait for a player</figcaption>
+            <ul class="bars">
+              <li class="bar bar--lo" tabindex="0" style="--v:7.3"><span class="bar-label">Turning up as planned</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">7.3 min</span><span class="bar-tip">No advice.</span></li>
+              <li class="bar bar--hi" tabindex="0" style="--v:4.1"><span class="bar-label">Following the model</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">4.1 min</span><span class="bar-tip">69% of what perfect hindsight would deliver.</span></li>
+            </ul>
+            <div class="bars-axis" aria-hidden="true"><span class="bars-ticks"><span style="--t:0">0</span><span style="--t:2">2</span><span style="--t:4">4</span><span style="--t:6">6</span><span style="--t:8">8</span></span></div>
+            <p class="bars-axis-label">Expected wait, minutes · lower is better</p>
+          </figure>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-daylight" aria-labelledby="tab-daylight" tabindex="0">
+          <div class="finding"><h3>Darkness beats congestion.</h3><p>The largest source of wasted trips is not the crowd but the sunset — and it can be computed a year in advance with no model at all.</p></div>
+<div class="bchart-pair">
+          <figure class="bchart" style="--max:40">
+            <figcaption class="bchart-title">Who goes home without playing</figcaption>
+            <ul class="bchart-legend" aria-label="Legend"><li><i class="sw sw--hi" aria-hidden="true"></i>★ The larger cause</li><li><i class="sw sw--lo" aria-hidden="true"></i>Congestion</li></ul>
+            <ul class="bars">
+              <li class="bar bar--lo" tabindex="0" style="--v:7.7"><span class="bar-label">Peak arrivals turned away by the crowd</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">7.7%</span><span class="bar-tip">People who give up because the courts are busy.</span></li>
+              <li class="bar bar--hi" tabindex="0" style="--v:38.8"><span class="bar-label">Arrivals in the final hour of usable light ★</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">38.8%</span><span class="bar-tip">9.2% of all arrivals land in this hour.</span></li>
+            </ul>
+            <div class="bars-axis" aria-hidden="true"><span class="bars-ticks"><span style="--t:0">0</span><span style="--t:10">10</span><span style="--t:20">20</span><span style="--t:30">30</span><span style="--t:40">40</span></span></div>
+            <p class="bars-axis-label">Share who never get a game, %</p>
+          </figure>
+          <figure class="bchart" style="--max:14">
+            <figcaption class="bchart-title">Playable hours on an unlit outdoor court</figcaption>
+            <ul class="bars">
+              <li class="bar bar--lo" tabindex="0" style="--v:13.9"><span class="bar-label">June</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">13.9 h</span><span class="bar-tip">Computed from solar geometry at 47.61°N.</span></li>
+              <li class="bar bar--lo" tabindex="0" style="--v:8.0"><span class="bar-label">December</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">8.0 h</span><span class="bar-tip">Computed from solar geometry at 47.61°N.</span></li>
+            </ul>
+            <div class="bars-axis" aria-hidden="true"><span class="bars-ticks"><span style="--t:0">0</span><span style="--t:7">7</span><span style="--t:14">14</span></span></div>
+            <p class="bars-axis-label">Hours of usable daylight per day</p>
+          </figure>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-model" aria-labelledby="tab-model" tabindex="0">
+          <div class="finding"><h3>I shipped the second-most-accurate model.</h3><p>The boosted tree has lower error but is biased low. Removing the trend first costs accuracy and buys calibration. Even an oracle that knows true demand is off by 2.18 minutes, so the product shows four states, never “12 minutes.”</p></div>
+          <figure class="bchart" style="--max:4">
+            <figcaption class="bchart-title">Forecast error on the 2015 hold-out</figcaption>
+            <ul class="bchart-legend" aria-label="Legend"><li><i class="sw sw--hi" aria-hidden="true"></i>★ Shipped</li><li><i class="sw sw--lo" aria-hidden="true"></i>Candidate</li><li><i class="sw sw--ref" aria-hidden="true"></i>Theoretical ceiling</li></ul>
+            <ul class="bars">
+              <li class="bar bar--lo" tabindex="0" style="--v:3.46"><span class="bar-label">Historical average</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">3.46</span><span class="bar-tip">A baseline with no model.</span></li>
+              <li class="bar bar--lo" tabindex="0" style="--v:3.86"><span class="bar-label">Ridge regression</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">3.86</span><span class="bar-tip">The least accurate candidate.</span></li>
+              <li class="bar bar--lo" tabindex="0" style="--v:2.54"><span class="bar-label">Gradient boosting</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">2.54</span><span class="bar-tip">Most accurate candidate, but runs 0.77 minutes low: it cannot extrapolate the growth trend.</span></li>
+              <li class="bar bar--hi" tabindex="0" style="--v:3.09"><span class="bar-label">Gradient boosting, trend removed ★</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">3.09</span><span class="bar-tip">Shipped. Bias 0.13 minutes: less accurate, but calibrated.</span></li>
+              <li class="bar bar--ref" tabindex="0" style="--v:2.18"><span class="bar-label">Oracle (knows true demand)</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-val">2.18</span><span class="bar-tip">The ceiling: the queue’s own randomness that no model can remove.</span></li>
+            </ul>
+            <div class="bars-axis" aria-hidden="true"><span class="bars-ticks"><span style="--t:0">0</span><span style="--t:1">1</span><span style="--t:2">2</span><span style="--t:3">3</span><span style="--t:4">4</span></span></div>
+            <p class="bars-axis-label">Mean absolute error, minutes · lower is more accurate</p>
+          </figure>
+        </div>
+      </div>
+      <p class="explore-source">Source: this project’s simulation over 843,581 visits with real NOAA weather; the full method and the static figures are below.</p>
     </div>
   </section>
 
@@ -385,6 +482,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=9" defer></script>
+<script src="assets/main.js?v=10" defer></script>
 </body>
 </html>

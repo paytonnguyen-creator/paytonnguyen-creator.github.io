@@ -30,16 +30,24 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
   for (const s of ['Payton', 'Nguyen', 'Data Science', 'Cognitive Science', 'RSM US LLP', 'AI Solutions @ Berkeley', 'product management'])
     ok(fold.txt.includes(s), `above the fold: ${s}`);
   ok(fold.cta.includes('#work') && fold.cta.includes('#contact'), `both calls to action are visible (${fold.cta})`);
-  ok(await p.locator('.nav-cta[href="assets/resume.pdf"]').isVisible(), 'résumé is one click from anywhere');
+  ok(await p.locator('.nav-resume[href="assets/resume.pdf"]').isVisible(), 'résumé is one click from anywhere');
+  const navOrder = await p.locator('.nav-links a').evaluateAll(as => as.map(a => a.textContent.trim()));
+  ok(JSON.stringify(navOrder) === JSON.stringify(['Work', 'Experience', 'About', 'Skills', 'Résumé', 'Contact']), `navigation order (${navOrder.join(' · ')})`);
+  const labels = await p.locator('.section-head .label, .contact-head .label').evaluateAll(els => els.map(e => e.textContent.trim()));
+  ok(JSON.stringify(labels) === JSON.stringify(['01 — Selected work', '02 — Experience', '03 — About', '04 — Capabilities', '05 — Contact']), `numbered section labels (${labels.join(' | ')})`);
 
   console.log('\n— every project is on the page, not behind a control —');
   const cards = await p.locator('#work .card').evaluateAll(els => els.map(e => ({
     title: e.querySelector('.card-title').textContent.trim(),
     href: e.querySelector('.card-title a').getAttribute('href'),
     desc: e.querySelector('.card-desc').textContent.trim().length })));
-  const want = ['AI Solutions @ Berkeley', 'Life360', 'Squarelink AI', 'Degree Ledger', 'Public Court Demand Simulation'];
+  const want = ['Life360 — AI Product Development', 'AI Solutions @ Berkeley', 'Squarelink AI — Go-to-Market & Market Testing', 'Degree Ledger', 'Public Court Demand Simulation'];
   ok(JSON.stringify(cards.map(c => c.title)) === JSON.stringify(want), `the five featured projects, in order (${cards.map(c=>c.title).join(' · ')})`);
   ok(cards.every(c => c.desc > 60), 'each has a real description');
+  const facts = await p.locator('#work .card').evaluateAll(els => els.map(e => e.querySelectorAll('.card-facts dt').length));
+  ok(facts.every(n => n >= 2), `every card states its role and methods (${facts})`);
+  ok(await p.locator('#work .card--feature .card-title').innerText() === 'Life360 — AI Product Development', 'Life360 is the featured card');
+  ok(!/in progress/i.test(await p.locator('#work .card--feature').innerText()), 'the Life360 card makes no status claim');
   for (const c of cards) {
     const st = await p.evaluate(async u => (await fetch(u)).status, c.href);
     ok(st === 200, `  ${c.title} → ${c.href} (${st})`);
@@ -65,6 +73,12 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
   await p.waitForURL(/degree-ledger-case-study/, { timeout: 5000 }).catch(() => {});
   ok(/degree-ledger-case-study/.test(p.url()), 'clicking the image opens the case study');
   await p.goto(U, { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
+  const live = p.locator('#work .card-live');
+  await live.scrollIntoViewIfNeeded();
+  const [tab] = await Promise.all([p.context().waitForEvent('page', { timeout: 5000 }).catch(() => null), live.click()]);
+  ok(tab && /degree-ledger\/$/.test(tab.url()), `"Try it live" opens the product, not the case study (${tab && tab.url()})`);
+  if (tab) await tab.close();
+  ok(/index\.html/.test(p.url()), 'and the home page stays put');
 
   console.log('\n— the navigation indicator follows the reader —');
   await p.evaluate(() => document.querySelector('#background').scrollIntoView());
@@ -82,10 +96,39 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
   }, null, { timeout: 3000 }).then(() => true, () => false);
   ok(under, 'and the indicator sits under it');
 
+  const prog = await p.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.scroll-progress span')).transform).a);
+  ok(prog > 0.05 && prog < 0.95, `the reading-progress bar tracks the scroll (${prog.toFixed(2)})`);
+  await p.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await p.waitForFunction(() => new DOMMatrix(getComputedStyle(document.querySelector('.scroll-progress span')).transform).a > 0.98, null, { timeout: 4000 }).catch(() => {});
+  ok(await p.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.scroll-progress span')).transform).a) > 0.98, 'and fills at the bottom of the page');
+  ok(await p.evaluate(() => !document.querySelector('.nav-indicator').classList.contains('is-on') || !document.querySelector('.nav-links a.is-active')?.classList.contains('nav-contact')),
+    'Contact shows its own active state, not the underline');
+
+  console.log('\n— capabilities point to the work —');
+  const skill = p.locator('.cap-skill', { hasText: /^Workflow mapping$/ });
+  await skill.scrollIntoViewIfNeeded(); await skill.click();
+  const capState = await p.evaluate(() => ({
+    pressed: document.querySelector('.cap-skill[aria-pressed="true"]')?.textContent,
+    match: [...document.querySelectorAll('.cap-work .is-match')].map(li => li.dataset.key),
+    dim: document.querySelectorAll('.cap-work .is-dim').length,
+    note: document.querySelector('.cap-status').textContent }));
+  ok(capState.pressed === 'Workflow mapping', 'selecting a skill presses it');
+  ok(JSON.stringify(capState.match) === '["directpath"]' && capState.dim === 9, `and marks only the work that uses it (${capState.match})`);
+  ok(/DirectPath/.test(capState.note), `and says so in words (${capState.note})`);
+  await p.locator('.cap-skill', { hasText: /^Python$/ }).click();
+  const py = await p.evaluate(() => [...document.querySelectorAll('.cap-work .is-match')].map(li => li.dataset.key).sort().join(','));
+  ok(py === 'court,retention,support', `another skill moves the selection (${py})`);
+  await p.keyboard.press('Escape');
+  ok(await p.evaluate(() => !document.querySelector('.cap-skill[aria-pressed="true"]') && !document.querySelector('.cap-work .is-dim')), 'Escape clears it');
+  const keys = await p.evaluate(() => [...document.querySelectorAll('.cap-skill')].flatMap(b => b.dataset.work.split(' ')));
+  const known = await p.evaluate(() => [...document.querySelectorAll('.cap-work [data-key]')].map(li => li.dataset.key));
+  ok(keys.every(k => known.includes(k)), 'every skill points at work that is listed');
+  ok(!/\d+\s*%/.test(await p.locator('.cap-groups').innerText()), 'no skill ratings or percentages');
+
   console.log('\n— nothing is left invisible —');
   const n = await p.locator('[data-reveal]').count();
   for (let i = 0; i < n; i++) {
-    await p.evaluate(k => document.querySelectorAll('[data-reveal]')[k].scrollIntoView({ block: 'center' }), i);
+    await p.evaluate(k => document.querySelectorAll('[data-reveal]')[k].scrollIntoView({ block: 'center', behavior: 'instant' }), i);
     await p.waitForTimeout(120);
   }
   await p.waitForTimeout(1300);
@@ -98,6 +141,10 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
   ok((await p.locator('[data-copy]').innerText()) === 'Copied', 'copy-email confirms');
   ok((await p.evaluate(() => navigator.clipboard.readText())) === 'paytonnguyen@berkeley.edu', 'and the clipboard holds the address');
   ok(/copied/.test(await p.locator('#copy-status').innerText()), 'and announces it to screen readers');
+  await p.waitForFunction(() => getComputedStyle(document.querySelector('#copy-status')).opacity > 0.9, null, { timeout: 2000 }).catch(() => {});
+  ok(await p.evaluate(() => getComputedStyle(document.querySelector('#copy-status')).opacity > 0.9), 'and shows a "copied" toast');
+  await p.waitForFunction(() => getComputedStyle(document.querySelector('#copy-status')).opacity < 0.1, null, { timeout: 5000 }).catch(() => {});
+  ok(await p.evaluate(() => getComputedStyle(document.querySelector('#copy-status')).opacity < 0.1), 'which then goes away');
   const contact = await p.locator('#contact a').evaluateAll(as => as.map(a => a.getAttribute('href')));
   for (const h of ['mailto:paytonnguyen@berkeley.edu', 'https://www.linkedin.com/in/payton-nguyen-berkeley', 'https://github.com/paytonnguyen-creator', 'assets/resume.pdf'])
     ok(contact.includes(h), `contact links to ${h}`);

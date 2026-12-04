@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life360 client engagement — case study · Payton Nguyen</title>
+<title>Life360 — AI Product Development · Payton Nguyen</title>
 <meta name="description" content="Three projects building new AI features for Life360 through AI Solutions @ Berkeley. Payton Nguyen leads three AI product teams across product strategy, design, and forward-deployed engineering.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://paytonnguyen-creator.github.io/life360.html">
 <meta name="theme-color" content="#f7f6f2">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Payton Nguyen">
-<meta property="og:title" content="Life360 × AI Solutions @ Berkeley — Payton Nguyen">
+<meta property="og:title" content="Life360 — AI Product Development · Payton Nguyen">
 <meta property="og:description" content="Leading three AI product teams building new features for Life360, through AI Solutions @ Berkeley.">
 <meta property="og:url" content="https://paytonnguyen-creator.github.io/life360.html">
 <meta property="og:image" content="https://paytonnguyen-creator.github.io/assets/og/life360.png">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0c'/><text x='50' y='67' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text><circle cx='80' cy='62' r='6' fill='%23fdb515'/></svg>">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>
 </head>
@@ -27,6 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav is-solid" id="nav">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="nav-inner">
     <a class="wordmark" href="index.html" aria-label="Payton Nguyen — home"><b>Payton Nguyen</b><small>UC Berkeley</small></a>
     <nav class="nav-links" id="primary-nav" aria-label="Primary">
@@ -34,33 +35,32 @@
       <a href="index.html#background">Experience</a>
       <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
-      <a href="index.html#contact">Contact</a>
-      <a class="nav-mobile-only" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3.2-3.2M8 10 4.8 6.8M3 13h10"/></svg></a>
+      <a class="nav-contact" href="index.html#contact">Contact</a>
       <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <a class="btn btn--ghost btn--small nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 
 <main id="main">
   <header class="cs-head">
-    <div class="cs-art" aria-hidden="true"><svg viewBox="0 0 600 520" preserveAspectRatio="xMaxYMid meet"><path d="M60 260h480" stroke="#fdb515" stroke-width="2"/><g fill="#fdb515"><circle cx="140" cy="260" r="12"/><circle cx="300" cy="260" r="12"/><circle cx="460" cy="260" r="12"/></g><g fill="#e4dcf7" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1" text-anchor="middle"><text x="140" y="222">STRATEGY</text><text x="300" y="222">DESIGN</text><text x="460" y="222">ENGINEERING</text></g><g fill="none" stroke="#7a5cc4" stroke-dasharray="6 8"><rect x="80" y="320" width="120" height="90" rx="10"/><rect x="240" y="320" width="120" height="90" rx="10"/><rect x="400" y="320" width="120" height="90" rx="10"/></g><g fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="34" text-anchor="middle"><text x="140" y="378">01</text><text x="300" y="378">02</text><text x="460" y="378">03</text></g></svg></div>
+    <div class="cs-art" aria-hidden="true"><svg viewBox="0 0 600 520" preserveAspectRatio="xMaxYMid meet"><path d="M60 260h480" stroke="#b9a6ee" stroke-width="2"/><g fill="#ffffff"><circle cx="140" cy="260" r="12"/><circle cx="300" cy="260" r="12"/><circle cx="460" cy="260" r="12"/></g><g fill="#e4dcf7" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1" text-anchor="middle"><text x="140" y="222">STRATEGY</text><text x="300" y="222">DESIGN</text><text x="460" y="222">ENGINEERING</text></g><g fill="none" stroke="#7a5cc4" stroke-dasharray="6 8"><rect x="80" y="320" width="120" height="90" rx="10"/><rect x="240" y="320" width="120" height="90" rx="10"/><rect x="400" y="320" width="120" height="90" rx="10"/></g><g fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="34" text-anchor="middle"><text x="140" y="378">01</text><text x="300" y="378">02</text><text x="460" y="378">03</text></g></svg></div>
     <div class="wrap">
       <a class="back" href="index.html#work">← All work</a>
       <span class="cs-logo"><img src="assets/logos/life360.svg" alt="Life360" width="130" height="40"><span class="x">×</span><img src="assets/logos/aisb-mark.svg" alt="AI Solutions @ Berkeley" width="45" height="40"></span>
       <p class="cs-kicker">Case study · Client engagement · Three AI projects</p>
-      <h1>Building new AI features for Life360</h1>
-      <p class="cs-lede">Three projects building new AI features for the Life360 app — features that amplify what it already does. I lead three AI product teams across product strategy, design, and forward-deployed engineering, working directly with Life360 Co-Founder &amp; Executive Chairman Chris Hulls.</p>
-      <dl class="facts"><div><dt>Client</dt><dd>Life360</dd></div><div><dt>Engaged through</dt><dd><a href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a></dd></div><div><dt>My role</dt><dd>Secured &amp; scoped the engagement · lead three AI product teams</dd></div><div><dt>Status</dt><dd>In progress · specifics confidential</dd></div></dl>
+      <h1>Life360 — AI Product Development</h1>
+      <p class="cs-lede">Leading three AI product teams across three projects to develop new AI capabilities for Life360, connecting product strategy, design, and forward-deployed engineering &mdash; working directly with Life360 Co-Founder &amp; Executive Chairman Chris Hulls.</p>
+      <dl class="facts"><div><dt>Client</dt><dd>Life360</dd></div><div><dt>Engaged through</dt><dd><a href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a></dd></div><div><dt>My role</dt><dd>Secured &amp; scoped the engagement · lead three AI product teams</dd></div><div><dt>Disclosure</dt><dd>Project specifics confidential</dd></div></dl>
     </div>
   </header>
 
   <div class="cs-layout">
-    <nav class="cs-toc" aria-label="Case study contents"><span class="label">Contents</span><ol><li><a href="#overview">Project overview</a></li><li><a href="#problem">Business problem or opportunity</a></li><li><a href="#objectives">Project objectives</a></li><li><a href="#role">My role and responsibilities</a></li><li><a href="#research">Research and analysis</a></li><li><a href="#approach">Approach and methodology</a></li><li><a href="#tools">Tools and technologies</a></li><li><a href="#deliverables">Deliverables</a></li><li><a href="#results">Results and impact</a></li><li><a href="#takeaways">Key takeaways</a></li></ol></nav>
+    <nav class="cs-toc" aria-label="Case study contents"><span class="label">Contents</span><ol><li><a href="#overview">Overview</a></li><li><a href="#context">Company and product context</a></li><li><a href="#problem">Business problem or opportunity</a></li><li><a href="#role">My role and responsibilities</a></li><li><a href="#approach">Approach and methodology</a></li><li><a href="#work">Product or analytical work</a></li><li><a href="#outcomes">Outcomes and learnings</a></li></ol></nav>
     <article class="cs-article">
 <section class="cs-section" id="overview" aria-labelledby="overview-h" data-reveal>
-  <span class="label">01 — Project overview</span>
+  <span class="label">01 — Overview</span>
   <h2 id="overview-h">Three AI projects with Life360</h2>
   <p>AI Solutions @ Berkeley is working with Life360 on three projects, each building new AI features for the Life360 app that amplify its current abilities — making existing features better and adding new ones. <span class="verified">● Verified</span></p>
   <p>I secured the engagement for the club, scoped its goals, timeline, and deliverables, and now lead the three AI product teams doing the work, in direct contact with Life360 Co-Founder &amp; Executive Chairman Chris Hulls. <span class="verified">● Verified</span></p>
@@ -70,19 +70,22 @@
     <li><h3>Disciplines</h3><p>Product strategy · design · forward-deployed engineering</p></li>
     <li><h3>Client contact</h3><p>Chris Hulls, Co-Founder &amp; Executive Chairman</p></li>
     <li><h3>Length</h3><p>8–10 weeks per project, the club&rsquo;s standard</p></li>
-    <li><h3>Status</h3><p>In progress</p></li>
   </ol>
   <div class="note" style="margin-top:28px"><p>The club&rsquo;s public project page describes this work only as far as Life360 has cleared it for publication: &ldquo;three projects, building new AI features&rdquo; (<a href="https://www.aisberkeley.com/work" target="_blank" rel="noopener">aisberkeley.com/work</a>). The specifics of each feature stay confidential, so this page does too.</p></div>
 </section>
+<section class="cs-section" id="context" aria-labelledby="context-h" data-reveal>
+  <span class="label">02 — Company &amp; product context</span>
+  <h2 id="context-h">An established family-safety platform</h2>
+  <p>Life360 is a family connection and safety technology platform. Its product ecosystem includes location sharing, family coordination, driving safety, digital safety, emergency assistance, and connected-device tracking through Tile and Pet GPS.</p>
+  <ul class="tools"><li>Location sharing</li><li>Family coordination</li><li>Driving safety</li><li>Digital safety</li><li>Emergency assistance</li><li>Tile &amp; Pet GPS tracking</li></ul>
+  <p>These projects add new AI capabilities to that established product. Life360&rsquo;s existing safety features and infrastructure are Life360&rsquo;s own work; this engagement builds on them.</p>
+</section>
 <section class="cs-section" id="problem" aria-labelledby="problem-h" data-reveal>
-  <span class="label">02 — Business problem or opportunity</span>
+  <span class="label">03 — Problem or opportunity</span>
   <h2 id="problem-h">Amplify what the app already does</h2>
   <p>The opportunity is to extend the Life360 app with AI — improving the features its users already rely on and adding new ones that build on them. <span class="verified">● Verified</span></p>
 <div class="ph"><span class="label">To be added — the client problem, once cleared</span><p>The specific user or business problem behind each of the three projects, in the client's terms, and why it matters to Life360 now.</p></div>
-</section>
-<section class="cs-section" id="objectives" aria-labelledby="objectives-h" data-reveal>
-  <span class="label">03 — Project objectives</span>
-  <h2 id="objectives-h">Project objectives</h2>
+  <h3 class="cs-sub">Objectives</h3>
   <ul>
     <li>Build new and improved AI features for the Life360 app across three projects. <span class="verified">● Verified</span></li>
     <li>Deliver each project within the club&rsquo;s 8–10 week engagement. (<a href="https://www.aisberkeley.com/work" target="_blank" rel="noopener">aisberkeley.com/work</a>)</li>
@@ -90,8 +93,8 @@
 <div class="ph"><span class="label">To be added — objectives per project</span><p>The goals agreed at scoping for each of the three projects, written so each one can be checked at hand-off.</p></div>
 </section>
 <section class="cs-section" id="role" aria-labelledby="role-h" data-reveal>
-  <span class="label">04 — My role and responsibilities</span>
-  <h2 id="role-h">My role and responsibilities</h2>
+  <span class="label">04 — My role</span>
+  <h2 id="role-h">Coordinating three AI product teams</h2>
   <ul>
     <li>Secured the engagement for AI Solutions @ Berkeley. <span class="verified">● Verified</span></li>
     <li>Scoped its goals, timeline, and final deliverables. <span class="verified">● Verified</span></li>
@@ -100,38 +103,26 @@
   </ul>
 <div class="ph"><span class="label">To be added — the team split</span><p>Team sizes, and who owned what across the three projects, so my part and the team's part are clear.</p></div>
 </section>
-<section class="cs-section" id="research" aria-labelledby="research-h" data-reveal>
-  <span class="label">05 — Research and analysis</span>
-  <h2 id="research-h">Research and analysis</h2>
-<div class="ph"><span class="label">To be added — research &amp; analysis</span><p>Interviews, data, or benchmarks the team used, and what they showed.</p></div>
-</section>
 <section class="cs-section" id="approach" aria-labelledby="approach-h" data-reveal>
-  <span class="label">06 — Approach and methodology</span>
+  <span class="label">05 — Approach &amp; methodology</span>
   <h2 id="approach-h">Three teams, three disciplines</h2>
   <p>The work is organized as three AI product teams spanning product strategy, design, and forward-deployed engineering. <span class="verified">● Verified</span></p>
   <ol class="flow"><li><b>Product strategy</b><span>The case for each feature</span></li><li><b>Design</b><span>The user experience</span></li><li><b>Forward-deployed engineering</b><span>The working implementation</span></li></ol>
 <div class="ph"><span class="label">To be added — methodology</span><p>How the teams get from scope to delivery: research, prototypes, review points with Life360, and how the work is tested.</p></div>
 </section>
-<section class="cs-section" id="tools" aria-labelledby="tools-h" data-reveal>
-  <span class="label">07 — Tools and technologies</span>
-  <h2 id="tools-h">Tools and technologies</h2>
-<div class="ph"><span class="label">To be added — tools &amp; technologies</span><p>Only tools actually used on this engagement.</p></div>
+<section class="cs-section" id="work" aria-labelledby="work-h" data-reveal>
+  <span class="label">06 — Product &amp; analytical work</span>
+  <h2 id="work-h">Translating opportunities into development work</h2>
+  <p>My role connects product strategy, design, and forward-deployed engineering across all three projects &mdash; translating product opportunities into development work. <span class="verified">● Verified</span></p>
+<div class="ph"><span class="label">To be added — product work, once cleared</span><p>What each team produced — features, prototypes, or analysis — and the tools used, described only as far as Life360 has cleared it.</p></div>
 </section>
-<section class="cs-section" id="deliverables" aria-labelledby="deliverables-h" data-reveal>
-  <span class="label">08 — Deliverables</span>
-  <h2 id="deliverables-h">Deliverables</h2>
-<div class="ph-grid"><div class="ph"><span class="label">To be added — deliverable 1</span><p>Name and one-line description.</p></div><div class="ph"><span class="label">To be added — deliverable 2</span><p>Name and one-line description.</p></div><div class="ph"><span class="label">To be added — screens or diagrams</span><p>Shareable screenshots, mockups, or architecture diagrams.</p></div></div>
-</section>
-<section class="cs-section" id="results" aria-labelledby="results-h" data-reveal>
-  <span class="label">09 — Results and impact</span>
-  <h2 id="results-h">Results and impact</h2>
-  <p>The projects are in progress, and their details are confidential. <span class="verified">● Verified</span></p>
-<div class="ph"><span class="label">To be added — results, once cleared</span><p>Verified outcomes only — what shipped, adoption, or client feedback — and only what Life360 has cleared for publication.</p></div>
-</section>
-<section class="cs-section" id="takeaways" aria-labelledby="takeaways-h" data-reveal>
-  <span class="label">10 — Key takeaways</span>
-  <h2 id="takeaways-h">Key takeaways</h2>
-<div class="ph"><span class="label">To be added — takeaways</span><p>What this engagement taught me about consulting, AI products, or working with a client team.</p></div>
+<section class="cs-section" id="outcomes" aria-labelledby="outcomes-h" data-reveal>
+  <span class="label">07 — Outcomes &amp; learnings</span>
+  <h2 id="outcomes-h">Outcomes and learnings</h2>
+  <p>The specific features and their outcomes are confidential. <span class="verified">● Verified</span></p>
+<div class="ph"><span class="label">To be added — outcomes, once cleared</span><p>Verified outcomes only — what shipped, adoption, or client feedback — and only what Life360 has cleared for publication.</p></div>
+  <h3 class="cs-sub">Learnings</h3>
+<div class="ph"><span class="label">To be added — learnings</span><p>What leading three AI product teams for an established technology company taught me, in my own words.</p></div>
 </section>
     </article>
   </div>
@@ -154,6 +145,6 @@
     </nav>
   </div>
 </footer>
-<script src="assets/main.js?v=9" defer></script>
+<script src="assets/main.js?v=10" defer></script>
 </body>
 </html>

@@ -36,7 +36,7 @@
 </script>
 <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0c'/><text x='50' y='67' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text><circle cx='80' cy='62' r='6' fill='%23fdb515'/></svg>">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>
 </head>
@@ -44,6 +44,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="nav-inner">
     <a class="wordmark" href="#home" aria-label="Payton Nguyen — back to top"><b>Payton Nguyen</b><small>UC Berkeley</small></a>
     <nav class="nav-links" id="primary-nav" aria-label="Primary">
@@ -51,11 +52,10 @@
       <a href="#background">Experience</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-      <a class="nav-mobile-only" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3.2-3.2M8 10 4.8 6.8M3 13h10"/></svg></a>
+      <a class="nav-contact" href="#contact">Contact</a>
       <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <a class="btn btn--ghost btn--small nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
@@ -100,9 +100,9 @@
   <div class="wrap">
     <h2 id="logos-title">Where I&rsquo;ve worked</h2>
     <ul>
-      <li><div class="mark"><span class="type">RSM<small>US LLP</small></span></div><p class="who"><b>RSM US LLP</b>AI, Product &amp; Analytics Intern · Oct 2026–present</p></li>
-      <li><div class="mark"><img src="assets/logos/aisb-mark.svg" alt="AI Solutions @ Berkeley logo" width="58" height="52"></div><p class="who"><b>AI Solutions @ Berkeley</b>Cofounder · VP of Operations &amp; Strategy</p></li>
-      <li><div class="mark"><img src="assets/logos/life360.svg" alt="Life360 logo" width="150" height="46"></div><p class="who"><b>Life360</b>Client · three AI product projects</p></li>
+      <li style="--brand:#009ADA"><div class="mark"><img src="assets/logos/rsm.png" alt="RSM logo" width="123" height="52"></div><p class="who"><b>RSM US LLP</b>AI, Product &amp; Analytics Intern · Oct 2026–present</p></li>
+      <li style="--brand:#03274C"><div class="mark"><img src="assets/logos/aisb-mark.svg" alt="AI Solutions @ Berkeley logo" width="58" height="52"></div><p class="who"><b>AI Solutions @ Berkeley</b>Cofounder · VP of Operations &amp; Strategy</p></li>
+      <li style="--brand:#311969"><div class="mark"><img src="assets/logos/life360.svg" alt="Life360 logo" width="150" height="46"></div><p class="who"><b>Life360</b>Client · three AI product projects</p></li>
       <li><div class="mark"><span class="type">Squarelink AI<small>Local startup</small></span></div><p class="who"><b>Squarelink AI</b>Client · go-to-market &amp; market testing</p></li>
       <li><div class="mark"><span class="type">DirectPath<small>Financial</small></span></div><p class="who"><b>DirectPath Financial</b>Business Operations Intern · May–Aug 2026</p></li>
     </ul>
@@ -121,44 +121,42 @@
     </div>
 
     <div class="work-group">
-      <div class="work-group-head" data-reveal><span class="label">Consulting &amp; client work</span></div>
+      <div class="work-group-head" data-reveal><span class="label">Consulting &amp; client work</span><span class="label">via AI Solutions @ Berkeley</span></div>
       <div class="work-grid">
 
-        <article class="card card--wide" data-reveal>
+        <article class="card card--wide card--feature" data-reveal>
           <div class="card-in">
             <div class="card-media">
-              <span class="tag">Leadership · Cofounder</span>
+              <span class="tag">Featured · Client engagement</span>
               <svg class="main has-alt" viewBox="0 0 1260 540" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
-                <rect width="1260" height="540" fill="#002676"/>
-                <g stroke="#1b3d85"><path d="M0 90h1260M0 180h1260M0 270h1260M0 360h1260M0 450h1260M630 0v540M840 0v540M1050 0v540"/></g>
-                <text x="64" y="250" fill="#ffffff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="104" letter-spacing="-5" style="font-variation-settings:'wdth' 112">AI Solutions</text>
-                <text x="64" y="356" fill="#fdb515" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="104" letter-spacing="-5" style="font-variation-settings:'wdth' 112">@ Berkeley</text>
-                <text x="66" y="460" fill="#c8d3ea" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="1.5">STUDENT AI CONSULTING · FOUNDED SEP 2026</text>
-                <g stroke="#fdb515" stroke-width="2" fill="none"><path d="M935 270 1090 160M935 270 1090 380"/></g>
-                <circle cx="920" cy="270" r="72" fill="#ffffff"/>
-                <image href="assets/logos/aisb-mark.svg" x="872" y="226" width="96" height="86"/>
-                <g font-family="IBM Plex Sans, Arial, sans-serif" font-size="22" font-weight="600" fill="#0b0b0c">
-                  <rect x="1068" y="130" width="172" height="60" rx="30" fill="#fff" stroke="#fdb515" stroke-width="2"/><image href="assets/logos/life360.svg" x="1094" y="141" width="120" height="37"/>
-                  <rect x="1050" y="354" width="196" height="52" rx="26" fill="#fff" stroke="#fdb515" stroke-width="2"/><text x="1148" y="388" text-anchor="middle" fill="#002676">Squarelink AI</text>
-                </g>
+                <rect width="1260" height="540" fill="#311969"/>
+                <g stroke="#3f2580"><path d="M0 135h1260M0 270h1260M0 405h1260M315 0v540M630 0v540M945 0v540"/></g>
+                <image href="assets/logos/life360-white.svg" x="64" y="72" width="330" height="101"/>
+                <text x="66" y="236" fill="#d6cdf0" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="1.5">AI PRODUCT DEVELOPMENT · THREE PROJECTS</text>
+                <g stroke="#b9a6ee" stroke-width="2" fill="none"><path d="M120 390h1020"/></g>
+                <g fill="#311969" stroke="#ffffff" stroke-width="3"><circle cx="220" cy="390" r="14"/><circle cx="630" cy="390" r="14"/><circle cx="1040" cy="390" r="14"/></g>
+                <g font-family="IBM Plex Mono, monospace" font-size="17" letter-spacing="1.5" fill="#b9a6ee" text-anchor="middle"><text x="220" y="350">AI TEAM 01</text><text x="630" y="350">AI TEAM 02</text><text x="1040" y="350">AI TEAM 03</text></g>
+                <g font-family="IBM Plex Sans, Arial, sans-serif" font-size="22" fill="#ffffff" text-anchor="middle"><text x="220" y="448">Project one</text><text x="630" y="448">Project two</text><text x="1040" y="448">Project three</text></g>
               </svg>
-              <svg class="alt" viewBox="0 0 1260 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="1260" height="540" fill="#00163f"/>
-                <text x="64" y="110" fill="#fdb515" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="1.5">HOW EACH CLIENT ENGAGEMENT WAS SET UP</text>
-                <g font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-2" fill="#fff" style="font-variation-settings:'wdth' 112">
-                  <text x="64" y="300">Goals</text><text x="464" y="300">Timeline</text><text x="904" y="300">Deliverables</text>
+              <svg class="alt" viewBox="0 0 1260 540" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+                <rect width="1260" height="540" fill="#241050"/>
+                <text x="64" y="110" fill="#b9a6ee" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="1.5">EACH TEAM CONNECTS THREE DISCIPLINES</text>
+                <g font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-2" fill="#fff" style="font-variation-settings:'wdth' 108">
+                  <text x="64" y="230">Product strategy</text><text x="64" y="320">Design</text><text x="64" y="410">Forward-deployed engineering</text>
                 </g>
-                <g fill="#fdb515" font-family="IBM Plex Mono, monospace" font-size="20"><text x="66" y="210">01</text><text x="466" y="210">02</text><text x="906" y="210">03</text></g>
-                <g stroke="#fdb515" stroke-width="2"><path d="M64 350h1132"/><path d="M372 280l24 0m-8-8 8 8-8 8M808 280l24 0m-8-8 8 8-8 8" fill="none"/></g>
-                <text x="64" y="420" fill="#c9cad3" font-family="IBM Plex Sans, Arial, sans-serif" font-size="24">Scoped with Life360 and Squarelink AI</text>
+                <text x="64" y="480" fill="#d6cdf0" font-family="IBM Plex Sans, Arial, sans-serif" font-size="22">Working directly with Co-Founder &amp; Executive Chairman Chris Hulls</text>
               </svg>
               <span class="open" aria-hidden="true">→</span>
             </div>
             <div class="card-body">
-              <span class="label">Student consulting · Sep 2026–present</span>
-              <h3 class="card-title"><a class="stretch" href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a></h3>
-              <p class="card-desc">I cofounded a student consulting organization that delivers AI solutions to companies and built its operations — then secured client projects with Life360 and Squarelink AI, scoping each one's goals, timeline, and final deliverables.</p>
-              <ul class="card-meta"><li>Cofounder · VP of Operations &amp; Strategy</li><li>2 clients · 4 projects</li></ul>
+              <span class="label">Client engagement · AI Solutions @ Berkeley</span>
+              <h3 class="card-title"><a class="stretch" href="life360.html">Life360 — AI Product Development</a></h3>
+              <p class="card-desc">Leading three AI product teams across three projects to develop new AI capabilities for Life360, connecting product strategy, design, and forward-deployed engineering.</p>
+              <dl class="card-facts">
+                <div><dt>Role</dt><dd>Lead for three AI product teams; working directly with Co-Founder &amp; Executive Chairman Chris Hulls</dd></div>
+                <div><dt>Disciplines</dt><dd>Product strategy · Design · Forward-deployed engineering</dd></div>
+              </dl>
+              <span class="card-cta" aria-hidden="true">Read the case study <i>→</i></span>
             </div>
           </div>
         </article>
@@ -166,27 +164,33 @@
         <article class="card" data-reveal style="--d:0">
           <div class="card-in">
             <div class="card-media">
-              <span class="tag">Client engagement · 3 AI projects</span>
+              <span class="tag">Leadership · Cofounder</span>
               <svg class="main has-alt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="800" height="500" fill="#311969"/>
-                <g stroke="#45288a"><path d="M0 125h800M0 250h800M0 375h800"/></g>
-                <g stroke="#fdb515" stroke-width="2" fill="#311969"><path d="M60 230h680" fill="none"/><circle cx="160" cy="230" r="10" fill="#fdb515"/><circle cx="400" cy="230" r="10" fill="#fdb515"/><circle cx="640" cy="230" r="10" fill="#fdb515"/></g>
-                <g fill="#e4dcf7" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1" text-anchor="middle"><text x="160" y="200">AI TEAM 01</text><text x="400" y="200">AI TEAM 02</text><text x="640" y="200">AI TEAM 03</text></g>
-                <image href="assets/logos/life360-white.svg" x="56" y="340" width="300" height="92"/>
+                <rect width="800" height="500" fill="#03274C"/>
+                <g stroke="#0c3966"><path d="M0 125h800M0 250h800M0 375h800M400 0v500"/></g>
+                <rect x="56" y="56" width="132" height="132" rx="10" fill="#ffffff"/>
+                <image href="assets/logos/aisb-mark.svg" x="72" y="78" width="100" height="90"/>
+                <text x="56" y="344" fill="#ffffff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="76" letter-spacing="-3" style="font-variation-settings:'wdth' 112">AI Solutions</text>
+                <text x="56" y="420" fill="#E8C160" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="76" letter-spacing="-3" style="font-variation-settings:'wdth' 112">@ Berkeley</text>
+                <path d="M56 456h160" stroke="#D7AD4D" stroke-width="4"/>
               </svg>
               <svg class="alt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="800" height="500" fill="#00163f"/>
-                <g font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="1" fill="#fdb515"><text x="56" y="96">THREE TEAMS · ONE MANDATE</text></g>
-                <g font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="-1.5" fill="#fff" style="font-variation-settings:'wdth' 108"><text x="56" y="200">Product strategy</text><text x="56" y="280">Design</text><text x="56" y="360">Forward-deployed engineering</text></g>
-                <text x="56" y="440" fill="#c8d3ea" font-family="IBM Plex Sans, Arial, sans-serif" font-size="20">New AI features that build on what the app already does</text>
+                <rect width="800" height="500" fill="#021a33"/>
+                <text x="56" y="96" fill="#E8C160" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="1.5">HOW EACH CLIENT ENGAGEMENT IS SET UP</text>
+                <g font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="56" letter-spacing="-2" fill="#fff" style="font-variation-settings:'wdth' 108"><text x="56" y="210">Goals</text><text x="56" y="300">Timeline</text><text x="56" y="390">Deliverables</text></g>
+                <g fill="#D7AD4D" font-family="IBM Plex Mono, monospace" font-size="18"><text x="440" y="210">01</text><text x="440" y="300">02</text><text x="440" y="390">03</text></g>
               </svg>
               <span class="open" aria-hidden="true">→</span>
             </div>
             <div class="card-body">
-              <span class="label">AI consulting · via AI Solutions @ Berkeley</span>
-              <h3 class="card-title"><a class="stretch" href="life360.html">Life360</a></h3>
-              <p class="card-desc">Three projects building new AI features for the Life360 app. I lead three AI product teams across product strategy, design, and forward-deployed engineering, working directly with Co-Founder &amp; Executive Chairman Chris Hulls.</p>
-              <span class="status">In progress · details confidential</span>
+              <span class="label">Student consulting · Sep 2026–present</span>
+              <h3 class="card-title"><a class="stretch" href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a></h3>
+              <p class="card-desc">I cofounded a student consulting organization that delivers AI solutions to companies and built its operations — then secured client projects with Life360 and Squarelink AI.</p>
+              <dl class="card-facts">
+                <div><dt>Role</dt><dd>Cofounder · VP of Operations &amp; Strategy</dd></div>
+                <div><dt>Work</dt><dd>Operations · Client scoping · 2 clients, 4 projects</dd></div>
+              </dl>
+              <span class="card-cta" aria-hidden="true">Read the case study <i>→</i></span>
             </div>
           </div>
         </article>
@@ -194,29 +198,31 @@
         <article class="card" data-reveal style="--d:1">
           <div class="card-in">
             <div class="card-media">
-              <span class="tag">Previous client engagement</span>
+              <span class="tag">Startup client engagement</span>
               <svg class="main has-alt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="800" height="500" fill="#fdb515"/>
-                <g fill="none" stroke="#002676" stroke-opacity=".35" stroke-width="2">
-                  <rect x="470" y="60" width="64" height="64"/><rect x="550" y="60" width="64" height="64"/><rect x="630" y="60" width="64" height="64"/>
-                  <rect x="470" y="140" width="64" height="64"/><rect x="630" y="140" width="64" height="64"/>
-                  <rect x="470" y="220" width="64" height="64"/><rect x="550" y="220" width="64" height="64"/><rect x="630" y="220" width="64" height="64"/>
-                </g>
-                <rect x="550" y="140" width="64" height="64" fill="#002676"/>
-                <text x="56" y="440" fill="#002676" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="96" letter-spacing="-4" style="font-variation-settings:'wdth' 112">Squarelink AI</text>
+                <rect width="800" height="500" fill="#ffffff"/>
+                <g stroke="#dcdad3"><path d="M0 125h800M0 250h800M0 375h800M200 0v500M400 0v500M600 0v500"/></g>
+                <text x="56" y="96" fill="#5f5f65" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="1.5">GO-TO-MARKET · MARKET TESTING</text>
+                <g fill="none" stroke="#0b0b0c" stroke-width="2"><rect x="56" y="150" width="300" height="120" rx="4"/><rect x="420" y="150" width="324" height="120" rx="4"/></g>
+                <g fill="#0b0b0c" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="-.5"><text x="80" y="222">Go-to-market</text><text x="444" y="222">Market testing</text></g>
+                <text x="56" y="436" fill="#0b0b0c" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="84" letter-spacing="-3.5" style="font-variation-settings:'wdth' 112">Squarelink AI</text>
               </svg>
               <svg class="alt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="800" height="500" fill="#002676"/>
-                <g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="8 8"><rect x="56" y="80" width="330" height="150" rx="10"/><rect x="414" y="80" width="330" height="150" rx="10"/><rect x="56" y="258" width="688" height="150" rx="10"/></g>
-                <g fill="#fdb515" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="1"><text x="80" y="160">PROBLEM</text><text x="438" y="160">APPROACH</text><text x="80" y="338">OUTCOMES — PENDING CLIENT APPROVAL</text></g>
+                <rect width="800" height="500" fill="#0b0b0c"/>
+                <g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="8 8"><rect x="56" y="80" width="330" height="150" rx="6"/><rect x="414" y="80" width="330" height="150" rx="6"/><rect x="56" y="258" width="688" height="150" rx="6"/></g>
+                <g fill="#fff" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="1"><text x="80" y="160">GO-TO-MARKET</text><text x="438" y="160">MARKET TESTING</text><text x="80" y="338">OUTCOMES — TO BE ADDED</text></g>
               </svg>
               <span class="open" aria-hidden="true">→</span>
             </div>
             <div class="card-body">
-              <span class="label">AI consulting · via AI Solutions @ Berkeley</span>
-              <h3 class="card-title"><a class="stretch" href="squarelink-ai.html">Squarelink AI</a></h3>
-              <p class="card-desc">Go-to-market and market testing for Squarelink AI, a local startup — an engagement I secured through AI Solutions @ Berkeley and scoped around agreed goals, a timeline, and final deliverables.</p>
-              <span class="status">Full case study in progress</span>
+              <span class="label">Startup consulting · AI Solutions @ Berkeley</span>
+              <h3 class="card-title"><a class="stretch" href="squarelink-ai.html">Squarelink AI — Go-to-Market &amp; Market Testing</a></h3>
+              <p class="card-desc">A startup consulting engagement focused on go-to-market strategy and market testing, secured and scoped through AI Solutions @ Berkeley.</p>
+              <dl class="card-facts">
+                <div><dt>Role</dt><dd>Secured the engagement and scoped its goals, timeline, and deliverables</dd></div>
+                <div><dt>Focus</dt><dd>Go-to-market strategy · Market testing</dd></div>
+              </dl>
+              <span class="card-cta" aria-hidden="true">Read the case study <i>→</i></span>
             </div>
           </div>
         </article>
@@ -238,7 +244,14 @@
               <span class="label">Product design &amp; development</span>
               <h3 class="card-title"><a class="stretch" href="degree-ledger-case-study.html">Degree Ledger</a></h3>
               <p class="card-desc">A clearer path to graduation. Degree Ledger brings Berkeley's major, minor, college, and transfer requirements into one tracker so students can see what remains.</p>
-              <ul class="card-meta"><li>Supports every L&amp;S and CDSS major and minor</li><li>React · esbuild · no backend</li></ul>
+              <dl class="card-facts">
+                <div><dt>Role</dt><dd>Designer &amp; developer</dd></div>
+                <div><dt>Built with</dt><dd>React · esbuild · browser storage, no backend</dd></div>
+              </dl>
+              <div class="card-links">
+                <span class="card-cta" aria-hidden="true">Read the case study <i>→</i></span>
+                <a class="card-live" href="degree-ledger/" target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
             </div>
           </div>
         </article>
@@ -255,7 +268,11 @@
               <span class="label">Demand forecasting &amp; operations</span>
               <h3 class="card-title"><a class="stretch" href="pickleball-court-demand.html">Public Court Demand Simulation</a></h3>
               <p class="card-desc">Less waiting, fewer wasted trips. A court-demand simulation explores how forecasts and rotation rules could improve open play.</p>
-              <ul class="card-meta"><li>843,581 simulated visits · real NOAA weather</li><li>Python · discrete-event simulation</li></ul>
+              <dl class="card-facts">
+                <div><dt>Scale</dt><dd>843,581 simulated visits · real NOAA weather</dd></div>
+                <div><dt>Methods</dt><dd>Python · discrete-event simulation · interactive charts</dd></div>
+              </dl>
+              <span class="card-cta" aria-hidden="true">Explore the findings <i>→</i></span>
             </div>
           </div>
         </article>
@@ -317,14 +334,14 @@
           <span class="tl-when">Oct 2026 — Present</span>
           <span class="tl-main">
             <span class="tl-role">Catamaran Managed Services Intern — AI, Product &amp; Analytics</span>
-            <span class="tl-org"><b>RSM US LLP</b> · San Francisco</span>
+            <span class="tl-org"><img class="org-logo org-logo--wide" src="assets/logos/rsm.png" alt="" width="45" height="19"><b>RSM US LLP</b> · San Francisco</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="tl-body"><div class="tl-inner">
           <ul>
-            <li>Support AI, analytics, and product strategy engagements for managed services clients.</li>
-            <li>Turn client requirements into recommendations for UX, digital products, and processes.</li>
+            <li>Support AI-enabled digital product engagements for managed services clients across analytics and product strategy.</li>
+            <li>Translate client requirements into product and process recommendations for UX and digital transformation work.</li>
           </ul>
         </div></div>
       </li>
@@ -334,7 +351,7 @@
           <span class="tl-when">Sep 2026 — Present</span>
           <span class="tl-main">
             <span class="tl-role">Cofounder · VP of Operations &amp; Strategy</span>
-            <span class="tl-org"><img class="org-logo" src="assets/logos/aisb-mark.svg" alt="" width="22" height="20"><b>AI Solutions @ Berkeley</b></span>
+            <span class="tl-org"><img class="org-logo" src="assets/logos/aisb-mark.svg" alt="" width="22" height="20"><b>AI Solutions @ Berkeley</b> · Berkeley</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -376,8 +393,7 @@
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="tl-body"><div class="tl-inner">
-          <p>Coached junior players for three years, tracking progress and adapting
-             practice plans to address plateaus.</p>
+          <p>Led group instruction for junior players, tracking development and adjusting practice plans.</p>
         </div></div>
       </li>
 
@@ -388,7 +404,7 @@
           <span class="tl-when">Aug 2026 — May 2028</span>
           <span class="tl-main">
             <span class="tl-role">B.A. Data Science &amp; B.A. Cognitive Science</span>
-            <span class="tl-org"><b>University of California, Berkeley</b></span>
+            <span class="tl-org"><b>University of California, Berkeley</b> · Berkeley</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -414,7 +430,7 @@
           <span class="tl-when">Jun 2025 — May 2026</span>
           <span class="tl-main">
             <span class="tl-role">Primary transfer institution · IGETC certified</span>
-            <span class="tl-org"><b>Irvine Valley College</b></span>
+            <span class="tl-org"><b>Irvine Valley College</b> · Irvine</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -445,7 +461,7 @@
           <span class="tl-when">Sep 2026 — Present</span>
           <span class="tl-main">
             <span class="tl-role">Team member</span>
-            <span class="tl-org"><b>Cal Club Tennis</b></span>
+            <span class="tl-org"><b>Cal Club Tennis</b> · Berkeley</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -459,7 +475,7 @@
           <span class="tl-when">Aug — Dec 2025</span>
           <span class="tl-main">
             <span class="tl-role">NCAA Division III varsity student-athlete</span>
-            <span class="tl-org"><b>Occidental College Men's Tennis</b></span>
+            <span class="tl-org"><b>Occidental College Men's Tennis</b> · Los Angeles</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -473,7 +489,7 @@
           <span class="tl-when">Sep — Dec 2025</span>
           <span class="tl-main">
             <span class="tl-role">Associate</span>
-            <span class="tl-org"><b>Occidental College Finance Club</b></span>
+            <span class="tl-org"><b>Occidental College Finance Club</b> · Los Angeles</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -514,54 +530,46 @@
     </div>
 
     <div class="about-grid">
-      <div class="portrait-wrap" data-reveal>
-        <div class="portrait"><img src="assets/portrait.webp" alt="Payton Nguyen" width="380" height="380" loading="lazy" decoding="async" data-parallax="-0.05"></div>
-        <p class="portrait-cap"><b>Payton Nguyen</b>Data Science × Cognitive Science<br>University of California, Berkeley</p>
-      </div>
+      <figure class="profile" data-reveal>
+        <div class="portrait"><img src="assets/portrait.webp" alt="Payton Nguyen" width="380" height="380" loading="lazy" decoding="async"></div>
+        <figcaption>
+          <b>Payton Nguyen</b>
+          <dl class="profile-facts">
+            <div><dt>School</dt><dd>University of California, Berkeley</dd></div>
+            <div><dt>Degrees</dt><dd>B.A. Data Science + B.A. Cognitive Science</dd></div>
+            <div><dt>Emphasis</dt><dd>Business &amp; Industrial Analytics</dd></div>
+            <div><dt>Graduation</dt><dd>Expected May 2028</dd></div>
+          </dl>
+        </figcaption>
+      </figure>
 
-      <div>
+      <div class="about-body">
+        <p class="about-statement" data-reveal>Cognitive science helps me understand how people make decisions. Data science helps me test those explanations. I bring both perspectives to questions about customer behavior, product strategy, and business decisions.</p>
+
         <div class="prose" data-reveal>
-          <p>
-            I'm studying Data Science and Cognitive Science at UC Berkeley, with an emphasis
-            in Business &amp; Industrial Analytics.
-          </p>
-          <p>
-            At <strong>RSM US LLP</strong>, I work on AI,
-            product, and analytics engagements as an intern. I also cofounded
-            <strong>AI Solutions @ Berkeley</strong>, a student consulting group with client
-            projects for Life360 and Squarelink AI.
-          </p>
-          <p>
-            Cognitive science helps me understand how people make decisions. Data science
-            lets me test those explanations. I bring both to questions about customer
-            behavior and product strategy.
-          </p>
           <p>
             My work starts with a decision, tests the evidence, and ends with a recommendation.
             I look closely at alternative explanations, especially when a finding seems obvious.
+            Today that happens at <strong>RSM US LLP</strong>, where I intern on AI, product, and
+            analytics engagements, and at <strong>AI Solutions @ Berkeley</strong>, the student
+            consulting group I cofounded.
           </p>
           <p>
-            I'm seeking opportunities in strategy, consulting, insights, analytics, and
-            operations, with a long-term goal of product management.
-          </p>
-          <p>
-            My path through Irvine Valley College, Occidental, and Berkeley inspired
+            My own path through Irvine Valley College, Occidental, and Berkeley inspired
             <a href="degree-ledger-case-study.html">Degree Ledger</a>, a tool that helps students navigate
             complex degree and transfer requirements.
           </p>
-          <p>
-            Outside work, I play for Cal's club tennis team and translate at medical outreach
-            clinics in Vietnam and Little Saigon. I also spent three years coaching junior
-            tennis players at Great Park.
-          </p>
         </div>
 
-        <div class="edu" data-reveal>
-          <span class="label">Education</span>
-          <ul class="edu-list">
-            <li><b>University of California, Berkeley</b><span class="when">2026 — 2028</span><span class="detail">B.A. Data Science &amp; B.A. Cognitive Science · Business &amp; Industrial Analytics emphasis</span></li>
-            <li><b>Irvine Valley College</b><span class="when">2025 — 2026</span><span class="detail">Primary transfer institution · IGETC certified · GPA 3.88</span></li>
-            <li><b>Occidental College</b><span class="when">2025</span><span class="detail">Bachelor of Arts, undeclared · GPA 4.00 · NCAA Division III tennis</span></li>
+        <div class="about-interests" data-reveal>
+          <span class="label">The work I want to do</span>
+          <ul class="interest-list">
+            <li>Product management</li>
+            <li>Product strategy</li>
+            <li>Business &amp; product analytics</li>
+            <li>AI strategy</li>
+            <li>Technology consulting</li>
+            <li>Business operations</li>
           </ul>
         </div>
 
@@ -571,8 +579,8 @@
             <ul class="chips"><li>Vietnamese — fluent</li><li>Spanish — intermediate</li></ul>
           </div>
           <div>
-            <span class="label">Interests</span>
-            <ul class="chips"><li>Tennis</li><li>Pickleball</li><li>Basketball</li><li>Fitness</li><li>Travel</li></ul>
+            <span class="label">Outside work</span>
+            <p>Cal club tennis, and Vietnamese–English translation at medical outreach clinics in Vietnam and Little Saigon. Also: pickleball, basketball, fitness, and travel.</p>
           </div>
         </div>
       </div>
@@ -597,81 +605,86 @@
 <section class="section section--alt" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="label">04 — Skills</span>
+      <span class="label">04 — Capabilities</span>
       <div>
         <h2 class="display" id="skills-title">The tools behind the thinking<span class="accent">.</span></h2>
-        <p class="lead">Technical depth, a human perspective — and where each one shows up in the work.</p>
+        <p class="lead">Technical depth and a human perspective. Select a skill to see where it shows up in the work.</p>
       </div>
     </div>
 
-    <ol class="skill-groups">
-      <li class="skill-group" data-reveal>
-        <h3><span class="n">01</span>Data &amp; analytics</h3>
-        <ul class="skill-list">
-          <li>Python <small>pandas · scikit-learn</small></li>
-          <li>SQL <small>joins · aggregation · cohorts</small></li>
-          <li>R <small>statistical computing</small></li>
-          <li>Statistical modeling <small>regression · controlling for confounds</small></li>
-          <li>Excel <small>modeling</small></li>
+    <div class="cap">
+      <ol class="cap-groups">
+        <li class="cap-group" data-reveal style="--d:0">
+          <h3><span class="n">01</span>Data &amp; Analytics</h3>
+          <ul class="cap-skills">
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention support court">Python</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention support court">pandas</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention support court">scikit-learn</button></li>
+            <li><span class="cap-tag">SQL</span></li>
+            <li><span class="cap-tag">R</span></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention court">Statistical modeling</button></li>
+            <li><span class="cap-tag">Excel</span></li>
+          </ul>
+        </li>
+        <li class="cap-group" data-reveal style="--d:1">
+          <h3><span class="n">02</span>AI &amp; Technology</h3>
+          <ul class="cap-skills">
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="support">AI product evaluation</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="support retention court">ML evaluation</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="ledger release">JavaScript</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="ledger">React</button></li>
+            <li><span class="cap-tag">C++</span></li>
+            <li><span class="cap-tag">MATLAB</span></li>
+          </ul>
+        </li>
+        <li class="cap-group" data-reveal style="--d:2">
+          <h3><span class="n">03</span>Product Strategy</h3>
+          <ul class="cap-skills">
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention court rsm">Product requirements</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="ledger life360">Product development</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="life360 squarelink release rsm">Product strategy</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention court release support">Success metrics</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="court release">Decision-making under uncertainty</button></li>
+          </ul>
+        </li>
+        <li class="cap-group" data-reveal style="--d:3">
+          <h3><span class="n">04</span>Business Operations</h3>
+          <ul class="cap-skills">
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="directpath">Workflow mapping</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="directpath">Root-cause analysis</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="directpath aisb">Process improvement</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="directpath">Compliance audits</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="aisb life360 squarelink">Client scoping</button></li>
+          </ul>
+        </li>
+        <li class="cap-group" data-reveal style="--d:4">
+          <h3><span class="n">05</span>Research</h3>
+          <ul class="cap-skills">
+            <li><span class="cap-tag">Cognitive science</span></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention court release">User behavior</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention release">Customer analytics</button></li>
+            <li><button type="button" class="cap-skill" aria-pressed="false" data-work="retention court">Testing competing explanations</button></li>
+          </ul>
+        </li>
+      </ol>
+      <aside class="cap-panel" aria-labelledby="cap-work-title" data-reveal>
+        <h3 class="label" id="cap-work-title">Where it shows</h3>
+        <p class="cap-status" aria-live="polite">Select a skill to see the work that uses it.</p>
+        <ul class="cap-work">
+            <li data-key="life360"><a href="life360.html"><b>Life360</b><span>AI product development</span></a></li>
+            <li data-key="squarelink"><a href="squarelink-ai.html"><b>Squarelink AI</b><span>Go-to-market &amp; market testing</span></a></li>
+            <li data-key="aisb"><a href="ai-solutions-berkeley.html"><b>AI Solutions @ Berkeley</b><span>Cofounder · operations</span></a></li>
+            <li data-key="ledger"><a href="degree-ledger-case-study.html"><b>Degree Ledger</b><span>Product design &amp; development</span></a></li>
+            <li data-key="court"><a href="pickleball-court-demand.html"><b>Court demand simulation</b><span>Forecasting &amp; operations</span></a></li>
+            <li data-key="release"><a href="outer-banks-release-strategy.html"><b>Thirty billing dates</b><span>Release-strategy simulator</span></a></li>
+            <li data-key="retention"><a href="case-study.html"><b>Why 62% never came back</b><span>Customer retention analysis</span></a></li>
+            <li data-key="support"><a href="ai-support-automation.html"><b>The 92% that wasn’t</b><span>Support-AI business case</span></a></li>
+            <li data-key="rsm"><a href="#background"><b>RSM US LLP</b><span>AI, product &amp; analytics intern</span></a></li>
+            <li data-key="directpath"><a href="#background"><b>DirectPath Financial</b><span>Business operations intern</span></a></li>
         </ul>
-        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
-          <li><a href="case-study.html">Customer retention analysis</a> — 67,591 orders</li>
-          <li><a href="pickleball-court-demand.html">Court demand simulation</a> — forecasting model</li>
-        </ul></div>
-      </li>
-      <li class="skill-group" data-reveal>
-        <h3><span class="n">02</span>AI &amp; technology</h3>
-        <ul class="skill-list">
-          <li>Evaluating ML against business value</li>
-          <li>Simulation <small>discrete-event · agent-based</small></li>
-          <li>JavaScript &amp; React</li>
-          <li>C++ <small>data structures · algorithms</small></li>
-          <li>MATLAB</li>
-        </ul>
-        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
-          <li><a href="ai-support-automation.html">The 92% that wasn't</a> — support-AI business case</li>
-          <li><a href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a> — AI client projects</li>
-          <li><a href="#background">RSM US LLP</a> — AI-enabled product engagements</li>
-        </ul></div>
-      </li>
-      <li class="skill-group" data-reveal>
-        <h3><span class="n">03</span>Product strategy</h3>
-        <ul class="skill-list">
-          <li>Product thinking <small>PRDs · success &amp; stop criteria</small></li>
-          <li>Decisions under uncertainty</li>
-          <li>PowerPoint <small>executive decks</small></li>
-        </ul>
-        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
-          <li><a href="degree-ledger-case-study.html">Degree Ledger</a> — shipped product</li>
-          <li><a href="outer-banks-release-strategy.html">Thirty billing dates</a> — release-strategy simulator</li>
-        </ul></div>
-      </li>
-      <li class="skill-group" data-reveal>
-        <h3><span class="n">04</span>Research</h3>
-        <ul class="skill-list">
-          <li>Cognitive science <small>decision-making · user behavior</small></li>
-          <li>Testing competing explanations</li>
-          <li>Behavioral assumptions made falsifiable</li>
-        </ul>
-        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
-          <li><a href="pickleball-court-demand.html#findings">Court demand</a> — recovered vs. emergent results</li>
-          <li><a href="case-study.html">Retention</a> — controls cut the strongest effect by 82%</li>
-        </ul></div>
-      </li>
-      <li class="skill-group" data-reveal>
-        <h3><span class="n">05</span>Business operations</h3>
-        <ul class="skill-list">
-          <li>Workflow mapping</li>
-          <li>Root-cause review of recurring issues</li>
-          <li>Compliance audits</li>
-          <li>Building an organization's operations</li>
-        </ul>
-        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
-          <li><a href="#background">DirectPath Financial</a> — account-opening workflows</li>
-          <li><a href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a> — operations &amp; client scoping</li>
-        </ul></div>
-      </li>
-    </ol>
+        <p class="cap-note">Skills shown without a button don&rsquo;t have a project page on this site yet.</p>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -683,7 +696,14 @@
         <span class="label">05 — Contact</span>
         <h2 class="display" id="contact-title">Good questions.<br>Better conversations<span class="accent">.</span></h2>
       </div>
-      <p>I'm seeking internships in product management, product and business analytics, and strategy and AI consulting. Let's connect about opportunities, projects, or ideas.</p>
+      <div class="contact-intro">
+        <p>I'm seeking internships in product management, product and business analytics, and strategy and AI consulting. Let's connect about opportunities, projects, or ideas.</p>
+        <p class="contact-id"><b>Payton Nguyen</b>University of California, Berkeley</p>
+        <div class="contact-cta">
+          <a class="btn" href="mailto:paytonnguyen@berkeley.edu">Email me <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <span class="arr--ne" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </div>
 
     <ul class="contact-list" data-reveal>
@@ -700,7 +720,7 @@
       <li><a class="contact-row" href="https://github.com/paytonnguyen-creator" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="v">paytonnguyen-creator</span><span class="go" aria-hidden="true">↗</span></a></li>
       <li><a class="contact-row" href="assets/resume.pdf" target="_blank" rel="noopener"><span class="label">Résumé</span><span class="v">One page, PDF</span><span class="go" aria-hidden="true">↗</span></a></li>
     </ul>
-    <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+    <p class="toast" id="copy-status" role="status" aria-live="polite"></p>
   </div>
 </section>
 </main>
@@ -713,6 +733,6 @@
     </nav>
   </div>
 </footer>
-<script src="assets/main.js?v=9" defer></script>
+<script src="assets/main.js?v=10" defer></script>
 </body>
 </html>

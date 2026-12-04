@@ -6,7 +6,7 @@
 const { chromium } = require('playwright-core');
 const CHROME = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = 'http://localhost:8765/';
-const SECTIONS = ['overview','problem','objectives','role','research','approach','tools','deliverables','results','takeaways'];
+const SECTIONS = ['overview','context','problem','role','approach','work','outcomes'];
 const DRAFTS = ['ai-solutions-berkeley.html', 'life360.html', 'squarelink-ai.html'];
 const TEMPLATED = [...DRAFTS, 'degree-ledger-case-study.html'];
 const PAGES = [
@@ -75,11 +75,11 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
 
     if (TEMPLATED.includes(page)) {
       const ids = await p.locator('.cs-section').evaluateAll(els => els.map(e => e.id));
-      ok(JSON.stringify(ids) === JSON.stringify(SECTIONS), `all ten sections, in order (${ids.length})`);
+      ok(JSON.stringify(ids) === JSON.stringify(SECTIONS), `all seven sections, in order (${ids.length})`);
       const toc = await p.locator('.cs-toc a').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
       ok(JSON.stringify(toc) === JSON.stringify(SECTIONS), 'the contents rail lists each one');
-      await p.locator('.cs-toc a[href="#results"]').click();
-      const marked = await p.waitForFunction(() => document.querySelector('.cs-toc a[href="#results"]').classList.contains('is-active'),
+      await p.locator('.cs-toc a[href="#work"]').click();
+      const marked = await p.waitForFunction(() => document.querySelector('.cs-toc a[href="#work"]').classList.contains('is-active'),
         null, { timeout: 4000 }).then(() => true, () => false);
       ok(marked, 'and marks where the reader is');
       /* Placeholders must say so plainly; nothing on these pages may pass a gap off as fact. */

@@ -47,9 +47,23 @@ With `prefers-reduced-motion`, reveals, parallax, the hero animation, smooth
 scrolling and page transitions are all off. Page-to-page transitions use
 cross-document View Transitions, so browsers without them just navigate.
 
-**Case-study template.** The newer case studies follow ten sections, in order:
-overview, problem, objectives, role, research, approach, tools, deliverables,
-results, takeaways. A sticky contents rail tracks them. Anything verified is
+**Navigation.** One sticky bar on every page: Work, Experience, About, Skills,
+Résumé (the PDF, with a download glyph) and Contact (the one filled control).
+A 2px gold line along its bottom edge shows reading progress, and an underline
+follows the section in view. Below 900px it becomes a full-screen menu.
+
+**Home page sections** carry a numbered label, a heading and a short lead:
+01 Selected work, 02 Experience, 03 About, 04 Capabilities, 05 Contact. Every
+work card states the role and the methods in a small `card-facts` list. In
+Capabilities, a skill that shows up in a project on this site is a toggle
+button whose `data-work` names those projects; selecting it marks them in the
+"Where it shows" list (Escape clears it). Skills with no project here are plain
+tags, and nothing is rated or given a percentage.
+
+**Case-study template.** The newer case studies follow seven sections, in order:
+overview, company & product context, problem or opportunity, role, approach &
+methodology, product or analytical work, outcomes & learnings (ids `overview
+context problem role approach work outcomes`). A sticky contents rail tracks them. Anything verified is
 marked *Verified*; anything not yet written is a dashed **To be added** box
 that says what belongs there. Nothing in those boxes is invented, and nothing
 outside them should be either.
@@ -60,18 +74,31 @@ When its content is filled in, remove the meta tag, add the URL to the sitemap,
 and update `DRAFTS` in `tests/casestudies.test.js`. That test enforces the
 rule in both directions.
 
-Each page variant (`cs--ink`, `cs--blue`, `cs--grid`, `cs--court`) changes only
+Each page variant (`cs--ink`, `cs--blue`, `cs--aisb`, `cs--life360`,
+`cs--neutral`, `cs--grid`, `cs--court`) changes only
 the header's colours and art; the body, rail and type stay the same. The release
 simulator keeps its own controls and chart palette under `.tool` in
 `assets/obx.css`.
 
-**Logos.** `assets/logos/` holds the AI Solutions @ Berkeley mark (from
-aisberkeley.com) and the Life360 logo (from life360.com, plus a white copy for
-dark backgrounds). Organisations without a logo file here (RSM, Squarelink AI,
-DirectPath) are set in type. To add one, drop an SVG or PNG in `assets/logos/`
+**Logos and brand colours.** `assets/logos/` holds the AI Solutions @ Berkeley
+mark (from aisberkeley.com), the Life360 logo (from life360.com, plus a white
+copy for dark backgrounds) and the RSM logo (from rsmus.com). Client covers and
+case-study headers use each organisation's own logo colours: Life360 purple
+`#311969` with white and lavender, the club's navy `#03274C` with gold
+`#D7AD4D`/`#E8C160`, and RSM blue `#009ADA` on its logo-band tile. Squarelink AI
+and DirectPath have no verified logo or brand colour here, so they are set in
+type on neutral white and ink. (There are other, unrelated companies named
+Squarelink; don't borrow their branding.) To add one, drop an SVG or PNG in `assets/logos/`
 and replace that tile's `<span class="type">` in `index.html` with an `<img>`.
 The UC Berkeley logo and seal are deliberately not used: the university limits
 them to official use, so the site uses its colours instead.
+
+**Interactive findings.** The court-demand case study opens with four tabbed
+views of its published numbers (`#explore`). The bars are plain HTML: values
+are always printed, and detail shows on hover or keyboard focus. Without
+JavaScript every panel stacks and the tab buttons stay hidden.
+`tests/findings.test.js` checks that each charted number also appears in the
+write-up or its figures, so the charts can't drift from the analysis.
 
 **Link previews.** `tools/og-cards.js` renders the 1200×630 cards in
 `assets/og/` from the site's own fonts. Rerun it after changing a page title.

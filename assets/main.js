@@ -61,18 +61,27 @@
       offsets = sectionLinks.map(e => ({ ...e, top: e.section.getBoundingClientRect().top + scrollY }))
         .sort((a, b) => a.top - b.top);
     };
+    /* Contact is styled as a button, so it shows its own active state
+       instead of the underline. */
+    const underlined = a => a && !a.classList.contains('nav-contact');
     const moveIndicator = () => {
       if (!indicator) return;
       const active = links.find(a => a.classList.contains('is-active'));
-      if (!active || mobile.matches) { indicator.classList.remove('is-on'); return; }
+      if (!underlined(active) || mobile.matches) { indicator.classList.remove('is-on'); return; }
       const pad = 14;
       indicator.style.width = `${active.offsetWidth - pad * 2}px`;
       indicator.style.transform = `translateX(${active.offsetLeft + pad}px)`;
       indicator.classList.add('is-on');
     };
     let lastActive;
+    /* A thin bar along the nav shows how far through the page the reader is. */
+    const progress = nav?.querySelector('.scroll-progress span');
     const updateNav = () => {
       nav?.classList.toggle('is-solid', !hero || scrollY > 24);
+      if (progress) {
+        const max = root.scrollHeight - innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max).toFixed(4) : 0})`;
+      }
       if (!offsets.length) return;
       const probe = scrollY + innerHeight * 0.4;
       let active = null;
@@ -91,7 +100,7 @@
     /* Hovering a link previews the indicator there; leaving returns it. */
     if (indicator) {
       links.forEach(a => a.addEventListener('pointerenter', () => {
-        if (mobile.matches) return;
+        if (mobile.matches || !underlined(a)) return;
         const pad = 14;
         indicator.style.width = `${a.offsetWidth - pad * 2}px`;
         indicator.style.transform = `translateX(${a.offsetLeft + pad}px)`;
@@ -265,9 +274,72 @@
         }
         btn.textContent = ok ? 'Copied' : 'Press ⌘C';
         btn.classList.toggle('is-done', ok);
-        if (status) status.textContent = ok ? `${text} copied to clipboard` : `Copy failed — the address is ${text}`;
-        setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 2200);
+        if (status) {
+          status.textContent = ok ? `Email copied — ${text}` : `Couldn't copy — the address is ${text}`;
+          status.classList.add('is-shown');
+          clearTimeout(status._t);
+          status._t = setTimeout(() => status.classList.remove('is-shown'), 2600);
+        }
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 2200);
       });
+    });
+
+    /* ── Capabilities: a skill lights up the work that uses it ───────────
+       Each skill button lists, in data-work, the keys of the projects whose
+       own pages name it. Pressing one marks those projects in the list beside
+       it; pressing it again, or pressing Escape, clears the selection. */
+    const capWork = document.querySelector('.cap-work');
+    const capButtons = [...document.querySelectorAll('.cap-skill[data-work]')];
+    if (capWork && capButtons.length) {
+      const items = [...capWork.querySelectorAll('[data-key]')];
+      const note = document.querySelector('.cap-status');
+      const idle = note ? note.textContent : '';
+      const select = btn => {
+        const on = btn && btn.getAttribute('aria-pressed') !== 'true';
+        capButtons.forEach(b => b.setAttribute('aria-pressed', String(on && b === btn)));
+        const keys = on ? btn.dataset.work.split(' ') : [];
+        items.forEach(it => {
+          const hit = keys.includes(it.dataset.key);
+          it.classList.toggle('is-match', on && hit);
+          it.classList.toggle('is-dim', on && !hit);
+        });
+        capWork.classList.toggle('is-filtering', on);
+        if (note) {
+          const names = items.filter(it => keys.includes(it.dataset.key)).map(it => it.querySelector('b').textContent);
+          note.textContent = on ? `${btn.textContent.trim()} — shows up in ${names.length} ${names.length === 1 ? 'place' : 'places'}: ${names.join(', ')}.` : idle;
+        }
+      };
+      capButtons.forEach(b => b.addEventListener('click', () => select(b)));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && capButtons.some(b => b.getAttribute('aria-pressed') === 'true')) select(null);
+      });
+    }
+
+    /* ── Tabs (court-demand findings). Without this script every panel
+       stacks and the tab buttons stay hidden, so no control is inert. ── */
+    document.querySelectorAll('[data-tabs]').forEach(box => {
+      const tabs = [...box.querySelectorAll('[role="tab"]')];
+      const show = (tab, focus) => {
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => show(t));
+        t.addEventListener('keydown', e => {
+          const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (k) { e.preventDefault(); show(tabs[(i + k + tabs.length) % tabs.length], true); }
+          else if (e.key === 'Home') { e.preventDefault(); show(tabs[0], true); }
+          else if (e.key === 'End') { e.preventDefault(); show(tabs[tabs.length - 1], true); }
+        });
+      });
+      show(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+      box.classList.add('is-ready');
     });
 
     /* ── Case-study contents rail ───────────────────────────────────── */

@@ -19,14 +19,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0c'/><text x='50' y='67' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text><circle cx='80' cy='62' r='6' fill='%23fdb515'/></svg>">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>
 </head>
-<body class="sub-page cs--blue">
+<body class="sub-page cs--blue cs--aisb">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav is-solid" id="nav">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="nav-inner">
     <a class="wordmark" href="index.html" aria-label="Payton Nguyen — home"><b>Payton Nguyen</b><small>UC Berkeley</small></a>
     <nav class="nav-links" id="primary-nav" aria-label="Primary">
@@ -34,18 +35,17 @@
       <a href="index.html#background">Experience</a>
       <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
-      <a href="index.html#contact">Contact</a>
-      <a class="nav-mobile-only" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3.2-3.2M8 10 4.8 6.8M3 13h10"/></svg></a>
+      <a class="nav-contact" href="index.html#contact">Contact</a>
       <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <a class="btn btn--ghost btn--small nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 
 <main id="main">
   <header class="cs-head">
-    <div class="cs-art" aria-hidden="true"><svg viewBox="0 0 600 520" preserveAspectRatio="xMaxYMid meet"><g stroke="#fdb515" stroke-width="1.5" fill="none" opacity=".9"><path d="M300 260 470 140M300 260 470 380M300 260 140 120M300 260 150 410"/></g><circle cx="300" cy="260" r="46" fill="#fdb515"/><g fill="#f7f6f2" stroke="#0b0b0c" stroke-width="1.5"><circle cx="470" cy="140" r="18"/><circle cx="470" cy="380" r="18"/></g><g fill="none" stroke="#c9c6bd" stroke-width="1.5" stroke-dasharray="5 6"><circle cx="140" cy="120" r="16"/><circle cx="150" cy="410" r="16"/></g></svg></div>
+    <div class="cs-art" aria-hidden="true"><svg viewBox="0 0 600 520" preserveAspectRatio="xMaxYMid meet"><g stroke="#D7AD4D" stroke-width="1.5" fill="none" opacity=".9"><path d="M300 260 470 140M300 260 470 380M300 260 140 120M300 260 150 410"/></g><circle cx="300" cy="260" r="46" fill="#E8C160"/><g fill="#f7f6f2" stroke="#0b0b0c" stroke-width="1.5"><circle cx="470" cy="140" r="18"/><circle cx="470" cy="380" r="18"/></g><g fill="none" stroke="#c9c6bd" stroke-width="1.5" stroke-dasharray="5 6"><circle cx="140" cy="120" r="16"/><circle cx="150" cy="410" r="16"/></g></svg></div>
     <div class="wrap">
       <a class="back" href="index.html#work">← All work</a>
       <span class="cs-logo"><img src="assets/logos/aisb-mark.svg" alt="AI Solutions @ Berkeley logo" width="45" height="40"></span>
@@ -57,26 +57,30 @@
   </header>
 
   <div class="cs-layout">
-    <nav class="cs-toc" aria-label="Case study contents"><span class="label">Contents</span><ol><li><a href="#overview">Project overview</a></li><li><a href="#problem">Business problem or opportunity</a></li><li><a href="#objectives">Project objectives</a></li><li><a href="#role">My role and responsibilities</a></li><li><a href="#research">Research and analysis</a></li><li><a href="#approach">Approach and methodology</a></li><li><a href="#tools">Tools and technologies</a></li><li><a href="#deliverables">Deliverables</a></li><li><a href="#results">Results and impact</a></li><li><a href="#takeaways">Key takeaways</a></li></ol></nav>
+    <nav class="cs-toc" aria-label="Case study contents"><span class="label">Contents</span><ol><li><a href="#overview">Overview</a></li><li><a href="#context">Company and product context</a></li><li><a href="#problem">Business problem or opportunity</a></li><li><a href="#role">My role and responsibilities</a></li><li><a href="#approach">Approach and methodology</a></li><li><a href="#work">Product or analytical work</a></li><li><a href="#outcomes">Outcomes and learnings</a></li></ol></nav>
     <article class="cs-article">
 <section class="cs-section" id="overview" aria-labelledby="overview-h" data-reveal>
-  <span class="label">01 — Project overview</span>
+  <span class="label">01 — Overview</span>
   <h2 id="overview-h">A student consultancy that delivers AI work to companies</h2>
   <p>AI Solutions @ Berkeley is a student consulting organization that delivers AI solutions to companies. I cofounded it and, as VP of Operations &amp; Strategy, built the operations that let it take on client work. <span class="verified">● Verified</span></p>
   <ul class="tiles"><li><b>2</b><span>clients secured — Life360 and Squarelink AI</span></li><li><b>3</b><span>AI product teams I lead on the Life360 projects</span></li><li><b>3</b><span>things scoped for every engagement: goals, timeline, final deliverables</span></li><li><b>Sep 2026</b><span>founded; ongoing</span></li></ul>
 </section>
+<section class="cs-section" id="context" aria-labelledby="context-h" data-reveal>
+  <span class="label">02 — Company &amp; product context</span>
+  <h2 id="context-h">A student group that builds, not just advises</h2>
+  <p>AI Solutions @ Berkeley is a UC Berkeley student group, founded in 2026, that builds AI tools for outside organizations. Its teams combine students across engineering, data science, business, design, and research (<a href="https://www.aisberkeley.com/" target="_blank" rel="noopener">aisberkeley.com</a>).</p>
+  <ul class="tools"><li>Business &amp; workflow discovery</li><li>Agents &amp; automation</li><li>Internal AI systems &amp; tools</li><li>Product development &amp; integration</li></ul>
+  <p class="cs-fine">The four kinds of work the club takes on, as it describes them. It is a student group, not an official part of the University of California.</p>
+</section>
 <section class="cs-section" id="problem" aria-labelledby="problem-h" data-reveal>
-  <span class="label">02 — Business problem or opportunity</span>
+  <span class="label">03 — Problem or opportunity</span>
   <h2 id="problem-h">Business problem or opportunity</h2>
 <div class="ph"><span class="label">To be added — the opportunity</span><p>Why the organization was founded: the gap it fills for companies that want AI work done, and for Berkeley students who want to do it.</p><ul><li>Who the target clients are</li><li>What those clients could not easily get elsewhere</li><li>Why students are positioned to deliver it</li></ul></div>
-</section>
-<section class="cs-section" id="objectives" aria-labelledby="objectives-h" data-reveal>
-  <span class="label">03 — Project objectives</span>
-  <h2 id="objectives-h">Project objectives</h2>
+  <h3 class="cs-sub">Objectives</h3>
 <div class="ph"><span class="label">To be added — objectives</span><p>What the founding team set out to achieve in the first year, written as outcomes that could be checked.</p><ul><li>Organizational goals (e.g. number of engagements, team size)</li><li>Quality bar for client deliverables</li><li>Member development goals</li></ul></div>
 </section>
 <section class="cs-section" id="role" aria-labelledby="role-h" data-reveal>
-  <span class="label">04 — My role and responsibilities</span>
+  <span class="label">04 — My role</span>
   <h2 id="role-h">Cofounder, and the person who set up the engagements</h2>
   <ul>
     <li>Cofounded the organization and established its operations. <span class="verified">● Verified</span></li>
@@ -86,13 +90,8 @@
   </ul>
 <div class="ph"><span class="label">To be added — the rest of the role</span><p>Responsibilities beyond the verified items above.</p><ul><li>Team size and how members were recruited or staffed onto projects</li><li>Which operating processes I designed, and what they replaced</li><li>Decisions I owned versus shared with the other cofounders</li></ul></div>
 </section>
-<section class="cs-section" id="research" aria-labelledby="research-h" data-reveal>
-  <span class="label">05 — Research and analysis</span>
-  <h2 id="research-h">Research and analysis</h2>
-<div class="ph"><span class="label">To be added — research</span><p>How prospective clients and their problems were identified and evaluated before an engagement was agreed.</p><ul><li>How client problems were assessed for fit</li><li>Any market or competitor research on other student consultancies</li></ul></div>
-</section>
 <section class="cs-section" id="approach" aria-labelledby="approach-h" data-reveal>
-  <span class="label">06 — Approach and methodology</span>
+  <span class="label">05 — Approach &amp; methodology</span>
   <h2 id="approach-h">Scope first: goals, timeline, deliverables</h2>
   <p>Every client engagement was set up the same way: agree the goals, fix a timeline, and define the final deliverables before work begins.</p>
   <ol class="flow"><li><b>Goals</b><span>What the client needs the work to achieve</span></li><li><b>Timeline</b><span>When the work is delivered</span></li><li><b>Deliverables</b><span>What, concretely, the client receives</span></li></ol>
@@ -101,26 +100,22 @@
   <ol class="flow"><li><b>Scoping</b><span>Weeks 1–2 · stakeholder interviews and a written problem statement</span></li><li><b>Building</b><span>Weeks 3–7 · sprints with partner check-ins</span></li><li><b>Testing</b><span>Weeks 8–9 · held-out checks, failure modes, cost and speed</span></li><li><b>Handoff</b><span>Weeks 10–11 · documentation and implementation handoff</span></li></ol>
 <div class="ph"><span class="label">To be added — my part in the delivery model</span><p>Which parts of this process I designed or run as VP of Operations &amp; Strategy, and what changed as the club took on clients.</p></div>
 </section>
-<section class="cs-section" id="tools" aria-labelledby="tools-h" data-reveal>
-  <span class="label">07 — Tools and technologies</span>
-  <h2 id="tools-h">Tools and technologies</h2>
-<div class="ph"><span class="label">To be added — tools</span><p>The tools used to run the organization and its projects. Leave out anything not actually used.</p></div>
-</section>
-<section class="cs-section" id="deliverables" aria-labelledby="deliverables-h" data-reveal>
-  <span class="label">08 — Deliverables</span>
-  <h2 id="deliverables-h">Deliverables</h2>
+<section class="cs-section" id="work" aria-labelledby="work-h" data-reveal>
+  <span class="label">06 — Product &amp; analytical work</span>
+  <h2 id="work-h">Engagements and operations</h2>
   <ul><li>Two scoped client engagements, with Life360 and Squarelink AI. <span class="verified">● Verified</span></li></ul>
 <div class="ph"><span class="label">To be added — internal deliverables</span><p>Operating documents produced for the organization, if they can be shown.</p><ul><li>Engagement scoping template</li><li>Onboarding or project playbook</li></ul></div>
+  <h3 class="cs-sub">Research</h3>
+<div class="ph"><span class="label">To be added — research</span><p>How prospective clients and their problems were identified and evaluated before an engagement was agreed.</p><ul><li>How client problems were assessed for fit</li><li>Any market or competitor research on other student consultancies</li></ul></div>
+  <h3 class="cs-sub">Tools</h3>
+<div class="ph"><span class="label">To be added — tools</span><p>The tools used to run the organization and its projects. Leave out anything not actually used.</p></div>
 </section>
-<section class="cs-section" id="results" aria-labelledby="results-h" data-reveal>
-  <span class="label">09 — Results and impact</span>
-  <h2 id="results-h">Results and impact</h2>
+<section class="cs-section" id="outcomes" aria-labelledby="outcomes-h" data-reveal>
+  <span class="label">07 — Outcomes &amp; learnings</span>
+  <h2 id="outcomes-h">Outcomes and learnings</h2>
   <ul class="tiles"><li><b>2</b><span>client projects secured <span class="verified">● Verified</span></span></li></ul>
 <div class="ph"><span class="label">To be added — measured outcomes</span><p>Only outcomes that can be verified — e.g. projects delivered, client feedback, members trained. Leave blank rather than estimate.</p></div>
-</section>
-<section class="cs-section" id="takeaways" aria-labelledby="takeaways-h" data-reveal>
-  <span class="label">10 — Key takeaways</span>
-  <h2 id="takeaways-h">Key takeaways</h2>
+  <h3 class="cs-sub">Learnings</h3>
 <div class="ph"><span class="label">To be added — takeaways</span><p>Two or three lessons from founding and operating the organization, in my own words.</p></div>
 </section>
     </article>
@@ -144,6 +139,6 @@
     </nav>
   </div>
 </footer>
-<script src="assets/main.js?v=9" defer></script>
+<script src="assets/main.js?v=10" defer></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#f7f6f2">
 <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <link rel="stylesheet" href="assets/obx.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23140a10'/><circle cx='44' cy='62' r='23' fill='%23f2952b'/><rect x='0' y='62' width='100' height='38' fill='%23120608'/><path d='M74 64q-3-30 3-46l5 2q-6 15-3 44z' fill='%23050203'/><g fill='%23050203'><path d='M82 20q13-8 25-3-12 0-20 6z'/><path d='M82 19q10-14 26-15-13 5-22 17z'/><path d='M80 19q2-15-7-25 12 7 11 25z'/><path d='M79 20q-13-9-27-6 14 0 25 10z'/><path d='M79 22q-15 2-24 15 11-11 25-12z'/><circle cx='80' cy='20' r='4'/></g></svg>">
 <script id="pn-boot">document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>
@@ -25,6 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav is-solid" id="nav">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="nav-inner">
     <a class="wordmark" href="index.html" aria-label="Payton Nguyen — home"><b>Payton Nguyen</b><small>UC Berkeley</small></a>
     <nav class="nav-links" id="primary-nav" aria-label="Primary">
@@ -32,11 +33,10 @@
       <a href="index.html#background">Experience</a>
       <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
-      <a href="index.html#contact">Contact</a>
-      <a class="nav-mobile-only" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3.2-3.2M8 10 4.8 6.8M3 13h10"/></svg></a>
+      <a class="nav-contact" href="index.html#contact">Contact</a>
       <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <a class="btn btn--ghost btn--small nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
@@ -703,7 +703,7 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=9" defer></script>
+<script src="assets/main.js?v=10" defer></script>
 <script src="assets/obx-model.js?v=3"></script>
 <script src="assets/obx-app.js?v=3"></script>
 </body>
