@@ -1,6 +1,8 @@
 /* ────────────────────────────────────────────────────────────────────────
    Payton Nguyen — portfolio design system
-   Off-white paper, near-black ink, one electric blue. Archivo for display
+   Off-white paper, near-black ink, Berkeley Blue and California Gold.
+   Gold is a fill and an accent on blue, never text on paper (too faint).
+   Archivo for display
    (its width axis does the expressive work), IBM Plex for reading and data.
    Every page in the portfolio loads this file and nothing else for chrome.
    ──────────────────────────────────────────────────────────────────────── */
@@ -15,10 +17,13 @@
   --mute: #5f5f65;        /* metadata: 6.0:1 on paper */
   --line: #dcdad3;
   --line-2: #c9c6bd;
-  --blue: #1f3dff;        /* accent: 6.1:1 on paper */
-  --blue-2: #1428c9;
-  --blue-wash: #e7eaff;
-  --night: #0d0e12;
+  --blue: #002676;        /* Berkeley Blue: 13.6:1 on paper */
+  --blue-2: #001a52;
+  --blue-3: #3b7ea1;      /* Founders Rock, a lighter Berkeley blue */
+  --blue-wash: #e8edf6;
+  --gold: #fdb515;        /* California Gold: 8.6:1 against Berkeley Blue */
+  --gold-2: #ffd36e;
+  --night: #00163f;       /* deep Berkeley navy for dark bands */
 
   --display: Archivo, "Helvetica Neue", Arial, sans-serif;
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -289,6 +294,71 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; }
   .hero-signal .label { display: none; }
 }
 
+/* ── Berkeley colour: hero, banner, logo band ────────────────────────
+   The home hero is a Berkeley Blue field with white type and a gold dot.
+   While the nav sits over it (not yet solid), the nav reads white too. */
+.hero--blue { background: var(--blue); color: #fff; }
+.hero--blue::after {                         /* a gold rule closes the field */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--gold);
+}
+.hero--blue .hero-name .dot { color: var(--gold); }
+.hero--blue .hero-row { border-top-color: rgba(255,255,255,.35); }
+.hero--blue .hero-row p { color: #dbe2f0; }
+.hero--blue .hero-row strong { color: #fff; }
+.hero--blue .hero-thesis { color: #fff !important; }
+.hero--blue .label { color: var(--gold); }
+.hero--blue .pulse { background: var(--gold); }
+.hero--blue .pulse::after { border-color: var(--gold); }
+.hero--blue .btn { --bg: var(--gold); --fg: var(--blue); --hover: #fff; }
+.hero--blue .btn:hover, .hero--blue .btn:focus-visible { color: var(--blue); border-color: #fff; }
+.hero--blue .btn--ghost { --bg: transparent; --fg: #fff; border-color: rgba(255,255,255,.7); }
+.hero--blue :focus-visible { outline-color: var(--gold); }
+
+.home-page .nav:not(.is-solid):not(.is-open) .wordmark,
+.home-page .nav:not(.is-solid):not(.is-open) .nav-links a { color: #fff; }
+.home-page .nav:not(.is-solid):not(.is-open) .wordmark small { color: var(--gold); }
+.home-page .nav:not(.is-solid):not(.is-open) .nav-indicator { background: var(--gold); }
+.home-page .nav:not(.is-solid):not(.is-open) .nav-cta { --fg: #fff; border-color: rgba(255,255,255,.7); }
+.home-page .nav:not(.is-solid):not(.is-open) .nav-toggle span,
+.home-page .nav:not(.is-solid):not(.is-open) .nav-toggle span::before,
+.home-page .nav:not(.is-solid):not(.is-open) .nav-toggle span::after { background: #fff; }
+.home-page .nav:not(.is-solid):not(.is-open) :focus-visible { outline-color: var(--gold); }
+
+/* A gold "now" banner: one line of current news, linked. */
+.now-banner { display: block; background: var(--gold); color: var(--blue); text-decoration: none; }
+.now-banner .wrap { display: flex; align-items: center; gap: 14px 20px; padding: 18px 0; flex-wrap: wrap; }
+.now-banner b { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  background: var(--blue); color: var(--gold); padding: 7px 10px; border-radius: 4px; }
+.now-banner span { font: 600 clamp(16px, 1.4vw, 19px)/1.4 var(--sans); flex: 1 1 32ch; }
+.now-banner .arr { font-size: 22px; transition: transform .35s var(--ease); }
+.now-banner:hover .arr, .now-banner:focus-visible .arr { transform: translateX(6px); }
+.now-banner:hover span { text-decoration: underline; text-underline-offset: .2em; }
+.now-banner:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
+
+/* Logo band: where the work has happened. A real logo where we hold the
+   file, the organisation's name set in type where we do not. */
+.logos { background: #fff; border-bottom: 1px solid var(--line); }
+.logos .wrap { padding: clamp(28px, 3.4vw, 44px) 0; }
+.logos h2 { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin: 0 0 22px; }
+.logos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.logos li { display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 6px; background: #fff; }
+.logos .mark { height: 52px; display: flex; align-items: center; }
+.logos .mark img { max-height: 100%; width: auto; max-width: 100%; }
+.logos .mark .type { font: 800 clamp(20px, 1.9vw, 26px)/1 var(--display); font-variation-settings: "wdth" 108; letter-spacing: -.03em; color: var(--blue); }
+.logos .mark .type small { display: block; font: 500 12px/1.2 var(--mono); letter-spacing: .05em; color: var(--mute); margin-top: 5px; text-transform: uppercase; }
+.logos .who { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.logos .who b { display: block; color: var(--ink); font-weight: 600; }
+@media (max-width: 1080px) { .logos ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .logos ul { grid-template-columns: 1fr 1fr; } .logos li { padding: 16px; } }
+
+/* Section heads carry a short gold bar on their Berkeley Blue rule. */
+.section-head { border-top: 2px solid var(--blue); position: relative; }
+.section-head::before { content: ""; position: absolute; top: -2px; left: 0; width: 72px; height: 6px; background: var(--gold); }
+.section--alt { background: var(--blue-wash); }
+
+/* Small logo beside an organisation name (timeline, case-study facts). */
+.org-logo { display: inline-block; height: 1.3em; width: auto; vertical-align: -.3em; margin-right: 8px; }
+
 /* ── Proof strip ─────────────────────────────────────────────────────── */
 .proof { border-block: 1px solid var(--line); background: var(--paper); }
 .proof ul {
@@ -516,15 +586,15 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; }
 @media (max-width: 900px) { .skill-group { grid-template-columns: 1fr; } }
 
 /* ── Contact ─────────────────────────────────────────────────────────── */
-.contact { background: var(--night); color: #f4f3ee; overflow: hidden; }
-.contact .label { color: #a9abb8; }
+.contact { background: var(--blue); color: #f4f3ee; overflow: hidden; }
+.contact .label { color: var(--gold); }
 .contact-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-bottom: clamp(48px, 6vw, 88px); }
 .contact-head p { justify-self: end; }
 .contact h2 { font-size: clamp(44px, 7.4vw, 124px); line-height: .9; color: #fff; margin-top: 18px; }
-.contact h2 .accent { color: #6f86ff; }
+.contact h2 .accent { color: var(--gold); }
 .contact-head p { color: #c9cad3; font-size: 18px; margin: 0; max-width: 44ch; }
-.contact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #3a3c46; }
-.contact-list li { border-bottom: 1px solid #3a3c46; }
+.contact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.22); }
+.contact-list li { border-bottom: 1px solid rgba(255,255,255,.22); }
 .contact-row {
   display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 24px; align-items: center;
   padding: 26px 0; color: #fff; text-decoration: none; position: relative;
@@ -532,7 +602,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; }
 .contact-row .label { color: #a9abb8; }
 .contact-row .v { font: 700 clamp(19px, 3vw, 44px)/1.1 var(--display); letter-spacing: -.03em; overflow-wrap: anywhere; transition: color .25s, transform .6s var(--ease); }
 .contact-row .go { font-size: 28px; transition: transform .45s var(--ease); }
-a.contact-row:hover .v, a.contact-row:focus-visible .v { color: #8d9eff; transform: translateX(10px); }
+a.contact-row:hover .v, a.contact-row:focus-visible .v { color: var(--gold); transform: translateX(10px); }
 a.contact-row:hover .go { transform: translate(4px, -4px); }
 .copy-btn {
   min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid #5a5c68;
@@ -551,9 +621,9 @@ a.contact-row:hover .go { transform: translate(4px, -4px); }
 
 /* ── Footer ──────────────────────────────────────────────────────────── */
 .site-footer { background: var(--night); color: #a9abb8; font-size: 14px; }
-.site-footer .wrap { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding: 28px 0 36px; border-top: 1px solid #3a3c46; }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding: 28px 0 36px; border-top: 1px solid rgba(255,255,255,.22); }
 .site-footer a { color: #e4e4ea; text-decoration: none; }
-.site-footer a:hover { color: #8d9eff; }
+.site-footer a:hover { color: var(--gold); }
 .site-footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
 .sub-page .site-footer, .light-footer { background: var(--paper); color: var(--mute); }
 .sub-page .site-footer .wrap { border-top-color: var(--line); }
@@ -606,23 +676,29 @@ a.contact-row:hover .go { transform: translate(4px, -4px); }
 }
 
 /* Dark nav over a dark header. */
-.cs--ink .nav.is-solid, .obx-page .nav.is-solid { background: rgba(13, 14, 18, .88); border-bottom-color: rgba(255,255,255,.14); }
+.cs--ink .nav.is-solid, .obx-page .nav.is-solid { background: rgba(0, 22, 63, .9); border-bottom-color: rgba(255,255,255,.14); }
 .cs--ink .wordmark b, .obx-page .wordmark b { color: #fff; }
 .cs--ink .wordmark small, .obx-page .wordmark small { color: rgba(255,255,255,.66); }
 .cs--ink .nav-links a, .obx-page .nav-links a { color: rgba(255,255,255,.8); }
 .cs--ink .nav-links a:hover, .cs--ink .nav-links a.is-active { color: #fff; }
 .cs--ink .nav-cta, .obx-page .nav-cta { --fg: #fff; border-color: rgba(255,255,255,.6); }
-.cs--ink .nav-indicator { background: #8d9eff; }
+.cs--ink .nav-indicator { background: var(--gold); }
 .cs--ink .nav-toggle span, .cs--ink .nav-toggle span::before, .cs--ink .nav-toggle span::after,
 .obx-page .nav-toggle span, .obx-page .nav-toggle span::before, .obx-page .nav-toggle span::after { background: #fff; }
 .cs--ink .nav.is-open .nav-toggle span, .obx-page .nav.is-open .nav-toggle span { background: transparent; }
 @media (max-width: 900px) {
   .cs--ink .nav-links, .obx-page .nav-links { background: var(--night); }
-  .cs--ink .nav-links a, .obx-page .nav-links a { color: #fff; border-bottom-color: #2a2c35; }
+  .cs--ink .nav-links a, .obx-page .nav-links a { color: #fff; border-bottom-color: rgba(255,255,255,.16); }
 }
 
 /* Variants keep the system and change the surface. */
-.cs--ink { --cs-bg: var(--night); --cs-fg: #f4f3ee; --cs-fg-2: #b9bac4; --cs-rule: #4a4c58; --cs-accent: #8d9eff; }
+.cs--gold { --cs-bg: var(--gold); --cs-fg: var(--blue); --cs-fg-2: #2a3d6b; --cs-rule: rgba(0,38,118,.35); --cs-accent: var(--blue); }
+.cs--life360 { --cs-bg: #311969; --cs-fg: #fff; --cs-fg-2: #d6cdf0; --cs-rule: rgba(255,255,255,.3); --cs-accent: var(--gold); }
+/* A client's own logo, on a light panel so it keeps its real colours. */
+.cs-logo { display: flex; width: max-content; max-width: 100%; align-items: center; gap: 14px; margin: 28px 0 26px; padding: 12px 18px; background: #fff; border-radius: 8px; }
+.cs-logo img { height: 40px; width: auto; }
+.cs-logo .x { font: 500 14px var(--mono); color: var(--mute); }
+.cs--ink { --cs-bg: var(--night); --cs-fg: #f4f3ee; --cs-fg-2: #b9bac4; --cs-rule: #4a4c58; --cs-accent: var(--gold); }
 .cs--blue { --cs-bg: var(--blue); --cs-fg: #fff; --cs-fg-2: #dfe3ff; --cs-rule: rgba(255,255,255,.45); --cs-accent: #fff; }
 .cs--grid { --cs-bg: #fff; }
 .cs--grid .cs-head { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; background-position: -1px -1px; }
@@ -805,3 +881,4 @@ a.contact-row:hover .go { transform: translate(4px, -4px); }
   .nav, .skip, .cs-toc, .cs-next, .hero-signal { display: none !important; }
   body { background: #fff; }
 }
+.section-head .accent { color: var(--gold); }

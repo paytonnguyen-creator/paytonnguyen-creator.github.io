@@ -156,16 +156,16 @@
         const k = reduced.matches ? 1 : clamp((t - start - 350) / 2400);
         const e = 1 - Math.pow(1 - k, 3);
         ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(11,11,12,.14)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(0, h - .5); ctx.lineTo(w, h - .5); ctx.moveTo(.5, 0); ctx.lineTo(.5, h); ctx.stroke();
         pts.forEach(p => {
           const x = (p.sx + (p.tx - p.sx) * e) * w, y = (p.sy + (p.ty - p.sy) * e) * h;
-          ctx.fillStyle = p.hot ? '#1f3dff' : '#0b0b0c';
+          ctx.fillStyle = p.hot ? '#fdb515' : 'rgba(255,255,255,.88)';
           ctx.beginPath(); ctx.arc(x, y, p.hot ? 3.4 : 2.1, 0, Math.PI * 2); ctx.fill();
         });
         const line = clamp((k - 0.55) / 0.45);
         if (line > 0) {
-          ctx.strokeStyle = '#1f3dff'; ctx.lineWidth = 2;
+          ctx.strokeStyle = '#fdb515'; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(0.05 * w, 0.88 * h);
           ctx.lineTo((0.05 + 0.9 * line) * w, (0.88 - 0.72 * line) * h); ctx.stroke();
         }

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 212 660 588" role="img" aria-label="AI Solutions at Berkeley">
+  <defs>
+    <linearGradient id="aisb-m-swoosh" gradientUnits="userSpaceOnUse" x1="400" y1="735" x2="760" y2="545">
+      <stop offset="0" stop-color="#05284B"/>
+      <stop offset="0.07" stop-color="#2B3E4F"/>
+      <stop offset="0.18" stop-color="#4F5551"/>
+      <stop offset="0.28" stop-color="#746D52"/>
+      <stop offset="0.35" stop-color="#927F4F"/>
+      <stop offset="0.44" stop-color="#B6954C"/>
+      <stop offset="0.59" stop-color="#C39F4D"/>
+      <stop offset="0.85" stop-color="#D7AD4D"/>
+      <stop offset="1" stop-color="#E8C160"/>
+    </linearGradient>
+    <mask id="aisb-m-knockout" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+      <rect x="0" y="0" width="1254" height="1254" fill="#fff"/>
+      <path fill="#000" stroke="#000" stroke-width="50" stroke-linejoin="round" d="M313,788 C318,752 400,690 441,660 C500,612 730,548 839,511 C745,540 620,600 539,650 C500,680 430,740 419,788 Z"/>
+    </mask>
+  </defs>
+  <path fill="#03274C" mask="url(#aisb-m-knockout)" d="M536,376 L561,376 L762,788 L672,788 L553,533 Q548,520 543,533 L423,788 L316,788 Z"/>
+  <path fill="#03274C" fill-rule="evenodd" d="M829,297 L857,377 L866,377 L866,392 L872,392 L872,788 L786,788 L786,392 L792,392 L792,377 L801,377 Z M799,461 L799,419 A7,7 0 0 1 813,419 L813,461 Z M822.5,461 L822.5,419 A7,7 0 0 1 836.5,419 L836.5,461 Z M846,461 L846,419 A7,7 0 0 1 860,419 L860,461 Z"/>
+  <path fill="#D8A01D" d="M890,224 C892,272 900,284 945,286 C900,288 892,300 890,348 C888,300 880,288 835,286 C880,284 888,272 890,224 Z"/>
+  <path fill="url(#aisb-m-swoosh)" d="M313,788 C318,752 400,690 441,660 C500,612 730,548 839,511 C745,540 620,600 539,650 C500,680 430,740 419,788 Z"/>
+</svg>
