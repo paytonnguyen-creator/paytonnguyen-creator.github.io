@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,34 +8,46 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="The pickleball bottleneck">
 <meta property="og:description" content="A simulation using real NOAA weather explores why court forecasts help players more than parks departments.">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="canonical" href="https://paytonnguyen-creator.github.io/pickleball-court-demand.html">
+<meta property="og:url" content="https://paytonnguyen-creator.github.io/pickleball-court-demand.html">
+<meta property="og:image" content="https://paytonnguyen-creator.github.io/assets/og/pickleball-court-demand.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Payton Nguyen">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="assets/editorial.css?v=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d131d'/><text x='50' y='69' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text></svg>">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0c'/><text x='50' y='67' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text><circle cx='80' cy='62' r='6' fill='%231f3dff'/></svg>">
+<script id="pn-boot">document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>
 </head>
-<body class="sub-page">
+<body class="sub-page cs--court">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav is-solid" id="nav">
   <div class="nav-inner">
-    <a class="monogram wordmark" href="index.html" aria-label="Home"><span class="brand-symbol" aria-hidden="true">PN<span>✦</span></span><span class="brand-copy">PAYTON NGUYEN<small>UC BERKELEY</small></span></a>
-    <nav id="primary-nav" aria-label="Primary">
+    <a class="wordmark" href="index.html" aria-label="Payton Nguyen — home"><b>Payton Nguyen</b><small>UC Berkeley</small></a>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      <a class="is-active" href="index.html#work">Work</a>
+      <a href="index.html#background">Experience</a>
       <a href="index.html#about">About</a>
-      <a href="index.html#approach">Approach</a>
-      <a href="index.html#work">Projects</a>
-      <a href="index.html#background">Background</a>
+      <a href="index.html#skills">Skills</a>
       <a href="index.html#contact">Contact</a>
+      <a class="nav-mobile-only" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <a class="nav-cta" href="mailto:paytonnguyen@berkeley.edu">Let's connect <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu"><span></span></button>
+    <a class="btn btn--ghost btn--small nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 
 <main id="main">
 
   <header class="cs-head">
+    <div class="cs-art" aria-hidden="true"><svg viewBox="0 0 600 520" preserveAspectRatio="xMaxYMid meet"><rect x="150" y="40" width="380" height="440" rx="4" fill="#d6e2d6"/><g stroke="#1d5b3c" stroke-width="2" fill="none"><rect x="170" y="60" width="340" height="400"/><path d="M170 260h340M170 200h340M170 320h340M340 60v140M340 320v140"/></g><path d="M150 260h380" stroke="#0b0b0c" stroke-width="4"/><circle cx="250" cy="130" r="11" fill="#1f3dff"/><path d="M262 132q120 6 150 250" stroke="#1f3dff" stroke-width="2" stroke-dasharray="4 8" fill="none"/></svg></div>
     <div class="wrap">
-      <a class="back" href="index.html#work">← All projects</a>
+      <a class="back" href="index.html#work">← All work</a>
       <p class="cs-kicker">Case study · Demand forecasting &amp; operations</p>
       <h1>The pickleball bottleneck — why the line isn't the problem</h1>
       <p class="cs-lede">
@@ -52,10 +64,28 @@
       </dl>
     </div>
   </header>
+  <section class="cs-glance" id="at-a-glance" aria-labelledby="glance-h">
+    <div class="wrap" style="padding:clamp(48px,6vw,88px) 0 0">
+      <span class="label">The case at a glance</span>
+      <h2 id="glance-h" class="display" style="font-size:clamp(30px,3.4vw,48px);margin:12px 0 28px">Ten parts, one page<span class="accent">.</span></h2>
+      <ol class="glance">
+        <li><h3>Project overview</h3><p>Modeled court demand across 843,581 simulated visits using four years of real NOAA weather; the findings favored a simple rotation rule over an app for parks departments.</p></li>
+        <li><h3>Problem or opportunity</h3><p>Would telling players the paddle line is long get them to come at a different time? No parks department publishes paddle-stack telemetry — which is why the product has a market at all.</p><a href="#problem">Read the framing →</a></li>
+        <li><h3>Objectives</h3><p>The brief asked me to prove demand spikes between 65 and 75°F. I reframed it: separate what the simulator was told (<em>recovered</em>) from what it produced (<em>emergent</em>), and let only emergent results drive a recommendation.</p></li>
+        <li><h3>My role</h3><p>Solo — framing, simulation, analysis, recommendation.</p></li>
+        <li><h3>Research &amp; analysis</h3><p>Four years of NOAA observations (1,461 days) and sunrise/sunset from solar geometry. Three findings nobody specified: waiting is U-shaped, congestion hides itself, and darkness beats congestion.</p><a href="#findings">See the findings →</a></li>
+        <li><h3>Approach &amp; methodology</h3><p>Discrete-event simulation; trained on 2012–2014 and scored on 2015 against an oracle; shipped the calibrated model over the most accurate one.</p><a href="#model">See the model →</a></li>
+        <li><h3>Tools</h3><p>Python, pandas, scikit-learn, discrete-event simulation.</p></li>
+        <li><h3>Deliverables</h3><p>This decision memo, a <a href="https://github.com/paytonnguyen-creator/ecommerce-customer-retention-analysis/blob/main/pickleball/docs/PRD.md" target="_blank" rel="noopener">product requirements document</a> and a <a href="https://github.com/paytonnguyen-creator/ecommerce-customer-retention-analysis/blob/main/pickleball/docs/BEHAVIORAL_AUDIT.md" target="_blank" rel="noopener">behavioural audit</a>.</p></li>
+        <li><h3>Results (in simulation)</h3><p>Routing advice cut a player's chance of going home without a game from 17.5% to 8.9% — 5.0% with a daylight guardrail. Switching to "all four off" rotation delivered 75% of what a 25% court expansion buys. These are modeled, not field, results.</p><a href="#recommendation">See the recommendation →</a></li>
+        <li><h3>Key takeaways</h3><p>Herding breaks the advice as adoption grows, and one real paddle stack, instrumented for a season, would settle most of the behavioural claims.</p><a href="#differently">What I'd do differently →</a></li>
+      </ol>
+    </div>
+  </section>
 
   <article class="cs-body">
 
-    <h2>The problem I actually had to solve first</h2>
+    <h2 id="problem">The problem I actually had to solve first</h2>
     <p>
       I wanted to know whether telling people the paddle line was long would get
       them to come at a different time. The obstacle is that no parks department
@@ -81,7 +111,7 @@
       </p>
     </div>
 
-    <h2>What is real here</h2>
+    <h2 id="data">What is real here</h2>
     <p>
       The weather is not simulated. It is four years of NOAA observations from
       Seattle — 1,461 days, 2012 to 2015 — with hourly temperature reconstructed
@@ -108,7 +138,7 @@
       things you did not put there.
     </p>
 
-    <h2>Three things I did not put there</h2>
+    <h2 id="findings">Three things I did not put there</h2>
 
     <h3>Waiting is U-shaped, because you need four people</h3>
     <p>
@@ -173,7 +203,7 @@
       courts to solve a problem that a sunrise table solves.
     </p>
 
-    <h2>The model, and the ceiling above it</h2>
+    <h2 id="model">The model, and the ceiling above it</h2>
     <p>
       Train on 2012–2014, score on 2015 — a genuinely harder test, because
       demand grows across the window and the model has to extrapolate rather
@@ -207,7 +237,7 @@
       </p>
     </div>
 
-    <h2>What the advice is worth, and to whom</h2>
+    <h2 id="value">What the advice is worth, and to whom</h2>
     <p>
       To a player, a lot. Routed to the best slot within two hours either side,
       expected wait falls from <strong>7.3 to 4.1 minutes</strong> — 69% of what
@@ -233,7 +263,7 @@
       PRD says so in as many words.
     </p>
 
-    <h2>The recommendation I didn't want to make</h2>
+    <h2 id="recommendation">The recommendation I didn't want to make</h2>
     <p>
       Every policy scenario re-draws its arrivals, game lengths and patience
       thresholds from a stream seeded on the park and the date but never on the
@@ -297,7 +327,7 @@
       psychology is falsifiable rather than decorative.
     </p>
 
-    <h2>What I'd do differently</h2>
+    <h2 id="differently">What I'd do differently</h2>
     <ul class="hollow">
       <li>
         <strong>Herding is the hole in every number here.</strong> All the advice
@@ -330,18 +360,31 @@
     </ul>
 
     <p class="cs-foot-link">
-      <a class="back" href="index.html#work">← All projects</a>
+      <a class="back" href="index.html#work">← All work</a>
     </p>
 
   </article>
 
 </main>
 
-<footer class="foot">
-  <span>© <span id="year">2026</span> Payton Nguyen</span>
-  <span>Built and hosted on GitHub Pages</span>
+<section class="cs-next" aria-label="Next case study">
+  <div class="wrap">
+    <a href="outer-banks-release-strategy.html">
+      <span><span class="label">Next case study</span><strong>Thirty billing dates</strong></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Payton Nguyen · Berkeley, California</span>
+    <nav aria-label="Footer">
+      <a href="index.html#work">All work</a><a href="index.html#contact">Contact</a><a href="assets/resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
 </footer>
 
-<script src="assets/main.js?v=7"></script>
+<script src="assets/main.js?v=8" defer></script>
 </body>
 </html>
