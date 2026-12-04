@@ -5,8 +5,9 @@
 const { chromium } = require('playwright-core');
 const CHROME = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = 'http://localhost:8765/';
-const PAGES = ['index.html','outer-banks-release-strategy.html','case-study.html',
-               'ai-support-automation.html','pickleball-court-demand.html','degree-ledger/'];
+const PAGES = ['index.html','ai-solutions-berkeley.html','life360.html','squarelink-ai.html',
+               'degree-ledger-case-study.html','outer-banks-release-strategy.html','case-study.html',
+               'ai-support-automation.html','pickleball-court-demand.html','degree-ledger/','404.html'];
 const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m); if(!c)bad.push(m); };
 
 (async () => {
@@ -25,8 +26,7 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
     /* Bring every image into view before judging it: a loading="lazy" image
        below the fold has deliberately not fetched yet, and calling that broken
        would be wrong. Driven from Playwright rather than a loop inside
-       evaluate(), because the home page's sticky scenes take over programmatic
-       scrolling and snap it back mid-loop. */
+       evaluate(), so each scroll gets a frame for lazy loading to start. */
     const shots = await p.locator('img').count();
     for (let i = 0; i < shots; i++) {
       await p.locator('img').nth(i).scrollIntoViewIfNeeded({ timeout: 5000 }).catch(()=>{});

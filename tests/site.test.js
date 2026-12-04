@@ -25,6 +25,16 @@ const bad=[]; const ok=(c,m)=>{console.log((c?'  ok    ':'  BUG   ')+m); if(!c)b
   ok(!/Eightfold/i.test(body), 'Eightfold AI is not claimed anywhere');
   ok(!/Squarelink(?!\s+AI)/.test(body), 'Squarelink is always written "Squarelink AI"');
 
+  console.log('\n— the three most relevant roles start open —');
+  const preOpen = await p.locator('.tl-item[data-open]').evaluateAll(els => els.map(e => ({
+    role: e.querySelector('.tl-role').textContent.trim(),
+    open: e.querySelector('.tl-head').getAttribute('aria-expanded') === 'true',
+    h: e.querySelector('.tl-body').getBoundingClientRect().height })));
+  ok(preOpen.length === 3 && preOpen.every(r => r.open && r.h > 30),
+     `RSM, AI Solutions and DirectPath are readable without a click (${preOpen.map(r=>r.open).join(',')})`);
+  ok((await p.locator('.tl-item').first().innerText()).includes('managed services'),
+     'the RSM detail is on screen at load');
+
   console.log('\n— the timeline filters —');
   const vis = async () => (await p.locator('.tl-item:not([hidden])').count());
   ok(await vis() === 11, `all eleven rows show by default (${await vis()})`);
@@ -40,14 +50,14 @@ const bad=[]; const ok=(c,m)=>{console.log((c?'  ok    ':'  BUG   ')+m); if(!c)b
   ok(await vis() === 11, 'back to everything');
 
   console.log('\n— rows open and close —');
-  const first = p.locator('.tl-item').first();
+  const first = p.locator('.tl-item:not([data-open])').first();
   ok((await first.locator('.tl-head').getAttribute('aria-expanded')) === 'false', 'starts closed');
   ok((await first.locator('.tl-body').evaluate(e=>e.getBoundingClientRect().height)) < 2, 'and is collapsed');
   await first.locator('.tl-head').click(); await p.waitForTimeout(450);
   ok((await first.locator('.tl-head').getAttribute('aria-expanded')) === 'true', 'opens on click');
   const h = await first.locator('.tl-body').evaluate(e=>e.getBoundingClientRect().height);
   ok(h > 30, `and has real height (${Math.round(h)}px)`);
-  ok((await first.innerText()).includes('managed services'), 'revealing the detail');
+  ok((await first.innerText()).includes('junior players'), 'revealing the detail');
   await first.locator('.tl-head').click(); await p.waitForTimeout(450);
   ok((await first.locator('.tl-body').evaluate(e=>e.getBoundingClientRect().height)) < 2, 'closes again');
 
