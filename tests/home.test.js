@@ -47,7 +47,11 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
   const facts = await p.locator('#work .card').evaluateAll(els => els.map(e => e.querySelectorAll('.card-facts dt').length));
   ok(facts.every(n => n >= 2), `every card states its role and methods (${facts})`);
   ok(await p.locator('#work .card--feature .card-title').innerText() === 'Life360 — AI Product Development', 'Life360 is the featured card');
-  ok(!/in progress/i.test(await p.locator('#work .card--feature').innerText()), 'the Life360 card makes no status claim');
+  for (const t of ['Life360', 'Squarelink AI'])
+    ok(await p.locator('#work .card', { hasText: t + ' —' }).locator('.status--live').textContent() === 'In Progress', `${t} is marked In Progress`);
+  const bodyText = await p.locator('body').innerText();
+  ok(!/co-?founder|cofound|Chris Hulls|three AI product teams|domain emphasis|Industrial Analytics/i.test(bodyText), 'no cofounder title, named client contact, team structure, or domain emphasis');
+  ok(/VP of Operations & Strategy/.test(bodyText), 'the AISB title is VP of Operations & Strategy');
   for (const c of cards) {
     const st = await p.evaluate(async u => (await fetch(u)).status, c.href);
     ok(st === 200, `  ${c.title} → ${c.href} (${st})`);

@@ -364,7 +364,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; }
   transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
 .logos li:hover { box-shadow: 0 14px 30px -20px rgba(11,11,12,.35); transform: translateY(-2px); }
 .logos .mark { height: 52px; display: flex; align-items: center; }
-.logos .mark img { max-height: 100%; width: auto; max-width: 100%; }
+.logos .mark img { height: 100%; max-height: 52px; width: auto; max-width: 100%; object-fit: contain; }
+/* A logo slot waiting for an official file: same box, name set in type. */
+.logos .mark--slot { padding-left: 12px; border-left: 2px dashed var(--line-2); }
 .logos .mark .type { font: 800 clamp(20px, 1.9vw, 26px)/1 var(--display); font-variation-settings: "wdth" 108; letter-spacing: -.03em; color: var(--ink); }
 .logos .mark .type small { display: block; font: 500 12px/1.2 var(--mono); letter-spacing: .05em; color: var(--mute); margin-top: 5px; text-transform: uppercase; }
 .logos .who { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
@@ -461,6 +463,13 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; }
   display: inline-flex; align-items: center; gap: 8px; justify-self: start;
   padding: 5px 10px; border: 1px dashed var(--line-2); border-radius: 999px;
   font: 500 12px/1 var(--mono); color: var(--mute);
+}
+/* "In Progress": an ongoing engagement, marked with a steady dot. */
+.status--live { border-style: solid; border-color: var(--blue); color: var(--blue); background: #fff; letter-spacing: .04em; }
+.status--live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+@media (prefers-reduced-motion: no-preference) {
+  .has-motion .status--live::before { animation: live 2.4s ease-in-out infinite; }
+  @keyframes live { 50% { opacity: .35; } }
 }
 /* Each card names the role and the methods, then says what opening it does. */
 .card-media { transition: box-shadow .4s var(--ease), border-color .3s; }
@@ -817,7 +826,13 @@ a.contact-row:hover .go { transform: translate(4px, -4px); }
 
 /* Variants keep the system and change the surface. */
 .cs--gold { --cs-bg: var(--gold); --cs-fg: var(--blue); --cs-fg-2: #2a3d6b; --cs-rule: rgba(0,38,118,.35); --cs-accent: var(--blue); }
-.cs--life360 { --cs-bg: #311969; --cs-fg: #fff; --cs-fg-2: #d6cdf0; --cs-rule: rgba(255,255,255,.3); --cs-accent: #b9a6ee; }
+.cs--life360 { --cs-bg: #311969; --cs-fg: #fff; --cs-fg-2: #e0d6ff; --cs-rule: rgba(255,255,255,.3); --cs-accent: #c9b6ff; }
+.cs--squarelink { --cs-bg: #15150F; --cs-fg: #fff; --cs-fg-2: #d4d4c8; --cs-rule: rgba(255,255,255,.25); --cs-accent: #D6F84C; }
+.cs--squarelink .cs-head :focus-visible, .cs--life360 .cs-head :focus-visible { outline-color: #fff; }
+/* Status line in a case-study header. */
+.cs-status { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 12px; border: 1px solid var(--cs-rule, var(--line-2));
+  border-radius: 999px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cs-fg, var(--ink)); }
+.cs-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cs-accent, var(--blue)); }
 .cs--neutral { --cs-bg: #fff; --cs-fg: var(--ink); --cs-fg-2: var(--ink-2); --cs-rule: var(--line-2); --cs-accent: var(--ink-2); }
 .cs--neutral .cs-head { border-bottom: 1px solid var(--line); }
 /* A client's own logo, on a light panel so it keeps its real colours. */

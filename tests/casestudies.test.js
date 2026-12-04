@@ -1,13 +1,17 @@
 /* Every case study page: that it loads clean, that every figure is actually
    there, that the figure viewer works by mouse and keyboard, and that the
-   pages built on the ten-section template have a working contents rail.
-   Pages that are still mostly "To be added" placeholders are kept out of
-   search (noindex, and absent from sitemap.xml) until the real content is in. */
+   pages built on the seven-section template have a working contents rail.
+   A section with nothing verified to say is left out rather than padded, so
+   a page may show only some of the seven, but always in order and numbered
+   without gaps. No placeholder boxes are allowed. The in-progress client
+   engagements (and the club page that describes them) are kept out of search
+   (noindex, and absent from sitemap.xml) while they are ongoing. */
 const { chromium } = require('playwright-core');
 const CHROME = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const BASE = 'http://localhost:8765/';
 const SECTIONS = ['overview','context','problem','role','approach','work','outcomes'];
 const DRAFTS = ['ai-solutions-berkeley.html', 'life360.html', 'squarelink-ai.html'];
+const IN_PROGRESS = ['life360.html', 'squarelink-ai.html'];
 const TEMPLATED = [...DRAFTS, 'degree-ledger-case-study.html'];
 const PAGES = [
   ['ai-solutions-berkeley.html', 0],
@@ -70,21 +74,35 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
 
     const noindex = await p.locator('meta[name="robots"][content*="noindex"]').count() === 1;
     const draft = DRAFTS.includes(page);
-    ok(noindex === draft, draft ? 'placeholder page is kept out of search' : 'page is indexable');
+    ok(noindex === draft, draft ? 'in-progress page is kept out of search' : 'page is indexable');
     ok(sitemap.includes('/' + page) !== draft, draft ? '  and absent from the sitemap' : '  and listed in the sitemap');
 
     if (TEMPLATED.includes(page)) {
       const ids = await p.locator('.cs-section').evaluateAll(els => els.map(e => e.id));
-      ok(JSON.stringify(ids) === JSON.stringify(SECTIONS), `all seven sections, in order (${ids.length})`);
+      const inOrder = ids[0] === 'overview' && ids.every((id, i) => SECTIONS.includes(id) && (i === 0 || SECTIONS.indexOf(id) > SECTIONS.indexOf(ids[i - 1])));
+      ok(inOrder && ids.length >= 3, `template sections, in order (${ids.join(', ')})`);
+      const nums = await p.locator('.cs-section > .label').evaluateAll(els => els.map(e => e.textContent.slice(0, 2)));
+      ok(nums.every((n, i) => +n === i + 1), `numbered without gaps (${nums.join(' ')})`);
       const toc = await p.locator('.cs-toc a').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
-      ok(JSON.stringify(toc) === JSON.stringify(SECTIONS), 'the contents rail lists each one');
-      await p.locator('.cs-toc a[href="#work"]').click();
-      const marked = await p.waitForFunction(() => document.querySelector('.cs-toc a[href="#work"]').classList.contains('is-active'),
-        null, { timeout: 4000 }).then(() => true, () => false);
+      ok(JSON.stringify(toc) === JSON.stringify(ids), 'the contents rail lists each one');
+      const target = ids[1];
+      await p.locator(`.cs-toc a[href="#${target}"]`).click();
+      const marked = await p.waitForFunction(t => document.querySelector(`.cs-toc a[href="#${t}"]`).classList.contains('is-active'),
+        target, { timeout: 4000 }).then(() => true, () => false);
       ok(marked, 'and marks where the reader is');
-      /* Placeholders must say so plainly; nothing on these pages may pass a gap off as fact. */
-      const ph = await p.locator('.ph').evaluateAll(els => els.every(e => /To be added/.test(e.textContent)));
-      ok(ph, 'every placeholder is labelled "To be added"');
+      /* Gaps are hidden, never padded. */
+      const ph = await p.evaluate(() => document.querySelectorAll('.ph').length + (/To be added/i.test(document.body.textContent) ? 1 : 0));
+      ok(ph === 0, 'no placeholder boxes');
+      const empty = await p.locator('.cs-section').evaluateAll(els => els.filter(e => e.querySelectorAll('p, li').length === 0).map(e => e.id));
+      ok(empty.length === 0, `no empty sections${empty.length ? ': ' + empty.join(', ') : ''}`);
+    }
+    if (IN_PROGRESS.includes(page)) {
+      ok(/^In Progress$/.test((await p.locator('.cs-status').textContent().catch(() => '')).trim()) , 'marked "In Progress"');
+      ok(!/\b(completed|finished|previous engagement)\b/i.test(await p.locator('main').innerText()), 'and nowhere called completed or previous');
+    }
+    {
+      const txt = await p.locator('body').innerText();
+      ok(!/co-?founder|cofound|Chris Hulls|domain emphasis|Industrial Analytics/i.test(txt), 'no cofounder title, named client contact, or domain emphasis');
     }
 
     const n = await p.locator('.chart img').count();

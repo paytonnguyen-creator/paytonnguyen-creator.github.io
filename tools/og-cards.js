@@ -8,9 +8,9 @@ const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linu
 const OUT = path.join(__dirname, '..', 'assets', 'og');
 const cards = [
   ['home', 'Payton Nguyen', 'Product, analytics & AI strategy · UC Berkeley Data Science & Cognitive Science', '#002676', '#ffffff', '#fdb515', 'Portfolio'],
-  ['ai-solutions-berkeley', 'Building AI Solutions @ Berkeley', 'Cofounding a student AI consultancy and scoping its client work', '#002676', '#ffffff', '#fdb515', 'Case study'],
-  ['life360', 'Life360 — AI Product Development', 'Leading three AI product teams through AI Solutions @ Berkeley', '#311969', '#ffffff', '#b9a6ee', 'Case study'],
-  ['squarelink-ai', 'Squarelink AI — Go-to-Market & Market Testing', 'A startup consulting engagement through AI Solutions @ Berkeley', '#ffffff', '#0b0b0c', '#5f5f65', 'Case study'],
+  ['ai-solutions-berkeley', 'AI Solutions @ Berkeley', 'VP of Operations & Strategy · securing and scoping client work', '#03274C', '#ffffff', '#E8C160', 'Case study'],
+  ['life360', 'Life360 — AI Product Development', 'In progress · through AI Solutions @ Berkeley', '#311969', '#ffffff', '#c9b6ff', 'Case study'],
+  ['squarelink-ai', 'Squarelink AI — Go-to-Market & Market Testing', 'In progress · through AI Solutions @ Berkeley', '#15150F', '#ffffff', '#D6F84C', 'Case study'],
   ['degree-ledger-case-study', 'Degree Ledger', 'A requirement tracker for every L&S and CDSS major and minor', '#ffffff', '#0b0b0c', '#002676', 'Case study'],
   ['pickleball-court-demand', 'The pickleball bottleneck', '843,581 simulated court visits · real NOAA weather', '#e9efe8', '#0b0b0c', '#1d5b3c', 'Case study'],
   ['case-study', 'Why 62% of customers never came back', 'A retention analysis of 23,570 real CDNOW customers', '#f7f6f2', '#0b0b0c', '#002676', 'Case study'],

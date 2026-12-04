@@ -63,35 +63,47 @@ tags, and nothing is rated or given a percentage.
 **Case-study template.** The newer case studies follow seven sections, in order:
 overview, company & product context, problem or opportunity, role, approach &
 methodology, product or analytical work, outcomes & learnings (ids `overview
-context problem role approach work outcomes`). A sticky contents rail tracks them. Anything verified is
-marked *Verified*; anything not yet written is a dashed **To be added** box
-that says what belongs there. Nothing in those boxes is invented, and nothing
-outside them should be either.
+context problem role approach work outcomes`). A section with nothing verified
+to say is left out, and the rest are renumbered without gaps. A sticky contents
+rail tracks them. Nothing on these pages is invented.
 
-**Drafts stay out of search.** A page that is still mostly placeholders carries
-`<meta name="robots" content="noindex">` and is left out of `sitemap.xml`.
-When its content is filled in, remove the meta tag, add the URL to the sitemap,
-and update `DRAFTS` in `tests/casestudies.test.js`. That test enforces the
-rule in both directions.
+**In-progress engagements stay out of search.** The Life360, Squarelink AI and
+AI Solutions @ Berkeley pages carry `<meta name="robots" content="noindex">` and
+are left out of `sitemap.xml` while the engagements are ongoing. To publish one
+to search, remove the meta tag, add the URL to the sitemap, and update `DRAFTS`
+in `tests/casestudies.test.js`. That test enforces the rule in both directions.
 
 Each page variant (`cs--ink`, `cs--blue`, `cs--aisb`, `cs--life360`,
-`cs--neutral`, `cs--grid`, `cs--court`) changes only
+`cs--squarelink`, `cs--neutral`, `cs--grid`, `cs--court`) changes only
 the header's colours and art; the body, rail and type stay the same. The release
 simulator keeps its own controls and chart palette under `.tool` in
 `assets/obx.css`.
 
 **Logos and brand colours.** `assets/logos/` holds the AI Solutions @ Berkeley
 mark (from aisberkeley.com), the Life360 logo (from life360.com, plus a white
-copy for dark backgrounds) and the RSM logo (from rsmus.com). Client covers and
-case-study headers use each organisation's own logo colours: Life360 purple
-`#311969` with white and lavender, the club's navy `#03274C` with gold
-`#D7AD4D`/`#E8C160`, and RSM blue `#009ADA` on its logo-band tile. Squarelink AI
-and DirectPath have no verified logo or brand colour here, so they are set in
-type on neutral white and ink. (There are other, unrelated companies named
-Squarelink; don't borrow their branding.) To add one, drop an SVG or PNG in `assets/logos/`
-and replace that tile's `<span class="type">` in `index.html` with an `<img>`.
-The UC Berkeley logo and seal are deliberately not used: the university limits
-them to official use, so the site uses its colours instead.
+copy for dark backgrounds), the RSM logo (from rsmus.com) and the Squarelink AI
+app icon (`squarelink.svg`, supplied by Payton). Covers and case-study headers
+use each organisation's own colours: Life360 violet `#8652FF` and purple
+`#311969`, the club's navy `#03274C` with gold `#D7AD4D`/`#E8C160`, Squarelink
+AI's `#15150F` with lime `#D6F84C`, and RSM blue `#009ADA` on its tile. (There
+are other, unrelated companies named Squarelink; don't borrow their branding.)
+
+**Logo slots.** DirectPath Financial has no official logo file yet, so its tile
+in the logo band and its Experience row hold a marked slot: the name set in
+type, with an HTML comment (`LOGO SLOT`) giving the exact `<img>` line to
+paste. Save the official file as `assets/logos/directpath.svg` (or `.png`) and
+swap the `<span class="type">` for that line; the band sizes every logo to the
+same 52px height. Never stand in a generated or look-alike mark.
+
+**Accuracy rules for client work.** Life360 and Squarelink AI are in progress:
+both carry an "In Progress" status, and neither may be described as completed
+or previous. Life360 details are under NDA, so its page stays high-level: no
+named client contacts, team structure, deliverables or outcomes until they are
+cleared. Payton's title at AI Solutions @ Berkeley is VP of Operations &
+Strategy, never cofounder; the club's President & Founder is Varun Sanjeev.
+Case-study sections with nothing verified to say are left out rather than
+filled with placeholders. `tests/home.test.js` and `tests/casestudies.test.js`
+enforce these rules.
 
 **Interactive findings.** The court-demand case study opens with four tabbed
 views of its published numbers (`#explore`). The bars are plain HTML: values
