@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" class="no-js" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degree Ledger — case study · Payton Nguyen</title>
+<meta name="description" content="Degree Ledger is a free, private Berkeley requirement tracker for every L&S and CDSS major and minor. How Payton Nguyen designed, encoded, and shipped it.">
+<link rel="canonical" href="https://paytonnguyen-creator.github.io/degree-ledger-case-study.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Payton Nguyen">
+<meta property="og:title" content="Degree Ledger — a clearer path to graduation">
+<meta property="og:description" content="A Berkeley requirement tracker for every L&S and CDSS major and minor that runs entirely in the browser.">
+<meta property="og:url" content="https://paytonnguyen-creator.github.io/degree-ledger-case-study.html">
+<meta property="og:image" content="https://paytonnguyen-creator.github.io/assets/og/degree-ledger-case-study.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0c'/><text x='50' y='67' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text><circle cx='80' cy='62' r='6' fill='%231f3dff'/></svg>">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>
+</head>
+<body class="sub-page cs--grid">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav is-solid" id="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="index.html" aria-label="Payton Nguyen — home"><b>Payton Nguyen</b><small>UC Berkeley</small></a>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      <a class="is-active" href="index.html#work">Work</a>
+      <a href="index.html#background">Experience</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-mobile-only" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <span class="nav-indicator" aria-hidden="true"></span>
+    </nav>
+    <a class="btn btn--ghost btn--small nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <header class="cs-head">
+    <div class="cs-art" aria-hidden="true"><svg viewBox="0 0 600 520" preserveAspectRatio="xMaxYMid meet"><g fill="#0b0b0c"><rect x="60" y="140" width="22" height="160" rx="2" fill="#0b0b0c"/><rect x="94" y="200" width="22" height="100" rx="2" fill="#c9c6bd"/><rect x="128" y="140" width="22" height="160" rx="2" fill="#0b0b0c"/><rect x="162" y="140" width="22" height="160" rx="2" fill="#1f3dff"/><rect x="196" y="250" width="22" height="50" rx="2" fill="#c9c6bd"/><rect x="230" y="200" width="22" height="100" rx="2" fill="#c9c6bd"/><rect x="264" y="140" width="22" height="160" rx="2" fill="#0b0b0c"/><rect x="298" y="250" width="22" height="50" rx="2" fill="#dcdad3"/><rect x="332" y="140" width="22" height="160" rx="2" fill="#0b0b0c"/><rect x="366" y="200" width="22" height="100" rx="2" fill="#c9c6bd"/><rect x="400" y="140" width="22" height="160" rx="2" fill="#1f3dff"/><rect x="434" y="140" width="22" height="160" rx="2" fill="#0b0b0c"/><rect x="468" y="250" width="22" height="50" rx="2" fill="#dcdad3"/><rect x="502" y="200" width="22" height="100" rx="2" fill="#c9c6bd"/><rect x="536" y="140" width="22" height="160" rx="2" fill="#0b0b0c"/></g><path d="M50 312h510" stroke="#0b0b0c" stroke-width="2"/></svg></div>
+    <div class="wrap">
+      <a class="back" href="index.html#work">← All work</a>
+      <p class="cs-kicker">Case study · Product design &amp; development</p>
+      <h1>Your degree. One&nbsp;place.</h1>
+      <p class="cs-lede">A clearer path to graduation. Degree Ledger brings Berkeley's major, minor, college, and transfer requirements into one tracker so students can see what remains.</p>
+      <dl class="facts"><div><dt>Type</dt><dd>Independent product project</dd></div><div><dt>Stack</dt><dd>React · esbuild · no backend</dd></div><div><dt>Coverage</dt><dd>Every L&amp;S and CDSS major and minor</dd></div><div><dt>Live</dt><dd><a href="degree-ledger/">Open the tracker ↗</a></dd></div></dl>
+    </div>
+  </header>
+
+  <div class="cs-layout">
+    <nav class="cs-toc" aria-label="Case study contents"><span class="label">Contents</span><ol><li><a href="#overview">Project overview</a></li><li><a href="#problem">Business problem or opportunity</a></li><li><a href="#objectives">Project objectives</a></li><li><a href="#role">My role and responsibilities</a></li><li><a href="#research">Research and analysis</a></li><li><a href="#approach">Approach and methodology</a></li><li><a href="#tools">Tools and technologies</a></li><li><a href="#deliverables">Deliverables</a></li><li><a href="#results">Results and impact</a></li><li><a href="#takeaways">Key takeaways</a></li></ol></nav>
+    <article class="cs-article">
+<section class="cs-section" id="overview" aria-labelledby="overview-h" data-reveal>
+  <span class="label">01 — Project overview</span>
+  <h2 id="overview-h">A requirement tracker for every L&amp;S and CDSS program</h2>
+  <p>Degree Ledger is a public web tool that checks completed coursework against every Letters &amp; Science major and every CDSS major and minor at Berkeley. It applies each college's requirements, transfer certifications, course-overlap rules, and unit limits, then shows what remains and what to do next.</p>
+  <figure class="shot"><img src="assets/work/degree-ledger-setup.webp" alt="Degree Ledger's setup screen: a progress bar of requirement blocks, tabs for each requirement group, two setup questions, and a summary of blocks closed, units and GPA." width="1200" height="750" loading="lazy" decoding="async"><figcaption>Setup: two questions and the student has a ledger. Everything runs in the browser.</figcaption></figure>
+</section>
+<section class="cs-section" id="problem" aria-labelledby="problem-h" data-reveal>
+  <span class="label">02 — Business problem or opportunity</span>
+  <h2 id="problem-h">Requirements live in layers, and students miscount the joins</h2>
+  <p>My path through Irvine Valley College, Occidental, and Berkeley inspired Degree Ledger. Berkeley's requirements sit in several layers — university, campus, college, major, minor — and transfer students add certifications such as IGETC and Cal-GETC on top. The rules students most often miscount are the ones that cut across layers: transfer pathways, unit ceilings, and how many courses may count twice.</p>
+  <p>A double major across L&amp;S and CDSS is a simultaneous degree in two colleges with different requirements, so a single program's checklist is not enough to see what remains.</p>
+</section>
+<section class="cs-section" id="objectives" aria-labelledby="objectives-h" data-reveal>
+  <span class="label">03 — Project objectives</span>
+  <h2 id="objectives-h">Project objectives</h2>
+  <ul>
+    <li>Show every student what remains — across university, campus, college, major, and minor — in one place.</li>
+    <li>Apply each college's own rules rather than one generic checklist.</li>
+    <li>Keep transcript data private: no account, no server, nothing leaves the device.</li>
+    <li>Never invent a requirement list. A wrong list in a graduation tracker is worse than no list at all.</li>
+  </ul>
+</section>
+<section class="cs-section" id="role" aria-labelledby="role-h" data-reveal>
+  <span class="label">04 — My role and responsibilities</span>
+  <h2 id="role-h">Product, requirements, and engineering — end to end</h2>
+  <p>An independent project: I defined the product, encoded the requirements from Berkeley's Academic Guide, and built the front end, the build pipeline, and the regression tests.</p>
+  <ul>
+    <li>Product: scope, information architecture, and the setup flow.</li>
+    <li>Requirements: encoding programs, college policy, and overlap rules from the Guide.</li>
+    <li>Engineering: React app bundled into a single self-contained page; data checks that refuse to build bad requirement data.</li>
+    <li>Quality: browser regression suites for the tracker, the degree-shape rules, and the 2026–27 college policy.</li>
+  </ul>
+</section>
+<section class="cs-section" id="research" aria-labelledby="research-h" data-reveal>
+  <span class="label">05 — Research and analysis</span>
+  <h2 id="research-h">Reading the Academic Guide line by line</h2>
+  <p>The requirement data came from the Berkeley Academic Guide. Thirteen programs are typed in from the Guide rather than pasted, including Cognitive Science, Data Science, Computer Science, Statistics, Economics, and Applied Mathematics, plus the Data Science and Statistics minors.</p>
+  <ul class="tiles"><li><b>13</b><span>programs typed in from the Academic Guide</span></li><li><b>28</b><span>Data Science domain emphases encoded</span></li><li><b>19</b><span>Applied Mathematics clusters encoded</span></li><li><b>2</b><span>places the Guide contradicts itself — flagged on the page, not silently "fixed"</span></li></ul>
+  <p>The research turned up rules that individual program pages can misstate. L&amp;S allows <strong>one</strong> upper-division course to overlap in total across all majors and minors — not one per major — while a simultaneous degree allows two between the majors. The ledger tracks this as a single running allowance.</p>
+</section>
+<section class="cs-section" id="approach" aria-labelledby="approach-h" data-reveal>
+  <span class="label">06 — Approach and methodology</span>
+  <h2 id="approach-h">Encode what the Guide states; leave open what it leaves open</h2>
+  <ol class="flow"><li><b>Academic Guide</b><span>The source of truth</span></li><li><b>Encoded rules</b><span>Programs, colleges, overlaps</span></li><li><b>Build checks</b><span>Unsatisfiable data fails the build</span></li><li><b>One-file bundle</b><span>Runs fully in the browser</span></li></ol>
+  <ul>
+    <li><strong>Alternative routes are pairs.</strong> Where the Guide offers two routes (the Physics 7 series or the 5 series), progress counts only the route the student is furthest along, so being on one route never reads as being behind on the other.</li>
+    <li><strong>Open blocks instead of guesses.</strong> Where the Guide states a category rather than a list — "16 units of upper-division CS/EE" — the block carries the rule text and the student pins courses to it.</li>
+    <li><strong>Everything else is loaded from the Guide.</strong> Other programs are pasted and parsed by the student: hand-encoding eighty majors would guarantee errors.</li>
+  </ul>
+  <figure class="shot"><img src="assets/work/degree-ledger-pairings.webp" alt="The L&amp;S × CDSS pairings tab, listing majors usually combined with Data Science and the number of courses that count for both." width="1200" height="750" loading="lazy" decoding="async"><figcaption>The L&amp;S × CDSS pairings tab: shared-course counts are computed live from the encoded requirements.</figcaption></figure>
+</section>
+<section class="cs-section" id="tools" aria-labelledby="tools-h" data-reveal>
+  <span class="label">07 — Tools and technologies</span>
+  <h2 id="tools-h">Tools and technologies</h2>
+<ul class="tools"><li>React</li><li>JavaScript</li><li>esbuild</li><li>HTML &amp; CSS</li><li>localStorage</li><li>Playwright (regression tests)</li><li>GitHub Pages</li></ul>
+</section>
+<section class="cs-section" id="deliverables" aria-labelledby="deliverables-h" data-reveal>
+  <span class="label">08 — Deliverables</span>
+  <h2 id="deliverables-h">Deliverables</h2>
+  <ul>
+    <li>A live, public tracker at <a href="degree-ledger/">/degree-ledger</a>, with bookmarkable tabs.</li>
+    <li>An L&amp;S × CDSS pairings tab that configures both programs and both colleges in one step.</li>
+    <li>A graduation check, a "next up" list of the blocks closest to closing, and JSON export.</li>
+    <li>Browser regression suites that run against the built page.</li>
+  </ul>
+</section>
+<section class="cs-section" id="results" aria-labelledby="results-h" data-reveal>
+  <span class="label">09 — Results and impact</span>
+  <h2 id="results-h">Results and impact</h2>
+  <ul class="tiles"><li><b>All</b><span>L&amp;S and CDSS majors and minors selectable</span></li><li><b>0</b><span>accounts, servers, or data collected</span></li></ul>
+<div class="ph"><span class="label">To be added — usage &amp; feedback</span><p>The tool collects no data by design, so usage is not measured. Add verified qualitative feedback from students or advisers here, if any.</p></div>
+</section>
+<section class="cs-section" id="takeaways" aria-labelledby="takeaways-h" data-reveal>
+  <span class="label">10 — Key takeaways</span>
+  <h2 id="takeaways-h">Key takeaways</h2>
+  <ul>
+    <li>When data can be wrong, prefer the failure that announces itself: a missing program is obvious the moment a student opens the Guide; an invented course list is not.</li>
+    <li>Policy belongs to the college, not the program — the stricter rule wins, and the tool has to know which layer a rule comes from.</li>
+  </ul>
+<div class="ph"><span class="label">To be added — personal reflection</span><p>One or two lessons in my own words — e.g. what I would build next, or what surprised me in testing.</p></div>
+</section>
+    </article>
+  </div>
+</main>
+
+<section class="cs-next" aria-label="Next case study">
+  <div class="wrap">
+    <a href="pickleball-court-demand.html">
+      <span><span class="label">Next case study</span><strong>Public Court Demand Simulation</strong></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Payton Nguyen · Berkeley, California</span>
+    <nav aria-label="Footer">
+      <a href="index.html#work">All work</a><a href="index.html#contact">Contact</a><a href="assets/resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/main.js?v=8" defer></script>
+</body>
+</html>
