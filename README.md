@@ -374,7 +374,7 @@ live in the visitor's `localStorage` only.
 
 ## Notes
 
-- **Portrait:** `assets/portrait-2026-12.webp`, a 380px square shown at up to 360px.
+- **Portrait:** `assets/portrait-2026-12b.webp`, a 380px square shown at up to 360px.
   To change it, save the new photo under a **new** file name and update the two
   references in `index.html` (the `<img>` and the JSON-LD `image`). Reusing the old
   name lets browsers keep showing their cached copy of the previous photo.
