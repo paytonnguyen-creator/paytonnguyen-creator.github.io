@@ -1,394 +1,298 @@
-/* Shared portfolio behavior. Every feature is optional on the case-study pages. */
+/* Shared behaviour for every portfolio page. Each feature checks for its own
+   markup, so a page only pays for what it uses. Nothing here is required to
+   read the content: without JavaScript every section, row and figure is
+   visible, and under prefers-reduced-motion nothing moves. */
 (() => {
   'use strict';
 
   const init = () => {
     const root = document.documentElement;
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const storyViewport = matchMedia('(min-width: 901px) and (min-height: 760px)');
-    const mobileViewport = matchMedia('(max-width: 1050px)');
-    const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-    const twoDigits = value => String(value).padStart(2, '0');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = matchMedia('(max-width: 900px)');
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const listen = (q, fn) => (q.addEventListener ? q.addEventListener('change', fn) : q.addListener(fn));
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
 
-    const nav = document.getElementById('nav');
-    const menu = nav?.querySelector('nav');
-    const toggle = nav?.querySelector('.nav-toggle');
-    const navLinks = [...document.querySelectorAll('.nav nav a')];
-    const hero = document.querySelector('#home.hero');
     let frame = 0;
-    const controllers = [];
+    const tasks = new Set();
+    const schedule = () => { if (!frame && !document.hidden) frame = requestAnimationFrame(run); };
+    function run(t) { frame = 0; tasks.forEach(fn => fn(t)); }
 
-    const schedule = () => {
-      if (!frame && !document.hidden) frame = requestAnimationFrame(update);
-    };
-    const listenMedia = (query, callback) => {
-      if (query.addEventListener) query.addEventListener('change', callback);
-      else query.addListener(callback);
-    };
-    const setMenu = (open, restoreFocus = false) => {
+    /* ── Navigation: mobile sheet ───────────────────────────────────── */
+    const nav = document.getElementById('nav');
+    const menu = nav?.querySelector('.nav-links');
+    const toggle = nav?.querySelector('.nav-toggle');
+    const links = menu ? [...menu.querySelectorAll('a')] : [];
+    const setMenu = (open, restore = false) => {
       if (!nav || !toggle) return;
       nav.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-locked', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      if (restoreFocus) toggle.focus({ preventScroll: true });
+      if (restore) toggle.focus({ preventScroll: true });
     };
     if (nav && menu && toggle) {
-      if (!menu.id) menu.id = 'primary-nav';
-      toggle.setAttribute('aria-controls', menu.id);
-      toggle.setAttribute('aria-expanded', 'false');
       toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-      navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-          event.preventDefault();
-          setMenu(false, true);
-        }
+      links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) { e.preventDefault(); setMenu(false, true); }
       });
-      document.addEventListener('pointerdown', event => {
-        if (nav.classList.contains('is-open') && !nav.contains(event.target)) setMenu(false);
+      document.addEventListener('pointerdown', e => {
+        if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false);
       });
-      document.addEventListener('focusin', event => {
-        if (nav.classList.contains('is-open') && !nav.contains(event.target)) setMenu(false);
+      document.addEventListener('focusin', e => {
+        if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false);
       });
-      listenMedia(mobileViewport, () => { if (!mobileViewport.matches) setMenu(false); });
+      listen(mobile, () => { if (!mobile.matches) setMenu(false); });
     }
 
-    /* Section positions, rather than observer entry order, keep long sticky
-       scenes and direct #links represented correctly in the navigation. */
-    const sectionLinks = navLinks.map(link => {
+    /* ── Navigation: solid background, active section, sliding indicator ─ */
+    const hero = document.querySelector('.hero');
+    const indicator = menu?.querySelector('.nav-indicator');
+    const sectionLinks = links.map(link => {
       const href = link.getAttribute('href') || '';
       if (!href.startsWith('#') || href.length < 2) return null;
-      try {
-        const section = document.getElementById(decodeURIComponent(href.slice(1)));
-        return section ? { link, section } : null;
-      } catch { return null; }
+      const section = document.getElementById(href.slice(1));
+      return section ? { link, section } : null;
     }).filter(Boolean);
-    const updateNavigation = () => {
-      nav?.classList.toggle('is-solid', !hero || scrollY > 28);
-      if (!sectionLinks.length) return;
-      const probe = scrollY + Math.min(innerHeight * 0.35, 300);
-      const ordered = sectionLinks.map(entry => ({
-        ...entry, top: entry.section.getBoundingClientRect().top + scrollY,
-      })).sort((a, b) => a.top - b.top);
+    let offsets = [];
+    const measure = () => {
+      offsets = sectionLinks.map(e => ({ ...e, top: e.section.getBoundingClientRect().top + scrollY }))
+        .sort((a, b) => a.top - b.top);
+    };
+    const moveIndicator = () => {
+      if (!indicator) return;
+      const active = links.find(a => a.classList.contains('is-active'));
+      if (!active || mobile.matches) { indicator.classList.remove('is-on'); return; }
+      const pad = 14;
+      indicator.style.width = `${active.offsetWidth - pad * 2}px`;
+      indicator.style.transform = `translateX(${active.offsetLeft + pad}px)`;
+      indicator.classList.add('is-on');
+    };
+    let lastActive;
+    const updateNav = () => {
+      nav?.classList.toggle('is-solid', !hero || scrollY > 24);
+      if (!offsets.length) return;
+      const probe = scrollY + innerHeight * 0.4;
       let active = null;
-      ordered.forEach(entry => { if (entry.top <= probe) active = entry.section.id; });
-      if (scrollY + innerHeight >= root.scrollHeight - 5) active = ordered.at(-1).section.id;
+      offsets.forEach(e => { if (e.top <= probe) active = e.section.id; });
+      if (scrollY + innerHeight >= root.scrollHeight - 4) active = offsets.at(-1).section.id;
+      if (active === lastActive) return;
+      lastActive = active;
       sectionLinks.forEach(({ link, section }) => {
-        const selected = section.id === active;
-        link.classList.toggle('is-active', selected);
-        if (selected) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
+        const on = section.id === active;
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+      });
+      moveIndicator();
+    };
+    tasks.add(updateNav);
+    /* Hovering a link previews the indicator there; leaving returns it. */
+    if (indicator) {
+      links.forEach(a => a.addEventListener('pointerenter', () => {
+        if (mobile.matches) return;
+        const pad = 14;
+        indicator.style.width = `${a.offsetWidth - pad * 2}px`;
+        indicator.style.transform = `translateX(${a.offsetLeft + pad}px)`;
+        indicator.classList.add('is-on');
+      }));
+      menu.addEventListener('pointerleave', moveIndicator);
+    }
+
+    /* ── Reveals ──────────────────────────────────────────────────────
+       Content starts visible. Only blocks below the fold are hidden, and
+       only once an observer exists to show them again. */
+    const reveals = [...document.querySelectorAll('[data-reveal]')];
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      }), { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    }
+    reveals.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (reduced.matches || !io || (r.top < innerHeight && r.bottom >= 0)) el.classList.add('is-visible');
+      else io.observe(el);
+    });
+
+    /* ── Parallax: a few elements drift a little against the scroll. ─── */
+    const drifters = [...document.querySelectorAll('[data-parallax]')];
+    const parallax = () => {
+      if (reduced.matches) return;
+      const mid = innerHeight / 2;
+      drifters.forEach(el => {
+        const box = el.parentElement.getBoundingClientRect();
+        if (box.bottom < -100 || box.top > innerHeight + 100) return;
+        const k = parseFloat(el.dataset.parallax) || 0.06;
+        const shift = clamp((box.top + box.height / 2 - mid) / innerHeight, -1, 1) * k * 100;
+        el.style.transform = `translate3d(0, ${shift.toFixed(1)}%, 0)`;
       });
     };
+    if (drifters.length) tasks.add(parallax);
 
-    /* A scene uses the same scroll range for automatic progression and manual
-       controls. A short lock keeps a clicked panel steady during smooth travel. */
-    const makeScene = (scene, count, select) => {
-      let lock = null;
-      let unlockTimer = 0;
-      const geometry = () => {
-        const top = scene.getBoundingClientRect().top + scrollY;
-        const header = nav?.getBoundingClientRect().height || 76;
-        const start = top - header;
-        return { start, distance: Math.max(1, scene.offsetHeight - innerHeight + header) };
-      };
-      const sticky = () => storyViewport.matches && !reducedMotion.matches;
-      const release = () => {
-        lock = null;
-        clearTimeout(unlockTimer);
-        schedule();
-      };
-      const goTo = index => {
-        index = clamp(index, 0, count - 1);
-        select(index);
-        if (!sticky() || count < 2) return;
-        const range = geometry();
-        const target = Math.max(0, range.start + range.distance * index / (count - 1));
-        lock = { target, until: performance.now() + 1800 };
-        clearTimeout(unlockTimer);
-        unlockTimer = setTimeout(release, 1900);
-        window.scrollTo({ top: target, behavior: 'smooth' });
-      };
-      const progress = () => {
-        const range = geometry();
-        return clamp((scrollY - range.start) / range.distance);
-      };
-      const updateScene = () => {
-        if (!sticky()) return;
-        if (lock) {
-          if (Math.abs(scrollY - lock.target) < 3 || performance.now() > lock.until) release();
-          else return;
-        }
-        select(Math.round(progress() * (count - 1)), true);
-      };
-      const controller = { scene, goTo, update: updateScene, release, progress, sticky };
-      controllers.push(controller);
-      return controller;
-    };
-
-    const projectScene = document.querySelector('[data-project-scene]');
-    let projects = null;
-    if (projectScene) {
-      const tabs = [...projectScene.querySelectorAll('[data-project-tabs] [role="tab"]')];
-      const panels = [...projectScene.querySelectorAll('.project-panel[data-project-index]')];
-      const previous = projectScene.querySelector('.project-prev');
-      const next = projectScene.querySelector('.project-next');
-      const currentLabels = [...projectScene.querySelectorAll('[data-project-current]')];
-      const totalLabels = [...projectScene.querySelectorAll('[data-project-total]')];
-      let current = 0;
-      let renderedIndex = -1;
-      let renderedReduced = null;
-      if (panels.length && tabs.length === panels.length) {
-        const keepTabVisible = tab => {
-          const strip = tab.closest('[data-project-tabs]');
-          if (!strip || strip.scrollWidth <= strip.clientWidth) return;
-          const bounds = strip.getBoundingClientRect();
-          const tabBounds = tab.getBoundingClientRect();
-          if (tabBounds.left < bounds.left) strip.scrollLeft += tabBounds.left - bounds.left;
-          else if (tabBounds.right > bounds.right) strip.scrollLeft += tabBounds.right - bounds.right;
-        };
-        const select = (index, automatic = false) => {
-          index = clamp(index, 0, panels.length - 1);
-          /* Scrolling must not hide a panel while someone is using its links. */
-          if (automatic && index !== current && panels[current].contains(document.activeElement)) return;
-          if (index === renderedIndex && reducedMotion.matches === renderedReduced) return;
-          current = index;
-          renderedIndex = index;
-          renderedReduced = reducedMotion.matches;
-          panels.forEach((panel, i) => {
-            panel.hidden = !reducedMotion.matches && i !== current;
-            panel.classList.toggle('is-active', i === current);
-          });
-          tabs.forEach((tab, i) => {
-            const selected = i === current;
-            tab.classList.toggle('is-active', selected);
-            tab.setAttribute('aria-selected', String(selected));
-            tab.tabIndex = selected ? 0 : -1;
-          });
-          if (!automatic && !reducedMotion.matches) keepTabVisible(tabs[current]);
-          currentLabels.forEach(label => { label.textContent = twoDigits(current + 1); });
-          totalLabels.forEach(label => { label.textContent = twoDigits(panels.length); });
-          projectScene.style.setProperty('--project-progress', String((current + 1) / panels.length));
-          if (previous) previous.disabled = current === 0;
-          if (next) next.disabled = current === panels.length - 1;
-        };
-        projects = makeScene(projectScene, panels.length, select);
-        projects.refresh = () => select(current);
-        projects.indexFor = target => panels.findIndex(panel => panel === target || panel.contains(target));
-        tabs.forEach((tab, index) => {
-          tab.addEventListener('click', () => projects.goTo(index));
-          tab.addEventListener('keydown', event => {
-            let target;
-            if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
-            else if (event.key === 'ArrowLeft') target = (index - 1 + tabs.length) % tabs.length;
-            else if (event.key === 'Home') target = 0;
-            else if (event.key === 'End') target = tabs.length - 1;
-            else return;
-            event.preventDefault();
-            tabs[target].focus({ preventScroll: true });
-            projects.goTo(target);
-          });
-        });
-        previous?.addEventListener('click', () => projects.goTo(current - 1));
-        next?.addEventListener('click', () => projects.goTo(current + 1));
-        select(0);
-      }
-    }
-
-    const processScene = document.querySelector('[data-process-scene]');
-    let process = null;
-    if (processScene) {
-      const steps = [...processScene.querySelectorAll('.process-step[data-step-index]')];
-      const triggers = [...processScene.querySelectorAll('.process-step-trigger[data-step-index]')];
-      const labels = [...processScene.querySelectorAll('[data-process-current]')];
-      let current = 0;
-      let renderedIndex = -1;
-      if (steps.length) {
-        const select = index => {
-          current = clamp(index, 0, steps.length - 1);
-          if (current === renderedIndex) return;
-          renderedIndex = current;
-          steps.forEach((step, i) => {
-            const selected = i === current;
-            step.classList.toggle('is-active', selected);
-            if (selected) step.setAttribute('aria-current', 'step');
-            else step.removeAttribute('aria-current');
-          });
-          triggers.forEach(trigger => trigger.setAttribute('aria-pressed',
-            String(Number(trigger.dataset.stepIndex) === current)));
-          labels.forEach(label => { label.textContent = twoDigits(current + 1); });
-          processScene.style.setProperty('--process-progress', String((current + 1) / steps.length));
-        };
-        process = makeScene(processScene, steps.length, select);
-        process.refresh = () => select(current);
-        triggers.forEach(trigger => trigger.addEventListener('click',
-          () => process.goTo(Number(trigger.dataset.stepIndex))));
-        select(0);
-      }
-    }
-
-    /* Wheel or touch input takes precedence over a control's smooth scroll. */
-    const releaseScenes = () => controllers.forEach(controller => controller.release());
-    addEventListener('wheel', releaseScenes, { passive: true });
-    addEventListener('touchstart', releaseScenes, { passive: true });
-    addEventListener('keydown', event => {
-      if (['PageDown', 'PageUp', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)) releaseScenes();
-    });
-
-    /* Reveals are a progressive enhancement: the content starts visible, and
-       stays visible under reduced motion or without IntersectionObserver. */
-    const reveals = [...document.querySelectorAll('[data-reveal]')];
-    let revealObserver = null;
-    if ('IntersectionObserver' in window) {
-      revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
-    }
-    reveals.forEach(element => {
-      const bounds = element.getBoundingClientRect();
-      if (reducedMotion.matches || !revealObserver || (bounds.top < innerHeight && bounds.bottom >= 0)) {
-        element.classList.add('is-visible');
-      } else revealObserver.observe(element);
-    });
-
-    /* A seeded, scroll-drawn field echoes the movement from scattered signals
-       to a clearer pattern. It has no endless animation loop or pointer trap. */
-    const canvas = document.getElementById('signal-field');
+    /* ── Hero signal: scattered points settle onto a trend, once. ─────── */
+    const canvas = document.querySelector('[data-signal]');
     const ctx = canvas?.getContext('2d');
-    let canvasWidth = 0;
-    let canvasHeight = 0;
-    let canvasDirty = true;
-    let lastCanvasDraw = 0;
-    const resizeCanvas = () => {
-      if (!canvas || !ctx) return;
-      const rect = canvas.getBoundingClientRect();
-      canvasWidth = rect.width;
-      canvasHeight = rect.height;
-      const ratio = Math.min(devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvasWidth * ratio);
-      canvas.height = Math.round(canvasHeight * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      canvasDirty = true;
-      schedule();
-    };
-    const drawField = timestamp => {
-      if (!canvas || !ctx || !canvasWidth || !canvasHeight) return;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > innerHeight) return;
-      if (!canvasDirty && (reducedMotion.matches || timestamp - lastCanvasDraw < 45)) return;
-      lastCanvasDraw = timestamp;
-      canvasDirty = false;
-      const order = reducedMotion.matches ? 0.6 : clamp((innerHeight - rect.top) / (innerHeight + rect.height));
-      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-      const columns = Math.max(5, Math.ceil(canvasWidth / 60));
-      const rows = Math.max(4, Math.ceil(canvasHeight / 60));
-      const spacingX = canvasWidth / columns;
-      const spacingY = canvasHeight / rows;
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < columns; col++) {
-          const i = row * columns + col;
-          const jitter = (1 - order) * 24;
-          const x = (col + 0.5) * spacingX + Math.sin(i * 7.31) * jitter;
-          const y = (row + 0.5) * spacingY + Math.cos(i * 5.17) * jitter;
-          ctx.fillStyle = i % 37 === 0 ? 'rgba(216,160,29,.35)' : 'rgba(3,39,76,.13)';
-          ctx.beginPath();
-          ctx.arc(x, y, i % 37 === 0 ? 2.1 : 1.1, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-    };
     if (canvas && ctx) {
-      resizeCanvas();
-      if ('ResizeObserver' in window) new ResizeObserver(resizeCanvas).observe(canvas);
+      let seed = 7;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const N = 64;
+      const pts = Array.from({ length: N }, (_, i) => {
+        const f = i / (N - 1);
+        return { sx: rand(), sy: rand(), tx: 0.05 + f * 0.9, ty: 0.88 - f * 0.72 + (rand() - 0.5) * 0.12, hot: i % 8 === 3 };
+      });
+      let w = 0, h = 0, start = 0, done = false;
+      const size = () => {
+        const r = canvas.getBoundingClientRect();
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        w = r.width; h = r.height;
+        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      const draw = t => {
+        if (!w) return;
+        if (!start) start = t;
+        const k = reduced.matches ? 1 : clamp((t - start - 350) / 2400);
+        const e = 1 - Math.pow(1 - k, 3);
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(11,11,12,.14)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, h - .5); ctx.lineTo(w, h - .5); ctx.moveTo(.5, 0); ctx.lineTo(.5, h); ctx.stroke();
+        pts.forEach(p => {
+          const x = (p.sx + (p.tx - p.sx) * e) * w, y = (p.sy + (p.ty - p.sy) * e) * h;
+          ctx.fillStyle = p.hot ? '#1f3dff' : '#0b0b0c';
+          ctx.beginPath(); ctx.arc(x, y, p.hot ? 3.4 : 2.1, 0, Math.PI * 2); ctx.fill();
+        });
+        const line = clamp((k - 0.55) / 0.45);
+        if (line > 0) {
+          ctx.strokeStyle = '#1f3dff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0.05 * w, 0.88 * h);
+          ctx.lineTo((0.05 + 0.9 * line) * w, (0.88 - 0.72 * line) * h); ctx.stroke();
+        }
+        if (k >= 1) { done = true; tasks.delete(draw); } else schedule();
+      };
+      size();
+      tasks.add(draw);
+      if ('ResizeObserver' in window) new ResizeObserver(() => { size(); if (done) { done = false; start = -1e9; tasks.add(draw); } schedule(); }).observe(canvas);
     }
 
-    /* Timeline filters and accordions retain the portfolio's original content
-       and keep collapsed rows out of keyboard navigation. */
+    /* ── Experience timeline: filters + expandable rows ────────────────── */
     const timeline = document.querySelector('.tl');
-    const timelineItems = timeline ? [...timeline.querySelectorAll('.tl-item')] : [];
-    const timelineCleanup = new WeakMap();
-    const setTimelineOpen = (item, open) => {
+    const items = timeline ? [...timeline.querySelectorAll('.tl-item')] : [];
+    const groups = timeline ? [...timeline.querySelectorAll('.tl-group')] : [];
+    const cleanup = new WeakMap();
+    const setOpen = (item, open, instant = false) => {
       const head = item.querySelector('.tl-head');
       const body = item.querySelector('.tl-body');
       const inner = item.querySelector('.tl-inner');
       if (!head || !body || !inner) return;
-      timelineCleanup.get(item)?.();
+      cleanup.get(item)?.();
       const from = body.getBoundingClientRect().height;
       item.classList.toggle('is-open', open);
       head.setAttribute('aria-expanded', String(open));
       if ('inert' in body) body.inert = !open;
-      if (reducedMotion.matches) {
-        body.style.height = open ? 'auto' : '0px';
-        return;
-      }
+      if (reduced.matches || instant) { body.style.height = open ? 'auto' : '0px'; return; }
       body.style.height = `${from}px`;
       void body.offsetHeight;
       const finish = () => {
         if (item.classList.contains('is-open')) body.style.height = 'auto';
-        body.removeEventListener('transitionend', onEnd);
-        clearTimeout(fallback);
-        timelineCleanup.delete(item);
+        body.removeEventListener('transitionend', onEnd); clearTimeout(fallback); cleanup.delete(item);
+        measure();
       };
-      const onEnd = event => { if (event.propertyName === 'height') finish(); };
-      const fallback = setTimeout(finish, 650);
+      const onEnd = e => { if (e.propertyName === 'height') finish(); };
+      const fallback = setTimeout(finish, 700);
       body.addEventListener('transitionend', onEnd);
-      const nextFrame = requestAnimationFrame(() => {
-        body.style.height = open ? `${inner.offsetHeight}px` : '0px';
-      });
-      timelineCleanup.set(item, () => {
-        cancelAnimationFrame(nextFrame);
-        body.removeEventListener('transitionend', onEnd);
-        clearTimeout(fallback);
-      });
+      const next = requestAnimationFrame(() => { body.style.height = open ? `${inner.offsetHeight}px` : '0px'; });
+      cleanup.set(item, () => { cancelAnimationFrame(next); body.removeEventListener('transitionend', onEnd); clearTimeout(fallback); });
     };
-    if (timelineItems.length) {
+    if (items.length) {
       const chips = [...document.querySelectorAll('.tl-chip')];
       const count = document.querySelector('.tl-count');
-      const labels = { all: 'everything', work: 'work', edu: 'education', lead: 'leadership' };
-      const tally = filter => filter === 'all' ? timelineItems.length
-        : timelineItems.filter(item => item.dataset.kind === filter).length;
-      timelineItems.forEach((item, index) => {
+      const names = { all: 'everything', work: 'work', edu: 'education', lead: 'leadership' };
+      const tally = f => (f === 'all' ? items.length : items.filter(i => i.dataset.kind === f).length);
+      items.forEach((item, i) => {
         const head = item.querySelector('.tl-head');
         const body = item.querySelector('.tl-body');
         if (!head || !body) return;
-        if (!body.id) body.id = `timeline-detail-${index + 1}`;
+        if (!body.id) body.id = `timeline-detail-${i + 1}`;
         head.setAttribute('aria-controls', body.id);
-        head.setAttribute('aria-expanded', 'false');
-        if ('inert' in body) body.inert = true;
-        head.addEventListener('click', () => setTimelineOpen(item, !item.classList.contains('is-open')));
+        setOpen(item, item.hasAttribute('data-open'), true);
+        head.addEventListener('click', () => setOpen(item, !item.classList.contains('is-open')));
       });
-      const apply = filter => {
-        timelineItems.forEach(item => {
-          const show = filter === 'all' || item.dataset.kind === filter;
-          if (!show && item.classList.contains('is-open')) setTimelineOpen(item, false);
+      const apply = f => {
+        items.forEach(item => {
+          const show = f === 'all' || item.dataset.kind === f;
+          if (!show && item.classList.contains('is-open')) setOpen(item, false, true);
           item.hidden = !show;
         });
-        chips.forEach(chip => {
-          const active = chip.dataset.filter === filter;
-          chip.classList.toggle('is-on', active);
-          chip.setAttribute('aria-pressed', String(active));
+        /* A group heading only shows while something under it does. */
+        groups.forEach(g => {
+          let n = g.nextElementSibling, any = false;
+          while (n && !n.classList.contains('tl-group')) { if (!n.hidden) any = true; n = n.nextElementSibling; }
+          g.hidden = !any;
         });
-        if (count) count.textContent = filter === 'all'
-          ? `Showing all ${tally(filter)} — pick a row to open it.`
-          : `Showing ${tally(filter)} under ${labels[filter] || filter}.`;
+        chips.forEach(c => {
+          const on = c.dataset.filter === f;
+          c.classList.toggle('is-on', on);
+          c.setAttribute('aria-pressed', String(on));
+        });
+        if (count) count.textContent = f === 'all'
+          ? `Showing all ${tally(f)} — select a row to open or close it.`
+          : `Showing ${tally(f)} under ${names[f] || f}.`;
+        measure();
       };
-      chips.forEach(chip => {
-        const number = chip.querySelector('b');
-        if (number) number.textContent = tally(chip.dataset.filter);
-        chip.addEventListener('click', () => apply(chip.dataset.filter));
+      chips.forEach(c => {
+        const b = c.querySelector('b');
+        if (b) b.textContent = tally(c.dataset.filter);
+        c.addEventListener('click', () => apply(c.dataset.filter));
       });
       apply('all');
     }
 
-    /* Preserve the case studies' full-size chart viewer. The closed dialog is
-       hidden and inert, so its close button cannot enter the page's tab order. */
+    /* ── Copy email ─────────────────────────────────────────────────── */
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      const text = btn.dataset.copy;
+      const label = btn.textContent;
+      const status = document.getElementById(btn.getAttribute('aria-describedby') || '');
+      btn.addEventListener('click', async () => {
+        let ok = false;
+        try { await navigator.clipboard.writeText(text); ok = true; } catch {
+          const t = Object.assign(document.createElement('textarea'), { value: text });
+          t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select();
+          try { ok = document.execCommand('copy'); } catch { ok = false; }
+          t.remove();
+        }
+        btn.textContent = ok ? 'Copied' : 'Press ⌘C';
+        btn.classList.toggle('is-done', ok);
+        if (status) status.textContent = ok ? `${text} copied to clipboard` : `Copy failed — the address is ${text}`;
+        setTimeout(() => { btn.textContent = label; btn.classList.remove('is-done'); }, 2200);
+      });
+    });
+
+    /* ── Case-study contents rail ───────────────────────────────────── */
+    const toc = document.querySelector('.cs-toc');
+    if (toc && 'IntersectionObserver' in window) {
+      const tocLinks = [...toc.querySelectorAll('a[href^="#"]')];
+      const targets = tocLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+      const visible = new Set();
+      const mark = () => {
+        const first = targets.find(t => visible.has(t));
+        if (!first) return;
+        tocLinks.forEach(a => {
+          const on = a.getAttribute('href') === `#${first.id}`;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
+      };
+      const tocIO = new IntersectionObserver(es => {
+        es.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+        mark();
+      }, { rootMargin: '-20% 0px -55% 0px' });
+      targets.forEach(t => tocIO.observe(t));
+    }
+
+    /* ── Figure viewer for case-study charts ────────────────────────── */
     const charts = [...document.querySelectorAll('.chart img')];
     if (charts.length) {
       const viewer = document.createElement('div');
@@ -398,125 +302,83 @@
       viewer.setAttribute('aria-label', 'Figure viewer');
       viewer.setAttribute('aria-describedby', 'figure-viewer-caption');
       viewer.setAttribute('aria-hidden', 'true');
-      viewer.hidden = true;
-      viewer.inert = true;
-      /* .fv declares display:flex, which can override the browser's [hidden]
-         rule on pages that use only the shared case-study stylesheet. */
-      viewer.style.display = 'none';
+      viewer.hidden = true; viewer.inert = true; viewer.style.display = 'none';
       viewer.innerHTML = '<button class="fv-close" type="button" aria-label="Close figure">'
-        + '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" '
-        + 'stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'
-        + '<path d="m6 6 12 12M18 6 6 18"/></svg></button>'
-        + '<img class="fv-img" alt="">'
-        + '<p class="fv-cap" id="figure-viewer-caption"></p>';
+        + '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>'
+        + '<img class="fv-img" alt=""><p class="fv-cap" id="figure-viewer-caption"></p>';
       document.body.appendChild(viewer);
-
       const image = viewer.querySelector('.fv-img');
       const caption = viewer.querySelector('.fv-cap');
-      const closeButton = viewer.querySelector('.fv-close');
-      let lastFocus = null;
-      const openViewer = chart => {
-        lastFocus = chart;
+      const close = viewer.querySelector('.fv-close');
+      let last = null;
+      const open = chart => {
+        last = chart;
         image.src = chart.currentSrc || chart.src;
-        /* The caption holds the description once; a duplicate image alt
-           would make screen readers announce the same paragraph twice. */
         image.alt = '';
         caption.textContent = chart.alt || '';
-        viewer.hidden = false;
-        viewer.inert = false;
-        viewer.removeAttribute('aria-hidden');
-        viewer.style.removeProperty('display');
-        viewer.classList.add('is-open');
-        document.body.classList.add('fv-lock');
-        closeButton.focus({ preventScroll: true });
+        viewer.hidden = false; viewer.inert = false;
+        viewer.removeAttribute('aria-hidden'); viewer.style.removeProperty('display');
+        viewer.classList.add('is-open'); document.body.classList.add('fv-lock');
+        close.focus({ preventScroll: true });
       };
-      const closeViewer = () => {
+      const shut = () => {
         viewer.classList.remove('is-open');
-        viewer.hidden = true;
-        viewer.inert = true;
-        viewer.setAttribute('aria-hidden', 'true');
-        viewer.style.display = 'none';
+        viewer.hidden = true; viewer.inert = true;
+        viewer.setAttribute('aria-hidden', 'true'); viewer.style.display = 'none';
         document.body.classList.remove('fv-lock');
-        if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
+        if (last?.isConnected) last.focus({ preventScroll: true });
       };
-
       charts.forEach(chart => {
         chart.tabIndex = 0;
         chart.setAttribute('role', 'button');
         chart.setAttribute('aria-haspopup', 'dialog');
         chart.setAttribute('aria-label', 'Expand figure' + (chart.alt ? ': ' + chart.alt.slice(0, 80) : ''));
-        chart.addEventListener('click', () => openViewer(chart));
-        chart.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openViewer(chart);
-          }
-        });
+        chart.addEventListener('click', () => open(chart));
+        chart.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(chart); } });
       });
-      closeButton.addEventListener('click', closeViewer);
-      viewer.addEventListener('click', event => { if (event.target === viewer) closeViewer(); });
-      addEventListener('keydown', event => {
+      close.addEventListener('click', shut);
+      viewer.addEventListener('click', e => { if (e.target === viewer) shut(); });
+      addEventListener('keydown', e => {
         if (!viewer.classList.contains('is-open')) return;
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          closeViewer();
-        } else if (event.key === 'Tab') {
-          event.preventDefault();
-          closeButton.focus({ preventScroll: true });
-        }
+        if (e.key === 'Escape') { e.preventDefault(); shut(); }
+        else if (e.key === 'Tab') { e.preventDefault(); close.focus({ preventScroll: true }); }
       });
-      document.addEventListener('focusin', event => {
-        if (viewer.classList.contains('is-open') && !viewer.contains(event.target)) {
-          closeButton.focus({ preventScroll: true });
-        }
+      document.addEventListener('focusin', e => {
+        if (viewer.classList.contains('is-open') && !viewer.contains(e.target)) close.focus({ preventScroll: true });
       });
     }
 
+    /* ── Deep links reveal what they point at. ──────────────────────── */
     const handleHash = () => {
       let target;
-      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
-      catch { return; }
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
       if (!target) return;
       target.closest('[data-reveal]')?.classList.add('is-visible');
-      if (projects) {
-        const index = projects.indexFor(target);
-        if (index >= 0) projects.goTo(index);
-      }
+      target.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible'));
       schedule();
     };
     addEventListener('hashchange', handleHash);
 
-    function update(timestamp) {
-      frame = 0;
-      updateNavigation();
-      if (hero) hero.style.setProperty('--hero-progress', reducedMotion.matches ? '0'
-        : String(clamp(scrollY / Math.max(hero.offsetHeight, 1))));
-      controllers.forEach(controller => controller.update());
-      drawField(timestamp);
-    }
     const changeMode = () => {
-      root.classList.toggle('has-motion', !reducedMotion.matches);
-      if (reducedMotion.matches) reveals.forEach(element => element.classList.add('is-visible'));
-      controllers.forEach(controller => { controller.release(); controller.refresh?.(); });
-      timelineItems.forEach(item => {
-        const body = item.querySelector('.tl-body');
-        if (body) body.style.height = item.classList.contains('is-open') ? 'auto' : '0px';
-      });
-      canvasDirty = true;
+      root.classList.toggle('has-motion', !reduced.matches);
+      if (reduced.matches) {
+        reveals.forEach(el => el.classList.add('is-visible'));
+        drifters.forEach(el => { el.style.transform = ''; });
+      }
       schedule();
     };
-    listenMedia(reducedMotion, changeMode);
-    listenMedia(storyViewport, changeMode);
+    listen(reduced, changeMode);
     addEventListener('scroll', schedule, { passive: true });
-    addEventListener('resize', () => { resizeCanvas(); schedule(); }, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
-      else { canvasDirty = true; schedule(); }
-    });
-    document.fonts?.ready.then(schedule);
+    addEventListener('resize', () => { measure(); moveIndicator(); schedule(); }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+    document.fonts?.ready.then(() => { measure(); moveIndicator(); schedule(); });
+    addEventListener('load', () => { measure(); schedule(); });
+    root.classList.remove('no-js');
     root.classList.add('js');
+    measure();
     changeMode();
     handleHash();
+    moveIndicator();
     schedule();
   };
 

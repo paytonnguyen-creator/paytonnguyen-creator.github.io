@@ -1,434 +1,291 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payton Nguyen — Strategy &amp; Analytics</title>
-<meta name="description" content="Payton Nguyen studies Data Science and Cognitive Science at UC Berkeley, turning insights about customer behavior into product and strategy decisions.">
-
-<!-- Link previews (Slack, LinkedIn, iMessage). Update og:url if the site moves. -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Payton Nguyen — Strategy &amp; Analytics">
-<meta property="og:description" content="Understanding people. Testing ideas. Turning data into decisions. Explore Payton Nguyen's work in customer behavior, analytics, and product strategy.">
+<title>Payton Nguyen — Product, Analytics &amp; AI Strategy · UC Berkeley</title>
+<meta name="description" content="Payton Nguyen studies Data Science and Cognitive Science at UC Berkeley and works across product, analytics, and AI strategy — AI, Product & Analytics intern at RSM US LLP and cofounder of AI Solutions @ Berkeley.">
+<link rel="canonical" href="https://paytonnguyen-creator.github.io/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Payton Nguyen">
+<meta property="og:title" content="Payton Nguyen — Product, Analytics &amp; AI Strategy">
+<meta property="og:description" content="Understanding people. Turning evidence into decisions. Case studies in product, analytics, and AI strategy from a Data Science and Cognitive Science student at UC Berkeley.">
 <meta property="og:url" content="https://paytonnguyen-creator.github.io/">
-<meta name="twitter:card" content="summary">
-
+<meta property="og:image" content="https://paytonnguyen-creator.github.io/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Payton Nguyen",
+  "url": "https://paytonnguyen-creator.github.io/",
+  "image": "https://paytonnguyen-creator.github.io/assets/portrait.webp",
+  "jobTitle": "Catamaran Managed Services Intern — AI, Product & Analytics",
+  "worksFor": { "@type": "Organization", "name": "RSM US LLP" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" },
+    { "@type": "CollegeOrUniversity", "name": "Irvine Valley College" },
+    { "@type": "CollegeOrUniversity", "name": "Occidental College" }
+  ],
+  "knowsAbout": ["Data science", "Cognitive science", "Product strategy", "Business analytics", "AI strategy", "Python", "SQL"],
+  "sameAs": ["https://www.linkedin.com/in/payton-nguyen-berkeley", "https://github.com/paytonnguyen-creator"]
+}
+</script>
 <link rel="preload" href="assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/berkeley-golden.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="assets/style.css?v=7">
-<link rel="stylesheet" href="assets/portfolio.css?v=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d131d'/><text x='50' y='69' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text></svg>">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0c'/><text x='50' y='67' font-size='44' font-weight='bold' font-family='Helvetica,Arial,sans-serif' fill='%23ffffff' text-anchor='middle'>PN</text><circle cx='80' cy='62' r='6' fill='%231f3dff'/></svg>">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');</script>
 </head>
 <body class="home-page">
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="monogram wordmark" href="#home" aria-label="Payton Nguyen home">
-      <span class="brand-symbol" aria-hidden="true">PN<span>✦</span></span>
-      <span class="brand-copy">PAYTON NGUYEN<small>UC BERKELEY</small></span>
-    </a>
-    <nav id="primary-nav" aria-label="Primary">
+    <a class="wordmark" href="#home" aria-label="Payton Nguyen — back to top"><b>Payton Nguyen</b><small>UC Berkeley</small></a>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#background">Experience</a>
       <a href="#about">About</a>
-      <a href="#work">Projects</a>
-      <a href="#approach">Approach</a>
       <a href="#skills">Skills</a>
-      <a href="#background">Background</a>
-      <a class="mobile-contact" href="#contact">Contact</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-mobile-only" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <span class="nav-indicator" aria-hidden="true"></span>
     </nav>
-    <a class="nav-cta" href="#contact">Let's connect <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-label="Menu" aria-controls="primary-nav"><span></span></button>
+    <a class="btn btn--ghost btn--small nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 
+<main id="main">
 <section class="hero" id="home" aria-labelledby="hero-title">
-  <div class="hero-stage">
-    <img class="hero-photo" src="assets/berkeley-golden.webp" alt="The Campanile overlooking Berkeley and San Francisco Bay at golden hour." width="1920" height="1089" fetchpriority="high">
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-heading">
-      <p class="hero-eyebrow">A BERKELEY PERSPECTIVE.</p>
-      <h1 id="hero-title">Payton Nguyen<span class="hero-star" aria-hidden="true">✦</span></h1>
-      <p class="hero-discipline">Strategy. Analytics. Product.</p>
-    </div>
-    <div class="hero-bottom">
-      <p>Understanding people.<br> Turning evidence into decisions.</p>
-      <div class="button-row">
-        <a class="button button-gold" href="#work">Explore my work <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a>
-        <a class="button button-glass" href="assets/resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a>
-      </div>
-      <a class="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><span class="scroll-line" aria-hidden="true"></span></a>
-    </div>
-    <div class="hero-coordinates" aria-hidden="true">37.8719° N<br> 122.2585° W</div>
-  </div>
-</section>
-
-<main>
-<section class="intro-section scene-section" id="about" aria-labelledby="about-title">
-  <canvas id="signal-field" aria-hidden="true"></canvas>
-  <div class="wrap intro-grid">
-    <div class="intro-heading" data-reveal>
-      <p class="eyebrow">01 / INTRODUCTION</p>
-      <h2 class="display-heading" id="about-title">Understand<br> people.<br> <span>Challenge<br> the obvious.</span></h2>
-      <div class="about-profile">
-        <img src="assets/portrait.png" alt="Payton Nguyen" width="380" height="380" loading="lazy">
-        <p><strong>Payton Nguyen</strong><span>Data Science × Cognitive Science</span><span>University of California, Berkeley</span></p>
-      </div>
-    </div>
-    <div class="intro-copy prose" data-reveal>
-      <p>
-        I'm studying Data Science and Cognitive Science at UC Berkeley, with an emphasis
-        in Business &amp; Industrial Analytics. At <strong>RSM US LLP</strong>, I work on AI,
-        product, and analytics engagements as an intern. I also cofounded
-        <strong>AI Solutions @ Berkeley</strong>, a student consulting group with client
-        projects for Life360 and Squarelink AI.
-      </p>
-      <p>
-        Cognitive science helps me understand how people make decisions. Data science
-        lets me test those explanations. I bring both to questions about customer
-        behavior and product strategy.
-      </p>
-      <p>
-        My work starts with a decision, tests the evidence, and ends with a recommendation.
-        I look closely at alternative explanations, especially when a finding seems obvious.
-      </p>
-      <p>
-        I'm seeking opportunities in strategy, consulting, insights, analytics, and
-        operations, with a long-term goal of product management.
-      </p>
-      <p>
-        My path through Irvine Valley College, Occidental, and Berkeley inspired
-        <a href="degree-ledger/">Degree Ledger</a>, a tool that helps students navigate
-        complex degree and transfer requirements.
-      </p>
-      <p>
-        Outside work, I play for Cal's club tennis team and translate at medical outreach
-        clinics in Vietnam and Little Saigon. I also spent three years coaching junior
-        tennis players at Great Park.
-      </p>
-
-      <a class="text-link" href="#background">The path here <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a>
-    </div>
-  </div>
-</section>
-
-<section class="project-scene scene-section" id="work" data-project-scene aria-labelledby="work-title">
-  <div class="project-stage">
-    <div class="wrap">
-      <div class="section-heading work-heading">
-        <div><p class="eyebrow">02 / PROJECTS</p><h2 class="display-heading" id="work-title">Selected work.</h2></div>
-        <p>Interactive tools and case studies<br> that turn evidence into practical decisions.</p>
-      </div>
-      <div class="project-tabs" role="tablist" aria-label="Explore projects" data-project-tabs><button class="project-tab is-active" role="tab" id="project-tab-0" aria-controls="project-panel-0" aria-selected="true" tabindex="0" data-project-index="0"><span>01</span>Release strategy</button>
-<button class="project-tab" role="tab" id="project-tab-1" aria-controls="project-panel-1" aria-selected="false" tabindex="-1" data-project-index="1"><span>02</span>Degree Ledger</button>
-<button class="project-tab" role="tab" id="project-tab-2" aria-controls="project-panel-2" aria-selected="false" tabindex="-1" data-project-index="2"><span>03</span>Customer retention</button>
-<button class="project-tab" role="tab" id="project-tab-3" aria-controls="project-panel-3" aria-selected="false" tabindex="-1" data-project-index="3"><span>04</span>AI automation</button>
-<button class="project-tab" role="tab" id="project-tab-4" aria-controls="project-panel-4" aria-selected="false" tabindex="-1" data-project-index="4"><span>05</span>Court demand</button></div>
-      <div class="project-panels"><article class="project-panel is-active" id="project-panel-0" role="tabpanel" aria-labelledby="project-tab-0" tabindex="0" data-project-index="0">
-      <div class="project-copy">
-        <p class="eyebrow">01 / Content & product strategy</p>
-        <h3><a href="outer-banks-release-strategy.html">Thirty billing dates</a></h3>
-        <p class="project-description">Release all ten episodes at once or spread them across ten weeks? Explore the tradeoff between signups and renewals in a simulator built on explicit assumptions, without Netflix subscriber data.</p>
-        <ul class="hollow"><li><strong>Simulated 13,000 households over 182 days</strong>, comparing five release patterns with live, adjustable assumptions.</li><li>Found opposing priorities in the model: concentrated releases favor signups; staggered releases favor renewals.</li><li>Found the winning margin was smaller than swings caused by the assumptions; showed when changing them reverses the recommendation.</li></ul>
-        <p class="project-tools">JavaScript, agent-based simulation, Web Worker, hand-drawn SVG</p>
-        <a class="text-link" href="outer-banks-release-strategy.html">Open the simulator →</a>
-      </div>
-      <a class="project-visual release-art" href="outer-banks-release-strategy.html" aria-label="Explore Thirty billing dates">
-        <div class="visual-copy"><span class="visual-overline">A RELEASE IS A STRATEGY.</span><strong>Thirty<br> billing dates.</strong><span class="visual-bottom">13,000 households. Five ways to release.</span></div><svg viewBox="0 0 800 230" role="img" aria-hidden="true">
-            <defs>
-              <linearGradient id="pt-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#12080e"/>
-                <stop offset="40%" stop-color="#3a1519"/>
-                <stop offset="72%" stop-color="#8e3a1c"/>
-                <stop offset="100%" stop-color="#e07f2b"/>
-              </linearGradient>
-              <linearGradient id="pt-sun" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffd36b"/>
-                <stop offset="100%" stop-color="#ef7a22"/>
-              </linearGradient>
-              <linearGradient id="pt-water" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7d4020"/>
-                <stop offset="100%" stop-color="#190c0e"/>
-              </linearGradient>
-              <clipPath id="pt-above"><rect x="0" y="0" width="800" height="168"/></clipPath>
-            </defs>
-            <rect width="800" height="230" fill="url(#pt-sky)"/>
-            <g fill="#ffb457" opacity=".16">
-              <path d="M60 118q200-10 400 4t340-8v8q-160 6-340 18t-400-6z"/>
-              <path d="M20 144q240-10 480 4t300-8v8q-140 6-300 18t-480-6z"/>
-            </g>
-            <g clip-path="url(#pt-above)">
-              <circle cx="150" cy="168" r="62" fill="#ffb14a" opacity=".18"/>
-              <circle cx="150" cy="168" r="26" fill="url(#pt-sun)"/>
-            </g>
-            <rect x="0" y="168" width="800" height="62" fill="url(#pt-water)"/>
-            <g fill="#ffc760" opacity=".34">
-              <rect x="130" y="176" width="40" height="2.5" rx="1.25"/>
-              <rect x="120" y="186" width="60" height="2.5" rx="1.25"/>
-              <rect x="134" y="197" width="32" height="2" rx="1"/>
-            </g>
-            <path fill="#3d1a16" opacity=".8" d="M0 168V163q140-6 280 0t260-3 260 3v5Z"/>
-            <g fill="#150a0c">
-              <path d="M520 230V162q4-14 20-18 26-6 54-7l206-4v97Z"/>
-            </g>
-            <g fill="#0b0407">
-              <g><circle cx="562" cy="132" r="2.6"/><path d="M558.6 136h6.8l2 10-2.6 14h-2.6l-1.2-11-1.2 11h-2.6l-2.6-14z"/></g>
-              <g><circle cx="588" cy="129" r="2.8"/><path d="M584.6 133h6.8l2.4 10-3 14h-2.6l-.8-11-1.2 11h-2.6l-2.6-14z"/><path d="M591 134l9-13 2 1.4-8.4 14z"/></g>
-              <g><circle cx="614" cy="131" r="2.6"/><path d="M610.6 135h6.8l2 10-2.6 14h-2.6l-1.2-11-1.2 11h-2.6l-2.6-14z"/></g>
-              <g><circle cx="640" cy="129" r="2.6"/><path d="M636.6 133h6.8l2 10-2.6 14h-2.6l-1.2-11-1.2 11h-2.6l-2.6-14z"/></g>
-              <g><circle cx="666" cy="131" r="2.6"/><path d="M662.6 135h6.8l2 10-2.6 14h-2.6l-1.2-11-1.2 11h-2.6l-2.6-14z"/></g>
-              <g><circle cx="692" cy="128" r="2.6"/><path d="M688.6 132h6.8l2 10-2.6 14h-2.6l-1.2-11-1.2 11h-2.6l-2.6-14z"/></g>
-              <rect x="698" y="92" width="2" height="52"/>
-              <path d="M700 95q13 2 20-3t18-1l-2 20q-11-4-18 1t-18 3z" opacity=".92"/>
-            </g>
-            <g fill="#0b0407">
-              <path d="M752 146q-2-32 4-56t15-36l4 2q-8 13-13 35t-3 55z"/>
-              <g>
-                <path d="M773 55q15-9 30-3-14-1-25 7z"/>
-                <path d="M773 54q13-17 31-18-16 6-27 21z"/>
-                <path d="M772 54q2-18-8-30 14 8 13 30z"/>
-                <path d="M771 55q-15-11-32-8 17 0 30 12z"/>
-                <path d="M771 57q-18 2-29 18 14-13 30-15z"/>
-                <path d="M773 58q11 13 12 30-6-17-15-27z"/>
-              </g>
-              <circle cx="772" cy="55" r="3"/>
-            </g>
-            <path fill="#090306" d="M0 230V196q120-14 240-2t260 4 300-8v40Z"/>
-            <g stroke="#090306" stroke-width="2.2" stroke-linecap="round" fill="none">
-              <path d="M300 198q3-15 1-23M308 198q5-14 8-21M316 199q1-12-3-19"/>
-            </g>
-          </svg>
-        <span class="visual-open" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span>
-      </a>
-    </article><article class="project-panel" id="project-panel-1" role="tabpanel" aria-labelledby="project-tab-1" tabindex="0" data-project-index="1">
-      <div class="project-copy">
-        <p class="eyebrow">02 / Product design & development</p>
-        <h3><a href="degree-ledger/">Degree Ledger</a></h3>
-        <p class="project-description">A clearer path to graduation. Degree Ledger brings Berkeley's major, minor, college, and transfer requirements into one tracker so students can see what remains.</p>
-        <ul class="hollow"><li><strong>Supports every L&amp;S and CDSS major and minor.</strong> Thirteen programs include course lists checked against the Academic Guide; others load from pasted Guide requirements.</li><li>Applies each college's requirements, transfer certifications, course overlap rules, and unit limits.</li><li>Helps students compare major pairings and plan simultaneous degrees across L&amp;S and CDSS.</li><li>Shows remaining requirements and next steps, with bookmarkable tabs.</li><li>Runs entirely in the browser and saves locally. No account required; transcript data stays on the device.</li></ul>
-        <p class="project-tools">React, esbuild, client-side state, no backend</p>
-        <a class="text-link" href="degree-ledger/">Open the tracker →</a>
-      </div>
-      <a class="project-visual ledger-art" href="degree-ledger/" aria-label="Explore Degree Ledger">
-        <div class="visual-copy"><span class="visual-overline">A CLEARER PATH THROUGH BERKELEY.</span><strong>Your degree.<br> One place.</strong><span class="visual-bottom">Major. Minor. Transfer. All connected.</span></div><svg viewBox="0 0 800 230" role="img" aria-hidden="true">
-            <defs>
-              <linearGradient id="dl-bg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#00325F"/>
-                <stop offset="100%" stop-color="#071A2C"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="230" fill="url(#dl-bg)"/>
-            <g stroke="#B9CBDD" stroke-width="1" opacity=".09">
-              <path d="M0 34h800M0 56h800M0 78h800M0 100h800M0 122h800M0 144h800"/>
-            </g>
-            <!-- pushed clear of the Interactive badge, which sits top-left -->
-            <g fill="#B9CBDD" opacity=".5">
-              <rect x="86" y="76" width="150" height="7" rx="3.5"/>
-              <rect x="86" y="98" width="210" height="7" rx="3.5"/>
-              <rect x="86" y="120" width="124" height="7" rx="3.5"/>
-            </g>
-            <g stroke="#B8860B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <path d="M62 80l5 6 10-13"/>
-              <path d="M62 102l5 6 10-13"/>
-            </g>
-            <g stroke="#405871" stroke-width="3.4" fill="none" opacity=".75">
-              <rect x="61.5" y="116.5" width="15" height="15" rx="2"/>
-            </g>
-              <rect x="62" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="83" y="156" width="9" height="30" rx="1.5" fill="#6E86A0" opacity="0.85"/>
-              <rect x="104" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="125" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="146" y="170" width="9" height="16" rx="1.5" fill="#1B4F7E" opacity="1"/>
-              <rect x="167" y="156" width="9" height="30" rx="1.5" fill="#6E86A0" opacity="0.85"/>
-              <rect x="188" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="209" y="170" width="9" height="16" rx="1.5" fill="#1B4F7E" opacity="1"/>
-              <rect x="230" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="251" y="156" width="9" height="30" rx="1.5" fill="#6E86A0" opacity="0.85"/>
-              <rect x="272" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="293" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="314" y="156" width="9" height="30" rx="1.5" fill="#6E86A0" opacity="0.85"/>
-              <rect x="335" y="170" width="9" height="16" rx="1.5" fill="#1B4F7E" opacity="1"/>
-              <rect x="356" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="377" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="398" y="170" width="9" height="16" rx="1.5" fill="#1B4F7E" opacity="1"/>
-              <rect x="419" y="156" width="9" height="30" rx="1.5" fill="#6E86A0" opacity="0.85"/>
-              <rect x="440" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="461" y="156" width="9" height="30" rx="1.5" fill="#6E86A0" opacity="0.85"/>
-              <rect x="482" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="503" y="170" width="9" height="16" rx="1.5" fill="#1B4F7E" opacity="1"/>
-              <rect x="524" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="545" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="566" y="156" width="9" height="30" rx="1.5" fill="#6E86A0" opacity="0.85"/>
-              <rect x="587" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="608" y="170" width="9" height="16" rx="1.5" fill="#1B4F7E" opacity="1"/>
-              <rect x="629" y="156" width="9" height="30" rx="1.5" fill="#6E86A0" opacity="0.85"/>
-              <rect x="650" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="671" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-              <rect x="692" y="170" width="9" height="16" rx="1.5" fill="#1B4F7E" opacity="1"/>
-              <rect x="713" y="140" width="9" height="46" rx="1.5" fill="#B8860B" opacity="1"/>
-            <path d="M56 189h700" stroke="#B8860B" stroke-width="1.6" opacity=".55"/>
-            <g fill="#9FB8CE" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.6">
-              <text x="56" y="210">21 OF 32 BLOCKS CLOSED</text>
-              <text x="756" y="210" text-anchor="end">92 UNITS</text>
-            </g>
-          </svg>
-        <span class="visual-open" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span>
-      </a>
-    </article><article class="project-panel" id="project-panel-2" role="tabpanel" aria-labelledby="project-tab-2" tabindex="0" data-project-index="2">
-      <div class="project-copy">
-        <p class="eyebrow">03 / Customer insights & analytics</p>
-        <h3><a href="case-study.html">Why 62% of customers never came back</a></h3>
-        <p class="project-description">What brings customers back? An analysis of repeat purchases that tests whether retention efforts should focus on prediction or a second-purchase program.</p>
-        <ul class="hollow"><li>Analyzed 67,591 real CDNOW orders from 23,570 customers, with a fully observed repeat-purchase window.</li><li>Found weak predictive value in first orders (holdout AUC: 0.576); statistical controls reduced the strongest apparent effect by 82%.</li><li>Recommended a timed second-purchase program, with an opportunity estimate and clear stop criteria.</li></ul>
-        <p class="project-tools">Python, pandas, scikit-learn</p>
-        <a class="text-link" href="case-study.html">Read the case study →</a>
-      </div>
-      <a class="project-visual retention-art" href="case-study.html" aria-label="Explore Why 62% of customers never came back">
-        <div class="visual-copy"><span class="visual-overline">CDNOW / CUSTOMER RETENTION</span><div class="retention-ring"><strong>62<span>%</span></strong></div><p>of customers never came back.</p><span class="visual-bottom">23,570 real customers · 67,591 orders</span></div>
-        <span class="visual-open" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span>
-      </a>
-    </article><article class="project-panel" id="project-panel-3" role="tabpanel" aria-labelledby="project-tab-3" tabindex="0" data-project-index="3">
-      <div class="project-copy">
-        <p class="eyebrow">04 / AI strategy & operations</p>
-        <h3><a href="ai-support-automation.html">The 92% that wasn't</a></h3>
-        <p class="project-description">A support AI achieves 92.4% in-scope accuracy. How much work can it safely automate? This case study tests the business case and the value of human handoffs.</p>
-        <ul class="hollow"><li>Rebuilt the benchmark business case to include 1,200 requests outside the system's intended scope.</li><li>Estimated gains of $211k per 100,000 contacts from better routing, versus $50k from a flawless classifier upgrade.</li><li>Found the business-case estimate exceeded the feasible ceiling by 23% and identified a metric that could mask declining performance.</li></ul>
-        <p class="project-tools">Python, scikit-learn, pandas</p>
-        <a class="text-link" href="ai-support-automation.html">Read the case study →</a>
-      </div>
-      <a class="project-visual automation-art" href="ai-support-automation.html" aria-label="Explore The 92% that wasn't">
-        <div class="visual-copy"><span class="visual-overline">BENCHMARK ACCURACY ≠ BUSINESS VALUE</span><strong class="benchmark-score">92.4<span>%</span></strong><p>The decision is in the handoff.</p><div class="routing-comparison"><div><span>Better routing</span><b>$211k</b></div><div><span>Perfect classifier upgrade</span><b>$50k</b></div></div><span class="visual-bottom">Estimated gains per 100,000 contacts</span></div>
-        <span class="visual-open" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span>
-      </a>
-    </article><article class="project-panel" id="project-panel-4" role="tabpanel" aria-labelledby="project-tab-4" tabindex="0" data-project-index="4">
-      <div class="project-copy">
-        <p class="eyebrow">05 / Demand forecasting & operations</p>
-        <h3><a href="pickleball-court-demand.html">The pickleball bottleneck</a></h3>
-        <p class="project-description">Less waiting, fewer wasted trips. A court-demand simulation explores how forecasts and rotation rules could improve open play.</p>
-        <ul class="hollow"><li>Simulated 843,581 visits across five parks using four years of real NOAA weather, clearly labeling assumptions and modeled results.</li><li>Found that 6× the demand produced 9× the wait and 52× the walkaways in the simulation; darkness caused the most wasted trips.</li><li>Used four congestion states to reflect forecast uncertainty, then recommended a free rotation-rule change that outperformed the app in the model.</li></ul>
-        <p class="project-tools">Python, pandas, scikit-learn, discrete-event simulation</p>
-        <a class="text-link" href="pickleball-court-demand.html">Read the case study →</a>
-      </div>
-      <a class="project-visual court-art" href="pickleball-court-demand.html" aria-label="Explore The pickleball bottleneck">
-        <div class="visual-copy"><span class="visual-overline">LESS WAITING. MORE PLAYING.</span><svg class="court-diagram" viewBox="0 0 560 350" aria-hidden="true"><rect x="90" y="30" width="380" height="290" rx="3" fill="#426b68"/><g stroke="#e9efdf" stroke-width="2" fill="none"><rect x="110" y="47" width="340" height="256"/><path d="M110 175h340M110 135h340M110 215h340M280 47v88M280 215v88"/></g><path d="M92 175h376" stroke="#f2f3f1" stroke-width="5"/><circle cx="188" cy="90" r="12" fill="#f0b429"/><circle cx="368" cy="260" r="12" fill="#f0b429"/><path d="M205 91q125 3 145 146" stroke="#f0b429" stroke-dasharray="4 8" stroke-linecap="round" stroke-width="2" fill="none"/></svg><span class="visual-bottom">843,581 simulated visits · Real NOAA weather</span></div>
-        <span class="visual-open" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span>
-      </a>
-    </article></div>
-      <div class="project-controls">
-        <span class="project-caption">A QUESTION. AN ANALYSIS. A DECISION.</span>
-        <div class="project-navigation"><button class="project-prev" aria-label="Previous project">←</button><span><b data-project-current>01</b> <span class="muted">/ <span data-project-total>05</span></span></span><button class="project-next" aria-label="Next project">→</button></div>
-      </div>
-      <div class="project-progress" aria-hidden="true"><span></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="process-scene scene-section" id="approach" data-process-scene aria-labelledby="approach-title">
-  <div class="process-stage">
-    <div class="wrap process-grid">
-      <div class="process-intro" data-reveal>
-        <p class="eyebrow">03 / HOW I THINK</p>
-        <h2 class="display-heading" id="approach-title">From question<br> to clear<br> <span>direction.</span></h2>
-        <p>Four steps guide my work, from defining the decision to making a recommendation that can be tested.</p>
-        <a class="text-link" href="#work">See it in the work <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a>
-      </div>
-      <div class="process-tracker">
-        <div class="process-count"><span>Step</span><strong data-process-current>01</strong><span>of 04</span></div>
-        <div class="process-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <ol class="steps"><li class="process-step is-active" data-step-index="0">
-  <button class="process-step-trigger" data-step-index="0" aria-pressed="true"><span class="step-n">01</span><span>Frame the real question</span><span class="step-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></button>
-  <p>Define the decision, who it affects, and what evidence would change it.</p>
-</li>
-<li class="process-step" data-step-index="1">
-  <button class="process-step-trigger" data-step-index="1" aria-pressed="false"><span class="step-n">02</span><span>Interrogate the data</span><span class="step-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></button>
-  <p>Clean the data, check assumptions, and test competing explanations.</p>
-</li>
-<li class="process-step" data-step-index="2">
-  <button class="process-step-trigger" data-step-index="2" aria-pressed="false"><span class="step-n">03</span><span>Find the mechanism</span><span class="step-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></button>
-  <p>Connect the pattern to a plausible explanation of behavior and identify what would disprove it.</p>
-</li>
-<li class="process-step" data-step-index="3">
-  <button class="process-step-trigger" data-step-index="3" aria-pressed="false"><span class="step-n">04</span><span>Make the call</span><span class="step-arrow" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></button>
-  <p>Recommend an action, explain the tradeoff, and define how to measure success.</p>
-</li></ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="skills-section scene-section" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
-    <div class="section-heading" data-reveal><div><p class="eyebrow">04 / TOOLKIT</p><h2 class="display-heading" id="skills-title">The tools behind<br> the thinking.</h2></div><p>Technical depth.<br> A human perspective.</p></div>
-    <div class="cards skills-grid" data-reveal>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 12h-6a4 4 0 0 0-4 4v6M30 36h6a4 4 0 0 0 4-4v-6"/><rect x="8" y="22" width="20" height="14" rx="3"/><rect x="20" y="12" width="20" height="14" rx="3"/></svg>
-        <h3>Python</h3>
-        <p>pandas · scikit-learn</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c6-2 8-16 14-16s6 12 12 12 6-6 6-6"/><path d="M8 40h32"/><path d="M8 8v32"/></svg>
-        <h3>Statistical modeling</h3>
-        <p>Regression · Controlling for confounds</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 8v32M8 24h32"/></svg>
-        <h3>R</h3>
-        <p>Statistical computing</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34 20 14l8 20 10-20"/><path d="M8 40h32"/></svg>
-        <h3>MATLAB</h3>
-        <p>Programming coursework</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="3"/><path d="M8 20h32M20 20v18"/></svg>
-        <h3>Excel &amp; PowerPoint</h3>
-        <p>Modeling · Executive decks</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 17a9 9 0 1 0 0 14"/><path d="M34 20v8M30 24h8"/></svg>
-        <h3>C++</h3>
-        <p>Data structures · Algorithms</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="13" rx="15" ry="6"/><path d="M9 13v22c0 3.3 6.7 6 15 6s15-2.7 15-6V13"/><path d="M9 24c0 3.3 6.7 6 15 6s15-2.7 15-6"/></svg>
-        <h3>SQL</h3>
-        <p>Joins · Aggregation · Cohorts</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 16 10 24l8 8M30 16l8 8-8 8M27 12l-6 24"/></svg>
-        <h3>JavaScript</h3>
-        <p>Degree Ledger · Interactive tools</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c-8 0-14 5-14 12 0 4 2 7 5 9v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5c3-2 5-5 5-9 0-7-6-12-14-12z"/><path d="M19 34h10"/></svg>
-        <h3>Cognitive science</h3>
-        <p>Decision-making · User behavior</p>
-      </article>
-
-      <article class="card">
-        <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8h18l8 8v24a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><path d="M30 8v8h8M17 26h14M17 33h10"/></svg>
-        <h3>Product thinking</h3>
-        <p>PRDs · Success &amp; stop criteria</p>
-      </article>
-
+    <div class="hero-top">
+      <div class="hero-signal" aria-hidden="true">
+        <canvas data-signal></canvas>
+        <span class="label">Scattered evidence → a clear call</span>
+      </div>
+      <h1 class="hero-name" id="hero-title"><span class="line"><span>Payton</span></span><span class="line"><span>Nguyen<span class="dot">.</span></span></span></h1>
     </div>
-    <div class="skills-footer"><span class="eyebrow">BUILT TO ASK BETTER QUESTIONS.</span><a class="text-link" href="assets/resume.pdf" target="_blank" rel="noopener">View full résumé <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></div>
+    <div class="hero-row">
+      <div style="--d:0">
+        <span class="label">UC Berkeley · Class of 2028</span>
+        <p>B.A. Data Science<br>B.A. Cognitive Science</p>
+      </div>
+      <div style="--d:1">
+        <p class="hero-thesis">Understanding people. Turning evidence into decisions.</p>
+        <p>I work where product, analytics, and AI strategy meet — currently as an AI, Product &amp; Analytics intern at <strong>RSM US LLP</strong> and as cofounder of <strong>AI Solutions @ Berkeley</strong>.</p>
+        <p class="hero-seeking"><span class="pulse" aria-hidden="true"></span>Seeking internships in product management, product &amp; business analytics, and strategy &amp; AI consulting.</p>
+      </div>
+      <div class="hero-actions" style="--d:2">
+        <a class="btn" href="#work">View my work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="background-section scene-section" id="background" aria-labelledby="background-title">
+<section class="proof" aria-label="At a glance">
+  <ul class="wrap">
+    <li><b>RSM US LLP</b><span>AI, Product &amp; Analytics Intern · Oct 2026–present</span></li>
+    <li><b>AI Solutions @ Berkeley</b><span>Cofounder · VP of Operations &amp; Strategy</span></li>
+    <li><b>Life360 · Squarelink AI</b><span>Client projects secured and scoped</span></li>
+    <li><b>Degree Ledger</b><span>Live tool for every L&amp;S and CDSS major and minor</span></li>
+  </ul>
+</section>
+
+<!-- ═══ WORK ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="section-heading" data-reveal><div><p class="eyebrow">05 / EXPERIENCE</p><h2 class="display-heading" id="background-title">A path shaped<br> by doing.</h2></div><p>Work, education, and leadership.<br> Open a role to learn more.</p></div>
+    <div class="section-head" data-reveal>
+      <span class="label">01 — Selected work</span>
+      <div>
+        <h2 class="display" id="work-title">Selected work<span class="accent">.</span></h2>
+        <p class="lead">Interactive tools and case studies that turn evidence into practical decisions — each with my role, method, and what I'd do differently.</p>
+      </div>
+    </div>
+
+    <div class="work-group">
+      <div class="work-group-head" data-reveal><span class="label">Consulting &amp; client work</span></div>
+      <div class="work-grid">
+
+        <article class="card card--wide" data-reveal>
+          <div class="card-in">
+            <div class="card-media">
+              <span class="tag">Leadership · Cofounder</span>
+              <svg class="main has-alt" viewBox="0 0 1260 540" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+                <rect width="1260" height="540" fill="#efede7"/>
+                <g stroke="#dcdad3"><path d="M0 90h1260M0 180h1260M0 270h1260M0 360h1260M0 450h1260M630 0v540M840 0v540M1050 0v540"/></g>
+                <text x="64" y="250" fill="#0b0b0c" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="104" letter-spacing="-5" style="font-variation-settings:'wdth' 112">AI Solutions</text>
+                <text x="64" y="356" fill="#1f3dff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="104" letter-spacing="-5" style="font-variation-settings:'wdth' 112">@ Berkeley</text>
+                <text x="66" y="460" fill="#5f5f65" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="1.5">STUDENT AI CONSULTING · FOUNDED SEP 2026</text>
+                <g stroke="#1f3dff" stroke-width="2" fill="none"><path d="M935 270 1090 160M935 270 1090 380"/></g>
+                <circle cx="920" cy="270" r="62" fill="#0b0b0c"/>
+                <text x="920" y="278" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="500">AISB</text>
+                <g font-family="IBM Plex Sans, Arial, sans-serif" font-size="22" font-weight="600" fill="#0b0b0c">
+                  <rect x="1080" y="134" width="150" height="52" rx="26" fill="#fff" stroke="#0b0b0c"/><text x="1155" y="168" text-anchor="middle">Life360</text>
+                  <rect x="1050" y="354" width="196" height="52" rx="26" fill="#fff" stroke="#0b0b0c"/><text x="1148" y="388" text-anchor="middle">Squarelink AI</text>
+                </g>
+              </svg>
+              <svg class="alt" viewBox="0 0 1260 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="1260" height="540" fill="#0d0e12"/>
+                <text x="64" y="110" fill="#a9abb8" font-family="IBM Plex Mono, monospace" font-size="18" letter-spacing="1.5">HOW EACH CLIENT ENGAGEMENT WAS SET UP</text>
+                <g font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="64" letter-spacing="-2" fill="#fff" style="font-variation-settings:'wdth' 112">
+                  <text x="64" y="300">Goals</text><text x="464" y="300">Timeline</text><text x="904" y="300">Deliverables</text>
+                </g>
+                <g fill="#8d9eff" font-family="IBM Plex Mono, monospace" font-size="20"><text x="66" y="210">01</text><text x="466" y="210">02</text><text x="906" y="210">03</text></g>
+                <g stroke="#8d9eff" stroke-width="2"><path d="M64 350h1132"/><path d="M372 280l24 0m-8-8 8 8-8 8M808 280l24 0m-8-8 8 8-8 8" fill="none"/></g>
+                <text x="64" y="420" fill="#c9cad3" font-family="IBM Plex Sans, Arial, sans-serif" font-size="24">Scoped with Life360 and Squarelink AI</text>
+              </svg>
+              <span class="open" aria-hidden="true">→</span>
+            </div>
+            <div class="card-body">
+              <span class="label">Student consulting · Sep 2026–present</span>
+              <h3 class="card-title"><a class="stretch" href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a></h3>
+              <p class="card-desc">I cofounded a student consulting organization that delivers AI solutions to companies and built its operations — then secured client projects with Life360 and Squarelink AI, scoping each one's goals, timeline, and final deliverables.</p>
+              <ul class="card-meta"><li>Cofounder · VP of Operations &amp; Strategy</li><li>2 client engagements</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-reveal style="--d:0">
+          <div class="card-in">
+            <div class="card-media">
+              <span class="tag">Client engagement</span>
+              <svg class="main has-alt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="800" height="500" fill="#0d0e12"/>
+                <g stroke="#2a2c35"><path d="M0 125h800M0 250h800M0 375h800"/></g>
+                <g stroke="#8d9eff" stroke-width="2" fill="#0d0e12"><path d="M60 250h680" fill="none"/><circle cx="160" cy="250" r="9"/><circle cx="400" cy="250" r="9"/><circle cx="640" cy="250" r="9" fill="#8d9eff"/></g>
+                <g fill="#a9abb8" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="1" text-anchor="middle"><text x="160" y="222">GOALS</text><text x="400" y="222">TIMELINE</text><text x="640" y="222">DELIVERABLES</text></g>
+                <text x="56" y="440" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="112" letter-spacing="-5" style="font-variation-settings:'wdth' 112">Life360</text>
+              </svg>
+              <svg class="alt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="800" height="500" fill="#16171d"/>
+                <g fill="none" stroke="#5a5c68" stroke-width="2" stroke-dasharray="8 8"><rect x="56" y="80" width="330" height="150" rx="10"/><rect x="414" y="80" width="330" height="150" rx="10"/><rect x="56" y="258" width="688" height="150" rx="10"/></g>
+                <g fill="#a9abb8" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="1"><text x="80" y="160">PROBLEM</text><text x="438" y="160">APPROACH</text><text x="80" y="338">OUTCOMES — PENDING CLIENT APPROVAL</text></g>
+              </svg>
+              <span class="open" aria-hidden="true">→</span>
+            </div>
+            <div class="card-body">
+              <span class="label">AI consulting · via AI Solutions @ Berkeley</span>
+              <h3 class="card-title"><a class="stretch" href="life360.html">Life360</a></h3>
+              <p class="card-desc">An AI client project secured through AI Solutions @ Berkeley, with its goals, timeline, and deliverables scoped at the outset.</p>
+              <span class="status">Full case study in progress</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-reveal style="--d:1">
+          <div class="card-in">
+            <div class="card-media">
+              <span class="tag">Previous client engagement</span>
+              <svg class="main has-alt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="800" height="500" fill="#1f3dff"/>
+                <g fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="2">
+                  <rect x="470" y="60" width="64" height="64"/><rect x="550" y="60" width="64" height="64"/><rect x="630" y="60" width="64" height="64"/>
+                  <rect x="470" y="140" width="64" height="64"/><rect x="630" y="140" width="64" height="64"/>
+                  <rect x="470" y="220" width="64" height="64"/><rect x="550" y="220" width="64" height="64"/><rect x="630" y="220" width="64" height="64"/>
+                </g>
+                <rect x="550" y="140" width="64" height="64" fill="#fff"/>
+                <text x="56" y="440" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="96" letter-spacing="-4" style="font-variation-settings:'wdth' 112">Squarelink AI</text>
+              </svg>
+              <svg class="alt" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="800" height="500" fill="#1428c9"/>
+                <g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="8 8"><rect x="56" y="80" width="330" height="150" rx="10"/><rect x="414" y="80" width="330" height="150" rx="10"/><rect x="56" y="258" width="688" height="150" rx="10"/></g>
+                <g fill="#dfe3ff" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="1"><text x="80" y="160">PROBLEM</text><text x="438" y="160">APPROACH</text><text x="80" y="338">OUTCOMES — PENDING CLIENT APPROVAL</text></g>
+              </svg>
+              <span class="open" aria-hidden="true">→</span>
+            </div>
+            <div class="card-body">
+              <span class="label">AI consulting · via AI Solutions @ Berkeley</span>
+              <h3 class="card-title"><a class="stretch" href="squarelink-ai.html">Squarelink AI</a></h3>
+              <p class="card-desc">A previous AI client engagement secured through AI Solutions @ Berkeley, scoped around agreed goals, a timeline, and final deliverables.</p>
+              <span class="status">Full case study in progress</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="work-group">
+      <div class="work-group-head" data-reveal><span class="label">Independent products &amp; analysis</span></div>
+      <div class="work-grid">
+        <article class="card card--7" data-reveal>
+          <div class="card-in">
+            <div class="card-media">
+              <span class="tag">Live product</span>
+              <img class="main has-alt" src="assets/work/degree-ledger-setup.webp" alt="Degree Ledger's setup screen: a progress bar of requirement blocks, tabs for each requirement group, and a 'where you stand' summary." width="1200" height="750" loading="lazy" decoding="async">
+              <img class="alt" src="assets/work/degree-ledger-pairings.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
+              <span class="open" aria-hidden="true">→</span>
+            </div>
+            <div class="card-body">
+              <span class="label">Product design &amp; development</span>
+              <h3 class="card-title"><a class="stretch" href="degree-ledger-case-study.html">Degree Ledger</a></h3>
+              <p class="card-desc">A clearer path to graduation. Degree Ledger brings Berkeley's major, minor, college, and transfer requirements into one tracker so students can see what remains.</p>
+              <ul class="card-meta"><li>Supports every L&amp;S and CDSS major and minor</li><li>React · esbuild · no backend</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--5" data-reveal style="--d:1">
+          <div class="card-in">
+            <div class="card-media">
+              <span class="tag">Data &amp; modeling</span>
+              <img class="main has-alt contain" src="outputs/figures-pickleball/bottleneck_curve.svg" alt="Simulation chart: mean wait against arrivals per hour forms a U, and the share of players who never get a game rises sharply with demand." width="542" height="411" loading="lazy" decoding="async">
+              <img class="alt contain" src="outputs/figures-pickleball/daylight_cliff.svg" alt="" width="724" height="258" loading="lazy" decoding="async">
+              <span class="open" aria-hidden="true">→</span>
+            </div>
+            <div class="card-body">
+              <span class="label">Demand forecasting &amp; operations</span>
+              <h3 class="card-title"><a class="stretch" href="pickleball-court-demand.html">Public Court Demand Simulation</a></h3>
+              <p class="card-desc">Less waiting, fewer wasted trips. A court-demand simulation explores how forecasts and rotation rules could improve open play.</p>
+              <ul class="card-meta"><li>843,581 simulated visits · real NOAA weather</li><li>Python · discrete-event simulation</li></ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="work-group" style="margin-bottom:0">
+      <div class="work-group-head" data-reveal><span class="label">More analysis</span><span class="label">3 case studies</span></div>
+      <ul class="index-list" data-reveal>
+        <li><a class="index-row" href="outer-banks-release-strategy.html">
+          <span class="n">01</span>
+          <div><h3>Thirty billing dates</h3><span class="label">Content &amp; product strategy · Interactive simulator</span></div>
+          <p>Release all ten episodes at once or spread them across ten weeks? Simulated 13,000 households over 182 days to compare five release patterns.</p>
+          <span class="index-thumb"><img src="assets/work/release-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li><a class="index-row" href="case-study.html">
+          <span class="n">02</span>
+          <div><h3>Why 62% of customers never came back</h3><span class="label">Customer insights &amp; analytics</span></div>
+          <p>Analyzed 67,591 real CDNOW orders from 23,570 customers to test whether retention should focus on prediction or a second-purchase program.</p>
+          <span class="index-thumb"><img src="outputs/figures/opportunity.svg" alt="" width="678" height="213" loading="lazy" decoding="async"></span>
+        </a></li>
+        <li><a class="index-row" href="ai-support-automation.html">
+          <span class="n">03</span>
+          <div><h3>The 92% that wasn't</h3><span class="label">AI strategy &amp; operations</span></div>
+          <p>A support AI scores 92.4% in-scope accuracy. Estimated $211k per 100,000 contacts from better routing, versus $50k from a flawless classifier upgrade.</p>
+          <span class="index-thumb"><img src="outputs/figures-ai/value_curve.svg" alt="" width="537" height="307" loading="lazy" decoding="async"></span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═════════════════════════════════════════════════════ -->
+<section class="section section--alt" id="background" aria-labelledby="background-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="label">02 — Experience</span>
+      <div>
+        <h2 class="display" id="background-title">A path shaped by doing<span class="accent">.</span></h2>
+        <p class="lead">Work, education, and leadership. The most recent roles are open; select any row to read more.</p>
+      </div>
+    </div>
+
     <!-- Filters. Real buttons in a toolbar: the timeline below is a list that
          gets shorter, not a set of tab panels, so tab semantics would lie. -->
     <div class="tl-filters" role="group" aria-label="Filter the timeline">
@@ -440,13 +297,14 @@
     <p class="tl-count" aria-live="polite"></p>
 
     <ol class="tl">
+      <li class="tl-group"><h3 class="label">Experience</h3></li>
 
-      <li class="tl-item" data-kind="work">
+      <li class="tl-item" data-kind="work" data-open>
         <button type="button" class="tl-head" aria-expanded="false">
           <span class="tl-when">Oct 2026 — Present</span>
           <span class="tl-main">
             <span class="tl-role">Catamaran Managed Services Intern — AI, Product &amp; Analytics</span>
-            <span class="tl-org">RSM US LLP · San Francisco</span>
+            <span class="tl-org"><b>RSM US LLP</b> · San Francisco</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -458,12 +316,12 @@
         </div></div>
       </li>
 
-      <li class="tl-item" data-kind="lead">
+      <li class="tl-item" data-kind="lead" data-open>
         <button type="button" class="tl-head" aria-expanded="false">
           <span class="tl-when">Sep 2026 — Present</span>
           <span class="tl-main">
             <span class="tl-role">Cofounder · VP of Operations &amp; Strategy</span>
-            <span class="tl-org">AI Solutions @ Berkeley</span>
+            <span class="tl-org"><b>AI Solutions @ Berkeley</b></span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -472,15 +330,51 @@
             <li>Cofounded an AI consulting organization and established its operations.</li>
             <li>Secured projects with Life360 and Squarelink AI, defining goals, timelines, and deliverables.</li>
           </ul>
+          <p style="margin-top:12px"><a class="arrow-link" href="ai-solutions-berkeley.html">Read the case study <span class="arr" aria-hidden="true">→</span></a></p>
         </div></div>
       </li>
+
+      <li class="tl-item" data-kind="work" data-open>
+        <button type="button" class="tl-head" aria-expanded="false">
+          <span class="tl-when">May — Aug 2026</span>
+          <span class="tl-main">
+            <span class="tl-role">Business Operations Intern</span>
+            <span class="tl-org"><b>DirectPath Financial</b> · Costa Mesa</span>
+          </span>
+          <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="tl-body"><div class="tl-inner">
+          <ul>
+            <li>Mapped account-opening workflows to improve status visibility between advisors and back-office teams.</li>
+            <li>Reviewed documentation logs and addressed recurring issues to reduce rework.</li>
+            <li>Audited correspondence, check, and gift logs for SEC retention compliance at a FINRA/SEC-regulated broker-dealer.</li>
+          </ul>
+        </div></div>
+      </li>
+
+      <li class="tl-item" data-kind="work">
+        <button type="button" class="tl-head" aria-expanded="false">
+          <span class="tl-when">Jun 2023 — Aug 2026</span>
+          <span class="tl-main">
+            <span class="tl-role">Tennis instructor</span>
+            <span class="tl-org"><b>Great Park Tennis Academy</b> · Irvine</span>
+          </span>
+          <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="tl-body"><div class="tl-inner">
+          <p>Coached junior players for three years, tracking progress and adapting
+             practice plans to address plateaus.</p>
+        </div></div>
+      </li>
+
+      <li class="tl-group"><h3 class="label">Education</h3></li>
 
       <li class="tl-item" data-kind="edu">
         <button type="button" class="tl-head" aria-expanded="false">
           <span class="tl-when">Aug 2026 — May 2028</span>
           <span class="tl-main">
             <span class="tl-role">B.A. Data Science &amp; B.A. Cognitive Science</span>
-            <span class="tl-org">University of California, Berkeley</span>
+            <span class="tl-org"><b>University of California, Berkeley</b></span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -501,44 +395,12 @@
         </div></div>
       </li>
 
-      <li class="tl-item" data-kind="lead">
-        <button type="button" class="tl-head" aria-expanded="false">
-          <span class="tl-when">Sep 2026 — Present</span>
-          <span class="tl-main">
-            <span class="tl-role">Team member</span>
-            <span class="tl-org">Cal Club Tennis</span>
-          </span>
-          <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="tl-body"><div class="tl-inner">
-          <p>Compete for Berkeley's club tennis team while balancing coursework and an internship.</p>
-        </div></div>
-      </li>
-
-      <li class="tl-item" data-kind="work">
-        <button type="button" class="tl-head" aria-expanded="false">
-          <span class="tl-when">May — Aug 2026</span>
-          <span class="tl-main">
-            <span class="tl-role">Business Operations Intern</span>
-            <span class="tl-org">DirectPath Financial · Costa Mesa</span>
-          </span>
-          <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="tl-body"><div class="tl-inner">
-          <ul>
-            <li>Mapped account-opening workflows to improve status visibility between advisors and back-office teams.</li>
-            <li>Reviewed documentation logs and addressed recurring issues to reduce rework.</li>
-            <li>Audited correspondence, check, and gift logs for SEC retention compliance at a FINRA/SEC-regulated broker-dealer.</li>
-          </ul>
-        </div></div>
-      </li>
-
       <li class="tl-item" data-kind="edu">
         <button type="button" class="tl-head" aria-expanded="false">
           <span class="tl-when">Jun 2025 — May 2026</span>
           <span class="tl-main">
             <span class="tl-role">Primary transfer institution · IGETC certified</span>
-            <span class="tl-org">Irvine Valley College</span>
+            <span class="tl-org"><b>Irvine Valley College</b></span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -553,7 +415,7 @@
           <span class="tl-when">Aug — Dec 2025</span>
           <span class="tl-main">
             <span class="tl-role">Bachelor of Arts, undeclared</span>
-            <span class="tl-org">Occidental College · Los Angeles</span>
+            <span class="tl-org"><b>Occidental College</b> · Los Angeles</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -562,12 +424,28 @@
         </div></div>
       </li>
 
+      <li class="tl-group"><h3 class="label">Leadership &amp; involvement</h3></li>
+
+      <li class="tl-item" data-kind="lead">
+        <button type="button" class="tl-head" aria-expanded="false">
+          <span class="tl-when">Sep 2026 — Present</span>
+          <span class="tl-main">
+            <span class="tl-role">Team member</span>
+            <span class="tl-org"><b>Cal Club Tennis</b></span>
+          </span>
+          <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="tl-body"><div class="tl-inner">
+          <p>Compete for Berkeley's club tennis team while balancing coursework and an internship.</p>
+        </div></div>
+      </li>
+
       <li class="tl-item" data-kind="lead">
         <button type="button" class="tl-head" aria-expanded="false">
           <span class="tl-when">Aug — Dec 2025</span>
           <span class="tl-main">
             <span class="tl-role">NCAA Division III varsity student-athlete</span>
-            <span class="tl-org">Occidental College Men's Tennis</span>
+            <span class="tl-org"><b>Occidental College Men's Tennis</b></span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -581,7 +459,7 @@
           <span class="tl-when">Sep — Dec 2025</span>
           <span class="tl-main">
             <span class="tl-role">Associate</span>
-            <span class="tl-org">Occidental College Finance Club</span>
+            <span class="tl-org"><b>Occidental College Finance Club</b></span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -590,27 +468,12 @@
         </div></div>
       </li>
 
-      <li class="tl-item" data-kind="work">
-        <button type="button" class="tl-head" aria-expanded="false">
-          <span class="tl-when">Jun 2023 — Aug 2026</span>
-          <span class="tl-main">
-            <span class="tl-role">Tennis instructor</span>
-            <span class="tl-org">Great Park Tennis Academy · Irvine</span>
-          </span>
-          <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="tl-body"><div class="tl-inner">
-          <p>Coached junior players for three years, tracking progress and adapting
-             practice plans to address plateaus.</p>
-        </div></div>
-      </li>
-
       <li class="tl-item" data-kind="lead">
         <button type="button" class="tl-head" aria-expanded="false">
           <span class="tl-when">Jul 2023 — Jul 2026</span>
           <span class="tl-main">
             <span class="tl-role">Volunteer</span>
-            <span class="tl-org">M.E.M.O. Medical Outreach · Vietnam &amp; California</span>
+            <span class="tl-org"><b>M.E.M.O. Medical Outreach</b> · Vietnam &amp; California</span>
           </span>
           <svg class="tl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -619,49 +482,223 @@
              outreach clinics in Vietnam and Little Saigon.</p>
         </div></div>
       </li>
-
     </ol>
 
     <div class="tl-foot">
-      <h3 class="bg-title">Languages &amp; interests</h3>
-      <ul class="chips">
-        <li>Vietnamese — fluent</li>
-        <li>Spanish — intermediate</li>
-        <li>Tennis</li>
-        <li>Pickleball</li>
-        <li>Basketball</li>
-        <li>Fitness</li>
-        <li>Travel</li>
-      </ul>
+      <span class="label">One page · PDF</span>
+      <a class="btn btn--ghost" href="assets/resume.pdf" target="_blank" rel="noopener">Download résumé <span class="arr--ne" aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 
-<section class="contact-section" id="contact" aria-labelledby="contact-title">
-  <img class="contact-photo" src="assets/berkeley-dusk.webp" alt="The Campanile and San Francisco Bay at dusk." width="1920" height="1089" loading="lazy">
-  <div class="contact-scrim" aria-hidden="true"></div>
-  <div class="wrap contact-content" data-reveal>
-    <p class="eyebrow">06 / WHAT'S NEXT</p>
-    <h2 class="display-heading" id="contact-title">Good questions.<br> Better conversations.</h2>
-    <p class="contact-description">
-      I'm seeking internships in strategy, consulting, insights, analytics, and
-      operations. Let's connect about opportunities, projects, or ideas.
-    </p>
-    <div class="button-row"><a class="button button-gold" href="mailto:paytonnguyen@berkeley.edu">Let's connect <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a><a class="button button-glass" href="https://www.linkedin.com/in/payton-nguyen-berkeley" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></div>
+<!-- ═══ ABOUT ══════════════════════════════════════════════════════════ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="label">03 — About</span>
+      <div><h2 class="display" id="about-title">Understand people.<br>Challenge the obvious<span class="accent">.</span></h2></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="portrait-wrap" data-reveal>
+        <div class="portrait"><img src="assets/portrait.webp" alt="Payton Nguyen" width="380" height="380" loading="lazy" decoding="async" data-parallax="-0.05"></div>
+        <p class="portrait-cap"><b>Payton Nguyen</b>Data Science × Cognitive Science<br>University of California, Berkeley</p>
+      </div>
+
+      <div>
+        <div class="prose" data-reveal>
+          <p>
+            I'm studying Data Science and Cognitive Science at UC Berkeley, with an emphasis
+            in Business &amp; Industrial Analytics.
+          </p>
+          <p>
+            At <strong>RSM US LLP</strong>, I work on AI,
+            product, and analytics engagements as an intern. I also cofounded
+            <strong>AI Solutions @ Berkeley</strong>, a student consulting group with client
+            projects for Life360 and Squarelink AI.
+          </p>
+          <p>
+            Cognitive science helps me understand how people make decisions. Data science
+            lets me test those explanations. I bring both to questions about customer
+            behavior and product strategy.
+          </p>
+          <p>
+            My work starts with a decision, tests the evidence, and ends with a recommendation.
+            I look closely at alternative explanations, especially when a finding seems obvious.
+          </p>
+          <p>
+            I'm seeking opportunities in strategy, consulting, insights, analytics, and
+            operations, with a long-term goal of product management.
+          </p>
+          <p>
+            My path through Irvine Valley College, Occidental, and Berkeley inspired
+            <a href="degree-ledger-case-study.html">Degree Ledger</a>, a tool that helps students navigate
+            complex degree and transfer requirements.
+          </p>
+          <p>
+            Outside work, I play for Cal's club tennis team and translate at medical outreach
+            clinics in Vietnam and Little Saigon. I also spent three years coaching junior
+            tennis players at Great Park.
+          </p>
+        </div>
+
+        <div class="edu" data-reveal>
+          <span class="label">Education</span>
+          <ul class="edu-list">
+            <li><b>University of California, Berkeley</b><span class="when">2026 — 2028</span><span class="detail">B.A. Data Science &amp; B.A. Cognitive Science · Business &amp; Industrial Analytics emphasis</span></li>
+            <li><b>Irvine Valley College</b><span class="when">2025 — 2026</span><span class="detail">Primary transfer institution · IGETC certified · GPA 3.88</span></li>
+            <li><b>Occidental College</b><span class="when">2025</span><span class="detail">Bachelor of Arts, undeclared · GPA 4.00 · NCAA Division III tennis</span></li>
+          </ul>
+        </div>
+
+        <div class="about-sub" data-reveal>
+          <div>
+            <span class="label">Languages</span>
+            <ul class="chips"><li>Vietnamese — fluent</li><li>Spanish — intermediate</li></ul>
+          </div>
+          <div>
+            <span class="label">Interests</span>
+            <ul class="chips"><li>Tennis</li><li>Pickleball</li><li>Basketball</li><li>Fitness</li><li>Travel</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="approach" id="approach" data-reveal>
+      <div class="approach-head">
+        <h3>From question to clear direction<span class="accent">.</span></h3>
+        <span class="label">How I work — four steps</span>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h4>Frame the real question</h4><p>Define the decision, who it affects, and what evidence would change it.</p></li>
+        <li><span class="n">02</span><h4>Interrogate the data</h4><p>Clean the data, check assumptions, and test competing explanations.</p></li>
+        <li><span class="n">03</span><h4>Find the mechanism</h4><p>Connect the pattern to a plausible explanation of behavior and identify what would disprove it.</p></li>
+        <li><span class="n">04</span><h4>Make the call</h4><p>Recommend an action, explain the tradeoff, and define how to measure success.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═════════════════════════════════════════════════════════ -->
+<section class="section section--alt" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="label">04 — Skills</span>
+      <div>
+        <h2 class="display" id="skills-title">The tools behind the thinking<span class="accent">.</span></h2>
+        <p class="lead">Technical depth, a human perspective — and where each one shows up in the work.</p>
+      </div>
+    </div>
+
+    <ol class="skill-groups">
+      <li class="skill-group" data-reveal>
+        <h3><span class="n">01</span>Data &amp; analytics</h3>
+        <ul class="skill-list">
+          <li>Python <small>pandas · scikit-learn</small></li>
+          <li>SQL <small>joins · aggregation · cohorts</small></li>
+          <li>R <small>statistical computing</small></li>
+          <li>Statistical modeling <small>regression · controlling for confounds</small></li>
+          <li>Excel <small>modeling</small></li>
+        </ul>
+        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
+          <li><a href="case-study.html">Customer retention analysis</a> — 67,591 orders</li>
+          <li><a href="pickleball-court-demand.html">Court demand simulation</a> — forecasting model</li>
+        </ul></div>
+      </li>
+      <li class="skill-group" data-reveal>
+        <h3><span class="n">02</span>AI &amp; technology</h3>
+        <ul class="skill-list">
+          <li>Evaluating ML against business value</li>
+          <li>Simulation <small>discrete-event · agent-based</small></li>
+          <li>JavaScript &amp; React</li>
+          <li>C++ <small>data structures · algorithms</small></li>
+          <li>MATLAB</li>
+        </ul>
+        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
+          <li><a href="ai-support-automation.html">The 92% that wasn't</a> — support-AI business case</li>
+          <li><a href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a> — AI client projects</li>
+          <li><a href="#background">RSM US LLP</a> — AI-enabled product engagements</li>
+        </ul></div>
+      </li>
+      <li class="skill-group" data-reveal>
+        <h3><span class="n">03</span>Product strategy</h3>
+        <ul class="skill-list">
+          <li>Product thinking <small>PRDs · success &amp; stop criteria</small></li>
+          <li>Decisions under uncertainty</li>
+          <li>PowerPoint <small>executive decks</small></li>
+        </ul>
+        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
+          <li><a href="degree-ledger-case-study.html">Degree Ledger</a> — shipped product</li>
+          <li><a href="outer-banks-release-strategy.html">Thirty billing dates</a> — release-strategy simulator</li>
+        </ul></div>
+      </li>
+      <li class="skill-group" data-reveal>
+        <h3><span class="n">04</span>Research</h3>
+        <ul class="skill-list">
+          <li>Cognitive science <small>decision-making · user behavior</small></li>
+          <li>Testing competing explanations</li>
+          <li>Behavioral assumptions made falsifiable</li>
+        </ul>
+        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
+          <li><a href="pickleball-court-demand.html#findings">Court demand</a> — recovered vs. emergent results</li>
+          <li><a href="case-study.html">Retention</a> — controls cut the strongest effect by 82%</li>
+        </ul></div>
+      </li>
+      <li class="skill-group" data-reveal>
+        <h3><span class="n">05</span>Business operations</h3>
+        <ul class="skill-list">
+          <li>Workflow mapping</li>
+          <li>Root-cause review of recurring issues</li>
+          <li>Compliance audits</li>
+          <li>Building an organization's operations</li>
+        </ul>
+        <div class="skill-evidence"><span class="label">Where it shows</span><ul>
+          <li><a href="#background">DirectPath Financial</a> — account-opening workflows</li>
+          <li><a href="ai-solutions-berkeley.html">AI Solutions @ Berkeley</a> — operations &amp; client scoping</li>
+        </ul></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════════════════ -->
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-head" data-reveal>
+      <div>
+        <span class="label">05 — Contact</span>
+        <h2 class="display" id="contact-title">Good questions.<br>Better conversations<span class="accent">.</span></h2>
+      </div>
+      <p>I'm seeking internships in product management, product and business analytics, and strategy and AI consulting. Let's connect about opportunities, projects, or ideas.</p>
+    </div>
+
+    <ul class="contact-list" data-reveal>
+      <li>
+        <div class="contact-row">
+          <span class="label">Email</span>
+          <a class="v" href="mailto:paytonnguyen@berkeley.edu" style="color:inherit;text-decoration:none">paytonnguyen@berkeley.edu</a>
+          <span class="contact-actions">
+            <button type="button" class="copy-btn" data-copy="paytonnguyen@berkeley.edu" aria-describedby="copy-status">Copy</button>
+          </span>
+        </div>
+      </li>
+      <li><a class="contact-row" href="https://www.linkedin.com/in/payton-nguyen-berkeley" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="v">in/payton-nguyen-berkeley</span><span class="go" aria-hidden="true">↗</span></a></li>
+      <li><a class="contact-row" href="https://github.com/paytonnguyen-creator" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="v">paytonnguyen-creator</span><span class="go" aria-hidden="true">↗</span></a></li>
+      <li><a class="contact-row" href="assets/resume.pdf" target="_blank" rel="noopener"><span class="label">Résumé</span><span class="v">One page, PDF</span><span class="go" aria-hidden="true">↗</span></a></li>
+    </ul>
+    <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
   </div>
 </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-top">
-    <div><a class="wordmark" href="#home" aria-label="Back to home"><span class="brand-symbol" aria-hidden="true">PN<span>✦</span></span><span class="brand-copy">PAYTON NGUYEN<small>UC BERKELEY</small></span></a><p>Cognitive science, checked by data.</p></div>
-    <div class="footer-column"><p class="eyebrow">EXPLORE</p><a href="#about">About</a><a href="#work">Projects</a><a href="#background">Experience</a></div>
-    <div class="footer-column"><p class="eyebrow">CONNECT</p><a href="mailto:paytonnguyen@berkeley.edu">Email <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a><a href="https://www.linkedin.com/in/payton-nguyen-berkeley" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a><a href="https://github.com/paytonnguyen-creator" target="_blank" rel="noopener">GitHub <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></div>
-    <div class="footer-column"><p class="eyebrow">BERKELEY, CALIFORNIA</p><a href="assets/resume.pdf" target="_blank" rel="noopener">Download résumé <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a><a href="#home" class="back-to-top">Back to top ↑</a></div>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Payton Nguyen · Berkeley, California</span>
+    <nav aria-label="Footer">
+      <a href="#work">Work</a><a href="#background">Experience</a><a href="assets/resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="#home">Back to top ↑</a>
+    </nav>
   </div>
-  <div class="wrap footer-bottom"><span>© <span id="year">2026</span> Payton Nguyen</span><span>Built with curiosity. Hosted on GitHub Pages.</span></div>
-  <p class="wrap image-credit">Campanile imagery via <a href="https://www.aisberkeley.com/" target="_blank" rel="noopener">AI Solutions @ Berkeley</a>, generated with Higgsfield from photographs by Joe Parks (CC BY 2.0) and User:Introvert (CC BY-SA 2.5), Wikimedia Commons. Adapted images: <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>.</p>
 </footer>
-<script src="assets/main.js?v=7" defer></script>
+<script src="assets/main.js?v=8" defer></script>
 </body>
 </html>
