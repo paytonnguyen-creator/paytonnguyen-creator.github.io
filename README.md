@@ -81,19 +81,24 @@ simulator keeps its own controls and chart palette under `.tool` in
 
 **Logos and brand colours.** `assets/logos/` holds the AI Solutions @ Berkeley
 mark (from aisberkeley.com), the Life360 logo (from life360.com, plus a white
-copy for dark backgrounds), the RSM logo (from rsmus.com) and the Squarelink AI
-app icon (`squarelink.svg`, supplied by Payton). Covers and case-study headers
+copy for dark backgrounds), the RSM logo (from rsmus.com), the Occidental College logo
+(`oxy.png`, from oxy.edu), the Irvine Valley College logo (`ivc.svg`, from
+ivc.edu) and the Squarelink AI app icon (`squarelink.svg`, supplied by Payton). Covers and case-study headers
 use each organisation's own colours: Life360 violet `#8652FF` and purple
 `#311969`, the club's navy `#03274C` with gold `#D7AD4D`/`#E8C160`, Squarelink
 AI's `#15150F` with lime `#D6F84C`, and RSM blue `#009ADA` on its tile. (There
 are other, unrelated companies named Squarelink; don't borrow their branding.)
 
-**Logo slots.** DirectPath Financial has no official logo file yet, so its tile
-in the logo band and its Experience row hold a marked slot: the name set in
-type, with an HTML comment (`LOGO SLOT`) giving the exact `<img>` line to
-paste. Save the official file as `assets/logos/directpath.svg` (or `.png`) and
-swap the `<span class="type">` for that line; the band sizes every logo to the
-same 52px height. Never stand in a generated or look-alike mark.
+**Logo slots.** Each Experience row has a logo plate (`.tl-logo`, 96×52, or
+72×44 on phones); wide wordmarks add `.tl-logo--wide`. Where no official logo
+file is on hand, the plate is a dashed slot showing the organisation's
+initials, preceded by an HTML comment (`LOGO SLOT`) with the exact line to
+paste: DirectPath Financial, Great Park Tennis Academy, UC Berkeley, Cal Club
+Tennis and M.E.M.O. Medical Outreach. DirectPath also has a slot in the logo
+band (`<span class="type">`), where every logo is sized to the same 52px
+height. Save official files only, as `assets/logos/<slot-name>.svg` (or `.png`).
+Never stand in a generated or look-alike mark. The UC Berkeley logo is left
+out on purpose: the university reserves it for official campus use.
 
 **Accuracy rules for client work.** Life360 and Squarelink AI are in progress:
 both carry an "In Progress" status, and neither may be described as completed
@@ -374,7 +379,7 @@ live in the visitor's `localStorage` only.
 
 ## Notes
 
-- **Portrait:** `assets/portrait-2026-12b.webp`, a 380px square shown at up to 360px.
+- **Portrait:** `assets/portrait-2026-12c.webp`, a 380px square shown at up to 360px.
   To change it, save the new photo under a **new** file name and update the two
   references in `index.html` (the `<img>` and the JSON-LD `image`). Reusing the old
   name lets browsers keep showing their cached copy of the previous photo.
