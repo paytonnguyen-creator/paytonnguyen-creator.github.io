@@ -18,6 +18,7 @@ pickleball-court-demand.html      court-congestion write-up
 outer-banks-release-strategy.html release-strategy simulator (interactive)
 degree-ledger/index.html          Berkeley requirement tracker (interactive)
 crossroads/                       Crossroads cut planner (interactive, menus refresh daily)
+internship-hub/                   Summer 2027 internship hub (interactive, noindex)
 src/                              the tracker's React source
 404.html, robots.txt, sitemap.xml
 assets/                           styling, script, portrait, résumé

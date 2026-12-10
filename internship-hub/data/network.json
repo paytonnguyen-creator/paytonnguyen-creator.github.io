@@ -1,0 +1,461 @@
+{
+"targets": [
+{
+"company": "Atlassian",
+"tier": "Warm",
+"roles": "Marketing Business Ops, AI Demand Intelligence, Financial Data Analyst, AI Buyer Journey Marketing (SF, remote)",
+"hook": "1 of your connections works here",
+"who": "Your connection first, then a Business Ops or Strategy and Ops analyst, then the Early Careers recruiter",
+"email": "flast@atlassian.com",
+"conf": "High",
+"q": "Atlassian business operations"
+},
+{
+"company": "Revelyst",
+"tier": "Warm",
+"roles": "IT (BI), Operations and Finance AI Process Innovation Interns (Irvine)",
+"hook": "1 of your connections works here, in Irvine",
+"who": "Your connection first, then whoever leads AI process innovation, BI or IT",
+"email": "first.last@revelyst.com",
+"conf": "Medium",
+"q": "Revelyst business intelligence"
+},
+{
+"company": "Ramp",
+"tier": "Warm",
+"roles": "Risk Strategy Intern (NY, hybrid)",
+"hook": "1 of your connections works here",
+"who": "Your connection first, then a Risk Strategy analyst or manager",
+"email": "flast@ramp.com",
+"conf": "High",
+"q": "Ramp risk strategy"
+},
+{
+"company": "Amazon Web Services",
+"tier": "Warm",
+"roles": "Associate Engagement Manager Intern and Associate Delivery Consultant Intern, ProServe (NY)",
+"hook": "1 connection, and LinkedIn rates you a top applicant",
+"who": "Your connection first, then Berkeley alumni Engagement Managers in ProServe",
+"email": "Not checked",
+"conf": "",
+"q": "AWS Professional Services engagement manager"
+},
+{
+"company": "PwC",
+"tier": "Warm",
+"roles": "Your US Business Process Consulting application, plus Singapore consulting internships",
+"hook": "2 of your connections work at PwC",
+"who": "Ask your 2 PwC connections about a referral for the US role you already applied to",
+"email": "first.last@pwc.com",
+"conf": "High",
+"q": "PwC business process consulting"
+},
+{
+"company": "IBM",
+"tier": "Warm",
+"roles": "Data Science and AI Intern (hybrid)",
+"hook": "1 of your connections works here",
+"who": "Your connection first, then Berkeley alumni data scientists",
+"email": "first.last@ibm.com",
+"conf": "Medium",
+"q": "IBM data scientist"
+},
+{
+"company": "Pinterest",
+"tier": "Strong fit",
+"roles": "Strategy and Operations Intern, Sales Analytics Intern (SF)",
+"hook": "3 people from your past employers",
+"who": "Strategy and Ops in the Global Content Org, Berkeley alumni, University Recruiting",
+"email": "Unclear",
+"conf": "Low",
+"q": "Pinterest strategy operations"
+},
+{
+"company": "Simon-Kucher",
+"tier": "Strong fit",
+"roles": "Americas Division (SF, NY) and Healthcare and Life Sciences (SF)",
+"hook": "16 Berkeley alumni, plus 1 from a past employer",
+"who": "Berkeley alumni consultants in SF. Recruiting inbox RecruitingNorthAmerica@simon-kucher.com",
+"email": "first.last@simon-kucher.com",
+"conf": "High",
+"q": "Simon-Kucher consultant San Francisco"
+},
+{
+"company": "Salesforce",
+"tier": "Strong fit",
+"roles": "Product Solutions and Strategy (Financial Services), AI Labs, AI Research Incubator (SF)",
+"hook": "726 Berkeley alumni",
+"who": "Berkeley alumni in Solutions or Strategy, Futureforce recruiters",
+"email": "flast@salesforce.com",
+"conf": "Medium",
+"q": "Salesforce solutions strategy"
+},
+{
+"company": "Zipline",
+"tier": "Strong fit",
+"roles": "Commercial Marketplace Strategy and Ops, Data Analytics (South SF)",
+"hook": "45 Berkeley alumni",
+"who": "Berkeley alumni on Commercial or Strategy and Ops, Emerging Talent recruiting",
+"email": "first.last@flyzipline.com",
+"conf": "High",
+"q": "Zipline commercial strategy"
+},
+{
+"company": "Coinbase",
+"tier": "Strong fit",
+"roles": "Associate Product Manager (SF), People Analytics, Payment Risk (NY)",
+"hook": "113 Berkeley alumni",
+"who": "Berkeley alumni PMs and APMs, early talent recruiters",
+"email": "first.last@coinbase.com",
+"conf": "High",
+"q": "Coinbase product manager"
+},
+{
+"company": "Adobe",
+"tier": "Strong fit",
+"roles": "Digital Strategy Analyst (Strategic Advisory), Sales Velocity Analyst (NY)",
+"hook": "490 Berkeley alumni",
+"who": "Berkeley alumni in Strategic Advisory or Digital Strategy",
+"email": "flast@adobe.com",
+"conf": "Medium",
+"q": "Adobe strategic advisory"
+},
+{
+"company": "Stripe",
+"tier": "Strong fit",
+"roles": "Data Analyst Intern (NY)",
+"hook": "297 Berkeley alumni",
+"who": "Berkeley alumni data scientists and analysts",
+"email": "first@stripe.com",
+"conf": "Medium",
+"q": "Stripe data scientist"
+},
+{
+"company": "Meta",
+"tier": "Strong fit",
+"roles": "Data Scientist Intern, Product Analytics (NY)",
+"hook": "15 from past employers",
+"who": "Berkeley alumni data scientists in Product Analytics",
+"email": "Unclear",
+"conf": "Low",
+"q": "Meta product analytics data scientist"
+},
+{
+"company": "Docusign",
+"tier": "Strong fit",
+"roles": "Product Management, AI & GTM Systems and Innovation (SF)",
+"hook": "Named contacts from the outside list",
+"who": "Amanda Chin and Urmila Kukreja (verify first)",
+"email": "Not checked",
+"conf": "",
+"q": "Docusign product manager"
+},
+{
+"company": "Illumio",
+"tier": "Strong fit",
+"roles": "Product Management, Solution Economics, TPM (Sunnyvale)",
+"hook": "Named recruiters from the outside list",
+"who": "Felice Ajlouny (Berkeley Haas), Tyler DeShazer, Andrew Madrigal (verify first)",
+"email": "Not checked",
+"conf": "",
+"q": "Illumio product manager"
+},
+{
+"company": "Intuit",
+"tier": "Strong fit",
+"roles": "Business Data Analyst, Strategy and Planning (Mountain View)",
+"hook": "19 from past employers",
+"who": "Diana Yang (verify first), Berkeley alumni in strategy and ops",
+"email": "Not checked",
+"conf": "",
+"q": "Intuit strategy planning"
+},
+{
+"company": "Tencent",
+"tier": "Strong fit",
+"roles": "Business Analyst, Finance AI Product Manager (Singapore)",
+"hook": "119 Berkeley alumni",
+"who": "Berkeley alumni in product or business analysis. Check Singapore work rights first",
+"email": "Not checked",
+"conf": "",
+"q": "Tencent product manager Singapore"
+},
+{
+"company": "iCapital",
+"tier": "Worth a shot",
+"roles": "PM, AI, Business Solutions, Post-Investments Technology (NY)",
+"hook": "9 from past employers, 6 Berkeley alumni",
+"who": "PMs, Kaitlyn Turlis and Julia DeVico Lawler in recruiting (verify first)",
+"email": "Not checked",
+"conf": "",
+"q": "iCapital product manager"
+},
+{
+"company": "Fanatics",
+"tier": "Worth a shot",
+"roles": "PM Card Tech, Growth Ops, People Intelligence (NY)",
+"hook": "21 Berkeley alumni",
+"who": "PMs at Fanatics Collectibles, Simone Holland (verify first)",
+"email": "Not checked",
+"conf": "",
+"q": "Fanatics product manager collectibles"
+},
+{
+"company": "MongoDB",
+"tier": "Worth a shot",
+"roles": "AI and People Transformation Intern (NY)",
+"hook": "LinkedIn rates you a top applicant",
+"who": "People analytics or HR transformation team",
+"email": "Not checked",
+"conf": "",
+"q": "MongoDB people transformation"
+},
+{
+"company": "Zoox",
+"tier": "Worth a shot",
+"roles": "Process Improvement, UX Researcher Rider Experience (Foster City)",
+"hook": "Top applicant on Process Improvement, 168 Berkeley alumni",
+"who": "Process improvement engineers, UX researchers, Clare Wang (verify first)",
+"email": "Not checked",
+"conf": "",
+"q": "Zoox UX research"
+},
+{
+"company": "Keysight Technologies",
+"tier": "Worth a shot",
+"roles": "AI & Business Analytics (Santa Rosa), Process AI Automation (Austin)",
+"hook": "Named recruiters from the outside list",
+"who": "Maria O. and Andrew Sterling in university recruiting (verify first)",
+"email": "Not checked",
+"conf": "",
+"q": "Keysight business analytics"
+},
+{
+"company": "Proofpoint",
+"tier": "Worth a shot",
+"roles": "Professional Services Ops Business Analyst, Services Sales Ops (Sunnyvale)",
+"hook": "Named contacts from the outside list",
+"who": "Lu Wang and Tiffany Chan (verify first)",
+"email": "Not checked",
+"conf": "",
+"q": "Proofpoint business analyst"
+},
+{
+"company": "Vizient",
+"tier": "Worth a shot",
+"roles": "Consulting Intern, Spend Insights (remote)",
+"hook": "2 from past employers",
+"who": "Consultants on Spend Insights",
+"email": "Not checked",
+"conf": "",
+"q": "Vizient spend insights consultant"
+},
+{
+"company": "Takeda",
+"tier": "Worth a shot",
+"roles": "CCIP Change Management Intern (remote)",
+"hook": "5 from past employers",
+"who": "Change management or transformation people",
+"email": "Not checked",
+"conf": "",
+"q": "Takeda change management"
+},
+{
+"company": "WTW",
+"tier": "Worth a shot",
+"roles": "Health and Benefits Internship West (SF)",
+"hook": "8 from past employers",
+"who": "Consultants in the SF Health and Benefits practice",
+"email": "Not checked",
+"conf": "",
+"q": "WTW health benefits San Francisco"
+},
+{
+"company": "Emerson Collective",
+"tier": "Worth a shot",
+"roles": "CRM AI Enablement, Enterprise Platforms and Data (NY), Venture Ops (SF)",
+"hook": "7 Berkeley alumni",
+"who": "Technology team members and Berkeley alumni",
+"email": "Not checked",
+"conf": "",
+"q": "Emerson Collective technology"
+}
+],
+"contacts": [
+{
+"name": "Diana Yang",
+"co": "Intuit",
+"type": "Employee or alum",
+"said": "Berkeley alum, strategy and business operations leader",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Diana%20Yang%20Intuit"
+},
+{
+"name": "Lu Wang",
+"co": "Proofpoint",
+"type": "Employee or alum",
+"said": "Business analysis and product analytics background",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Lu%20Wang%20Proofpoint"
+},
+{
+"name": "Amanda Chin",
+"co": "Docusign",
+"type": "Employee or alum",
+"said": "Berkeley alum, product management background",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Amanda%20Chin%20Docusign"
+},
+{
+"name": "Urmila Kukreja",
+"co": "Docusign",
+"type": "Employee or alum",
+"said": "Senior product manager, Berkeley connection",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Urmila%20Kukreja%20Docusign"
+},
+{
+"name": "Chelsea Ling",
+"co": "iCapital",
+"type": "Employee or alum",
+"said": "Former corporate finance intern",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Chelsea%20Ling%20iCapital"
+},
+{
+"name": "Leila Bagheri",
+"co": "Atlassian",
+"type": "Employee or alum",
+"said": "Senior data analyst, Berkeley data science background",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Leila%20Bagheri%20Atlassian"
+},
+{
+"name": "Andrew Madrigal",
+"co": "Illumio",
+"type": "Employee or alum",
+"said": "Technical program management internship experience",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Andrew%20Madrigal%20Illumio"
+},
+{
+"name": "Rica Landreneau",
+"co": "Capcom",
+"type": "Employee or alum",
+"said": "Consumer insights, analytics and project management",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Rica%20Landreneau%20Capcom"
+},
+{
+"name": "Simone Holland",
+"co": "Fanatics",
+"type": "Employee or alum",
+"said": "Berkeley Haas graduate",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Simone%20Holland%20Fanatics"
+},
+{
+"name": "Clare Wang",
+"co": "Zoox",
+"type": "Employee or alum",
+"said": "Berkeley student with data analyst internship experience",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Clare%20Wang%20Zoox"
+},
+{
+"name": "Ross Nix",
+"co": "Amgen",
+"type": "Employee or alum",
+"said": "Global program management, Berkeley Haas",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Ross%20Nix%20Amgen"
+},
+{
+"name": "Saanika Gupta",
+"co": "Keysight Technologies",
+"type": "Employee or alum",
+"said": "Global operations technology internship experience",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Saanika%20Gupta%20Keysight%20Technologies"
+},
+{
+"name": "Tiffany Chan",
+"co": "Proofpoint",
+"type": "Employee or alum",
+"said": "People analytics and data science",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Tiffany%20Chan%20Proofpoint"
+},
+{
+"name": "John Yoon",
+"co": "GoFundMe",
+"type": "Employee or alum",
+"said": "Berkeley computer science background",
+"url": "https://www.linkedin.com/search/results/people/?keywords=John%20Yoon%20GoFundMe"
+},
+{
+"name": "Katelynn Tran",
+"co": "Capcom",
+"type": "Employee or alum",
+"said": "Berkeley student, marketing strategy internship experience",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Katelynn%20Tran%20Capcom"
+},
+{
+"name": "Jayna Anderson",
+"co": "Amgen",
+"type": "Employee or alum",
+"said": "Program management lead",
+"url": "https://www.linkedin.com/search/results/people/?keywords=Jayna%20Anderson%20Amgen"
+},
+{
+"name": "Maria O.",
+"co": "Keysight Technologies",
+"type": "Recruiter",
+"said": "University recruiting program manager",
+"url": "https://www.linkedin.com/in/marianedorezanovaoneill"
+},
+{
+"name": "Andrew Sterling",
+"co": "Keysight Technologies",
+"type": "Recruiter",
+"said": "Recruiting and university hiring",
+"url": "https://www.linkedin.com/in/andrewnsterling"
+},
+{
+"name": "Tyler DeShazer",
+"co": "Illumio",
+"type": "Recruiter",
+"said": "Recruiting background",
+"url": "https://www.linkedin.com/in/tylerdeshazer"
+},
+{
+"name": "Felice Ajlouny",
+"co": "Illumio",
+"type": "Recruiter",
+"said": "VP, Talent Acquisition, Berkeley Haas",
+"url": "https://www.linkedin.com/in/feliceajlouny"
+},
+{
+"name": "Kaitlyn Turlis",
+"co": "iCapital",
+"type": "Recruiter",
+"said": "Recruiting and internship process",
+"url": "https://www.linkedin.com/in/kaitlynturlis"
+},
+{
+"name": "Julia DeVico Lawler",
+"co": "iCapital",
+"type": "Recruiter",
+"said": "Nontechnical recruiting",
+"url": "https://www.linkedin.com/in/julia-devico-lawler-38aa8376"
+},
+{
+"name": "Rachel Scherer",
+"co": "Nasdaq",
+"type": "Recruiter",
+"said": "Recruiting and internship-related posts",
+"url": "https://www.linkedin.com/in/rachel-ann-scherer"
+},
+{
+"name": "Kristen Hofstetter",
+"co": "Commonwealth Fusion Systems",
+"type": "Recruiter",
+"said": "Recruiting background",
+"url": "https://www.linkedin.com/in/kristenhofstetter"
+},
+{
+"name": "Rachael Tadman",
+"co": "Smartsheet",
+"type": "Recruiter",
+"said": "Talent acquisition contact",
+"url": "https://www.linkedin.com/in/rachaeltadman"
+}
+]
+}
