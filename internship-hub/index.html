@@ -299,6 +299,7 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
       <span class="pill" id="pill" aria-hidden="true"></span>
       <a class="nv" href="#home" data-v="home"><svg class="i"><use href="#i-home"/></svg><span>Home</span></a>
       <a class="nv" href="#overview" data-v="overview"><svg class="i"><use href="#i-board"/></svg><span>Overview</span></a>
+      <a class="nv" href="#agent" data-v="agent"><svg class="i"><use href="#i-bolt"/></svg><span>AI agent</span></a>
       <a class="nv" href="#applications" data-v="applications"><svg class="i"><use href="#i-brief"/></svg><span>Applications</span><em class="ct" id="ct-applications"></em></a>
       <a class="nv" href="#contacts" data-v="contacts"><svg class="i"><use href="#i-users"/></svg><span>Contacts</span><em class="ct" id="ct-contacts"></em></a>
       <a class="nv" href="#referrals" data-v="referrals"><svg class="i"><use href="#i-flow"/></svg><span>Referral pipeline</span><em class="ct" id="ct-referrals"></em></a>
@@ -481,6 +482,48 @@ button.hbar:hover{background:var(--hover)}
   .hbar{grid-template-columns:minmax(90px,40%) 1fr 34px}
 }
 @media (prefers-reduced-motion:reduce){[data-rv]{opacity:1;transform:none}.hbar .t i,.corow .t i,.stack i{transform:none}.mqt{animation:none}}
+
+/* ---------- grouped applications ---------- */
+.dt tr.grp td{background:var(--sub);padding:0;border-top:1px solid var(--line2)}
+.dt tr.grp button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;text-align:left;font-size:13px}
+.dt tr.grp button b{font-weight:600;font-size:14px}
+.dt tr.grp button .n{padding:1px 8px;border-radius:99px;background:var(--acc-s);color:var(--acc);font-size:12px}
+.dt tr.grp button svg{transition:transform .25s var(--ease)}
+.dt tr.grp button[aria-expanded=false] svg{transform:rotate(-90deg)}
+.dt tr.gmore td{padding:6px 14px 10px}
+.dt tr.gmore button{color:var(--acc);font-weight:500;font-size:13px}
+/* ---------- agent ---------- */
+#agStop[hidden]{display:none}
+.agteam{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.agc{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.agc svg{grid-row:span 2;width:20px;height:20px;color:var(--acc)}
+.agc b{font-size:14px}.agc small{color:var(--ink3);font-size:12px;line-height:1.35}
+.agwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:14px;align-items:start}
+@media(max-width:1000px){.agwrap{grid-template-columns:1fr}}
+.agmain{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.agchat{height:min(62vh,640px);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.agm{max-width:92%}
+.agm.me{align-self:flex-end}.agm.me>div{background:var(--acc);color:var(--on);padding:10px 14px;border-radius:14px 14px 4px 14px;white-space:pre-wrap}
+.agm.bot{align-self:flex-start}
+.agm.bot .agt{background:var(--sub);border:1px solid var(--line);padding:12px 16px;border-radius:14px 14px 14px 4px}
+.agm.err .agt{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.agt p{margin:0 0 8px}.agt p:last-child{margin:0}.agt ul{margin:4px 0 8px;padding-left:18px}.agt li{margin:3px 0}.agt a{word-break:break-all}
+.thinking{color:var(--ink3);animation:agpulse 1.4s ease-in-out infinite}
+@keyframes agpulse{50%{opacity:.45}}
+.agsteps{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.ags{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2)}
+.ags svg{width:14px;height:14px;color:var(--acc)}.ags b{font-weight:600;color:var(--ink)}
+.ags.run svg{animation:agpulse 1s ease-in-out infinite}
+.agempty{margin:auto;text-align:center;max-width:520px;color:var(--ink2)}
+.agempty>svg{width:28px;height:28px;color:var(--acc)}.agempty b{display:block;font-size:16px;color:var(--ink);margin:8px 0 4px}
+.agsug{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.agsug .chip{height:auto;padding:6px 12px;text-align:left;white-space:normal}
+.agin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--sheet);align-items:flex-end}
+.agin textarea{flex:1;resize:none;min-height:44px}
+.agout h3{display:flex;align-items:center;gap:8px}
+.obi{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:8px;background:var(--sub)}
+.obh{display:flex;align-items:center;gap:10px}.obh>div{flex:1}.obh b{display:block}.obh small{color:var(--ink3)}
+.obb{display:flex;gap:6px;flex-wrap:wrap}
+.obsent{margin-top:14px}.obsent summary{cursor:pointer;color:var(--ink2);font-size:13px}
 </style>
 <script>
 {
@@ -569,7 +612,6 @@ function smart(a){
   const d=dayDiff(a.dl);if(d!==null&&d>=0){s+=d<=3?40:d<=7?28:d<=14?14:0}
   const cs=CONTACTS.filter(c=>c.coN===norm(a.co));if(cs.length)s+=6;if(cs.some(c=>c.stage>=2))s+=14;if(cs.some(c=>c.stage>=6))s+=20;
   s+={'Ready to Apply':26,'Referral Pending':16,Networking:10,Researching:6,Interested:4}[a.as]||0;
-  if(a.pri===1)s+=30;else if(a.pri===2)s+=10;else if(a.pri===3)s-=12;
   if(a.isNew)s+=8;return Math.round(s)}
 function setAs(a,as,quiet){
   const v={...(TR[a.key]||{})};if(a.custom&&!v.post)v.post=a;const old=legacyAs(v);if(old===as)return;
@@ -739,9 +781,9 @@ VIEWS.overview=()=>{
   </div>`};
 
 /* ---------- applications ---------- */
-const COLS=[['co','Company'],['role','Role'],['as','Status'],['pri','Priority'],['cat','Category'],['loc','Location'],['hook','Your hook'],['dl','Deadline'],['pay','Compensation'],['posted','Posted'],['src','Source'],['tags','Tags'],['smart','Fit score']];
-const AV={mode:'table',q:'',cat:'',scope:'open',el:'ok',reg:'',pri:'',tag:'',sort:'smart',dir:-1,page:0,sel:new Set(),xp:new Set(),focus:true};
-function avCols(){return new Set(PREFS().cols||['co','role','as','pri','cat','loc','hook','dl'])}
+const COLS=[['co','Company'],['role','Role'],['as','Status'],['cat','Category'],['loc','Location'],['hook','Your hook'],['dl','Deadline'],['pay','Compensation'],['posted','Posted'],['src','Source'],['tags','Tags'],['smart','Fit score']];
+const AV={mode:'table',q:'',cat:'',scope:'open',el:'ok',reg:'',tag:'',sort:'smart',dir:-1,page:0,sel:new Set(),xp:new Set(),focus:true,group:true,gcol:new Set(),gall:new Set()};
+function avCols(){const s=new Set(PREFS().cols||['co','role','as','cat','loc','hook','dl']);s.delete('pri');return s}
 function filteredApps(){
   const q=norm(AV.q);const NOTDONE=['Rejected','Withdrawn'];
   let L=APPS.filter(a=>{
@@ -749,15 +791,14 @@ function filteredApps(){
     if(AV.scope==='pipeline'&&!a.as)return false;if(AV.scope==='untracked'&&a.as)return false;if(AV.scope==='open'&&NOTDONE.includes(a.as))return false;
     if(AV.el==='ok'&&!(a.el==='yes'||a.el==='check'||a.custom||a.as))return false;if(AV.el==='stretch'&&a.el!=='stretch')return false;if(AV.el==='no'&&a.el!=='no')return false;
     if(AV.cat&&!a.c.includes(AV.cat))return false;if(!AV.cat&&AV.focus&&!a.as&&!a.custom&&!a.c.some(k=>RELW[k]>=.8))return false;
-    if(AV.reg&&a.reg!==AV.reg)return false;if(AV.pri&&String(a.pri||'')!==AV.pri)return false;if(AV.tag&&!a.tags.includes(AV.tag))return false;
+    if(AV.reg&&a.reg!==AV.reg)return false;if(AV.tag&&!a.tags.includes(AV.tag))return false;
     if(q&&!norm(a.co+' '+a.role+' '+a.loc+' '+a.notes+' '+a.tags.join(' ')).includes(q))return false;return true});
-  const k=AV.sort,d=AV.dir;const val=a=>k==='smart'?a.smart:k==='as'?(a.as?STATUSES.indexOf(a.as):99):k==='pri'?(a.pri||9):k==='dl'?(a.dl||'9999'):k==='cat'?(CATN[a.c[0]]||'zz'):String(a[k]||'').toLowerCase();
+  const k=AV.sort,d=AV.dir;const val=a=>k==='smart'?a.smart:k==='as'?(a.as?STATUSES.indexOf(a.as):99):k==='dl'?(a.dl||'9999'):k==='cat'?(CATN[a.c[0]]||'zz'):String(a[k]||'').toLowerCase();
   L.sort((x,y)=>{const A=val(x),B=val(y);return (A>B?1:A<B?-1:0)*d||y.smart-x.smart});return L}
 function cell(a,k){switch(k){
   case 'co':return `<td class="co">${logo(a.co)}<span>${esc(a.co)}</span>${a.isNew?'<span class="pp s5" style="height:18px">New</span>':''}</td>`;
   case 'role':return `<td class="rl"><button data-open="${esc(a.key)}" title="${esc(a.role)}">${esc(a.role)}</button></td>`;
   case 'as':return `<td>${statusSel(a)}</td>`;
-  case 'pri':return `<td><select class="inl" data-pri="${esc(a.key)}" aria-label="Priority"><option value="">None</option>${[1,2,3].map(p=>`<option value="${p}"${a.pri===p?' selected':''}>${PRI[p]}</option>`).join('')}</select></td>`;
   case 'cat':return `<td>${a.c.slice(0,2).map(k=>`<span class="tagx">${esc(CATN[k])}</span>`).join(' ')||'<span class="note">General</span>'}</td>`;
   case 'loc':return `<td title="${esc(a.loc)}">${esc(a.loc)}</td>`;
   case 'hook':return `<td title="${esc(a.hook)}">${a.hk==='conn'||a.hk==='top'?`<span class="pp s1">${esc(a.hook)}</span>`:esc(a.hook||'')}${a.el!=='yes'&&a.why?` <span class="pp s3" title="${esc(a.why)}">${esc(a.why.replace(/,.*/,''))}</span>`:''}</td>`;
@@ -771,7 +812,7 @@ VIEWS.applications=()=>{
   const L=filteredApps(),cols=avCols(),N=50,pages=Math.max(1,Math.ceil(L.length/N));AV.page=Math.min(AV.page,pages-1);
   const regs=[...new Set(APPS.map(a=>a.reg).filter(Boolean))].sort(),tags=[...new Set(APPS.flatMap(a=>a.tags))].sort();
   const catCount=k=>APPS.filter(a=>!a.arch&&a.c.includes(k)&&(a.el==='yes'||a.el==='check'||a.as)).length;
-  const head=`<div class="vh"><div><h1>Applications.</h1><p>${APPS.length} postings from LinkedIn, Handshake, outside lists and the daily search${FIND.length?`, ${FIND.length} found by the daily search`:''}. Ranked by fit, deadlines, networking progress and your priority.</p></div>
+  const head=`<div class="vh"><div><h1>Applications.</h1><p>${APPS.length} postings from LinkedIn, Handshake, outside lists and the daily search${FIND.length?`, ${FIND.length} found by the daily search`:''}. Grouped by job category and ranked by fit, deadlines and networking progress.</p></div>
   <div class="acts"><div class="seg" role="group" aria-label="View"><button data-mode="table" aria-pressed="${AV.mode==='table'}">${ic('table')}Table</button><button data-mode="board" aria-pressed="${AV.mode==='board'}">${ic('board')}Board</button></div><button class="btn" id="saveView">${ic('star')}Save view</button><button class="btn pri" data-qa="app">${ic('plus')}Add</button></div></div>
   <div class="chipsel one" style="margin-bottom:10px"><button class="chip" data-cat="" aria-pressed="${!AV.cat}">All categories</button>${CATS.map(([k,n])=>{const c=catCount(k);return c?`<button class="chip" data-cat="${k}" aria-pressed="${AV.cat===k}">${esc(n)}<span class="n">${c}</span></button>`:''}).join('')}</div>
   <div class="tb">
@@ -779,22 +820,28 @@ VIEWS.applications=()=>{
    <select class="inp" id="ascope" style="width:auto" aria-label="Scope"><option value="open">Open opportunities</option><option value="pipeline">My pipeline</option><option value="untracked">Not tracked yet</option><option value="all">Everything</option><option value="archived">Archived</option></select>
    <select class="inp" id="ael" style="width:auto" aria-label="Eligibility"><option value="ok">Eligible or check</option><option value="all">Any eligibility</option><option value="stretch">Stretch roles</option><option value="no">Not eligible</option></select>
    <select class="inp" id="areg" style="width:auto" aria-label="Location"><option value="">All locations</option>${regs.map(r=>`<option${AV.reg===r?' selected':''}>${esc(r)}</option>`).join('')}</select>
-   <select class="inp" id="apri" style="width:auto" aria-label="Priority"><option value="">Any priority</option>${[1,2,3].map(p=>`<option value="${p}"${AV.pri==p?' selected':''}>${PRI[p]}</option>`).join('')}</select>
    ${tags.length?`<select class="inp" id="atag" style="width:auto" aria-label="Tag"><option value="">Any tag</option>${tags.map(t=>`<option${AV.tag===t?' selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
    <label class="chip" style="cursor:pointer"><input type="checkbox" id="afocus" ${AV.focus?'checked':''} style="accent-color:var(--acc)"> My focus areas</label>
-   ${AV.mode==='table'?`<button class="btn" id="colsBtn">${ic('cols')}Columns</button>`:''}
+   ${AV.mode==='table'?`<div class="seg" role="group" aria-label="Layout"><button data-grpmode="1" aria-pressed="${AV.group}">By category</button><button data-grpmode="0" aria-pressed="${!AV.group}">One list</button></div><button class="btn" id="colsBtn">${ic('cols')}Columns</button>`:''}
   </div>`;
   if(AV.mode==='board'){
     const T=L.filter(a=>a.as);
-    return head+`<p class="note" style="margin:0 0 10px">Drag cards between stages, or use the menu on each card. Showing ${plural(T.length,'tracked application')} that match your filters. Set a status in Table view to add more.</p><div class="board" id="board">${STATUSES.map(s=>{const cs=T.filter(a=>a.as===s);return `<section class="col" data-drop="${esc(s)}" aria-label="${esc(s)}"><header>${statusPill(s)}<span class="n">${cs.length}</span></header><div class="cards">${cs.map(a=>`<div class="kc" draggable="true" data-card="${esc(a.key)}" tabindex="0"><div class="h">${logo(a.co)}<span>${esc(a.co)}</span>${priTag(a.pri)}</div><div class="r">${esc(a.role)}</div><div class="f">${a.dl?`<span class="${dayDiff(a.dl)<=3?'pri1':''}">${ic('flag')} ${esc(fd(a.dl))}</span>`:''}${a.c.slice(0,1).map(k=>`<span class="tagx">${esc(CATN[k])}</span>`).join('')}${CONTACTS.some(c=>c.coN===norm(a.co))?`<span title="You have contacts here">${ic('users')}</span>`:''}</div>${statusSel(a,'show-s')}</div>`).join('')||'<div class="note" style="padding:6px 4px">Drop here</div>'}</div></section>`}).join('')}</div>`}
+    return head+`<p class="note" style="margin:0 0 10px">Drag cards between stages, or use the menu on each card. Showing ${plural(T.length,'tracked application')} that match your filters. Set a status in Table view to add more.</p><div class="board" id="board">${STATUSES.map(s=>{const cs=T.filter(a=>a.as===s);return `<section class="col" data-drop="${esc(s)}" aria-label="${esc(s)}"><header>${statusPill(s)}<span class="n">${cs.length}</span></header><div class="cards">${cs.map(a=>`<div class="kc" draggable="true" data-card="${esc(a.key)}" tabindex="0"><div class="h">${logo(a.co)}<span>${esc(a.co)}</span></div><div class="r">${esc(a.role)}</div><div class="f">${a.dl?`<span class="${dayDiff(a.dl)<=3?'pri1':''}">${ic('flag')} ${esc(fd(a.dl))}</span>`:''}${a.c.slice(0,1).map(k=>`<span class="tagx">${esc(CATN[k])}</span>`).join('')}${CONTACTS.some(c=>c.coN===norm(a.co))?`<span title="You have contacts here">${ic('users')}</span>`:''}</div>${statusSel(a,'show-s')}</div>`).join('')||'<div class="note" style="padding:6px 4px">Drop here</div>'}</div></section>`}).join('')}</div>`}
   const C=COLS.filter(([k])=>cols.has(k)),page=L.slice(AV.page*N,AV.page*N+N);
+  const rowH=a=>`<tr data-row="${esc(a.key)}" class="${AV.sel.has(a.key)?'sel':''}"><td class="ck"><input type="checkbox" data-sel="${esc(a.key)}" ${AV.sel.has(a.key)?'checked':''} aria-label="Select ${esc(a.co)}"></td>${C.map(([k])=>cell(a,k)).join('')}<td style="text-align:right;white-space:nowrap">${safe(a.link)?`<a class="btn ghost ic sm" href="${esc(safe(a.link))}" target="_blank" rel="noopener" aria-label="Open posting">${ic('ext')}</a>`:''}<button class="btn ghost ic sm" data-xp="${esc(a.key)}" aria-label="Expand row" aria-expanded="${AV.xp.has(a.key)}">${ic('down')}</button><button class="btn ghost ic sm" data-ctx="${esc(a.key)}" aria-label="More actions">${ic('dots')}</button></td></tr>
+  ${AV.xp.has(a.key)?`<tr class="xp"><td></td><td colspan="${C.length+1}"><div class="grid g3"><div><b>Notes</b><br>${esc(a.notes)||'<span class="note">No notes yet. Open the role to add some.</span>'}</div><div><b>Contacts here</b><br>${CONTACTS.filter(c=>c.coN===norm(a.co)).map(c=>esc(c.name)+' · '+esc(STAGES[c.stage])).join('<br>')||'<span class="note">None yet</span>'}</div><div><b>Latest history</b><br>${(a.hist||[]).slice(-3).reverse().map(h=>esc(h.t)+' · '+esc(fts(h.ts))).join('<br>')||'<span class="note">No changes yet</span>'}</div></div></td></tr>`:''}`;
+  let body='',vis=[];
+  if(AV.group){const G={};L.forEach(a=>{const k=primCat(a);(G[k]=G[k]||[]).push(a)});
+    body=[...PRIO,'ot'].filter(k=>G[k]).map(k=>{const rows=G[k],col=AV.gcol.has(k),all=AV.gall.has(k)||AV.q,shown=col?[]:all?rows:rows.slice(0,15);vis.push(...shown);
+      return `<tr class="grp"><td colspan="${C.length+2}"><button data-grp="${k}" aria-expanded="${!col}">${ic('down')}<b>${esc(k==='ot'?'Other roles':CATN[k])}</b><span class="n num">${rows.length}</span><span class="note">${rows.filter(a=>a.el==='yes').length} eligible · ${rows.filter(a=>a.as).length} tracked</span></button></td></tr>`+shown.map(rowH).join('')+(!col&&!all&&rows.length>15?`<tr class="gmore"><td colspan="${C.length+2}"><button data-gall="${k}">Show all ${rows.length} in ${esc(k==='ot'?'Other roles':CATN[k])}</button></td></tr>`:'')}).join('')}
+  else{vis=page;body=page.map(rowH).join('')}
+  AV._vis=vis.map(a=>a.key);
   const th=([k,n])=>`<th><button data-sort="${k}">${esc(n)}${AV.sort===k?ic(AV.dir>0?'down':'down','" style="width:12px;transform:'+(AV.dir>0?'none':'rotate(180deg)')):''}</button></th>`;
-  return head+`<div class="tw"><table class="dt"><thead><tr><th class="ck"><input type="checkbox" id="selAll" aria-label="Select page" ${page.length&&page.every(a=>AV.sel.has(a.key))?'checked':''}></th>${C.map(th).join('')}<th></th></tr></thead><tbody>
-  ${page.map(a=>`<tr data-row="${esc(a.key)}" class="${AV.sel.has(a.key)?'sel':''}"><td class="ck"><input type="checkbox" data-sel="${esc(a.key)}" ${AV.sel.has(a.key)?'checked':''} aria-label="Select ${esc(a.co)}"></td>${C.map(([k])=>cell(a,k)).join('')}<td style="text-align:right;white-space:nowrap">${safe(a.link)?`<a class="btn ghost ic sm" href="${esc(safe(a.link))}" target="_blank" rel="noopener" aria-label="Open posting">${ic('ext')}</a>`:''}<button class="btn ghost ic sm" data-xp="${esc(a.key)}" aria-label="Expand row" aria-expanded="${AV.xp.has(a.key)}">${ic('down')}</button><button class="btn ghost ic sm" data-ctx="${esc(a.key)}" aria-label="More actions">${ic('dots')}</button></td></tr>
-  ${AV.xp.has(a.key)?`<tr class="xp"><td></td><td colspan="${C.length+1}"><div class="grid g3"><div><b>Notes</b><br>${esc(a.notes)||'<span class="note">No notes yet. Open the role to add some.</span>'}</div><div><b>Contacts here</b><br>${CONTACTS.filter(c=>c.coN===norm(a.co)).map(c=>esc(c.name)+' · '+esc(STAGES[c.stage])).join('<br>')||'<span class="note">None yet</span>'}</div><div><b>Latest history</b><br>${(a.hist||[]).slice(-3).reverse().map(h=>esc(h.t)+' · '+esc(fts(h.ts))).join('<br>')||'<span class="note">No changes yet</span>'}</div></div></td></tr>`:''}`).join('')||`<tr><td colspan="${C.length+2}"><div class="empty"><b>No postings match these filters</b>Clear a filter, switch scope to Everything, or turn off My focus areas.</div></td></tr>`}
+  return head+`<div class="tw"><table class="dt"><thead><tr><th class="ck"><input type="checkbox" id="selAll" aria-label="Select page" ${vis.length&&vis.every(a=>AV.sel.has(a.key))?'checked':''}></th>${C.map(th).join('')}<th></th></tr></thead><tbody>
+  ${body||`<tr><td colspan="${C.length+2}"><div class="empty"><b>No postings match these filters</b>Clear a filter, switch scope to Everything, or turn off My focus areas.</div></td></tr>`}
   </tbody></table></div>
-  <div class="pager"><span>${L.length?`${AV.page*N+1} to ${Math.min(L.length,AV.page*N+N)} of ${L.length}`:'0 results'}</span><button class="btn sm" data-pg="-1" ${AV.page?'':'disabled'}>Previous</button><button class="btn sm" data-pg="1" ${AV.page<pages-1?'':'disabled'}>Next</button></div>
-  ${AV.sel.size?`<div class="bulk" role="toolbar" aria-label="Bulk actions"><b>${AV.sel.size} selected</b><select id="bStatus" aria-label="Set status"><option value="">Set status</option>${STATUSES.map(s=>`<option>${s}</option>`).join('')}<option value="__none">Not tracked</option></select><select id="bPri" aria-label="Set priority"><option value="">Set priority</option>${[1,2,3].map(p=>`<option value="${p}">${PRI[p]}</option>`).join('')}</select><button class="btn sm" id="bTag">${ic('plus')}Tag</button><button class="btn sm" id="bArch">${AV.scope==='archived'?'Restore':'Archive'}</button><button class="btn sm" id="bClear">Clear</button></div>`:''}`};
+  ${AV.group?`<div class="pager"><span>${L.length} roles in ${new Set(L.map(primCat)).size} categories</span></div>`:`<div class="pager"><span>${L.length?`${AV.page*N+1} to ${Math.min(L.length,AV.page*N+N)} of ${L.length}`:'0 results'}</span><button class="btn sm" data-pg="-1" ${AV.page?'':'disabled'}>Previous</button><button class="btn sm" data-pg="1" ${AV.page<pages-1?'':'disabled'}>Next</button></div>`}
+  ${AV.sel.size?`<div class="bulk" role="toolbar" aria-label="Bulk actions"><b>${AV.sel.size} selected</b><select id="bStatus" aria-label="Set status"><option value="">Set status</option>${STATUSES.map(s=>`<option>${s}</option>`).join('')}<option value="__none">Not tracked</option></select><button class="btn sm" id="bTag">${ic('plus')}Tag</button><button class="btn sm" id="bArch">${AV.scope==='archived'?'Restore':'Archive'}</button><button class="btn sm" id="bClear">Clear</button></div>`:''}`};
 VIEWS.applications_after=()=>{$('#ascope')&&($('#ascope').value=AV.scope);$('#ael')&&($('#ael').value=AV.el)};
 function appMenu(a,x,y){menu(x,y,[{label:'Open details',icon:'chev',run:()=>openApp(a.key)},...(safe(a.link)?[{label:'Open posting',icon:'ext',run:()=>window.open(safe(a.link),'_blank','noopener')}]:[]),{label:'Copy company and role',icon:'copy',run:()=>copy(`${a.co}, ${a.role}`)},'-',
   ...['Interested','Ready to Apply','Applied','Interviewing'].map(s=>({label:`Move to ${s}`,icon:'chev',run:()=>{setAs(a,s);refresh()}})),'-',
@@ -812,7 +859,6 @@ function appDrawer(a){
   <div class="stages" role="group" aria-label="Status">${STATUSES.slice(0,9).map(s=>{const i=STATUSES.indexOf(s),cur=STATUSES.indexOf(a.as);return `<button data-setas="${esc(s)}" class="${a.as===s?'on':cur>i&&cur<9?'past':''}">${esc(s)}</button>`}).join('')}</div>
   <div class="props">
    <span>Status</span>${statusSel(a,'inp')}
-   <span>Priority</span><select class="inp" data-pri="${esc(a.key)}"><option value="">None</option>${[1,2,3].map(p=>`<option value="${p}"${a.pri===p?' selected':''}>${PRI[p]}</option>`).join('')}</select>
    <span>Deadline</span><input class="inp" type="date" data-dl="${esc(a.key)}" value="${esc(a.dl)}">
    <span>Tags</span><input class="inp" data-tags="${esc(a.key)}" value="${esc(a.tags.join(', '))}" placeholder="Comma separated">
    <span>Categories</span><div>${a.c.map(k=>`<span class="tagx">${esc(CATN[k])}</span>`).join(' ')||'<span class="note">General</span>'}</div>
@@ -1248,6 +1294,181 @@ document.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.c
 document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.lobe');if(g)setLobe(g.dataset.lobe)});
 document.addEventListener('click',e=>{const l=e.target.closest('[data-lobe]');if(l&&l.closest('.home')){setLobe(l.dataset.lobe);return}
   const a=e.target.closest('[data-aspire]');if(a&&a.closest('.home')){e.preventDefault();openCat(a.dataset.aspire)}});
+/* ---------- AI agent team ---------- */
+TITLES.agent='AI agent';
+const AG={sam:null,mcp:null,tried:false,busy:false,ctl:null,live:[],steps:[]};
+const AGENTS={scout:['Scout','Finds and explains roles from your inventory','search'],research:['Researcher','Finds people, emails and profile links','users'],writer:['Writer','Drafts messages personal to each person','msg'],review:['Reviewer','Checks facts, tone and your style rules','check'],sender:['Sender','Sends from your Gmail after you approve','bolt']};
+const ME=`Payton Nguyen, UC Berkeley junior, double major in Data Science and Cognitive Science. Email paytonnguyen@berkeley.edu. LinkedIn https://www.linkedin.com/in/payton-nguyen-berkeley. Portfolio https://paytonnguyen-creator.github.io.
+Now Catamaran Managed Services Intern (AI, Product and Analytics) at RSM US in San Francisco, Fall 2026, working on AI-enabled digital products, analytics, product strategy, business analysis and digital transformation.
+Cofounder and VP of Operations and Strategy at AI Solutions @ Berkeley, a student tech consulting club, with Fall 2026 client projects for Life360 and Squarelink AI.
+Before that Business Operations Intern at DirectPath Financial (summer 2026), a regulated broker-dealer, on operations, audits and documentation pipelines.
+Independent analytics case studies on customer retention (logistic regression in Python), AI support automation tradeoffs, and public court demand simulation. Skills Python (pandas, scikit-learn), SQL, R, MATLAB, Excel. Fluent in Vietnamese, intermediate Spanish. Club tennis at Cal.
+Goals for Summer 2027, main target business analyst roles that work with data, while staying competitive for product management, data analyst and strategy consulting roles, with interest in healthcare and sustainability consulting. Long-term goal product management.`;
+const STYLE=`Writing rules for anything drafted in Payton's voice. Professional, warm and specific. Never use em dashes or en dashes. Never use colons anywhere in the subject or body (write "Hi Sarah," not "Hi Sarah:"). No exclamation-heavy hype, no flattery, no clichés like "I hope this email finds you well". Emails 90 to 150 words, one clear ask (usually a 15 minute call), sign off "Best,\\nPayton". LinkedIn connection notes under 300 characters. Only use facts given to you about Payton, the person and the role. Never invent shared history, mutual friends, or details about the person.`;
+const agAvail=()=>!!(AG.sam);
+function agOutbox(){return Object.keys(TR).filter(k=>k.startsWith('ob_')&&TR[k]).map(k=>({key:k,...TR[k]})).sort((a,b)=>b.ts-a.ts)}
+function agLog(){return (TR.agent_chat&&TR.agent_chat.m)||[]}
+function agSaveLog(m){put('agent_chat',{m:m.slice(-30)})}
+function stepAdd(agent,text){AG.steps.push({agent,text});const el=$('#agLive');if(el)el.innerHTML=stepsHTML(AG.steps,true)}
+function stepsHTML(S,live){return S.length?`<div class="agsteps">${S.map((s,i)=>`<span class="ags ${live&&i===S.length-1?'run':''}">${ic(AGENTS[s.agent][2])}<b>${AGENTS[s.agent][0]}</b>${esc(s.text)}</span>`).join('')}</div>`:''}
+function fmtAgent(t){const lines=esc(t).split('\n');let out='',ul=false;
+  for(const l of lines){const li=/^\s*[-•*]\s+/.test(l);if(li&&!ul){out+='<ul>';ul=true}if(!li&&ul){out+='</ul>';ul=false}
+    const h=(li?l.replace(/^\s*[-•*]\s+/,''):l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+    out+=li?`<li>${h}</li>`:(h.trim()?`<p>${h}</p>`:'')}
+  return out+(ul?'</ul>':'')}
+const catKey=s=>{s=String(s||'').toLowerCase().trim();if(!s)return'';if(CATN[s])return s;const f=CATS.find(([k,n])=>n.toLowerCase()===s)||CATS.find(([k,n])=>n.toLowerCase().includes(s)||s.includes(n.toLowerCase()));return f?f[0]:''};
+const roleOut=a=>({id:a.key,company:a.co,role:a.role,location:a.loc,category:a.c.length?a.c.map(k=>CATN[k]).slice(0,2).join(', '):'Other',eligibility:a.el==='yes'?'eligible':a.el==='no'?'not eligible'+(a.why?' ('+a.why+')':''):a.el+(a.why?' ('+a.why+')':''),status:a.as||'not tracked',link:safe(a.link)||''});
+function targetFor(co){const n=norm(co);return NET.targets.find(t=>norm(t.company)===n)||NET.targets.find(t=>n&&(norm(t.company).includes(n)||n.includes(norm(t.company))))}
+function guessFrom(pat,first,last){const f=norm(first).replace(/\s/g,''),l=norm(last).replace(/\s/g,'');if(!/@/.test(pat||'')||!f)return '';const dom=pat.split('@')[1];const lp=pat.split('@')[0];
+  const m={'first.last':f+'.'+l,'flast':f[0]+l,'first':f,'firstlast':f+l,'first_last':f+'_'+l,'lastf':l+f[0],'last':l}[lp];return m&&(l||lp==='first')?m+'@'+dom:''}
+const EMAIL_RE=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
+
+function agTools(){return [
+ {name:'search_roles',description:'Scout. Search the internship inventory. Returns up to `limit` roles with id, company, role, location, category, eligibility, tracking status and posting link, plus the total count. Filter by free text, category name, region (Bay Area, New York City, SoCal, Remote, Other US, Asia) and eligibility.',
+  inputSchema:{type:'object',properties:{query:{type:'string'},category:{type:'string'},region:{type:'string'},eligible_only:{type:'boolean'},tracked_only:{type:'boolean'},limit:{type:'number'}}},
+  execute(i){const ck=catKey(i.category),q=norm(i.query||''),toks=q.split(' ').filter(Boolean),reg=String(i.region||'').toLowerCase();
+   const L=APPS.filter(a=>!a.arch&&(!ck||a.c.includes(ck))&&(!reg||String(a.reg||'').toLowerCase().includes(reg)||norm(a.loc).includes(norm(reg)))&&(i.eligible_only===false||a.el==='yes'||a.el==='check'||a.as)&&(!i.tracked_only||a.as)&&(!toks.length||toks.every(t=>norm(a.co+' '+a.role+' '+a.loc+' '+a.c.map(k=>CATN[k]).join(' ')).includes(t)))).sort((x,y)=>y.smart-x.smart);
+   stepAdd('scout',`Searched ${APPS.length} roles${ck?' in '+CATN[ck]:''}${i.query?' for “'+i.query+'”':''}, ${L.length} match`);
+   return {total:L.length,roles:L.slice(0,Math.min(15,+i.limit||8)).map(roleOut)}}},
+ {name:'category_overview',description:'Scout. Counts of roles per job category (all roles and eligible roles) across the whole inventory.',
+  execute(){stepAdd('scout','Counted roles by category');const o={};CATS.forEach(([k,n])=>{const L=APPS.filter(a=>!a.arch&&a.c.includes(k));if(L.length)o[n]={roles:L.length,eligible:L.filter(a=>a.el==='yes').length,tracked:L.filter(a=>a.as).length}});return o}},
+ {name:'role_details',description:'Scout. Full details for one role by id, including how to apply, eligibility, Payton\'s notes and status, the people saved at that company, and company outreach notes (who to reach, email pattern).',
+  inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},
+  execute(i){const a=findApp(String(i.id));if(!a)throw new Error('No role with that id. Use search_roles first.');stepAdd('scout',`Read ${a.co}, ${a.role}`);const t=targetFor(a.co);
+   const steps=[safe(a.link)?`Open the posting (${safe(a.link)}) and apply on the employer's site${a.easy?' or with LinkedIn Easy Apply':''}`:'Find the posting on the company careers page',a.el!=='yes'&&a.why?`Check eligibility first. ${a.why}`:'Confirm it is open to students graduating in 2028',`Tailor the resume to the posting language for ${a.c.map(k=>CATN[k]).slice(0,2).join(' and ')||'the role'}`,'Reach out to one or two people on the team before or right after applying, then ask for a referral after a good call','Log the application status in the hub'];
+   return {...roleOut(a),all_categories:a.c.map(k=>CATN[k]),source:a.src||'',posted:a.posted||a.found||'',pay:a.pay||'',notes:a.notes||'',hook:a.hook||'',deadline:a.dl||'',how_to_apply:steps,
+    people_saved:CONTACTS.filter(c=>c.coN===norm(a.co)).map(c=>({contact_key:c.key,name:c.name,title:c.title||c.type||'',email:c.email||'',stage:STAGES[c.stage],verified:!c.base||c.verified})),
+    company_notes:t?{who_to_reach:t.who,email_pattern:t.email,pattern_confidence:t.conf,hook:t.hook}:null}}},
+ {name:'find_people',description:'Researcher. People Payton has saved at a company, company outreach notes, the company email pattern, and LinkedIn search links for Berkeley alumni and the target team. It cannot browse the web live.',
+  inputSchema:{type:'object',properties:{company:{type:'string'}},required:['company']},
+  execute(i){const co=String(i.company||''),n=norm(co);const t=targetFor(co);const cs=CONTACTS.filter(c=>c.coN===n||(n&&c.coN.includes(n)));stepAdd('research',`Looked up people at ${co}`);
+   return {saved_people:cs.map(c=>({contact_key:c.key,name:c.name,title:c.title||c.type||'',email:c.email||'',linkedin:safe(c.url)||'',stage:STAGES[c.stage],verified:!c.base||c.verified,context:c.said||''})),
+    who_to_reach:t?t.who:'',email_pattern:t&&/@/.test(t.email)?t.email:'',pattern_confidence:t?t.conf:'',
+    berkeley_alumni_search:`https://www.linkedin.com/school/uc-berkeley/people/?keywords=${encodeURIComponent(co)}`,
+    team_search:`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(t?t.q:co+' business analyst')}`,
+    note:'Profiles marked verified false came from an outside list. Confirm on LinkedIn before messaging.'}}},
+ {name:'guess_email',description:'Researcher. Build a likely work email from a person\'s first and last name and the company\'s known email pattern. Returns the guess with its basis. A guess is never verified and may bounce.',
+  inputSchema:{type:'object',properties:{first:{type:'string'},last:{type:'string'},company:{type:'string'}},required:['first','company']},
+  execute(i){const t=targetFor(String(i.company||''));const pat=t&&/@/.test(t.email)?t.email:'';const g=guessFrom(pat,i.first,i.last);stepAdd('research',g?`Guessed an email for ${i.first} from the ${i.company} pattern`:`No email pattern on file for ${i.company}`);
+   return g?{email:g,basis:`Company pattern ${pat}`,confidence:t.conf||'Unknown',verified:false}:{email:'',basis:'No known email pattern for this company. Ask Payton for the address or use LinkedIn.',verified:false}}},
+ {name:'gmail_lookup',description:'Researcher. Search Payton\'s Gmail for past emails with a person, to find their real address. Returns addresses copied from full threads with the subject and date.',
+  inputSchema:{type:'object',properties:{name:{type:'string'},company:{type:'string'}},required:['name']},
+  async execute(i,ctx){if(!AG.mcp)throw new Error('Gmail is not connected to this page.');const nm=String(i.name||'').trim();stepAdd('research',`Searched your Gmail for ${nm}`);
+   const r=await AG.mcp.callTool('Gmail','search_threads',{query:`"${nm.replace(/"/g,'')}"`+(i.company?` ${String(i.company).replace(/"/g,'')}`:''),pageSize:5,view:'THREAD_VIEW_IDS_ONLY'},{signal:ctx&&ctx.signal});
+   const ids=((r.payload&&r.payload.threads)||[]).map(t=>t.id).filter(Boolean).slice(0,3);const toks=norm(nm).split(' ').filter(x=>x.length>1);const found=new Map();
+   for(const id of ids){const g=await AG.mcp.callTool('Gmail','get_thread',{threadId:id,messageFormat:'MINIMAL'},{signal:ctx&&ctx.signal});const msgs=(g.payload&&g.payload.messages)||[];
+     for(const m of msgs){const names=m.addressDisplayNames||{};const addrs=[m.sender,...(m.toRecipients||[]),...(m.ccRecipients||[])].flat().map(x=>typeof x==='string'?x:(x&&(x.email||x.address))||'').join(' ').match(/[^\s<>"',;]+@[^\s<>"',;]+\.[a-z]{2,}/gi)||[];
+       for(const ad of addrs){const dn=String((typeof names==='object'&&!Array.isArray(names)&&names[ad])||'');const hay=norm(dn+' '+ad.split('@')[0]);if(/paytonnguyen/i.test(ad))continue;
+         if(toks.some(t=>hay.includes(t))&&!found.has(ad.toLowerCase()))found.set(ad.toLowerCase(),{email:ad,display_name:dn,subject:m.subject||'',date:m.date||''})}}}
+   return {matches:[...found.values()].slice(0,5),note:found.size?'These addresses come from real threads in Payton\'s Gmail.':'No past emails with this person.'}}},
+ {name:'save_contact',description:'Researcher. Save a person to Payton\'s contacts so they show in the CRM and referral pipeline. Use when Payton gives a name, or a new person comes up. Returns the contact_key.',
+  inputSchema:{type:'object',properties:{name:{type:'string'},company:{type:'string'},title:{type:'string'},email:{type:'string'},linkedin_url:{type:'string'},how_found:{type:'string'}},required:['name','company']},
+  execute(i){const ex=CONTACTS.find(c=>norm(c.name)===norm(i.name)&&c.coN===norm(i.company));if(ex)return {contact_key:ex.key,already_saved:true};
+   const k='ct_'+uid6();const em=EMAIL_RE.test(String(i.email||''))?String(i.email):'';
+   put(k,{name:String(i.name),co:String(i.company),title:String(i.title||''),email:em,url:safe(String(i.linkedin_url||'')),school:'',alum:false,potential:'Medium',strength:1,stage:0,apps:[],tl:[{ts:Date.now(),kind:'note',text:'Added by the AI agent'+(i.how_found?'. '+String(i.how_found):'')}],verified:false});
+   refresh();stepAdd('research',`Saved ${i.name} at ${i.company} to contacts`);return {contact_key:k,saved:true}}},
+ {name:'write_message',description:'Writer and Reviewer. Draft a personal message from Payton to one person, then have it checked. Give the person, the company, the goal (for example coffee chat, referral ask, recruiter question, follow-up, thank you) and a role id if there is one. Returns subject and body.',
+  inputSchema:{type:'object',properties:{person_name:{type:'string'},person_title:{type:'string'},company:{type:'string'},role_id:{type:'string'},goal:{type:'string'},channel:{type:'string',enum:['email','linkedin']},extra_context:{type:'string'}},required:['person_name','company','goal']},
+  async execute(i,ctx){const a=i.role_id?findApp(String(i.role_id)):null;const c=CONTACTS.find(x=>norm(x.name)===norm(i.person_name));const t=targetFor(String(i.company));
+   const facts=`PERSON ${i.person_name}${i.person_title?', '+i.person_title:''} at ${i.company}.${c&&c.said?' Known context '+c.said+'.':''}${c&&c.alum?' Berkeley alum.':''}${c&&c.notes?' Payton\'s notes '+c.notes:''}
+ROLE ${a?`${a.role} at ${a.co}, ${a.loc}. Category ${a.c.map(k=>CATN[k]).join(', ')}.${a.notes?' Payton\'s notes '+a.notes:''}`:'none named'}
+COMPANY NOTES ${t?t.hook+'. '+t.roles:'none'}
+GOAL ${i.goal}. CHANNEL ${i.channel||'email'}. ${i.extra_context?'EXTRA '+i.extra_context:''}`;
+   stepAdd('writer',`Drafting ${i.channel==='linkedin'?'a LinkedIn note':'an email'} to ${i.person_name}`);
+   const d=await AG.sam.json(`You are the Writer agent. Draft one ${i.channel==='linkedin'?'LinkedIn connection note (under 300 characters, no subject)':'email'} from Payton to the person below.\n\nABOUT PAYTON\n${ME}\n\n${STYLE}\n\nFACTS YOU MAY USE\n${facts}\n\nPick the one or two things about Payton most relevant to this person and role. Make the ask specific to the goal. Reply with only JSON {"subject": string, "body": string}.`,{modelTier:'default',signal:ctx&&ctx.signal,cache:false});
+   stepAdd('review',`Checking the draft to ${i.person_name}`);
+   let r;try{r=await AG.sam.json(`You are the Reviewer agent. Check this draft against the rules and the facts. Fix anything that breaks a rule, invents a fact not in FACTS or ABOUT PAYTON, sounds generic, or is too long. Keep it in Payton's voice.\n\n${STYLE}\n\nABOUT PAYTON\n${ME}\n\nFACTS\n${facts}\n\nDRAFT\n${JSON.stringify(d)}\n\nReply with only JSON {"subject": string, "body": string, "changes": string} where changes is one short sentence or "none".`,{modelTier:'quick',signal:ctx&&ctx.signal,cache:false})}catch(e){if(e&&e.code==='cancelled')throw e;r={...d,changes:'Reviewer unavailable, original draft kept'}}
+   const clean=s=>String(s||'').replace(/\s*[—–]\s*/g,', ').replace(/(\S):(\s)/g,'$1$2');
+   return {subject:clean(r.subject||d.subject),body:clean(r.body||d.body),reviewer:r.changes||'none'}}},
+ {name:'queue_email',description:'Sender. Put a finished email in Payton\'s Outbox for approval. Nothing is sent until Payton clicks Send. email_source must be gmail, saved, guess or payton.',
+  inputSchema:{type:'object',properties:{to_email:{type:'string'},to_name:{type:'string'},company:{type:'string'},subject:{type:'string'},body:{type:'string'},role_id:{type:'string'},contact_key:{type:'string'},email_source:{type:'string',enum:['gmail','saved','guess','payton']}},required:['to_email','to_name','subject','body','email_source']},
+  execute(i){const em=String(i.to_email||'').trim();if(!EMAIL_RE.test(em))throw new Error('That is not a valid email address. Ask Payton for the address or use guess_email.');
+   const k='ob_'+uid6();put(k,{ts:Date.now(),to:em,name:String(i.to_name),co:String(i.company||''),subject:String(i.subject),body:String(i.body),role:String(i.role_id||''),ck:String(i.contact_key||''),src:String(i.email_source||'payton'),status:'pending'});
+   stepAdd('sender',`Queued an email to ${i.to_name} for your approval`);setTimeout(drawOutbox,0);return {queued:true,outbox_id:k,note:'Waiting for Payton to click Send in the Outbox.'}}},
+ {name:'set_status',description:'Update the tracking status of a role. Status must be one of '+STATUSES.join(', ')+'.',
+  inputSchema:{type:'object',properties:{id:{type:'string'},status:{type:'string'}},required:['id','status']},
+  execute(i){const a=findApp(String(i.id));const s=STATUSES.find(x=>x.toLowerCase()===String(i.status).toLowerCase());if(!a||!s)throw new Error('Unknown role id or status');setAs(a,s,true);refresh();stepAdd('scout',`Moved ${a.co} to ${s}`);return {ok:true}}}]}
+
+function agRules(){const cats=CATS.map(([k,n])=>{const c=APPS.filter(a=>!a.arch&&a.c.includes(k)).length;return c?`${n} ${c}`:''}).filter(Boolean).join(', ');
+  return `You are the coordinator of Payton's internship agent team inside his recruiting hub. You direct four specialists through tools. Scout (search_roles, category_overview, role_details, set_status) knows the inventory of ${APPS.length} Summer 2027 roles. Researcher (find_people, guess_email, gmail_lookup, save_contact) finds people and emails. Writer and Reviewer (write_message) draft and check messages. Sender (queue_email) puts emails in the Outbox, where Payton approves and sends them himself.
+
+ABOUT PAYTON
+${ME}
+
+INVENTORY BY CATEGORY ${cats}.
+
+HOW TO WORK
+Use tools instead of guessing. Keep tool calls few. For outreach, find the role, find the person and the best address, write with write_message, then queue_email. Prefer an address from gmail_lookup or a saved contact over a guess. When you use a guessed address, say so plainly. Never invent a person, an email, a profile or a posting. You cannot browse the web, so when nobody is saved at a company, give Payton the LinkedIn search links and ask him for names. Never claim an email was sent. It only sends when Payton clicks Send.
+
+ANSWER STYLE
+Short and scannable. Group roles by category. For each role give company, role, location and a one-line how to apply. Use plain lines and "- " bullets, no tables, no headings.`}
+
+async function agRun(text){if(AG.busy||!text.trim())return;if(!AG.sam){toast('The agent needs the Claude version of the hub');return}
+  const log=agLog().slice();log.push({r:'user',t:text,ts:Date.now()});agSaveLog(log);AG.busy=true;AG.steps=[];AG.ctl=new AbortController();
+  drawChat('Thinking...');
+  const turns=[{role:'user',content:agRules()},...log.slice(-10).map(m=>({role:m.r==='user'?'user':'assistant',content:m.t}))];
+  try{const {text:out}=await AG.sam(turns,{tools:agTools(),signal:AG.ctl.signal,modelTier:'default',onText:({text:t})=>{const el=$('#agStream');if(el)el.innerHTML=fmtAgent(t)}});
+    log.push({r:'agent',t:out,steps:AG.steps.slice(),ts:Date.now()})}
+  catch(e){const msg={cancelled:'Stopped.',not_granted:'The agent was not allowed to use Claude in this view. Reload the hub and choose Allow to use it.',rate_limited:'You have hit a usage limit for now. Try again in a little while.',tools_unavailable:'This Claude app cannot run the agent tools. Open the hub on claude.ai in a browser.',sampling_disabled:'Claude is not available for this account here.',session_expired:'Your Claude session expired. Sign in again and reload.',refused:'Claude declined that request. Try rephrasing it.'}[e&&e.code]||'Something went wrong reaching Claude. Try again.';
+    log.push({r:'agent',t:(e&&e.text?e.text+'\n\n':'')+msg,steps:AG.steps.slice(),ts:Date.now(),err:true});if(e&&e.code==='not_granted')AG.sam=null}
+  AG.busy=false;AG.ctl=null;agSaveLog(log);refresh()}
+
+const AG_SUGG=['Find 5 eligible business analyst roles in the Bay Area and who I should contact for each','Who have I saved at Atlassian? Draft a coffee chat email to the best person','How do I apply to the Stripe roles, and what should I do first?','Which healthcare and sustainability consulting roles can I apply to now?','Search my Gmail for a recruiter I have talked to and draft a follow-up'];
+function drawChat(pending){const el=$('#agChat');if(!el)return;const L=agLog();
+  el.innerHTML=(L.length?'':`<div class="agempty">${ic('bolt')}<b>Tell the team what you need</b><p>They work from your ${APPS.length} roles, your saved contacts and your Gmail. Try one of these.</p><div class="agsug">${AG_SUGG.map(s=>`<button class="chip" data-agsug="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`)+
+   L.map(m=>m.r==='user'?`<div class="agm me"><div>${esc(m.t)}</div></div>`:`<div class="agm bot${m.err?' err':''}">${stepsHTML(m.steps||[])}<div class="agt">${fmtAgent(m.t)}</div></div>`).join('')+
+   (pending?`<div class="agm bot"><div id="agLive">${stepsHTML(AG.steps,true)}</div><div class="agt" id="agStream"><p class="thinking">${esc(pending)}</p></div></div>`:'');
+  el.scrollTop=el.scrollHeight}
+function drawOutbox(){const el=$('#agOut');if(!el)return;const O=agOutbox(),P=O.filter(o=>o.status!=='sent'),S=O.filter(o=>o.status==='sent');
+  const srcN={gmail:['From your Gmail','s4'],saved:['Saved contact','s1'],guess:['Guessed from pattern, may bounce','s3'],payton:['You gave it','s1']};
+  el.innerHTML=`<h3>${ic('msg')}Outbox<span class="more note">${P.length} waiting</span></h3>${P.length?'':'<div class="empty"><b>Nothing waiting</b>Emails the agent writes land here for you to check and send.</div>'}
+  ${P.map(o=>`<div class="obi" data-ob="${esc(o.key)}"><div class="obh">${logo(o.co||'')}<div><b>${esc(o.name)}</b><small>${esc(o.co)}</small></div><span class="pp ${(srcN[o.src]||srcN.payton)[1]}">${esc((srcN[o.src]||srcN.payton)[0])}</span></div>
+   <label class="fld"><span>To</span><input class="inp" data-obf="to" value="${esc(o.to)}"></label><label class="fld"><span>Subject</span><input class="inp" data-obf="subject" value="${esc(o.subject)}"></label><label class="fld"><span>Message</span><textarea class="inp" rows="8" data-obf="body">${esc(o.body)}</textarea></label>
+   ${o.status==='failed'?`<p class="note" style="color:var(--bad)">${esc(o.err||'Sending failed')}</p>`:''}
+   <div class="obb"><button class="btn acc sm" data-obsend="${esc(o.key)}" ${o.status==='sending'?'disabled':''}>${ic('bolt')}${o.status==='sending'?'Sending...':AG.armed===o.key?'Click again to send to '+esc(o.to):'Send from Gmail'}</button><button class="btn sm" data-obcopy="${esc(o.key)}">${ic('copy')}Copy</button><button class="btn ghost sm" data-obdel="${esc(o.key)}">Discard</button></div></div>`).join('')}
+  ${S.length?`<details class="obsent"><summary>Sent ${S.length}</summary>${S.slice(0,20).map(o=>`<div class="li"><span class="t"><b>${esc(o.name)} · ${esc(o.co)}</b><small>${esc(o.subject)} · ${esc(fts(o.sentAt||o.ts))}</small></span>${safe(o.url)?`<a class="btn ghost ic sm" href="${esc(safe(o.url))}" target="_blank" rel="noopener" aria-label="Open in Gmail">${ic('ext')}</a>`:''}</div>`).join('')}</details>`:''}`}
+
+VIEWS.agent=()=>{const on=agAvail();
+  return `<div class="vh"><div><h1>AI agent.</h1><p>A team of agents working from your role inventory, your contacts and your Gmail. They find roles and people, write messages personal to each person, and queue emails. Nothing sends until you click Send.</p></div>${on?`<div class="acts"><button class="btn" id="agClear">${ic('trash')}Clear chat</button></div>`:''}</div>
+  <div class="agteam">${Object.entries(AGENTS).map(([k,[n,d,i]])=>`<div class="agc">${ic(i)}<b>${n}</b><small>${esc(d)}</small></div>`).join('')}</div>
+  ${on?`<div class="agwrap"><div class="card agmain"><div class="agchat" id="agChat"></div>
+    <form class="agin" id="agForm"><textarea class="inp" id="agQ" rows="2" placeholder="Find roles, find people, draft and send outreach. For example, draft a referral ask to my Intuit contact for the strategy role"></textarea><button class="btn pri" id="agGo" type="submit">${ic('bolt')}Run</button><button class="btn" id="agStop" type="button" hidden>Stop</button></form></div>
+    <div class="card agout" id="agOut"></div></div>`
+  :`<div class="card" style="max-width:720px"><h3>${ic('bolt')}The agent runs in my private Claude workspace</h3><p class="note" style="margin:6px 0 12px">It uses Claude and a connected Gmail account, so it only works inside the Claude version of this hub, where it acts on my own accounts. Everything else on this site works here.</p>${AG.tried?'':'<p class="note">Checking whether Claude is available here...</p>'}</div>`}`};
+VIEWS.agent_after=()=>{if(!agAvail())return;const q=$('#agQ');if(q&&AG.draft)q.value=AG.draft;drawChat(AG.busy?'Working...':'');drawOutbox();$('#agStop').hidden=!AG.busy;$('#agGo').disabled=AG.busy};
+
+async function obSend(k){const o=TR[k];if(!o||o.status==='sending'||o.status==='sent')return;const card=$(`[data-ob="${k}"]`);
+  const get=f=>card?$(`[data-obf="${f}"]`,card).value:o[f];const to=get('to').trim(),subject=get('subject'),body=get('body');
+  if(!EMAIL_RE.test(to)){toast('Check the email address first');return}if(!AG.mcp){toast('Gmail is not available in this view');return}
+  if(AG.armed!==k){AG.armed=k;clearTimeout(AG.armT);AG.armT=setTimeout(()=>{AG.armed=null;drawOutbox()},6000);put(k,{...o,to,subject,body});drawOutbox();return}
+  AG.armed=null;
+  put(k,{...o,to,subject,body,status:'sending'});drawOutbox();
+  try{const r=await AG.mcp.callTool('Gmail','send_message',{to:[to],subject,body});const p=r.payload||{};
+    put(k,{...TR[k],status:'sent',sentAt:Date.now(),url:p.viewUrl||'',gid:p.id||''});
+    let c=(o.ck&&findContact(o.ck))||CONTACTS.find(x=>x.email&&x.email.toLowerCase()===to.toLowerCase())||CONTACTS.find(x=>norm(x.name)===norm(o.name)&&x.coN===norm(o.co));
+    if(!c){const ck='ct_'+uid6();put(ck,{name:o.name,co:o.co,title:'',email:to,url:'',school:'',alum:false,potential:'Medium',strength:1,stage:0,apps:o.role?[o.role]:[],tl:[],verified:o.src!=='guess'});refresh();c=findContact(ck)}
+    patchContact(c,{email:c.email||to,stage:Math.max(c.stage||0,1)},{kind:'outreach',text:`Email sent. ${subject}`});logEvent('outreach',/recruit/i.test(c.title||c.type||'')?'rec':'conn');
+    refresh();toast(`Sent to ${o.name}`)}
+  catch(e){const m={needs_reauth:'Reconnect Gmail in claude.ai Settings, Connectors, then try again.',server_not_connected:'Add the Gmail connector in claude.ai Settings, Connectors.',not_in_manifest:'Gmail is turned off for this page. Allow it when asked, then try again.',approval_required:'Sending needs your approval. Click Send again and choose Allow.',blocked_by_policy:'Sending email is unavailable for this account here.',server_unavailable:'Gmail did not answer, and the email may or may not have sent. Check your Gmail Sent folder before trying again.',upstream_error:'Gmail did not confirm, and the email may or may not have sent. Check your Gmail Sent folder before trying again.',tool_error:'Gmail refused it. '+((e&&e.message)||'')}[e&&e.code]||'Sending failed. Check your Gmail Sent folder before trying again.';
+    put(k,{...TR[k],status:'failed',err:m});drawOutbox()}}
+
+document.addEventListener('submit',e=>{if(e.target.id!=='agForm')return;e.preventDefault();const q=$('#agQ');const v=q.value;q.value='';AG.draft='';agRun(v);VIEWS.agent_after()});
+document.addEventListener('keydown',e=>{if(e.target.id==='agQ'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#agForm').requestSubmit()}},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-agsug],#agStop,#agClear,[data-obsend],[data-obcopy],[data-obdel],[data-grp],[data-gall],[data-grpmode]');if(!t)return;
+  if(t.dataset.agsug){agRun(t.dataset.agsug);VIEWS.agent_after();return}
+  if(t.id==='agStop'){AG.ctl&&AG.ctl.abort();return}
+  if(t.id==='agClear'){const old=TR.agent_chat;put('agent_chat',{m:[]});refresh();toast('Chat cleared',()=>{put('agent_chat',old);refresh()});return}
+  if(t.dataset.obsend){obSend(t.dataset.obsend);return}
+  if(t.dataset.obcopy){const o=TR[t.dataset.obcopy];const card=t.closest('[data-ob]');copy(`To ${$('[data-obf="to"]',card).value}\nSubject ${$('[data-obf="subject"]',card).value}\n\n${$('[data-obf="body"]',card).value}`);toast('Copied');return}
+  if(t.dataset.obdel){const k=t.dataset.obdel,o=TR[k];drop(k);drawOutbox();toast('Discarded',()=>{put(k,o);drawOutbox()});return}
+  if(t.dataset.grp){const k=t.dataset.grp;AV.gcol.has(k)?AV.gcol.delete(k):AV.gcol.add(k);render();return}
+  if(t.dataset.gall){AV.gall.add(t.dataset.gall);render();return}
+  if(t.dataset.grpmode!==undefined){AV.group=t.dataset.grpmode==='1';AV.page=0;render();return}});
+document.addEventListener('input',e=>{if(e.target.id==='agQ'){AG.draft=e.target.value;return}const f=e.target.dataset&&e.target.dataset.obf;if(!f)return;const k=e.target.closest('[data-ob]').dataset.ob;const o=TR[k];if(o){TR[k]={...o,[f]:e.target.value};clearTimeout(AG.svt);AG.svt=setTimeout(()=>save(k),600)}});
+if(window.claude&&window.claude.use){
+  window.claude.use('sample').then(s=>{AG.sam=s||null;AG.tried=true;if(CUR==='agent')render();const n=$('.nv[data-v="agent"]');if(n)n.hidden=false}).catch(()=>{AG.tried=true});
+  window.claude.use('mcp').then(m=>{AG.mcp=m||null}).catch(()=>{});
+}else AG.tried=true;
 /* ---------- quick add ---------- */
 function quickAdd(kind='app',pre={}){
   const K=[['app','Application'],['contact','Contact'],['task','Task or event'],['interview','Interview'],['story','STAR story']];
@@ -1257,7 +1478,7 @@ function quickAdd(kind='app',pre={}){
      <div class="row2"><label class="fld"><span>Location</span><input class="inp" name="loc" placeholder="San Francisco, CA"></label><label class="fld"><span>Compensation</span><input class="inp" name="pay" placeholder="$35/hr"></label></div>
      <label class="fld"><span>Posting link</span><input class="inp" name="link" placeholder="https://"></label>
      <div class="row2"><label class="fld"><span>Status</span><select class="inp" name="as">${STATUSES.map(s=>`<option>${s}</option>`).join('')}</select></label><label class="fld"><span>Deadline</span><input class="inp" type="date" name="dl"></label></div>
-     <label class="fld"><span>Priority</span><select class="inp" name="pri"><option value="">None</option>${[1,2,3].map(p=>`<option value="${p}">${PRI[p]}</option>`).join('')}</select></label>`,
+`,
    contact:`<div class="row2"><label class="fld"><span>Name</span><input class="inp" name="name" required></label><label class="fld"><span>Company</span><input class="inp" name="co" value="${esc(pre.co||'')}" required></label></div>
      <div class="row2"><label class="fld"><span>Job title</span><input class="inp" name="title"></label><label class="fld"><span>Email</span><input class="inp" name="email" type="email"></label></div>
      <label class="fld"><span>LinkedIn</span><input class="inp" name="url" placeholder="https://www.linkedin.com/in/..."></label>
@@ -1283,7 +1504,7 @@ function quickAdd(kind='app',pre={}){
     $('#qf').onsubmit=e=>{e.preventDefault();const F=Object.fromEntries(new FormData(e.target));for(const k in F)F[k]=String(F[k]).trim();
       if(kind==='app'){if(!F.co||!F.role)return;const id=uid6(),k='x_'+id,c=catsOf(F.role,F.co);
         const post={id,co:F.co,role:F.role,loc:F.loc,reg:'Other US',cats:[],el:'yes',why:'',hk:'',hook:'',easy:false,pay:F.pay,posted:'Added '+fd(today()),src:'Added by you',link:safe(F.link),note:'',score:70+(c.some(x=>RELW[x]>=.8)?30:0)};
-        const v={post,as:F.as,pri:F.pri?+F.pri:null,dl:F.dl,tags:[],hist:[{ts:Date.now(),t:'Added as '+F.as,kind:'status'}]};if(F.as==='Applied')v.appliedAt=today();put(k,v);closeModal();refresh();toast(`${F.co} added`,()=>{drop(k);refresh()})}
+        const v={post,as:F.as,dl:F.dl,tags:[],hist:[{ts:Date.now(),t:'Added as '+F.as,kind:'status'}]};if(F.as==='Applied')v.appliedAt=today();put(k,v);closeModal();refresh();toast(`${F.co} added`,()=>{drop(k);refresh()})}
       if(kind==='contact'){if(!F.name)return;const k='ct_'+uid6();put(k,{name:F.name,co:F.co,title:F.title,email:F.email,url:safe(F.url),school:F.school,alum:/berkeley/i.test(F.school),potential:F.potential,strength:1,stage:0,apps:F.app?[F.app]:[],tl:[{ts:Date.now(),kind:'note',text:'Added to contacts'}],verified:true});closeModal();refresh();openContact(k);toast(`${F.name} added`,()=>{drop(k);closeDrawer();refresh()})}
       if(kind==='task'){if(!F.title)return;const k=pre.key||'tk_'+uid6();put(k,{...(TR[k]||{}),title:F.title,due:F.due,time:F.time,kind:F.kind,pri:+F.pri||2,notes:F.notes,done:TR[k]?.done||false,app:pre.app||TR[k]?.app||''});closeModal();refresh();toast(edit?'Task saved':'Task added')}
       if(kind==='interview'){const a=findApp(F.app);if(!a){$('[name=app]').focus();return}const k='iv_'+uid6();put(k,{app:a.key,co:a.co,stage:F.stage,fmt:F.fmt,at:F.at,with:F.with});
@@ -1370,7 +1591,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.dl!==undefined){const a=findApp(d.dl);patchApp(a,{dl:t.value},t.value?`Deadline set to ${fd(t.value)}`:'Deadline cleared');refresh();return}
   if(d.tags!==undefined){const a=findApp(d.tags);patchApp(a,{tags:t.value.split(',').map(s=>s.trim()).filter(Boolean)});refresh();return}
   if(d.sel!==undefined){t.checked?AV.sel.add(d.sel):AV.sel.delete(d.sel);render();return}
-  if(t.id==='selAll'){const L=filteredApps().slice(AV.page*50,AV.page*50+50);L.forEach(a=>t.checked?AV.sel.add(a.key):AV.sel.delete(a.key));render();return}
+  if(t.id==='selAll'){(AV._vis||[]).forEach(k=>t.checked?AV.sel.add(k):AV.sel.delete(k));render();return}
   if(d.stage!==undefined){const c=findContact(d.stage);setStage(c,+t.value);refresh();return}
   if(d.cf){const c=findContact($('#dbody').dataset.k);let v=t.type==='checkbox'?t.checked:t.value;if(d.cf==='strength')v=+v;if(d.cf==='url')v=safe(v)||'';const p={[d.cf]:v};if(d.cf==='chatAt'&&v&&c.stage<3)p.stage=3;patchContact(c,p,d.cf==='chatAt'&&v?{kind:'stage',text:`Coffee chat scheduled for ${fts(Date.parse(v))}`}:null);refresh();return}
   if(d.rank!==undefined){const k=d.rank;put(k,{...(TR[k]||{}),rank:t.value?+t.value:null});refresh();return}
@@ -1379,7 +1600,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.prep){const k=d.prep;put(k,{...(TR[k]||{}),[d.i]:t.checked});return}
   if(d.tdone){const k=d.tdone;put(k,{...TR[k],done:t.checked});refresh();if(t.checked)toast('Task done',()=>{put(k,{...TR[k],done:false});refresh()});return}
   if(t.id==='linkApp'&&t.value){const c=findContact(d.ck);patchContact(c,{apps:[...(c.apps||[]),t.value]},{kind:'note',text:'Linked to '+findApp(t.value).role});refresh();return}
-  const F={ascope:v=>AV.scope=v,ael:v=>AV.el=v,areg:v=>AV.reg=v,apri:v=>AV.pri=v,atag:v=>AV.tag=v,cstage:v=>CV.stage=v,csort:v=>CV.sort=v,oc:v=>{OV.ck=v;OV.role=''},orsel:v=>OV.role=v,oh:v=>OV.hook=v};
+  const F={ascope:v=>AV.scope=v,ael:v=>AV.el=v,areg:v=>AV.reg=v,atag:v=>AV.tag=v,cstage:v=>CV.stage=v,csort:v=>CV.sort=v,oc:v=>{OV.ck=v;OV.role=''},orsel:v=>OV.role=v,oh:v=>OV.hook=v};
   if(F[t.id]){F[t.id](t.value);AV.page=0;render();return}
   if(t.id==='afocus'){AV.focus=t.checked;AV.page=0;render();return}if(t.id==='cdue'){CV.due=t.checked;render();return}
 });
