@@ -1359,14 +1359,14 @@ Goals for Summer 2027, main target business analyst roles that work with data, w
 const STYLE=`Writing rules for anything drafted in Payton's voice. Professional, warm and specific. Never use em dashes or en dashes. Never use colons anywhere in the subject or body (write "Hi Sarah," not "Hi Sarah:"). No exclamation-heavy hype, no flattery, no clichés like "I hope this email finds you well". Emails 90 to 150 words, one clear ask (usually a 15 minute call), sign off "Best,\\nPayton". LinkedIn connection notes under 300 characters. Only use facts given to you about Payton, the person and the role. Never invent shared history, mutual friends, or details about the person.`;
 const AGK_KEY='hub-agent-api-v1';
 const AGK=(()=>{try{return JSON.parse(localStorage.getItem(AGK_KEY)||'{}')}catch(e){return {}}})();
-const AGK_MODELS=[['claude-sonnet-5-5','Sonnet 5.5, balanced (recommended)'],['claude-opus-5-5','Opus 5.5, most capable, costs more'],['claude-haiku-5-5','Haiku 5.5, fastest and cheapest']];
+const AGK_MODELS=[['claude-opus-5-5','Opus 5.5, most capable (default)'],['claude-sonnet-5-5','Sonnet 5.5, balanced and cheaper'],['claude-haiku-5-5','Haiku 5.5, fastest and cheapest']];
 function agkSave(){try{localStorage.setItem(AGK_KEY,JSON.stringify(AGK))}catch(e){}}
 const agEngine=()=>AG.sam?'claude':(AGK.key?'api':'');
 const agAvail=()=>!!agEngine();
 function agSetHTML(){return `<h3>${ic('bolt')}Run the agent in this browser</h3>
   <p class="note" style="margin:6px 0 12px">Paste an Anthropic API key and the agent runs right here, talking straight to Anthropic from this page. The key is saved only in this browser's local storage. It is never uploaded to GitHub or anywhere else, and other visitors never see it. Usage is billed to your Anthropic account, and web search adds $10 per 1,000 searches, so use a key with a monthly spend limit. Get one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
   <form id="agSetForm" class="agsetf"><label class="fld"><span>API key</span><input class="inp mono" id="agKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." value="${esc(AGK.key||'')}"></label>
-  <label class="fld"><span>Model</span><select class="inp" id="agModel">${AGK_MODELS.map(([v,n])=>`<option value="${v}"${(AGK.model||'claude-sonnet-5-5')===v?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
+  <label class="fld"><span>Model</span><select class="inp" id="agModel">${AGK_MODELS.map(([v,n])=>`<option value="${v}"${(AGK.model||'claude-opus-5-5')===v?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
   <label class="chip" style="cursor:pointer;width:max-content"><input type="checkbox" id="agWeb" ${AGK.web!==false?'checked':''} style="accent-color:var(--acc)"> Let the Researcher search the web</label>
   <p class="note" id="agSetMsg" style="margin:0"></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">${ic('check')}Save and test</button>${AGK.key?`<button class="btn" type="button" id="agKeyDel">${ic('trash')}Remove key</button>`:''}</div></form>
@@ -1379,7 +1379,7 @@ async function apiCall(body,signal){let r;
   return j}
 async function llmJSON(prompt,tier,signal){
   if(agEngine()==='claude')return AG.sam.json(prompt,{modelTier:tier,signal,cache:false});
-  const j=await apiCall({model:tier==='quick'?'claude-haiku-5-5':(AGK.model||'claude-sonnet-5-5'),max_tokens:1500,messages:[{role:'user',content:prompt+'\n\nReply with only the JSON value, no other text.'}]},signal);
+  const j=await apiCall({model:tier==='quick'?'claude-haiku-5-5':(AGK.model||'claude-opus-5-5'),max_tokens:1500,messages:[{role:'user',content:prompt+'\n\nReply with only the JSON value, no other text.'}]},signal);
   const t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');const m=t.match(/[\[{][\s\S]*[\]}]/);if(!m)throw new Error('The model did not return JSON');return JSON.parse(m[0])}
 async function apiRun(turns,tools,signal){
   const system=turns[0].content;const msgs=[];turns.slice(1).forEach(t=>{const l=msgs[msgs.length-1];if(l&&l.role===t.role&&typeof l.content==='string')l.content+='\n\n'+t.content;else msgs.push({role:t.role,content:t.content})});
@@ -1388,7 +1388,7 @@ async function apiRun(turns,tools,signal){
   if(AGK.web!==false)defs.push({type:'web_search_20250305',name:'web_search',max_uses:6});
   const src=new Map();let final='';
   for(let round=0;round<12;round++){
-    const res=await apiCall({model:AGK.model||'claude-sonnet-5-5',max_tokens:4096,system,messages:msgs,tools:defs},signal);
+    const res=await apiCall({model:AGK.model||'claude-opus-5-5',max_tokens:4096,system,messages:msgs,tools:defs},signal);
     const C=res.content||[];msgs.push({role:'assistant',content:C});
     C.forEach(b=>{if(b.type==='server_tool_use'&&b.name==='web_search')stepAdd('research',`Searched the web for “${String(b.input&&b.input.query||'').slice(0,80)}”`);
       if(b.type==='text'&&b.citations)b.citations.forEach(c=>{if(c.url&&/^https:\/\//.test(c.url))src.set(c.url,c.title||c.url)})});
