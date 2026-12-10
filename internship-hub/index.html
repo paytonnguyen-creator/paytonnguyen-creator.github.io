@@ -850,6 +850,9 @@ button.hbar:hover{background:var(--hover)}
 /* hero accents */
 .hero .slide .eb{border-color:rgba(253,181,21,.45);color:#FDB515;background:rgba(253,181,21,.08)}
 .stick .btn.pri,.hero .btn.pri{background:linear-gradient(90deg,#4f6bff,#8b5cf6);border-color:transparent;color:#fff}
+.mt{display:flex;flex-direction:column;gap:1px;min-width:0}.mt small{color:var(--ink3);font-size:12px;line-height:1.35}
+.mnode.m .mcomp{font:500 11px "Geist Mono",monospace;color:var(--acc);margin-bottom:2px}
+.mnode.m small{line-height:1.35}
 </style>
 <script>
 {
@@ -1432,12 +1435,12 @@ const FLOW=[
  {t:'Find and clean the data',d:'Pull the records, trace where they come from, and fix the gaps before anything gets modeled.',tools:['SQL','Python','pandas','Excel'],ex:'At DirectPath, I traced account-opening workflows across NetX360 and Docupace to close status gaps.',svg:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="12" rx="13" ry="5" class="s1"/><path d="M11 12v24c0 2.8 5.8 5 13 5s13-2.2 13-5V12M11 24c0 2.8 5.8 5 13 5s13-2.2 13-5" class="s1"/></svg>'},
  {t:'Model and test',d:'Fit the simplest model that answers the question, then test the scenarios that matter.',tools:['scikit-learn','Simulation','R','Statistics'],ex:'I simulated open-play queueing across five public parks with NOAA weather data to test court allocation.',svg:'<svg viewBox="0 0 48 48"><path d="M8 40h34M8 40V8" class="s1"/><circle cx="15" cy="31" r="2.4" class="d"/><circle cx="22" cy="27" r="2.4" class="d"/><circle cx="28" cy="20" r="2.4" class="d"/><circle cx="36" cy="14" r="2.4" class="d"/><path d="M11 35 40 11" class="s2"/></svg>'},
  {t:'Decide and communicate',d:'Turn the result into a recommendation, a dashboard, or a tool people can use without me in the room.',tools:['Dashboards','Decision memos','JavaScript'],ex:'I built Degree Ledger, a public tool that checks coursework against every L&S major and CDSS minor at Berkeley.',svg:'<svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="26" rx="3" class="s1"/><path d="M14 29v-6M21 29V18M28 29v-8M35 29V15" class="s2"/><path d="M18 41h12" class="s1"/></svg>'}];
-const MAP={fields:[{id:'cs',n:'Computer Science',c:'#7d93ff'},{id:'st',n:'Statistics',c:'#5fd0a0'},{id:'ps',n:'Psychology',c:'#f0b65a'}],
- majors:[{id:'ds',n:'Data Science',s:'Statistics + Computer Science',from:['st','cs']},{id:'cg',n:'Cognitive Science',s:'Computer Science + Psychology',from:['cs','ps']}],
- roles:[{id:'ba',n:'Business Analyst',from:['ds','cg'],why:'Statistics and SQL measure what is happening in a business, and Psychology explains the people behind the numbers, from customers to the stakeholders who have to act on a recommendation.'},
-  {id:'pm',n:'Product Management',from:['cg','ds'],why:'Cognitive Science is the study of how people think and decide, which is the core of product sense. Data Science adds the experiments and metrics that show whether a feature actually worked.'},
-  {id:'sc',n:'Strategy Consulting',from:['ds','cg'],why:'Consulting runs on structured reasoning and evidence. Data Science supplies the analysis, and Cognitive Science helps frame problems and persuade the people who decide.'},
-  {id:'dt',n:'Digital Transformation',from:['ds','cg'],why:'New technology only works if people adopt it. Computer Science and Data Science cover the systems and AI, and Cognitive Science covers how people learn and change their habits.'}]};
+const MAP={fields:[{id:'cs',n:'Computer Science',c:'#7d93ff',s:'Programming, algorithms, and systems'},{id:'st',n:'Statistics',c:'#5fd0a0',s:'Inference, uncertainty, and modeling'},{id:'ps',n:'Psychology',c:'#f0b65a',s:'How people think, feel, and decide'}],
+ majors:[{id:'ds',n:'Data Science',s:'Statistics + Computer Science',d:'Turning raw data into answers you can trust',from:['st','cs']},{id:'cg',n:'Cognitive Science',s:'Computer Science + Psychology',d:'How minds work, studied with models and experiments',from:['cs','ps']}],
+ roles:[{id:'ba',n:'Business Analyst',s:'Turns business data into decisions',from:['ds','cg'],why:'Statistics and SQL measure what is happening in a business, and Psychology explains the people behind the numbers, from customers to the stakeholders who have to act on a recommendation.'},
+  {id:'pm',n:'Product Management',s:'Decides what a product builds next',from:['cg','ds'],why:'Cognitive Science is the study of how people think and decide, which is the core of product sense. Data Science adds the experiments and metrics that show whether a feature actually worked.'},
+  {id:'sc',n:'Strategy Consulting',s:'Solves high-stakes problems for clients',from:['ds','cg'],why:'Consulting runs on structured reasoning and evidence. Data Science supplies the analysis, and Cognitive Science helps frame problems and persuade the people who decide.'},
+  {id:'dt',n:'Digital Transformation',s:'Helps organizations adopt new technology',from:['ds','cg'],why:'New technology only works if people adopt it. Computer Science and Data Science cover the systems and AI, and Cognitive Science covers how people learn and change their habits.'}]};
 function mapLinks(id){const L=new Set([id]);const up=x=>{const m=MAP.majors.find(m=>m.id===x);if(m)m.from.forEach(f=>L.add(f))};
   const r=MAP.roles.find(r=>r.id===id);if(r){r.from.forEach(m=>{L.add(m);up(m)})}
   const m=MAP.majors.find(m=>m.id===id);if(m){m.from.forEach(f=>L.add(f));MAP.roles.filter(r=>r.from.includes(id)).forEach(r=>L.add(r.id))}
@@ -1485,9 +1488,9 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
     <div class="sh" data-rv><span class="eb2">Two majors, three fields</span><h2 class="ser">Where my majors meet the roles.</h2><p>Data Science blends Statistics and Computer Science. Cognitive Science blends Computer Science and Psychology. Hover over or tap any box to see how it connects to the roles I am pursuing.</p></div>
     <div class="mmap" id="mmap" data-rv>
       <svg class="mlinks" id="mlinks" aria-hidden="true"></svg>
-      <div class="mcol">${MAP.fields.map(f=>`<button class="mnode f" data-mn="${f.id}"><span class="mdot" style="background:${f.c}"></span><b>${esc(f.n)}</b></button>`).join('')}</div>
-      <div class="mcol mid">${MAP.majors.map(m=>`<button class="mnode m" data-mn="${m.id}"><b>${esc(m.n)}</b><small>${esc(m.s)}</small></button>`).join('')}</div>
-      <div class="mcol">${MAP.roles.map(r=>`<button class="mnode r" data-mn="${r.id}" style="--ac:${{ba:'#4f6bff',pm:'#8b5cf6',sc:'#10b981',dt:'#f59e0b'}[r.id]}"><span class="mdot" style="background:var(--ac)"></span><b>${esc(r.n)}</b></button>`).join('')}</div>
+      <div class="mcol">${MAP.fields.map(f=>`<button class="mnode f" data-mn="${f.id}"><span class="mdot" style="background:${f.c}"></span><span class="mt"><b>${esc(f.n)}</b><small>${esc(f.s)}</small></span></button>`).join('')}</div>
+      <div class="mcol mid">${MAP.majors.map(m=>`<button class="mnode m" data-mn="${m.id}"><b>${esc(m.n)}</b><small class="mcomp">${esc(m.s)}</small><small>${esc(m.d)}</small></button>`).join('')}</div>
+      <div class="mcol">${MAP.roles.map(r=>`<button class="mnode r" data-mn="${r.id}" style="--ac:${{ba:'#4f6bff',pm:'#8b5cf6',sc:'#10b981',dt:'#f59e0b'}[r.id]}"><span class="mdot" style="background:var(--ac)"></span><span class="mt"><b>${esc(r.n)}</b><small>${esc(r.s)}</small></span></button>`).join('')}</div>
     </div>
     <div class="mexp" id="mexp" aria-live="polite">${mapExp('ba')}</div>
   </section>
