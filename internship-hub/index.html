@@ -522,10 +522,11 @@ button.hbar:hover{background:var(--hover)}
 .agout h3{display:flex;align-items:center;gap:8px}
 .obi{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:8px;background:var(--sub)}
 .obh{display:flex;align-items:center;gap:10px}.obh>div{flex:1}.obh b{display:block}.obh small{color:var(--ink3)}
-.obb{display:flex;gap:6px;flex-wrap:wrap}
+.obb{display:flex;gap:6px;flex-wrap:wrap}.obb [hidden]{display:none}
 .obsent{margin-top:14px}.obsent summary{cursor:pointer;color:var(--ink2);font-size:13px}
 
 /* ---------- agent workspace ---------- */
+.agsetf{display:flex;flex-direction:column;gap:10px}.agset h3{display:flex;align-items:center;gap:8px}.agset .mb{padding:0}
 .view.vagent{max-width:none;padding:0;height:100%;animation:none}
 .scrollv.noscroll{overflow:hidden}
 #app.agfocus{grid-template-columns:0 minmax(0,1fr)}
@@ -1356,7 +1357,51 @@ Before that Business Operations Intern at DirectPath Financial (summer 2026), a 
 Independent analytics case studies on customer retention (logistic regression in Python), AI support automation tradeoffs, and public court demand simulation. Skills Python (pandas, scikit-learn), SQL, R, MATLAB, Excel. Fluent in Vietnamese, intermediate Spanish. Club tennis at Cal.
 Goals for Summer 2027, main target business analyst roles that work with data, while staying competitive for product management, data analyst and strategy consulting roles, with interest in healthcare and sustainability consulting. Long-term goal product management.`;
 const STYLE=`Writing rules for anything drafted in Payton's voice. Professional, warm and specific. Never use em dashes or en dashes. Never use colons anywhere in the subject or body (write "Hi Sarah," not "Hi Sarah:"). No exclamation-heavy hype, no flattery, no clichés like "I hope this email finds you well". Emails 90 to 150 words, one clear ask (usually a 15 minute call), sign off "Best,\\nPayton". LinkedIn connection notes under 300 characters. Only use facts given to you about Payton, the person and the role. Never invent shared history, mutual friends, or details about the person.`;
-const agAvail=()=>!!(AG.sam);
+const AGK_KEY='hub-agent-api-v1';
+const AGK=(()=>{try{return JSON.parse(localStorage.getItem(AGK_KEY)||'{}')}catch(e){return {}}})();
+const AGK_MODELS=[['claude-sonnet-5-5','Sonnet 5.5, balanced (recommended)'],['claude-opus-5-5','Opus 5.5, most capable, costs more'],['claude-haiku-5-5','Haiku 5.5, fastest and cheapest']];
+function agkSave(){try{localStorage.setItem(AGK_KEY,JSON.stringify(AGK))}catch(e){}}
+const agEngine=()=>AG.sam?'claude':(AGK.key?'api':'');
+const agAvail=()=>!!agEngine();
+function agSetHTML(){return `<h3>${ic('bolt')}Run the agent in this browser</h3>
+  <p class="note" style="margin:6px 0 12px">Paste an Anthropic API key and the agent runs right here, talking straight to Anthropic from this page. The key is saved only in this browser's local storage. It is never uploaded to GitHub or anywhere else, and other visitors never see it. Usage is billed to your Anthropic account, and web search adds $10 per 1,000 searches, so use a key with a monthly spend limit. Get one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+  <form id="agSetForm" class="agsetf"><label class="fld"><span>API key</span><input class="inp mono" id="agKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." value="${esc(AGK.key||'')}"></label>
+  <label class="fld"><span>Model</span><select class="inp" id="agModel">${AGK_MODELS.map(([v,n])=>`<option value="${v}"${(AGK.model||'claude-sonnet-5-5')===v?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
+  <label class="chip" style="cursor:pointer;width:max-content"><input type="checkbox" id="agWeb" ${AGK.web!==false?'checked':''} style="accent-color:var(--acc)"> Let the Researcher search the web</label>
+  <p class="note" id="agSetMsg" style="margin:0"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">${ic('check')}Save and test</button>${AGK.key?`<button class="btn" type="button" id="agKeyDel">${ic('trash')}Remove key</button>`:''}</div></form>
+  <p class="note" style="margin:12px 0 0">Emails open in Gmail ready to send, since a public page cannot hold your Gmail login. In the private Claude version the agent sends from Gmail directly.</p>`}
+async function apiCall(body,signal){let r;
+  try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':AGK.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
+  catch(e){if(e&&e.name==='AbortError'){const x=new Error('Stopped');x.code='cancelled';throw x}const x=new Error('Could not reach the Anthropic API. Check your connection.');x.code='network';throw x}
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){const t=j&&j.error&&j.error.type||'';const x=new Error({authentication_error:'The API key was rejected. Check it in Agent settings.',permission_error:'This API key is not allowed to do that. Web search may be turned off for your Anthropic organization.',rate_limit_error:'Rate limited by the API. Wait a minute and try again.',overloaded_error:'The API is busy right now. Try again shortly.',invalid_request_error:'The API refused the request. '+((j&&j.error&&j.error.message)||'')}[t]||((j&&j.error&&j.error.message)||('API error '+r.status)));x.code=t||'api';throw x}
+  return j}
+async function llmJSON(prompt,tier,signal){
+  if(agEngine()==='claude')return AG.sam.json(prompt,{modelTier:tier,signal,cache:false});
+  const j=await apiCall({model:tier==='quick'?'claude-haiku-5-5':(AGK.model||'claude-sonnet-5-5'),max_tokens:1500,messages:[{role:'user',content:prompt+'\n\nReply with only the JSON value, no other text.'}]},signal);
+  const t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');const m=t.match(/[\[{][\s\S]*[\]}]/);if(!m)throw new Error('The model did not return JSON');return JSON.parse(m[0])}
+async function apiRun(turns,tools,signal){
+  const system=turns[0].content;const msgs=[];turns.slice(1).forEach(t=>{const l=msgs[msgs.length-1];if(l&&l.role===t.role&&typeof l.content==='string')l.content+='\n\n'+t.content;else msgs.push({role:t.role,content:t.content})});
+  if(msgs[0]&&msgs[0].role!=='user')msgs.shift();
+  const defs=tools.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema||{type:'object',properties:{}}}));
+  if(AGK.web!==false)defs.push({type:'web_search_20250305',name:'web_search',max_uses:6});
+  const src=new Map();let final='';
+  for(let round=0;round<12;round++){
+    const res=await apiCall({model:AGK.model||'claude-sonnet-5-5',max_tokens:4096,system,messages:msgs,tools:defs},signal);
+    const C=res.content||[];msgs.push({role:'assistant',content:C});
+    C.forEach(b=>{if(b.type==='server_tool_use'&&b.name==='web_search')stepAdd('research',`Searched the web for “${String(b.input&&b.input.query||'').slice(0,80)}”`);
+      if(b.type==='text'&&b.citations)b.citations.forEach(c=>{if(c.url&&/^https:\/\//.test(c.url))src.set(c.url,c.title||c.url)})});
+    const txt=C.filter(b=>b.type==='text').map(b=>b.text).join('');if(txt){const el=$('#agStream');if(el)el.innerHTML=fmtAgent(txt)}
+    if(res.stop_reason==='tool_use'){const out=[];
+      for(const b of C.filter(b=>b.type==='tool_use')){const t=tools.find(x=>x.name===b.name);let r,err=false;
+        try{r=t?await t.execute(b.input||{},{signal}):{error:'Unknown tool'}}catch(e){if(signal&&signal.aborted)throw e;r={error:String(e&&e.message||e)};err=true}
+        out.push({type:'tool_result',tool_use_id:b.id,content:JSON.stringify(r).slice(0,30000),...(err?{is_error:true}:{})})}
+      if(out.length){msgs.push({role:'user',content:out});continue}}
+    if(res.stop_reason==='pause_turn')continue;
+    final=txt;break}
+  if(src.size)final+='\n\nSources\n'+[...src].slice(0,8).map(([u,t])=>`- ${t} ${u}`).join('\n');
+  return final||'Done.'}
 function agOutbox(){return Object.keys(TR).filter(k=>k.startsWith('ob_')&&TR[k]).map(k=>({key:k,...TR[k]})).sort((a,b)=>b.ts-a.ts)}
 function agLog(){return (TR.agent_chat&&TR.agent_chat.m)||[]}
 function agSaveLog(m){put('agent_chat',{m:m.slice(-30)})}
@@ -1374,7 +1419,7 @@ function guessFrom(pat,first,last){const f=norm(first).replace(/\s/g,''),l=norm(
   const m={'first.last':f+'.'+l,'flast':f[0]+l,'first':f,'firstlast':f+l,'first_last':f+'_'+l,'lastf':l+f[0],'last':l}[lp];return m&&(l||lp==='first')?m+'@'+dom:''}
 const EMAIL_RE=/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
 
-function agTools(){return [
+function agTools(){const eng=agEngine();return [
  {name:'search_roles',description:'Scout. Search the internship inventory. Returns up to `limit` roles with id, company, role, location, category, eligibility, tracking status and posting link, plus the total count. Filter by free text, category name, region (Bay Area, New York City, SoCal, Remote, Other US, Asia) and eligibility.',
   inputSchema:{type:'object',properties:{query:{type:'string'},category:{type:'string'},region:{type:'string'},eligible_only:{type:'boolean'},tracked_only:{type:'boolean'},limit:{type:'number'}}},
   execute(i){const ck=catKey(i.category),q=norm(i.query||''),toks=q.split(' ').filter(Boolean),reg=String(i.region||'').toLowerCase();
@@ -1390,7 +1435,7 @@ function agTools(){return [
    return {...roleOut(a),all_categories:a.c.map(k=>CATN[k]),source:a.src||'',posted:a.posted||a.found||'',pay:a.pay||'',notes:a.notes||'',hook:a.hook||'',deadline:a.dl||'',how_to_apply:steps,
     people_saved:CONTACTS.filter(c=>c.coN===norm(a.co)).map(c=>({contact_key:c.key,name:c.name,title:c.title||c.type||'',email:c.email||'',stage:STAGES[c.stage],verified:!c.base||c.verified})),
     company_notes:t?{who_to_reach:t.who,email_pattern:t.email,pattern_confidence:t.conf,hook:t.hook}:null}}},
- {name:'find_people',description:'Researcher. People Payton has saved at a company, company outreach notes, the company email pattern, and LinkedIn search links for Berkeley alumni and the target team. It cannot browse the web live.',
+ {name:'find_people',description:'Researcher. People Payton has saved at a company, company outreach notes, the company email pattern, and LinkedIn search links for Berkeley alumni and the target team.',
   inputSchema:{type:'object',properties:{company:{type:'string'}},required:['company']},
   execute(i){const co=String(i.company||''),n=norm(co);const t=targetFor(co);const cs=CONTACTS.filter(c=>c.coN===n||(n&&c.coN.includes(n)));stepAdd('research',`Looked up people at ${co}`);
    return {saved_people:cs.map(c=>({contact_key:c.key,name:c.name,title:c.title||c.type||'',email:c.email||'',linkedin:safe(c.url)||'',stage:STAGES[c.stage],verified:!c.base||c.verified,context:c.said||''})),
@@ -1426,9 +1471,9 @@ ROLE ${a?`${a.role} at ${a.co}, ${a.loc}. Category ${a.c.map(k=>CATN[k]).join(',
 COMPANY NOTES ${t?t.hook+'. '+t.roles:'none'}
 GOAL ${i.goal}. CHANNEL ${i.channel||'email'}. ${i.extra_context?'EXTRA '+i.extra_context:''}`;
    stepAdd('writer',`Drafting ${i.channel==='linkedin'?'a LinkedIn note':'an email'} to ${i.person_name}`);
-   const d=await AG.sam.json(`You are the Writer agent. Draft one ${i.channel==='linkedin'?'LinkedIn connection note (under 300 characters, no subject)':'email'} from Payton to the person below.\n\nABOUT PAYTON\n${ME}\n\n${STYLE}\n\nFACTS YOU MAY USE\n${facts}\n\nPick the one or two things about Payton most relevant to this person and role. Make the ask specific to the goal. Reply with only JSON {"subject": string, "body": string}.`,{modelTier:'default',signal:ctx&&ctx.signal,cache:false});
+   const d=await llmJSON(`You are the Writer agent. Draft one ${i.channel==='linkedin'?'LinkedIn connection note (under 300 characters, no subject)':'email'} from Payton to the person below.\n\nABOUT PAYTON\n${ME}\n\n${STYLE}\n\nFACTS YOU MAY USE\n${facts}\n\nPick the one or two things about Payton most relevant to this person and role. Make the ask specific to the goal. Reply with only JSON {"subject": string, "body": string}.`,'default',ctx&&ctx.signal);
    stepAdd('review',`Checking the draft to ${i.person_name}`);
-   let r;try{r=await AG.sam.json(`You are the Reviewer agent. Check this draft against the rules and the facts. Fix anything that breaks a rule, invents a fact not in FACTS or ABOUT PAYTON, sounds generic, or is too long. Keep it in Payton's voice.\n\n${STYLE}\n\nABOUT PAYTON\n${ME}\n\nFACTS\n${facts}\n\nDRAFT\n${JSON.stringify(d)}\n\nReply with only JSON {"subject": string, "body": string, "changes": string} where changes is one short sentence or "none".`,{modelTier:'quick',signal:ctx&&ctx.signal,cache:false})}catch(e){if(e&&e.code==='cancelled')throw e;r={...d,changes:'Reviewer unavailable, original draft kept'}}
+   let r;try{r=await llmJSON(`You are the Reviewer agent. Check this draft against the rules and the facts. Fix anything that breaks a rule, invents a fact not in FACTS or ABOUT PAYTON, sounds generic, or is too long. Keep it in Payton's voice.\n\n${STYLE}\n\nABOUT PAYTON\n${ME}\n\nFACTS\n${facts}\n\nDRAFT\n${JSON.stringify(d)}\n\nReply with only JSON {"subject": string, "body": string, "changes": string} where changes is one short sentence or "none".`,'quick',ctx&&ctx.signal)}catch(e){if(e&&e.code==='cancelled')throw e;r={...d,changes:'Reviewer unavailable, original draft kept'}}
    const clean=s=>String(s||'').replace(/\s*[—–]\s*/g,', ').replace(/(\S):(\s)/g,'$1$2');
    return {subject:clean(r.subject||d.subject),body:clean(r.body||d.body),reviewer:r.changes||'none'}}},
  {name:'queue_email',description:'Sender. Put a finished email in Payton\'s Outbox for approval. Nothing is sent until Payton clicks Send. email_source must be gmail, saved, guess or payton.',
@@ -1438,10 +1483,10 @@ GOAL ${i.goal}. CHANNEL ${i.channel||'email'}. ${i.extra_context?'EXTRA '+i.extr
    stepAdd('sender',`Queued an email to ${i.to_name} for your approval`);setTimeout(drawOutbox,0);return {queued:true,outbox_id:k,note:'Waiting for Payton to click Send in the Outbox.'}}},
  {name:'set_status',description:'Update the tracking status of a role. Status must be one of '+STATUSES.join(', ')+'.',
   inputSchema:{type:'object',properties:{id:{type:'string'},status:{type:'string'}},required:['id','status']},
-  execute(i){const a=findApp(String(i.id));const s=STATUSES.find(x=>x.toLowerCase()===String(i.status).toLowerCase());if(!a||!s)throw new Error('Unknown role id or status');setAs(a,s,true);refresh();stepAdd('scout',`Moved ${a.co} to ${s}`);return {ok:true}}}]}
+  execute(i){const a=findApp(String(i.id));const s=STATUSES.find(x=>x.toLowerCase()===String(i.status).toLowerCase());if(!a||!s)throw new Error('Unknown role id or status');setAs(a,s,true);refresh();stepAdd('scout',`Moved ${a.co} to ${s}`);return {ok:true}}}].filter(t=>t.name!=='gmail_lookup'||AG.mcp)}
 
 function agRules(){const cats=CATS.map(([k,n])=>{const c=APPS.filter(a=>!a.arch&&a.c.includes(k)).length;return c?`${n} ${c}`:''}).filter(Boolean).join(', ');
-  return `You are the coordinator of Payton's internship agent team inside his recruiting hub. You direct four specialists through tools. Scout (search_roles, category_overview, role_details, set_status) knows the inventory of ${APPS.length} Summer 2027 roles. Researcher (find_people, guess_email, gmail_lookup, save_contact) finds people and emails. Writer and Reviewer (write_message) draft and check messages. Sender (queue_email) puts emails in the Outbox, where Payton approves and sends them himself.
+  return `You are the coordinator of Payton's internship agent team inside his recruiting hub. You direct four specialists through tools. Scout (search_roles, category_overview, role_details, set_status) knows the inventory of ${APPS.length} Summer 2027 roles. Researcher (find_people, guess_email${AG.mcp?', gmail_lookup':''}${agEngine()==='api'&&AGK.web!==false?', web_search':''}, save_contact) finds people and emails. Writer and Reviewer (write_message) draft and check messages. Sender (queue_email) puts emails in the Outbox, where Payton approves and sends them himself.
 
 ABOUT PAYTON
 ${ME}
@@ -1449,24 +1494,24 @@ ${ME}
 INVENTORY BY CATEGORY ${cats}.
 
 HOW TO WORK
-Use tools instead of guessing. Keep tool calls few. For outreach, find the role, find the person and the best address, write with write_message, then queue_email. Prefer an address from gmail_lookup or a saved contact over a guess. When you use a guessed address, say so plainly. Never invent a person, an email, a profile or a posting. You cannot browse the web, so when nobody is saved at a company, give Payton the LinkedIn search links and ask him for names. Never claim an email was sent. It only sends when Payton clicks Send.
+Use tools instead of guessing. Keep tool calls few. For outreach, find the role, find the person and the best address, write with write_message, then queue_email. Prefer ${AG.mcp?'an address from gmail_lookup or ':''}a saved contact or an address published on the web over a guess. When you use a guessed address, say so plainly. Never invent a person, an email, a profile or a posting. ${agEngine()==='api'&&AGK.web!==false?'You can search the web. Use it to find real people on the target team (public LinkedIn profiles, company pages, news), and the company email format. Report each person with the page you found them on, and save promising people with save_contact. Never claim an email is confirmed unless a page shows that exact address.':'You cannot browse the web, so when nobody is saved at a company, give Payton the LinkedIn search links and ask him for names.'} Never claim an email was sent. It only goes out when Payton sends it from the Outbox.
 
 ANSWER STYLE
 Short and scannable. Group roles by category. For each role give company, role, location and a one-line how to apply. Use plain lines and "- " bullets, no tables, no headings.`}
 
-async function agRun(text){if(AG.busy||!text.trim())return;if(!AG.sam){toast('The agent needs the Claude version of the hub');return}
+async function agRun(text){if(AG.busy||!text.trim())return;if(!agAvail()){toast('Add your API key in Agent settings first');return}
   const cx=ctxText(),cn=ctxItems().map(x=>x.t+(x.kind==='role'?', '+x.s:''));const log=agLog().slice();log.push({r:'user',t:text,cx,cn,ts:Date.now()});AG.ctx=[];agSaveLog(log);AG.busy=true;AG.steps=[];AG.ctl=new AbortController();
   drawChat('Thinking...');
   const turns=[{role:'user',content:agRules()},...log.slice(-10).map(m=>({role:m.r==='user'?'user':'assistant',content:m.t+(m.cx||'')}))];
-  try{const {text:out}=await AG.sam(turns,{tools:agTools(),signal:AG.ctl.signal,modelTier:'default',onText:({text:t})=>{const el=$('#agStream');if(el)el.innerHTML=fmtAgent(t)}});
+  try{const out=agEngine()==='api'?await apiRun(turns,agTools(),AG.ctl.signal):(await AG.sam(turns,{tools:agTools(),signal:AG.ctl.signal,modelTier:'default',onText:({text:t})=>{const el=$('#agStream');if(el)el.innerHTML=fmtAgent(t)}})).text;
     log.push({r:'agent',t:out,steps:AG.steps.slice(),ts:Date.now()})}
-  catch(e){const msg={cancelled:'Stopped.',not_granted:'The agent was not allowed to use Claude in this view. Reload the hub and choose Allow to use it.',rate_limited:'You have hit a usage limit for now. Try again in a little while.',tools_unavailable:'This Claude app cannot run the agent tools. Open the hub on claude.ai in a browser.',sampling_disabled:'Claude is not available for this account here.',session_expired:'Your Claude session expired. Sign in again and reload.',refused:'Claude declined that request. Try rephrasing it.'}[e&&e.code]||'Something went wrong reaching Claude. Try again.';
+  catch(e){const msg={cancelled:'Stopped.',not_granted:'The agent was not allowed to use Claude in this view. Reload the hub and choose Allow to use it.',rate_limited:'You have hit a usage limit for now. Try again in a little while.',tools_unavailable:'This Claude app cannot run the agent tools. Open the hub on claude.ai in a browser.',sampling_disabled:'Claude is not available for this account here.',session_expired:'Your Claude session expired. Sign in again and reload.',refused:'Claude declined that request. Try rephrasing it.'}[e&&e.code]||(agEngine()==='api'&&e&&e.message?e.message:'Something went wrong reaching Claude. Try again.');
     log.push({r:'agent',t:(e&&e.text?e.text+'\n\n':'')+msg,steps:AG.steps.slice(),ts:Date.now(),err:true});if(e&&e.code==='not_granted')AG.sam=null}
   AG.busy=false;AG.ctl=null;agSaveLog(log);refresh()}
 
-const AG_SUGG=['Find 5 eligible business analyst roles in the Bay Area and who I should contact for each','Who have I saved at Atlassian? Draft a coffee chat email to the best person','How do I apply to the Stripe roles, and what should I do first?','Which healthcare and sustainability consulting roles can I apply to now?','Search my Gmail for a recruiter I have talked to and draft a follow-up'];
+const AG_SUGG=['Find 5 eligible business analyst roles in the Bay Area and who I should contact for each','Who have I saved at Atlassian? Draft a coffee chat email to the best person','How do I apply to the Stripe roles, and what should I do first?','Which healthcare and sustainability consulting roles can I apply to now?','Search my Gmail for a recruiter I have talked to and draft a follow-up','Find two people on the strategy team at Atlassian and their email format'];
 function drawChat(pending){const el=$('#agChat');if(!el)return;const L=agLog();
-  el.innerHTML=(L.length?'':`<div class="agempty">${ic('bolt')}<b>Tell the team what you need</b><p>They work from your ${APPS.length} roles, your saved contacts and your Gmail. Try one of these.</p><div class="agsug">${AG_SUGG.map(s=>`<button class="chip" data-agsug="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`)+
+  el.innerHTML=(L.length?'':`<div class="agempty">${ic('bolt')}<b>Tell the team what you need</b><p>They work from your ${APPS.length} roles and your saved contacts${AG.mcp?' and your Gmail':''}${agEngine()==='api'&&AGK.web!==false?', and can search the web':''}. Try one of these.</p><div class="agsug">${AG_SUGG.filter(x=>AG.mcp?!/Find two people/.test(x):!/my Gmail/.test(x)).map(s=>`<button class="chip" data-agsug="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`)+
    L.map(m=>m.r==='user'?`<div class="agm me"><div>${esc(m.t)}</div>${m.cn&&m.cn.length?`<small class="agcx">${ic('plus')}${esc(m.cn.join(' · '))}</small>`:''}</div>`:`<div class="agm bot${m.err?' err':''}">${stepsHTML(m.steps||[])}<div class="agt">${fmtAgent(m.t)}</div></div>`).join('')+
    (pending?`<div class="agm bot"><div id="agLive">${stepsHTML(AG.steps,true)}</div><div class="agt" id="agStream"><p class="thinking">${esc(pending)}</p></div></div>`:'');
   el.scrollTop=el.scrollHeight}
@@ -1476,7 +1521,7 @@ function drawOutbox(){const el=$('#agOut');if(!el)return;const O=agOutbox(),P=O.
   ${P.map(o=>`<div class="obi" data-ob="${esc(o.key)}"><div class="obh">${logo(o.co||'')}<div><b>${esc(o.name)}</b><small>${esc(o.co)}</small></div><span class="pp ${(srcN[o.src]||srcN.payton)[1]}">${esc((srcN[o.src]||srcN.payton)[0])}</span></div>
    <label class="fld"><span>To</span><input class="inp" data-obf="to" value="${esc(o.to)}"></label><label class="fld"><span>Subject</span><input class="inp" data-obf="subject" value="${esc(o.subject)}"></label><label class="fld"><span>Message</span><textarea class="inp" rows="8" data-obf="body">${esc(o.body)}</textarea></label>
    ${o.status==='failed'?`<p class="note" style="color:var(--bad)">${esc(o.err||'Sending failed')}</p>`:''}
-   <div class="obb"><button class="btn acc sm" data-obsend="${esc(o.key)}" ${o.status==='sending'?'disabled':''}>${ic('bolt')}${o.status==='sending'?'Sending...':AG.armed===o.key?'Click again to send to '+esc(o.to):'Send from Gmail'}</button><button class="btn sm" data-obcopy="${esc(o.key)}">${ic('copy')}Copy</button><button class="btn ghost sm" data-obdel="${esc(o.key)}">Discard</button></div></div>`).join('')}
+   <div class="obb">${AG.mcp?'':`<button class="btn acc sm" data-obgmail="${esc(o.key)}">${ic('ext')}${o.status==='opened'?'Open in Gmail again':'Open in Gmail to send'}</button>${o.status==='opened'?`<button class="btn sm" data-obdone="${esc(o.key)}">${ic('check')}I sent it</button>`:''}`}<button class="btn acc sm" ${AG.mcp?'':'hidden'} data-obsend="${esc(o.key)}" ${o.status==='sending'?'disabled':''}>${ic('bolt')}${o.status==='sending'?'Sending...':AG.armed===o.key?'Click again to send to '+esc(o.to):'Send from Gmail'}</button><button class="btn sm" data-obcopy="${esc(o.key)}">${ic('copy')}Copy</button><button class="btn ghost sm" data-obdel="${esc(o.key)}">Discard</button></div></div>`).join('')}
   ${S.length?`<details class="obsent"><summary>Sent ${S.length}</summary>${S.slice(0,20).map(o=>`<div class="li"><span class="t"><b>${esc(o.name)} · ${esc(o.co)}</b><small>${esc(o.subject)} · ${esc(fts(o.sentAt||o.ts))}</small></span>${safe(o.url)?`<a class="btn ghost ic sm" href="${esc(safe(o.url))}" target="_blank" rel="noopener" aria-label="Open in Gmail">${ic('ext')}</a>`:''}</div>`).join('')}</details>`:''}`}
 
 AG.ctx=AG.ctx||[];AG.ptab='roles';AG.pq='';AG.pcat='';AG.mtab='chat';AG.focus=false;
@@ -1498,13 +1543,14 @@ function drawTeam(){const el=$('#agTeam');if(!el)return;const cur=AG.busy&&AG.st
   el.innerHTML=Object.entries(AGENTS).map(([k,[n,d,i]])=>`<span class="tm${cur===k?' act':''}${AG.busy&&used.has(k)&&cur!==k?' done':''}" title="${esc(d)}">${ic(i)}<b>${n}</b></span>`).join('')}
 
 VIEWS.agent=()=>{const on=agAvail();
-  if(!on)return `<div class="vh"><div><h1>AI agent.</h1><p>A team of agents that finds roles and people, writes personal messages and queues emails.</p></div></div>
-  <div class="card" style="max-width:720px"><h3>${ic('bolt')}The agent runs in my private Claude workspace</h3><p class="note" style="margin:6px 0 12px">It uses Claude and a connected Gmail account, so it only works inside the Claude version of this hub, where it acts on my own accounts. Everything else on this site works here.</p>${AG.tried?'':'<p class="note">Checking whether Claude is available here...</p>'}</div>`;
+  if(!on)return `<div class="vh"><div><h1>AI agent.</h1><p>A team of agents that finds roles and people, searches the web, writes personal messages and queues emails for you to send.</p></div></div>
+  <div class="agteam">${Object.entries(AGENTS).map(([k,[n,d,i]])=>`<div class="agc">${ic(i)}<b>${n}</b><small>${esc(d)}</small></div>`).join('')}</div>
+  <div class="card agset" style="max-width:720px">${agSetHTML()}</div>`;
   const O=agOutbox().filter(o=>o.status!=='sent').length;
   return `<div class="agws">
   <header class="agbar"><div class="agt1">${ic('bolt')}<b>Agent workspace</b></div><div class="agteam2" id="agTeam"></div>
     <div class="agbtns"><div class="seg agmtabs" role="group" aria-label="Pane"><button data-mtab="ctx" aria-pressed="${AG.mtab==='ctx'}">Browse</button><button data-mtab="chat" aria-pressed="${AG.mtab==='chat'}">Chat</button><button data-mtab="out" aria-pressed="${AG.mtab==='out'}">Outbox${O?' '+O:''}</button></div>
-    <button class="btn sm hide-s" id="agFocus" aria-pressed="${AG.focus}">${ic('side')}${AG.focus?'Show sidebar':'Focus mode'}</button><button class="btn sm" id="agClear">${ic('trash')}<span class="hide-s">Clear chat</span></button></div></header>
+    ${agEngine()==='api'?`<button class="btn sm" id="agSettings">${ic('cols')}<span class="hide-s">Agent settings</span></button>`:''}<button class="btn sm hide-s" id="agFocus" aria-pressed="${AG.focus}">${ic('side')}${AG.focus?'Show sidebar':'Focus mode'}</button><button class="btn sm" id="agClear">${ic('trash')}<span class="hide-s">Clear chat</span></button></div></header>
   <div class="agpanes" data-m="${AG.mtab}">
     <aside class="agp agpl" id="agPanel"></aside>
     <section class="agp agpc"><div class="agchat" id="agChat"></div>
@@ -1531,12 +1577,15 @@ async function obSend(k){const o=TR[k];if(!o||o.status==='sending'||o.status==='
   AG.armed=null;
   put(k,{...o,to,subject,body,status:'sending'});drawOutbox();
   try{const r=await AG.mcp.callTool('Gmail','send_message',{to:[to],subject,body});const p=r.payload||{};
-    put(k,{...TR[k],status:'sent',sentAt:Date.now(),url:p.viewUrl||'',gid:p.id||''});
+    obLogSent(k,p.viewUrl||'',p.id||'');}
+  catch(e){obFail(k,e)}}
+function obLogSent(k,url,gid){const o=TR[k];if(!o)return;const to=o.to,subject=o.subject;
+    put(k,{...o,status:'sent',sentAt:Date.now(),url:url||'',gid:gid||''});
     let c=(o.ck&&findContact(o.ck))||CONTACTS.find(x=>x.email&&x.email.toLowerCase()===to.toLowerCase())||CONTACTS.find(x=>norm(x.name)===norm(o.name)&&x.coN===norm(o.co));
     if(!c){const ck='ct_'+uid6();put(ck,{name:o.name,co:o.co,title:'',email:to,url:'',school:'',alum:false,potential:'Medium',strength:1,stage:0,apps:o.role?[o.role]:[],tl:[],verified:o.src!=='guess'});refresh();c=findContact(ck)}
     patchContact(c,{email:c.email||to,stage:Math.max(c.stage||0,1)},{kind:'outreach',text:`Email sent. ${subject}`});logEvent('outreach',/recruit/i.test(c.title||c.type||'')?'rec':'conn');
-    refresh();toast(`Sent to ${o.name}`)}
-  catch(e){const m={needs_reauth:'Reconnect Gmail in claude.ai Settings, Connectors, then try again.',server_not_connected:'Add the Gmail connector in claude.ai Settings, Connectors.',not_in_manifest:'Gmail is turned off for this page. Allow it when asked, then try again.',approval_required:'Sending needs your approval. Click Send again and choose Allow.',blocked_by_policy:'Sending email is unavailable for this account here.',server_unavailable:'Gmail did not answer, and the email may or may not have sent. Check your Gmail Sent folder before trying again.',upstream_error:'Gmail did not confirm, and the email may or may not have sent. Check your Gmail Sent folder before trying again.',tool_error:'Gmail refused it. '+((e&&e.message)||'')}[e&&e.code]||'Sending failed. Check your Gmail Sent folder before trying again.';
+    refresh();toast(`Logged as sent to ${o.name}`)}
+function obFail(k,e){{const m={needs_reauth:'Reconnect Gmail in claude.ai Settings, Connectors, then try again.',server_not_connected:'Add the Gmail connector in claude.ai Settings, Connectors.',not_in_manifest:'Gmail is turned off for this page. Allow it when asked, then try again.',approval_required:'Sending needs your approval. Click Send again and choose Allow.',blocked_by_policy:'Sending email is unavailable for this account here.',server_unavailable:'Gmail did not answer, and the email may or may not have sent. Check your Gmail Sent folder before trying again.',upstream_error:'Gmail did not confirm, and the email may or may not have sent. Check your Gmail Sent folder before trying again.',tool_error:'Gmail refused it. '+((e&&e.message)||'')}[e&&e.code]||'Sending failed. Check your Gmail Sent folder before trying again.';
     put(k,{...TR[k],status:'failed',err:m});drawOutbox()}}
 
 document.addEventListener('submit',e=>{if(e.target.id!=='agForm')return;e.preventDefault();const q=$('#agQ');const v=q.value;q.value='';AG.draft='';agRun(v);VIEWS.agent_after()});
@@ -1558,6 +1607,20 @@ if(window.claude&&window.claude.use){
 }else AG.tried=true;
 
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='agPList')AG.pst=e.target.scrollTop},true);
+
+document.addEventListener('submit',async e=>{if(e.target.id!=='agSetForm')return;e.preventDefault();const k=$('#agKey').value.trim(),m=$('#agModel').value,w=$('#agWeb').checked,msg=$('#agSetMsg');
+  if(!/^sk-ant-/.test(k)){msg.textContent='That does not look like an Anthropic API key. It starts with sk-ant-';msg.style.color='var(--bad)';return}
+  msg.style.color='';msg.textContent='Testing the key...';const old={...AGK};Object.assign(AGK,{key:k,model:m,web:w});
+  try{await apiCall({model:'claude-haiku-5-5',max_tokens:5,messages:[{role:'user',content:'Reply OK'}]});agkSave();closeModal&&$('#modal').classList.contains('on')&&closeModal();toast('Agent ready');refresh()}
+  catch(err){Object.keys(AGK).forEach(x=>delete AGK[x]);Object.assign(AGK,old);msg.style.color='var(--bad)';msg.textContent=err.message||'The key did not work.'}});
+document.addEventListener('click',e=>{const t=e.target.closest('#agKeyDel,#agSettings,[data-obgmail],[data-obdone]');if(!t)return;
+  if(t.id==='agKeyDel'){Object.keys(AGK).forEach(x=>delete AGK[x]);try{localStorage.removeItem(AGK_KEY)}catch(e){}if($('#modal').classList.contains('on'))closeModal();toast('Key removed from this browser');refresh();return}
+  if(t.id==='agSettings'){openModal('Agent settings',`<div class="mb agset">${agSetHTML()}</div>`);return}
+  if(t.dataset.obgmail){const k=t.dataset.obgmail,o=TR[k],card=t.closest('[data-ob]');const to=$('[data-obf="to"]',card).value.trim(),su=$('[data-obf="subject"]',card).value,bo=$('[data-obf="body"]',card).value;
+    if(!EMAIL_RE.test(to)){toast('Check the email address first');return}
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(bo)}`,'_blank','noopener');
+    put(k,{...o,to,subject:su,body:bo,status:'opened'});drawOutbox();return}
+  if(t.dataset.obdone){obLogSent(t.dataset.obdone,'');return}});
 /* ---------- quick add ---------- */
 function quickAdd(kind='app',pre={}){
   const K=[['app','Application'],['contact','Contact'],['task','Task or event'],['interview','Interview'],['story','STAR story']];
