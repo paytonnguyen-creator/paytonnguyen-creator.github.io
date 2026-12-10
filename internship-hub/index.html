@@ -1179,7 +1179,7 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   <section class="hsec">
     <div class="sh" data-rv><span class="eb2">Career aspirations</span><h2 class="ser">Where I’m headed.</h2><p>Business analyst first, product management in the long run, and strategy consulting along the way. The numbers show how many roles in this hub fit each path.</p></div>
     <div class="asp">${ASPIRE.map((x,i)=>{const n=A.filter(a=>a.c.some(k=>x.cats.includes(k))).length,e=A.filter(a=>a.el==='yes'&&a.c.some(k=>x.cats.includes(k))).length;
-      return `<button class="acard tilt" data-rv style="--d:${i*80}ms" data-aspire="${x.cats[0]}"><span class="ai">${ic(x.ic)}</span><span class="tag">${esc(x.tag)}</span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span><span class="foot"><span><em class="num" data-count="${n}">0</em> roles</span><span><em class="num" data-count="${e}">0</em> eligible now</span>${ic('chev')}</span></button>`}).join('')}</div>
+      return `<button class="acard tilt" data-rv style="--d:${i*80}ms" data-aspire="${x.cats[0]}"><span class="ai">${ic(x.ic)}</span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span><span class="foot"><span><em class="num" data-count="${n}">0</em> roles</span><span><em class="num" data-count="${e}">0</em> eligible now</span>${ic('chev')}</span></button>`}).join('')}</div>
   </section>
 
   <section class="hsec">
