@@ -524,6 +524,57 @@ button.hbar:hover{background:var(--hover)}
 .obh{display:flex;align-items:center;gap:10px}.obh>div{flex:1}.obh b{display:block}.obh small{color:var(--ink3)}
 .obb{display:flex;gap:6px;flex-wrap:wrap}
 .obsent{margin-top:14px}.obsent summary{cursor:pointer;color:var(--ink2);font-size:13px}
+
+/* ---------- agent workspace ---------- */
+.view.vagent{max-width:none;padding:0;height:100%;animation:none}
+.scrollv.noscroll{overflow:hidden}
+#app.agfocus{grid-template-columns:0 minmax(0,1fr)}
+#app.agfocus .rail{visibility:hidden;padding:0;border:0}
+.agws{display:flex;flex-direction:column;height:100%;min-height:0}
+.agbar{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--sheet);flex-wrap:wrap}
+.agt1{display:flex;align-items:center;gap:8px;font-size:15px}.agt1 svg{color:var(--acc)}
+.agteam2{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tm{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:99px;border:1px solid var(--line);font-size:12px;color:var(--ink2);background:var(--sub);transition:background .25s,color .25s,border-color .25s}
+.tm svg{width:14px;height:14px}.tm b{font-weight:500}
+.tm.act{background:var(--acc);color:var(--on);border-color:var(--acc)}.tm.act svg{animation:agpulse 1s ease-in-out infinite}
+.tm.done{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.agbtns{display:flex;gap:8px;align-items:center}
+.agmtabs{display:none}
+.agpanes{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 380px}
+.agp{min-height:0}
+.agpl{border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--sheet)}
+.agpl .ph{padding:12px 14px 8px}.agpl .pf{display:flex;gap:6px;padding:0 14px 8px;flex-wrap:wrap}.agpl .pf .inp{flex:1 1 120px}
+.plist{flex:1;overflow:auto;padding:0 8px 16px}
+.pgh{display:flex;justify-content:space-between;font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);padding:12px 8px 6px}
+.pit{display:grid;grid-template-columns:28px minmax(0,1fr) 16px;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 8px;border-radius:8px}
+.pit:hover{background:var(--hover)}.pit.on{background:var(--acc-s)}
+.pit b{display:block;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pit small{display:block;color:var(--ink3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pit>svg{color:var(--ink3)}.pit.on>svg{color:var(--acc)}
+.agpc{display:flex;flex-direction:column;background:var(--bg)}
+.agpc .agchat{flex:1;height:auto;min-height:0;padding:22px clamp(16px,3vw,40px)}
+.agpc .agm{max-width:min(760px,92%)}
+.agpc .agin{flex-direction:column;align-items:stretch;gap:8px;padding:12px clamp(12px,2vw,24px) 10px}
+.agrow{display:flex;gap:8px;align-items:flex-end}
+.agk{margin:0;font-size:11px}
+.ctxrow{display:flex;flex-wrap:wrap;gap:6px}
+.ctxc{display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 4px;border:1px solid var(--line2);border-radius:10px;background:var(--sub);font-size:12px;max-width:280px}
+.ctxc .av,.ctxc .lgo{width:22px;height:22px;font-size:9px}
+.ctxc>span{display:flex;flex-direction:column;min-width:0;line-height:1.2}.ctxc small{color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctxc button{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;color:var(--ink3)}.ctxc button:hover{background:var(--hover)}
+.agcx{display:flex;align-items:center;gap:4px;justify-content:flex-end;color:var(--ink3);font-size:11px;margin-top:4px}.agcx svg{width:12px;height:12px}
+.agpr{border-left:1px solid var(--line);overflow:auto;padding:16px;background:var(--sheet)}
+.agpr h3{margin:0;display:flex;align-items:center;gap:8px;font-size:15px}.agpr h3 .more{margin-left:auto}
+.obh{flex-wrap:wrap}.obh>div{min-width:120px}
+@media(max-width:1100px){.agpanes{grid-template-columns:260px minmax(0,1fr) 320px}}
+@media(max-width:900px){
+  .agmtabs{display:inline-flex}.agteam2{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tm{flex:none}
+  .agpanes{grid-template-columns:minmax(0,1fr)}
+  .agpanes>.agp{display:none;border:0}
+  .agpanes[data-m=ctx]>.agpl,.agpanes[data-m=out]>.agpr{display:flex;flex-direction:column}
+  .agpanes[data-m=out]>.agpr{display:block}
+  .agpanes[data-m=chat]>.agpc{display:flex}
+}
 </style>
 <script>
 {
@@ -713,7 +764,7 @@ function render(){
   const act=$(`.nv[data-v="${CUR}"]`);if(act)$('#pill').style.transform=`translateY(${act.offsetTop}px)`;
   $('#crumb').innerHTML=`<span>Payton Nguyen</span>${ic('chev')}<b>${esc(TITLES[CUR])}</b>`;
   if(CUR==='home'&&$('#view').dataset.v==='home'){if(DR)DR();return}
-  const y=$('#scroll').scrollTop;$('#view').innerHTML=VIEWS[CUR]();$('#view').dataset.v=CUR;$('#view').classList.toggle('vhome',CUR==='home');$('#scroll').scrollTop=y;
+  const y=$('#scroll').scrollTop;$('#view').innerHTML=VIEWS[CUR]();$('#view').dataset.v=CUR;$('#view').classList.toggle('vhome',CUR==='home');$('#view').classList.toggle('vagent',CUR==='agent');$('#scroll').classList.toggle('noscroll',CUR==='agent');$('#scroll').scrollTop=y;
   const post=VIEWS[CUR+'_after'];post&&post();
   if(DR)DR();
 }
@@ -1309,7 +1360,7 @@ const agAvail=()=>!!(AG.sam);
 function agOutbox(){return Object.keys(TR).filter(k=>k.startsWith('ob_')&&TR[k]).map(k=>({key:k,...TR[k]})).sort((a,b)=>b.ts-a.ts)}
 function agLog(){return (TR.agent_chat&&TR.agent_chat.m)||[]}
 function agSaveLog(m){put('agent_chat',{m:m.slice(-30)})}
-function stepAdd(agent,text){AG.steps.push({agent,text});const el=$('#agLive');if(el)el.innerHTML=stepsHTML(AG.steps,true)}
+function stepAdd(agent,text){AG.steps.push({agent,text});drawTeam();const el=$('#agLive');if(el)el.innerHTML=stepsHTML(AG.steps,true)}
 function stepsHTML(S,live){return S.length?`<div class="agsteps">${S.map((s,i)=>`<span class="ags ${live&&i===S.length-1?'run':''}">${ic(AGENTS[s.agent][2])}<b>${AGENTS[s.agent][0]}</b>${esc(s.text)}</span>`).join('')}</div>`:''}
 function fmtAgent(t){const lines=esc(t).split('\n');let out='',ul=false;
   for(const l of lines){const li=/^\s*[-•*]\s+/.test(l);if(li&&!ul){out+='<ul>';ul=true}if(!li&&ul){out+='</ul>';ul=false}
@@ -1404,9 +1455,9 @@ ANSWER STYLE
 Short and scannable. Group roles by category. For each role give company, role, location and a one-line how to apply. Use plain lines and "- " bullets, no tables, no headings.`}
 
 async function agRun(text){if(AG.busy||!text.trim())return;if(!AG.sam){toast('The agent needs the Claude version of the hub');return}
-  const log=agLog().slice();log.push({r:'user',t:text,ts:Date.now()});agSaveLog(log);AG.busy=true;AG.steps=[];AG.ctl=new AbortController();
+  const cx=ctxText(),cn=ctxItems().map(x=>x.t+(x.kind==='role'?', '+x.s:''));const log=agLog().slice();log.push({r:'user',t:text,cx,cn,ts:Date.now()});AG.ctx=[];agSaveLog(log);AG.busy=true;AG.steps=[];AG.ctl=new AbortController();
   drawChat('Thinking...');
-  const turns=[{role:'user',content:agRules()},...log.slice(-10).map(m=>({role:m.r==='user'?'user':'assistant',content:m.t}))];
+  const turns=[{role:'user',content:agRules()},...log.slice(-10).map(m=>({role:m.r==='user'?'user':'assistant',content:m.t+(m.cx||'')}))];
   try{const {text:out}=await AG.sam(turns,{tools:agTools(),signal:AG.ctl.signal,modelTier:'default',onText:({text:t})=>{const el=$('#agStream');if(el)el.innerHTML=fmtAgent(t)}});
     log.push({r:'agent',t:out,steps:AG.steps.slice(),ts:Date.now()})}
   catch(e){const msg={cancelled:'Stopped.',not_granted:'The agent was not allowed to use Claude in this view. Reload the hub and choose Allow to use it.',rate_limited:'You have hit a usage limit for now. Try again in a little while.',tools_unavailable:'This Claude app cannot run the agent tools. Open the hub on claude.ai in a browser.',sampling_disabled:'Claude is not available for this account here.',session_expired:'Your Claude session expired. Sign in again and reload.',refused:'Claude declined that request. Try rephrasing it.'}[e&&e.code]||'Something went wrong reaching Claude. Try again.';
@@ -1416,7 +1467,7 @@ async function agRun(text){if(AG.busy||!text.trim())return;if(!AG.sam){toast('Th
 const AG_SUGG=['Find 5 eligible business analyst roles in the Bay Area and who I should contact for each','Who have I saved at Atlassian? Draft a coffee chat email to the best person','How do I apply to the Stripe roles, and what should I do first?','Which healthcare and sustainability consulting roles can I apply to now?','Search my Gmail for a recruiter I have talked to and draft a follow-up'];
 function drawChat(pending){const el=$('#agChat');if(!el)return;const L=agLog();
   el.innerHTML=(L.length?'':`<div class="agempty">${ic('bolt')}<b>Tell the team what you need</b><p>They work from your ${APPS.length} roles, your saved contacts and your Gmail. Try one of these.</p><div class="agsug">${AG_SUGG.map(s=>`<button class="chip" data-agsug="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`)+
-   L.map(m=>m.r==='user'?`<div class="agm me"><div>${esc(m.t)}</div></div>`:`<div class="agm bot${m.err?' err':''}">${stepsHTML(m.steps||[])}<div class="agt">${fmtAgent(m.t)}</div></div>`).join('')+
+   L.map(m=>m.r==='user'?`<div class="agm me"><div>${esc(m.t)}</div>${m.cn&&m.cn.length?`<small class="agcx">${ic('plus')}${esc(m.cn.join(' · '))}</small>`:''}</div>`:`<div class="agm bot${m.err?' err':''}">${stepsHTML(m.steps||[])}<div class="agt">${fmtAgent(m.t)}</div></div>`).join('')+
    (pending?`<div class="agm bot"><div id="agLive">${stepsHTML(AG.steps,true)}</div><div class="agt" id="agStream"><p class="thinking">${esc(pending)}</p></div></div>`:'');
   el.scrollTop=el.scrollHeight}
 function drawOutbox(){const el=$('#agOut');if(!el)return;const O=agOutbox(),P=O.filter(o=>o.status!=='sent'),S=O.filter(o=>o.status==='sent');
@@ -1428,14 +1479,50 @@ function drawOutbox(){const el=$('#agOut');if(!el)return;const O=agOutbox(),P=O.
    <div class="obb"><button class="btn acc sm" data-obsend="${esc(o.key)}" ${o.status==='sending'?'disabled':''}>${ic('bolt')}${o.status==='sending'?'Sending...':AG.armed===o.key?'Click again to send to '+esc(o.to):'Send from Gmail'}</button><button class="btn sm" data-obcopy="${esc(o.key)}">${ic('copy')}Copy</button><button class="btn ghost sm" data-obdel="${esc(o.key)}">Discard</button></div></div>`).join('')}
   ${S.length?`<details class="obsent"><summary>Sent ${S.length}</summary>${S.slice(0,20).map(o=>`<div class="li"><span class="t"><b>${esc(o.name)} · ${esc(o.co)}</b><small>${esc(o.subject)} · ${esc(fts(o.sentAt||o.ts))}</small></span>${safe(o.url)?`<a class="btn ghost ic sm" href="${esc(safe(o.url))}" target="_blank" rel="noopener" aria-label="Open in Gmail">${ic('ext')}</a>`:''}</div>`).join('')}</details>`:''}`}
 
+AG.ctx=AG.ctx||[];AG.ptab='roles';AG.pq='';AG.pcat='';AG.mtab='chat';AG.focus=false;
+function ctxItems(){return AG.ctx.map(k=>k.startsWith('p_')||k.startsWith('x_')?(a=>a&&{k,kind:'role',t:a.co,s:a.role,lg:a.co})(findApp(k)):(c=>c&&{k,kind:'person',t:c.name,s:c.co,av:c.name})(findContact(k))).filter(Boolean)}
+function ctxText(){const L=ctxItems();return L.length?'\n\n(Attached from the workspace. '+L.map(x=>x.kind==='role'?`Role id ${x.k}, ${x.t}, ${x.s}`:`Contact key ${x.k}, ${x.t} at ${x.s}`).join('. ')+'.)':''}
+function drawPanel(){const el=$('#agPanel');if(!el)return;const st=$('#agPList')?$('#agPList').scrollTop:(AG.pst||0);const q=norm(AG.pq);
+  let list='';
+  if(AG.ptab==='roles'){const L=APPS.filter(a=>!a.arch&&(a.el==='yes'||a.el==='check'||a.as)&&(!AG.pcat||primCat(a)===AG.pcat)&&(!q||norm(a.co+' '+a.role+' '+a.loc).includes(q)));const G={};L.forEach(a=>{const k=primCat(a);(G[k]=G[k]||[]).push(a)});
+    list=[...PRIO,'ot'].filter(k=>G[k]).map(k=>`<div class="pgh">${esc(k==='ot'?'Other roles':CATN[k])}<span>${G[k].length}</span></div>`+G[k].sort((x,y)=>y.smart-x.smart).slice(0,AG.pcat||q?60:6).map(a=>`<button class="pit${AG.ctx.includes(a.key)?' on':''}" data-ctxadd="${esc(a.key)}" title="Attach to your next request">${logo(a.co)}<span><b>${esc(a.co)}</b><small>${esc(a.role)}</small></span>${ic(AG.ctx.includes(a.key)?'check':'plus')}</button>`).join('')).join('')}
+  else{const L=CONTACTS.filter(c=>!q||norm(c.name+' '+c.co+' '+(c.title||'')).includes(q)).sort((a,b)=>(b.due?1:0)-(a.due?1:0)||b.stage-a.stage);
+    list=L.map(c=>`<button class="pit${AG.ctx.includes(c.key)?' on':''}" data-ctxadd="${esc(c.key)}">${av(c.name)}<span><b>${esc(c.name)}</b><small>${esc(c.co)} · ${esc(STAGES[c.stage])}${c.email?' · has email':''}</small></span>${ic(AG.ctx.includes(c.key)?'check':'plus')}</button>`).join('')}
+  el.innerHTML=`<div class="ph"><div class="seg" role="group" aria-label="Browse"><button data-ptab="roles" aria-pressed="${AG.ptab==='roles'}">Roles</button><button data-ptab="people" aria-pressed="${AG.ptab==='people'}">People</button></div></div>
+   <div class="pf"><input class="inp" id="agPq" placeholder="Search ${AG.ptab==='roles'?'roles':'people'}" value="${esc(AG.pq)}" aria-label="Search">${AG.ptab==='roles'?`<select class="inp" id="agPcat" aria-label="Category"><option value="">All categories</option>${PRIO.filter(k=>APPS.some(a=>primCat(a)===k)).map(k=>`<option value="${k}"${AG.pcat===k?' selected':''}>${esc(CATN[k])}</option>`).join('')}</select>`:''}</div>
+   <p class="note" style="margin:0 14px 6px">Click to attach to your next request.</p>
+   <div class="plist" id="agPList">${list||'<div class="empty">Nothing matches</div>'}</div>`;
+  $('#agPList').scrollTop=st}
+function drawCtx(){const el=$('#agCtx');if(!el)return;const L=ctxItems();el.innerHTML=L.map(x=>`<span class="ctxc">${x.lg?logo(x.lg):av(x.av)}<span>${esc(x.t)}<small>${esc(x.s)}</small></span><button data-ctxdel="${esc(x.k)}" aria-label="Remove ${esc(x.t)}">${ic('x')}</button></span>`).join('');el.hidden=!L.length}
+function drawTeam(){const el=$('#agTeam');if(!el)return;const cur=AG.busy&&AG.steps.length?AG.steps[AG.steps.length-1].agent:'';const used=new Set(AG.steps.map(s=>s.agent));
+  el.innerHTML=Object.entries(AGENTS).map(([k,[n,d,i]])=>`<span class="tm${cur===k?' act':''}${AG.busy&&used.has(k)&&cur!==k?' done':''}" title="${esc(d)}">${ic(i)}<b>${n}</b></span>`).join('')}
+
 VIEWS.agent=()=>{const on=agAvail();
-  return `<div class="vh"><div><h1>AI agent.</h1><p>A team of agents working from your role inventory, your contacts and your Gmail. They find roles and people, write messages personal to each person, and queue emails. Nothing sends until you click Send.</p></div>${on?`<div class="acts"><button class="btn" id="agClear">${ic('trash')}Clear chat</button></div>`:''}</div>
-  <div class="agteam">${Object.entries(AGENTS).map(([k,[n,d,i]])=>`<div class="agc">${ic(i)}<b>${n}</b><small>${esc(d)}</small></div>`).join('')}</div>
-  ${on?`<div class="agwrap"><div class="card agmain"><div class="agchat" id="agChat"></div>
-    <form class="agin" id="agForm"><textarea class="inp" id="agQ" rows="2" placeholder="Find roles, find people, draft and send outreach. For example, draft a referral ask to my Intuit contact for the strategy role"></textarea><button class="btn pri" id="agGo" type="submit">${ic('bolt')}Run</button><button class="btn" id="agStop" type="button" hidden>Stop</button></form></div>
-    <div class="card agout" id="agOut"></div></div>`
-  :`<div class="card" style="max-width:720px"><h3>${ic('bolt')}The agent runs in my private Claude workspace</h3><p class="note" style="margin:6px 0 12px">It uses Claude and a connected Gmail account, so it only works inside the Claude version of this hub, where it acts on my own accounts. Everything else on this site works here.</p>${AG.tried?'':'<p class="note">Checking whether Claude is available here...</p>'}</div>`}`};
-VIEWS.agent_after=()=>{if(!agAvail())return;const q=$('#agQ');if(q&&AG.draft)q.value=AG.draft;drawChat(AG.busy?'Working...':'');drawOutbox();$('#agStop').hidden=!AG.busy;$('#agGo').disabled=AG.busy};
+  if(!on)return `<div class="vh"><div><h1>AI agent.</h1><p>A team of agents that finds roles and people, writes personal messages and queues emails.</p></div></div>
+  <div class="card" style="max-width:720px"><h3>${ic('bolt')}The agent runs in my private Claude workspace</h3><p class="note" style="margin:6px 0 12px">It uses Claude and a connected Gmail account, so it only works inside the Claude version of this hub, where it acts on my own accounts. Everything else on this site works here.</p>${AG.tried?'':'<p class="note">Checking whether Claude is available here...</p>'}</div>`;
+  const O=agOutbox().filter(o=>o.status!=='sent').length;
+  return `<div class="agws">
+  <header class="agbar"><div class="agt1">${ic('bolt')}<b>Agent workspace</b></div><div class="agteam2" id="agTeam"></div>
+    <div class="agbtns"><div class="seg agmtabs" role="group" aria-label="Pane"><button data-mtab="ctx" aria-pressed="${AG.mtab==='ctx'}">Browse</button><button data-mtab="chat" aria-pressed="${AG.mtab==='chat'}">Chat</button><button data-mtab="out" aria-pressed="${AG.mtab==='out'}">Outbox${O?' '+O:''}</button></div>
+    <button class="btn sm hide-s" id="agFocus" aria-pressed="${AG.focus}">${ic('side')}${AG.focus?'Show sidebar':'Focus mode'}</button><button class="btn sm" id="agClear">${ic('trash')}<span class="hide-s">Clear chat</span></button></div></header>
+  <div class="agpanes" data-m="${AG.mtab}">
+    <aside class="agp agpl" id="agPanel"></aside>
+    <section class="agp agpc"><div class="agchat" id="agChat"></div>
+      <form class="agin" id="agForm"><div class="ctxrow" id="agCtx" hidden></div><div class="agrow"><textarea class="inp" id="agQ" rows="2" placeholder="Tell the team what to do. For example, draft a referral ask to my Intuit contact for the strategy role"></textarea><button class="btn pri" id="agGo" type="submit">${ic('bolt')}Run</button><button class="btn" id="agStop" type="button" hidden>Stop</button></div><p class="note agk">Enter to run, Shift Enter for a new line. Nothing sends until you approve it in the Outbox.</p></form></section>
+    <aside class="agp agpr" id="agOut"></aside>
+  </div></div>`};
+VIEWS.agent_after=()=>{if(!agAvail())return;const q=$('#agQ');if(q&&AG.draft)q.value=AG.draft;drawPanel();drawCtx();drawTeam();drawChat(AG.busy?'Working...':'');drawOutbox();$('#agStop').hidden=!AG.busy;$('#agGo').disabled=AG.busy};
+function setFocus(v){AG.focus=v;$('#app').classList.toggle('agfocus',v);const b=$('#agFocus');if(b){b.setAttribute('aria-pressed',v);b.innerHTML=`${ic('side')}${v?'Show sidebar':'Focus mode'}`}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ctxadd],[data-ctxdel],[data-ptab],[data-mtab],#agFocus');if(!t||!t.closest('.agws'))return;
+  if(t.dataset.ctxadd){const k=t.dataset.ctxadd;AG.ctx=AG.ctx.includes(k)?AG.ctx.filter(x=>x!==k):[...AG.ctx,k].slice(-6);drawPanel();drawCtx();$('#agQ').focus();return}
+  if(t.dataset.ctxdel){AG.ctx=AG.ctx.filter(x=>x!==t.dataset.ctxdel);drawPanel();drawCtx();return}
+  if(t.dataset.ptab){AG.ptab=t.dataset.ptab;AG.pq='';drawPanel();return}
+  if(t.dataset.mtab){AG.mtab=t.dataset.mtab;$('.agpanes').dataset.m=AG.mtab;$$('[data-mtab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mtab===AG.mtab));return}
+  if(t.id==='agFocus'){setFocus(!AG.focus)}});
+document.addEventListener('input',e=>{if(e.target.id==='agPq'){AG.pq=e.target.value;clearTimeout(AG.pqt);AG.pqt=setTimeout(()=>{drawPanel();const i=$('#agPq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},180)}});
+document.addEventListener('change',e=>{if(e.target.id==='agPcat'){AG.pcat=e.target.value;drawPanel()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&AG.focus&&CUR==='agent'&&!document.querySelector('.drawer.on,.modal.on,.pal.on'))setFocus(false)});
+addEventListener('hashchange',()=>{if(location.hash!=='#agent'&&AG.focus)setFocus(false)});
 
 async function obSend(k){const o=TR[k];if(!o||o.status==='sending'||o.status==='sent')return;const card=$(`[data-ob="${k}"]`);
   const get=f=>card?$(`[data-obf="${f}"]`,card).value:o[f];const to=get('to').trim(),subject=get('subject'),body=get('body');
@@ -1469,6 +1556,8 @@ if(window.claude&&window.claude.use){
   window.claude.use('sample').then(s=>{AG.sam=s||null;AG.tried=true;if(CUR==='agent')render();const n=$('.nv[data-v="agent"]');if(n)n.hidden=false}).catch(()=>{AG.tried=true});
   window.claude.use('mcp').then(m=>{AG.mcp=m||null}).catch(()=>{});
 }else AG.tried=true;
+
+document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='agPList')AG.pst=e.target.scrollTop},true);
 /* ---------- quick add ---------- */
 function quickAdd(kind='app',pre={}){
   const K=[['app','Application'],['contact','Contact'],['task','Task or event'],['interview','Interview'],['story','STAR story']];
