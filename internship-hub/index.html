@@ -754,6 +754,56 @@ button.hbar:hover{background:var(--hover)}
 .go .spark{transition:stroke-dashoffset 1.1s ease 2.2s;stroke-dashoffset:0}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:28px;align-content:start}.hvis{max-width:560px;margin:0 auto;width:100%}}
 @media (prefers-reduced-motion:reduce){.ln,.fit,.spark{stroke-dashoffset:0}.area,.ldot,.seg,.dn{opacity:1}.vb{transform:none}.pt{opacity:.95;transform:none}}
+
+/* ---------- blended hero panels ---------- */
+.flow{fill:none;stroke:rgba(125,147,255,.35);stroke-width:1.5;stroke-dasharray:4 7;animation:flowd 1.6s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-22}}
+.cl{font:500 13px "Geist Mono",ui-monospace,monospace;clip-path:inset(0 100% 0 0)}
+.ck{fill:#c792ea}.ct{fill:#d6dbf2}.co2{fill:#89ddff}.cs2{fill:#c3e88d}.cf{fill:#82aaff}
+.go .cl{animation:type .9s steps(26,end) forwards;animation-delay:calc(.4s + var(--i) * .85s)}
+@keyframes type{to{clip-path:inset(0 0 0 0)}}
+.caret{fill:#7d93ff;opacity:0;transform:translateX(var(--x))}
+.go .caret{animation:blink 1s steps(2,start) 4.6s infinite}
+@keyframes blink{0%{opacity:1}100%{opacity:0}}
+.band{opacity:0}.crv{fill:none;stroke:#5fd0a0;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.mean{stroke:#f0b65a;stroke-width:1.6;stroke-dasharray:4 4;opacity:0}
+.drop{fill:#d6dbf2;opacity:0}
+.go .crv{transition:stroke-dashoffset 1.6s ease .6s;stroke-dashoffset:0}
+.go .band{transition:opacity 1s ease 1.8s;opacity:1}.go .mean{transition:opacity .6s ease 2.2s;opacity:.9}
+.go .drop{animation:drop 3.2s ease-in infinite;animation-delay:calc(2.4s + var(--i) * .21s)}
+@keyframes drop{0%{opacity:0;transform:translateY(-130px)}15%{opacity:.9}70%{opacity:.9;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-6px)}}
+.te{stroke:rgba(214,219,242,.28);stroke-width:2;transition:stroke .4s}
+.te.on{stroke:#f0b65a;stroke-width:2.6}
+.tn{fill:rgba(125,147,255,.18);stroke:rgba(169,180,255,.5);transition:fill .4s,stroke .4s}
+.tn.on{fill:rgba(240,182,90,.3);stroke:#f0b65a}
+.tl{opacity:.55;transition:opacity .4s,transform .4s;transform-box:fill-box;transform-origin:center}
+.tl.on{opacity:1;transform:scale(1.25)}
+#tree{opacity:0}.go #tree{transition:opacity .8s ease 1s;opacity:1}
+/* ---------- majors map ---------- */
+.mmap{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,7vw,110px);background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:26px clamp(16px,3vw,32px)}
+.mlinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mlinks path{fill:none;stroke:var(--line2);stroke-width:2;transition:stroke .3s,stroke-width .3s,opacity .3s;opacity:.5}
+.mlinks path.on{stroke:var(--c);stroke-width:2.6;opacity:.95}
+.mcol{display:flex;flex-direction:column;justify-content:space-around;gap:12px;position:relative;z-index:1}
+.mnode{display:flex;align-items:center;gap:10px;text-align:left;background:var(--sheet);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;transition:opacity .3s,border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.mnode b{font-size:15px;font-weight:600}.mnode small{display:block;color:var(--ink3);font-size:12px}
+.mnode.m{flex-direction:column;align-items:flex-start;gap:2px;background:var(--acc-s);border-color:transparent;padding:16px}
+.mnode.m b{font:400 22px/1.1 "Instrument Serif",serif}
+.mnode:hover,.mnode:focus-visible{transform:translateY(-2px);box-shadow:var(--sh)}
+.mnode.dim{opacity:.35}
+.mdot{width:10px;height:10px;border-radius:50%;flex:none}
+.mexp{margin-top:12px;background:var(--sub);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-height:76px}
+.mexp b{font-size:15px}.mexp p{margin:4px 0 0;color:var(--ink2);font-size:14px;max-width:80ch}
+@media(max-width:700px){.mmap{grid-template-columns:minmax(0,1fr);gap:14px}.mlinks{display:none}.mcol{flex-direction:row;flex-wrap:wrap}.mcol .mnode{flex:1 1 140px}}
+.uses{display:flex;flex-wrap:wrap;gap:5px}.uses i{font-style:normal;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2)}
+.uses .u-computer{border-color:#7d93ff66}.uses .u-statistics{border-color:#5fd0a066}.uses .u-psychology{border-color:#f0b65a77}
+/* ---------- rankings ---------- */
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.rk{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none!important}
+.rk em{font:400 56px/1 "Instrument Serif",serif;font-style:normal;color:var(--acc)}.rk em small{font-size:28px;vertical-align:top;margin-right:2px}
+.rk b{font-size:16px;margin-top:6px}.rk span{color:var(--ink2);font-size:13px}
+.rk i{font-style:normal;margin-top:auto;padding-top:10px;font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:5px}.rk i svg{width:12px;height:12px}
+.rknote{margin-top:10px}
 </style>
 <script>
 {
@@ -1324,16 +1374,42 @@ TITLES.home='Home';
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HCOL=['#7d93ff','#a99bff','#5fd0a0','#f0b65a','#ff8b74','#6cc7f0','#e48bd6','#c9d46a','#9a9aa6'];
 const ASPIRE=[
- {cats:['ba','bas','da'],t:'Business analyst',tag:'Main target',d:'Using data to help teams decide what to build, fix, and fund.',ic:'chart'},
- {cats:['pm','ps'],t:'Product management',tag:'Long-term goal',d:'Owning where a product goes next, grounded in how people actually think and behave.',ic:'board'},
- {cats:['sc','mc','hc','su'],t:'Strategy consulting',tag:'Near-term path',d:'Structured problem-solving for clients, with a particular interest in healthcare and sustainability.',ic:'flow'},
- {cats:['da','ai','tc'],t:'Data, AI and transformation',tag:'Always in the toolkit',d:'Analytics and AI strategy that turn models into outcomes a business can measure.',ic:'bolt'}];
+ {cats:['ba','bas','da'],t:'Business Analyst',d:'Using data to help teams decide what to build, fix, and fund.',ic:'chart',uses:['Statistics','Computer Science','Psychology']},
+ {cats:['pm','ps'],t:'Product Management',d:'Owning where a product goes next, grounded in how people actually think and behave.',ic:'board',uses:['Psychology','Computer Science','Statistics']},
+ {cats:['sc','mc','hc','su'],t:'Strategy Consulting',d:'Structured problem-solving for clients, with a particular interest in healthcare and sustainability.',ic:'flow',uses:['Statistics','Psychology']},
+ {cats:['tc','ai'],t:'Digital Transformation',d:'Helping organizations adopt new technology and AI in ways people actually use.',ic:'bolt',uses:['Computer Science','Psychology','Statistics']}];
 const PRIO=['ba','da','pm','ps','sc','ai','tc','hc','su','mc','bas','ops','tpm','prg','fin'];
 const FLOW=[
  {t:'Frame the question',d:'Start from the decision someone actually has to make, and define what a good answer looks like.',tools:['Stakeholder interviews','Requirements'],ex:'At RSM, I translate client business requirements into process improvement and technology adoption recommendations.',svg:'<svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" class="s1"/><path d="m30 30 9 9" class="s1"/><path d="M17 17h8M17 22h6" class="s2"/></svg>'},
  {t:'Find and clean the data',d:'Pull the records, trace where they come from, and fix the gaps before anything gets modeled.',tools:['SQL','Python','pandas','Excel'],ex:'At DirectPath, I traced account-opening workflows across NetX360 and Docupace to close status gaps.',svg:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="12" rx="13" ry="5" class="s1"/><path d="M11 12v24c0 2.8 5.8 5 13 5s13-2.2 13-5V12M11 24c0 2.8 5.8 5 13 5s13-2.2 13-5" class="s1"/></svg>'},
  {t:'Model and test',d:'Fit the simplest model that answers the question, then test the scenarios that matter.',tools:['scikit-learn','Simulation','R','Statistics'],ex:'I simulated open-play queueing across five public parks with NOAA weather data to test court allocation.',svg:'<svg viewBox="0 0 48 48"><path d="M8 40h34M8 40V8" class="s1"/><circle cx="15" cy="31" r="2.4" class="d"/><circle cx="22" cy="27" r="2.4" class="d"/><circle cx="28" cy="20" r="2.4" class="d"/><circle cx="36" cy="14" r="2.4" class="d"/><path d="M11 35 40 11" class="s2"/></svg>'},
  {t:'Decide and communicate',d:'Turn the result into a recommendation, a dashboard, or a tool people can use without me in the room.',tools:['Dashboards','Decision memos','JavaScript'],ex:'I built Degree Ledger, a public tool that checks coursework against every L&S major and CDSS minor at Berkeley.',svg:'<svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="26" rx="3" class="s1"/><path d="M14 29v-6M21 29V18M28 29v-8M35 29V15" class="s2"/><path d="M18 41h12" class="s1"/></svg>'}];
+const MAP={fields:[{id:'cs',n:'Computer Science',c:'#7d93ff'},{id:'st',n:'Statistics',c:'#5fd0a0'},{id:'ps',n:'Psychology',c:'#f0b65a'}],
+ majors:[{id:'ds',n:'Data Science',s:'Statistics + Computer Science',from:['st','cs']},{id:'cg',n:'Cognitive Science',s:'Computer Science + Psychology',from:['cs','ps']}],
+ roles:[{id:'ba',n:'Business Analyst',from:['ds','cg'],why:'Statistics and SQL measure what is happening in a business, and Psychology explains the people behind the numbers, from customers to the stakeholders who have to act on a recommendation.'},
+  {id:'pm',n:'Product Management',from:['cg','ds'],why:'Cognitive Science is the study of how people think and decide, which is the core of product sense. Data Science adds the experiments and metrics that show whether a feature actually worked.'},
+  {id:'sc',n:'Strategy Consulting',from:['ds','cg'],why:'Consulting runs on structured reasoning and evidence. Data Science supplies the analysis, and Cognitive Science helps frame problems and persuade the people who decide.'},
+  {id:'dt',n:'Digital Transformation',from:['ds','cg'],why:'New technology only works if people adopt it. Computer Science and Data Science cover the systems and AI, and Cognitive Science covers how people learn and change their habits.'}]};
+function mapLinks(id){const L=new Set([id]);const up=x=>{const m=MAP.majors.find(m=>m.id===x);if(m)m.from.forEach(f=>L.add(f))};
+  const r=MAP.roles.find(r=>r.id===id);if(r){r.from.forEach(m=>{L.add(m);up(m)})}
+  const m=MAP.majors.find(m=>m.id===id);if(m){m.from.forEach(f=>L.add(f));MAP.roles.filter(r=>r.from.includes(id)).forEach(r=>L.add(r.id))}
+  const f=MAP.fields.find(f=>f.id===id);if(f){MAP.majors.filter(m=>m.from.includes(id)).forEach(m=>{L.add(m.id);MAP.roles.filter(r=>r.from.includes(m.id)).forEach(r=>L.add(r.id))})}
+  return L}
+function mapExp(id){const r=MAP.roles.find(r=>r.id===id),m=MAP.majors.find(m=>m.id===id),f=MAP.fields.find(f=>f.id===id);
+  if(r)return `<b>${esc(r.n)}</b><p>${esc(r.why)}</p>`;
+  if(m)return `<b>${esc(m.n)}</b><p>${esc(m.s)}. It feeds ${esc(MAP.roles.filter(x=>x.from.includes(m.id)).map(x=>x.n).join(', '))}.</p>`;
+  if(f)return `<b>${esc(f.n)}</b><p>Part of ${esc(MAP.majors.filter(x=>x.from.includes(f.id)).map(x=>x.n).join(' and '))}.</p>`;return ''}
+function drawMap(active){const box=$('#mmap'),svg=$('#mlinks');if(!box||!svg)return;const B=box.getBoundingClientRect();const pos=id=>{const e=$(`[data-mn="${id}"]`,box);const r=e.getBoundingClientRect();return {l:r.left-B.left,r:r.right-B.left,y:r.top-B.top+r.height/2}};
+  const L=active?mapLinks(active):null;const E=[];MAP.majors.forEach(m=>m.from.forEach(f=>E.push([f,m.id])));MAP.roles.forEach(r=>r.from.forEach(m=>E.push([m,r.id])));
+  svg.setAttribute('viewBox',`0 0 ${B.width} ${B.height}`);
+  svg.innerHTML=E.map(([a,b])=>{const p=pos(a),q=pos(b);const x1=p.r,x2=q.l,mx=(x1+x2)/2;const on=!L||(L.has(a)&&L.has(b));const col=(MAP.fields.find(f=>f.id===a)||{}).c||'var(--acc)';
+    return `<path d="M${x1} ${p.y}C${mx} ${p.y} ${mx} ${q.y} ${x2} ${q.y}" class="${on?'on':''}" style="--c:${col}"/>`}).join('');
+  $$('.mnode',box).forEach(n=>n.classList.toggle('dim',!!L&&!L.has(n.dataset.mn)));}
+const RANKS=[{n:1,t:'Data Science',s:'Undergraduate program, U.S. News 2026',src:'Berkeley CDSS',u:'https://cdss.berkeley.edu/news/uc-berkeley-ranked-1-data-science-and-2-computer-science-2026'},
+ {n:2,t:'Computer Science',s:'Undergraduate program, U.S. News 2026',src:'Berkeley CDSS',u:'https://cdss.berkeley.edu/news/uc-berkeley-ranked-1-data-science-and-2-computer-science-2026'},
+ {n:2,t:'Statistics',s:'Graduate program and #1 among public universities, U.S. News 2026',src:'Berkeley Statistics',u:'https://statistics.berkeley.edu/node/8849'},
+ {n:1,t:'Psychology',s:'Graduate program, U.S. News 2025',src:'Berkeley News',u:'https://news.berkeley.edu/2025/09/22/uc-berkeley-named-top-public-school-in-the-country-by-us-news/'},
+ {n:1,t:'Public university',s:'In the United States, U.S. News 2026',src:'Berkeley News',u:'https://news.berkeley.edu/2025/09/22/uc-berkeley-named-top-public-school-in-the-country-by-us-news/'}];
 function primCat(a){return PRIO.find(k=>a.c&&a.c.includes(k))||'ot'}
 function homeData(){
   const A=APPS.filter(a=>!a.custom);const by={};A.forEach(a=>{const k=primCat(a);by[k]=(by[k]||0)+1});
@@ -1354,15 +1430,32 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   return `<div class="home">
   <section class="hero" id="hero">
     <div class="glow" id="hglow" aria-hidden="true"></div>
-    <div class="htext">${slide(0,'UC Berkeley · Data Science and Cognitive Science','I’m Payton Nguyen.','I study data science and cognitive science at UC Berkeley, which means learning both how people think and what the data says. I want to work where the two meet.',`<div class="cta"><a class="btn pri mag" href="#applications">${ic('brief')}Browse ${fmt(A.length)} roles</a><a class="btn mag ghostd" href="#overview">${ic('board')}Open my dashboard</a></div>`)}</div>
+    <div class="htext">${slide(0,'UC Berkeley · Data Science and Cognitive Science','I’m Payton Nguyen.','I study Data Science and Cognitive Science at UC Berkeley, where Computer Science meets Statistics on one side and Psychology on the other. I want to work where understanding people and understanding data meet.',`<div class="cta"><a class="btn pri mag" href="#applications">${ic('brief')}Browse ${fmt(A.length)} roles</a><a class="btn mag ghostd" href="#overview">${ic('board')}Open my dashboard</a></div>`)}</div>
     <div class="hvis" id="hvis" aria-hidden="true">${heroSVG(A,cols)}</div>
     <div class="hint" id="hint" aria-hidden="true"><span class="mouse"><i></i></span>Scroll</div>
   </section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">Career aspirations</span><h2 class="ser">The roles I’m pursuing.</h2><p>I am pursuing business analyst, product management, strategy consulting, and data and AI roles for Summer 2027, all at once. Each card shows how many roles in this hub fit that path.</p></div>
+    <div class="sh" data-rv><span class="eb2">Two majors, three fields</span><h2 class="ser">Where my majors meet the roles.</h2><p>Data Science blends Statistics and Computer Science. Cognitive Science blends Computer Science and Psychology. Hover over or tap any box to see how it connects to the roles I am pursuing.</p></div>
+    <div class="mmap" id="mmap" data-rv>
+      <svg class="mlinks" id="mlinks" aria-hidden="true"></svg>
+      <div class="mcol">${MAP.fields.map(f=>`<button class="mnode f" data-mn="${f.id}"><span class="mdot" style="background:${f.c}"></span><b>${esc(f.n)}</b></button>`).join('')}</div>
+      <div class="mcol mid">${MAP.majors.map(m=>`<button class="mnode m" data-mn="${m.id}"><b>${esc(m.n)}</b><small>${esc(m.s)}</small></button>`).join('')}</div>
+      <div class="mcol">${MAP.roles.map(r=>`<button class="mnode r" data-mn="${r.id}"><b>${esc(r.n)}</b></button>`).join('')}</div>
+    </div>
+    <div class="mexp" id="mexp" aria-live="polite">${mapExp('ba')}</div>
+  </section>
+
+  <section class="hsec">
+    <div class="sh" data-rv><span class="eb2">UC Berkeley</span><h2 class="ser">Where I’m studying it.</h2><p>Berkeley’s programs in the fields behind both majors rank among the best in the country.</p></div>
+    <div class="ranks">${RANKS.map((r,i)=>`<a class="rk tilt" data-rv style="--d:${i*70}ms" href="${r.u}" target="_blank" rel="noopener"><em><small>#</small>${r.n}</em><b>${esc(r.t)}</b><span>${esc(r.s)}</span><i>${esc(r.src)} ${ic('ext')}</i></a>`).join('')}</div>
+    <p class="note rknote" data-rv>Cognitive Science is not ranked as its own field by U.S. News, so the fields it is built from are shown instead.</p>
+  </section>
+
+  <section class="hsec">
+    <div class="sh" data-rv><span class="eb2">Career aspirations</span><h2 class="ser">The roles I’m pursuing.</h2><p>I am pursuing Business Analyst, Product Management, Strategy Consulting, and Digital Transformation roles for Summer 2027, all at once. Each card shows how many roles in this hub fit that path and which fields it draws on.</p></div>
     <div class="asp">${ASPIRE.map((x,i)=>{const n=A.filter(a=>a.c.some(k=>x.cats.includes(k))).length,e=A.filter(a=>a.el==='yes'&&a.c.some(k=>x.cats.includes(k))).length;
-      return `<button class="acard tilt" data-rv style="--d:${i*80}ms" data-aspire="${x.cats[0]}"><span class="ai">${ic(x.ic)}</span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span><span class="foot"><span><em class="num" data-count="${n}">0</em> roles</span><span><em class="num" data-count="${e}">0</em> eligible now</span>${ic('chev')}</span></button>`}).join('')}</div>
+      return `<button class="acard tilt" data-rv style="--d:${i*80}ms" data-aspire="${x.cats[0]}"><span class="ai">${ic(x.ic)}</span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span><span class="uses">${x.uses.map(u=>`<i class="u-${u.split(' ')[0].toLowerCase()}">${esc(u)}</i>`).join('')}</span><span class="foot"><span><em class="num" data-count="${n}">0</em> roles</span><span><em class="num" data-count="${e}">0</em> eligible now</span>${ic('chev')}</span></button>`}).join('')}</div>
   </section>
 
   <section class="hsec">
@@ -1410,38 +1503,42 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   </div>`};
 
 /* hero visual: a collage of live-looking charts */
+const BR={tree:0,mapOn:null};
 function heroSVG(A,cols){
   const R=(()=>{let x=11;return()=>(x=(x*16807)%2147483647)/2147483647})();
   const cnt=cols.slice(0,6).map(c=>c.c),mx=Math.max(1,...cnt);
-  const line=Array.from({length:24},(_,i)=>58+i*1.6+Math.sin(i*.7)*9+Math.sin(i*1.9)*4);const lmin=Math.min(...line),lmax=Math.max(...line);
-  const lx=i=>30+i*(330/23),ly=v=>170-(v-lmin)/(lmax-lmin)*120;
-  const lp=line.map((v,i)=>`${i?'L':'M'}${lx(i).toFixed(1)} ${ly(v).toFixed(1)}`).join('');
-  const sc=A.slice(0,70).map((a,i)=>{const x=R(),y=Math.min(1,Math.max(0,.15+.7*x+(R()-.5)*.35));return [40+x*250,410-y*150,HCOL[Math.abs(cols.findIndex(c=>c.k===primCat(a)))%HCOL.length]]});
-  const el=['yes','stretch','check','no'].map(k=>A.filter(a=>a.el===k).length),tot=el.reduce((x,y)=>x+y,0)||1;let acc=0;const dc=['#5fd0a0','#7d93ff','#f0b65a','#5b6075'];
-  const C=2*Math.PI*58;
-  const nodes=Array.from({length:22},()=>[R()*640,R()*520]);const edges=[];nodes.forEach((a,i)=>nodes.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1])<140)edges.push([a,b])}));
+  // stats: normal curve
+  const gx=i=>372+i*(240/40),pdf=z=>Math.exp(-z*z/2),gy=z=>196-pdf(z)*120;
+  const curve=Array.from({length:41},(_,i)=>{const z=-3+i*.15;return `${i?'L':'M'}${gx(i).toFixed(1)} ${gy(z).toFixed(1)}`}).join('');
+  const band=Array.from({length:41},(_,i)=>-3+i*.15).map((z,i)=>[gx(i),gy(z),z]).filter(p=>Math.abs(p[2])<=1.96);
+  const bandP=`M${band[0][0].toFixed(1)} 196`+band.map(p=>`L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('')+`L${band[band.length-1][0].toFixed(1)} 196Z`;
+  const samp=Array.from({length:16},()=>{let z=0;for(let k=0;k<6;k++)z+=R();z=(z-3)/.71;return Math.max(-2.9,Math.min(2.9,z))});
+  // code
+  const code=[[['k','import'],['t',' pandas '],['k','as'],['t',' pd']],[['t','df '],['o','='],['t',' pd.read_csv('],['s','"roles.csv"'],['t',')']],[['t','fit '],['o','='],['t',' df.groupby('],['s','"track"'],['t',')']],[['t','  .score.mean()']],[['f','model'],['t','.fit(X, y)']]];
+  const cls={k:'ck',t:'ct',o:'co2',s:'cs2',f:'cf'};
+  // decision tree
+  const T=[[176,262],[116,316],[236,316],[86,372],[146,372],[206,372],[266,372]],TE=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+  const conn=[[175,110,250,325],[480,110,480,262],[175,110,370,120],[250,330,370,350]];
   return `<svg viewBox="0 0 640 520" class="hsvg">
-  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d93ff" stop-opacity=".45"/><stop offset="1" stop-color="#7d93ff" stop-opacity="0"/></linearGradient>
-   <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99bff"/><stop offset="1" stop-color="#6c5ce7" stop-opacity=".55"/></linearGradient>
+  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0a0" stop-opacity=".5"/><stop offset="1" stop-color="#5fd0a0" stop-opacity=".04"/></linearGradient>
    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter></defs>
-  <g class="lay net" data-z=".15">${edges.map(([a,b])=>`<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}"/>`).join('')}${nodes.map(([x,y],i)=>`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${i%5?2:3.2}" style="--i:${i}"/>`).join('')}</g>
-  <g class="lay" data-z=".35"><g filter="url(#sh)"><rect class="pnl" x="10" y="14" width="370" height="190" rx="16"/></g>
-   <g class="grid">${[0,1,2,3].map(k=>`<line x1="30" x2="360" y1="${50+k*40}" y2="${50+k*40}"/>`).join('')}</g>
-   <path class="area" d="${lp}L${lx(23)} 178L30 178Z" fill="url(#ga)"/><path class="ln" d="${lp}" pathLength="1"/>
-   <circle class="ldot" cx="${lx(23).toFixed(1)}" cy="${ly(line[23]).toFixed(1)}" r="5"/><circle class="lring" cx="${lx(23).toFixed(1)}" cy="${ly(line[23]).toFixed(1)}" r="5"/>
-   <rect class="skel" x="30" y="30" width="70" height="7" rx="3.5"/><rect class="skel" x="30" y="190" width="40" height="5" rx="2.5" opacity=".5"/></g>
-  <g class="lay" data-z=".6"><g filter="url(#sh)"><rect class="pnl" x="404" y="40" width="222" height="200" rx="16"/></g>
-   ${cnt.map((v,i)=>{const h=Math.max(10,v/mx*140);return `<rect class="vb" x="${424+i*33}" y="${220-h}" width="22" height="${h}" rx="5" fill="${HCOL[i%HCOL.length]}" style="--i:${i}"/>`}).join('')}
-   <line class="axis" x1="418" x2="612" y1="222" y2="222"/><rect class="skel" x="424" y="56" width="60" height="7" rx="3.5"/></g>
-  <g class="lay" data-z=".95"><g filter="url(#sh)"><rect class="pnl front" x="26" y="232" width="300" height="208" rx="16"/></g>
-   <line class="axis" x1="40" x2="306" y1="420" y2="420"/><line class="axis" x1="40" x2="40" y1="250" y2="420"/>
-   ${sc.map(([x,y,c],i)=>`<circle class="pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${c}" style="--i:${i}"/>`).join('')}
-   <path class="fit" d="M44 ${410-.2*150} L300 ${410-.85*150}" pathLength="1"/></g>
-  <g class="lay" data-z=".75"><g filter="url(#sh)"><rect class="pnl" x="360" y="262" width="250" height="230" rx="16"/></g>
-   <g transform="translate(485 378) rotate(-90)">${el.map((v,i)=>{const len=v/tot*C,o=acc;acc+=len;return `<circle class="seg" r="58" fill="none" stroke="${dc[i]}" stroke-width="20" stroke-dasharray="${Math.max(0,len-3).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-o).toFixed(1)}" style="--i:${i}"/>`}).join('')}</g>
-   <text class="dn" x="485" y="385" text-anchor="middle">${fmt(A.length)}</text></g>
-  <g class="lay" data-z="1.2"><g filter="url(#sh)"><rect class="chip" x="300" y="200" width="128" height="52" rx="14"/></g>
-   <polyline class="spark" points="${Array.from({length:10},(_,i)=>`${314+i*11},${236-Math.sin(i*.9)*8-i*1.2}`).join(' ')}" pathLength="1"/></g>
+  <g class="lay" data-z=".15">${conn.map(([a,b,c,d])=>`<path class="flow" d="M${a} ${b}C${(a+c)/2} ${b} ${(a+c)/2} ${d} ${c} ${d}"/>`).join('')}</g>
+  <g class="lay" data-z=".4"><g filter="url(#sh)"><rect class="pnl" x="10" y="20" width="330" height="170" rx="16"/></g>
+   <circle cx="30" cy="40" r="4.5" fill="#ff8b74"/><circle cx="44" cy="40" r="4.5" fill="#f0b65a"/><circle cx="58" cy="40" r="4.5" fill="#5fd0a0"/>
+   ${code.map((ln,i)=>`<text class="cl" x="30" y="${76+i*24}" style="--i:${i}">${ln.map(([c,t])=>`<tspan class="${cls[c]}">${esc(t)}</tspan>`).join('')}</text>`).join('')}
+   <rect class="caret" x="30" y="${76+4*24-13}" width="8" height="16" rx="1.5" style="--x:${(15*7.6).toFixed(0)}px"/></g>
+  <g class="lay" data-z=".65"><g filter="url(#sh)"><rect class="pnl" x="356" y="30" width="272" height="196" rx="16"/></g>
+   <path class="band" d="${bandP}" fill="url(#ga)"/><path class="crv" d="${curve}" pathLength="1"/><line class="mean" x1="${gx(20)}" x2="${gx(20)}" y1="70" y2="196"/>
+   <line class="axis" x1="368" x2="616" y1="198" y2="198"/>
+   ${samp.map((z,i)=>`<circle class="drop" cx="${(gx(20)+z*40).toFixed(1)}" cy="206" r="3" style="--i:${i}"/>`).join('')}</g>
+  <g class="lay" data-z=".95"><g filter="url(#sh)"><rect class="pnl front" x="26" y="232" width="300" height="190" rx="16"/></g>
+   <g id="tree">${TE.map(([a,b],k)=>`<line class="te" data-e="${a}-${b}" x1="${T[a][0]}" y1="${T[a][1]}" x2="${T[b][0]}" y2="${T[b][1]}" style="--i:${k}"/>`).join('')}
+   ${T.map(([x,y],k)=>k<3?`<rect class="tn" data-n="${k}" x="${x-26}" y="${y-12}" width="52" height="24" rx="8" style="--i:${k}"/>`:`<circle class="tl" data-n="${k}" cx="${x}" cy="${y}" r="10" fill="${['#7d93ff','#a99bff','#5fd0a0','#f0b65a'][k-3]}" style="--i:${k}"/>`).join('')}</g></g>
+  <g class="lay" data-z=".8"><g filter="url(#sh)"><rect class="pnl" x="356" y="250" width="256" height="196" rx="16"/></g>
+   ${cnt.map((v,i)=>{const h=Math.max(10,v/mx*130);return `<rect class="vb" x="${378+i*36}" y="${424-h}" width="24" height="${h}" rx="5" fill="${HCOL[i%HCOL.length]}" style="--i:${i}"/>`}).join('')}
+   <line class="axis" x1="370" x2="598" y1="426" y2="426"/></g>
+  <g class="lay" data-z="1.2"><g filter="url(#sh)"><rect class="chip" x="276" y="196" width="128" height="50" rx="14"/></g>
+   <polyline class="spark" points="${Array.from({length:10},(_,i)=>`${290+i*11},${230-Math.sin(i*.9)*8-i*1.2}`).join(' ')}" pathLength="1"/></g>
   </svg>`}
 function homeAfter(){const v=$('#hvis'),hero=$('#hero'),sc=$('#scroll');if(!v)return;const L=$$('.lay',v).map(g=>({g,z:+g.dataset.z}));
   let mx=0,my=0,tx=0,ty=0,raf=0;const reduced=RM();
@@ -1452,6 +1549,14 @@ function homeAfter(){const v=$('#hvis'),hero=$('#hero'),sc=$('#scroll');if(!v)re
   if(!reduced)raf=requestAnimationFrame(tick);
   hero.onpointermove=e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1;$('#hglow').style.transform=`translate(${e.clientX-r.left-300}px,${e.clientY-r.top-300}px)`};
   hero.onpointerleave=()=>{mx=my=0};
+  const paths=[[0,1,3],[0,1,4],[0,2,5],[0,2,6]];let pi=0;clearInterval(BR.tree);
+  const step=()=>{const tr=$('#tree');if(!tr){clearInterval(BR.tree);return}const P=paths[pi++%4];$$('.on',tr).forEach(e=>e.classList.remove('on'));
+    P.forEach((n,k)=>{const el=$(`[data-n="${n}"]`,tr);el&&el.classList.add('on');if(k)$(`[data-e="${P[k-1]}-${n}"]`,tr)?.classList.add('on')})};
+  setTimeout(()=>{step();if(!reduced)BR.tree=setInterval(step,2200)},2600);
+  BR.map=null;drawMap(BR.map);const mm=$('#mmap');if(mm){const ro=new ResizeObserver(()=>drawMap(BR.mapOn));ro.observe(mm);
+    const pick=id=>{BR.mapOn=id;drawMap(id);$('#mexp').innerHTML=mapExp(id||'ba')};
+    mm.onpointerover=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)};mm.onpointerleave=()=>pick(null);
+    mm.onfocusin=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)};mm.onclick=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)}}
   homeMotion()}
 VIEWS.home_after=homeAfter;
 function openCat(k){Object.assign(AV,{cat:k,page:0,mode:'table',q:''});go('applications')}
@@ -1488,7 +1593,7 @@ Cofounder and VP of Operations and Strategy at AI Solutions @ Berkeley, a studen
 Projects. Degree Ledger, a public browser-based tool that checks coursework against every Berkeley L&S major and CDSS minor. Public Pickleball Court Demand Simulation, a discrete-event simulation across five parks using NOAA weather data, turned into scheduling recommendations for park operators. More case studies on the portfolio.
 Also Occidental College Finance Club associate writing investment theses, NCAA Division III tennis at Occidental, Cal Club Tennis, years as a tennis instructor, and Vietnamese-English translation for M.E.M.O. medical outreach.
 Skills Python (pandas, scikit-learn), R, SQL, MATLAB, C++, JavaScript, Excel, PowerPoint. Fluent Vietnamese, intermediate Spanish.
-Goals for Summer 2027, actively pursuing all of these at once with equal priority, business analyst roles that work with data, product management and product strategy, strategy and management consulting (including healthcare and sustainability consulting), data analytics, and AI and digital transformation roles.`;
+Goals for Summer 2027, actively pursuing all of these at once with equal priority, Business Analyst roles that work with data, Strategy Consulting (including healthcare and sustainability consulting), Product Management, and Digital Transformation, plus data analytics roles.`;
 const STYLE=`Writing rules for anything drafted in Payton's voice. Professional, warm and specific. Never use em dashes or en dashes. Never use colons anywhere in the subject or body (write "Hi Sarah," not "Hi Sarah:"). No exclamation-heavy hype, no flattery, no clichés like "I hope this email finds you well". Emails 90 to 150 words, one clear ask (usually a 15 minute call), sign off "Best,\\nPayton". LinkedIn connection notes under 300 characters. Only use facts given to you about Payton, the person and the role. Never invent shared history, mutual friends, or details about the person.`;
 const AGK_KEY='hub-agent-api-v1';
 const AGK=(()=>{try{return JSON.parse(localStorage.getItem(AGK_KEY)||'{}')}catch(e){return {}}})();
