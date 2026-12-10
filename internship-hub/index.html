@@ -298,19 +298,18 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
     <nav class="navi" id="navi">
       <span class="pill" id="pill" aria-hidden="true"></span>
       <a class="nv" href="#home" data-v="home"><svg class="i"><use href="#i-home"/></svg><span>Home</span></a>
-      <a class="nv" href="#overview" data-v="overview"><svg class="i"><use href="#i-board"/></svg><span>Overview</span></a>
       <a class="nv" href="#agent" data-v="agent"><svg class="i"><use href="#i-bolt"/></svg><span>AI agent</span></a>
       <a class="nv" href="#applications" data-v="applications"><svg class="i"><use href="#i-brief"/></svg><span>Applications</span><em class="ct" id="ct-applications"></em></a>
-      <a class="nv" href="#contacts" data-v="contacts"><svg class="i"><use href="#i-users"/></svg><span>Contacts</span><em class="ct" id="ct-contacts"></em></a>
-      <a class="nv" href="#referrals" data-v="referrals"><svg class="i"><use href="#i-flow"/></svg><span>Referral pipeline</span><em class="ct" id="ct-referrals"></em></a>
+      <a class="nv" href="#contacts" data-v="contacts"><svg class="i"><use href="#i-users"/></svg><span>People</span><em class="ct" id="ct-contacts"></em></a>
       <a class="nv" href="#companies" data-v="companies"><svg class="i"><use href="#i-build"/></svg><span>Companies</span><em class="ct" id="ct-companies"></em></a>
+      <a class="nv" href="#calendar" data-v="calendar"><svg class="i"><use href="#i-cal"/></svg><span>Calendar</span><em class="ct" id="ct-calendar"></em></a>
+      <div class="sec navsec">More</div>
+      <a class="nv" href="#overview" data-v="overview"><svg class="i"><use href="#i-board"/></svg><span>Dashboard</span></a>
       <a class="nv" href="#interviews" data-v="interviews"><svg class="i"><use href="#i-mic"/></svg><span>Interviews</span><em class="ct" id="ct-interviews"></em></a>
       <a class="nv" href="#analytics" data-v="analytics"><svg class="i"><use href="#i-chart"/></svg><span>Analytics</span></a>
-      <a class="nv" href="#calendar" data-v="calendar"><svg class="i"><use href="#i-cal"/></svg><span>Calendar and tasks</span><em class="ct" id="ct-calendar"></em></a>
-      <a class="nv" href="#outreach" data-v="outreach"><svg class="i"><use href="#i-msg"/></svg><span>Outreach templates</span></a>
+      <a class="nv" href="#outreach" data-v="outreach"><svg class="i"><use href="#i-msg"/></svg><span>Message templates</span></a>
     </nav>
-    <div class="sec">Saved views</div>
-    <div id="savedViews"></div>
+    <div id="savedViews" hidden></div>
     <div class="railfoot">
       <button class="nv" id="kbdHelp"><svg class="i"><use href="#i-bolt"/></svg><span>Shortcuts</span><kbd>?</kbd></button>
       <button class="nv hide-s" id="collapse" aria-label="Collapse sidebar"><svg class="i"><use href="#i-side"/></svg><span>Collapse</span><kbd>[</kbd></button>
@@ -576,6 +575,142 @@ button.hbar:hover{background:var(--hover)}
   .agpanes[data-m=out]>.agpr{display:block}
   .agpanes[data-m=chat]>.agpc{display:flex}
 }
+
+/* ---------- chat agent (ChatGPT-style) ---------- */
+#app.chatmode{grid-template-columns:minmax(0,1fr)}
+#app.chatmode .rail,#app.chatmode .top{display:none}
+.cg{--cbg:light-dark(#ffffff,#212121);--cside:light-dark(#f9f9f9,#171717);--cbub:light-dark(#f2f2f2,#303030);--cbd:light-dark(#e5e5e5,#3a3a3a);--chov:light-dark(#ececec,#2a2a2a);--ctx:light-dark(#0d0d0d,#ececec);--cmut:light-dark(#6b6b6b,#a5a5a5);
+  display:grid;grid-template-columns:260px minmax(0,1fr);height:100%;background:var(--cbg);color:var(--ctx);font-family:ui-sans-serif,-apple-system,"Segoe UI",Geist,system-ui,sans-serif;position:relative;overflow:hidden;transition:grid-template-columns .25s var(--ease)}
+.cg.noside{grid-template-columns:0 minmax(0,1fr)}
+.cgs{background:var(--cside);display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:8px;gap:2px;width:260px}
+.cg.noside .cgs{visibility:hidden}
+.cgsh{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 8px}
+.cgb{display:flex;align-items:center;gap:8px;color:var(--ctx);text-decoration:none!important;font-size:14px;padding:6px;border-radius:8px}.cgb:hover{background:var(--chov)}
+.cgb .mark{background:var(--ctx);color:var(--cbg)}
+.cgi{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:8px;color:var(--cmut);position:relative}.cgi:hover{background:var(--chov);color:var(--ctx)}
+.cgi.sm{width:30px;height:30px}.cgi svg{width:18px;height:18px}
+.cgi em,.cgnav em{font-style:normal;font-size:10px;font-weight:600;background:#2747f5;color:#fff;border-radius:99px;padding:0 5px;line-height:16px}
+.cgi em{position:absolute;top:3px;right:2px}.cgi em:empty,.cgnav em:empty{display:none}
+.cgnew,.cgnav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:14px;color:var(--ctx);text-decoration:none!important;width:100%;text-align:left}
+.cgnew:hover,.cgnav:hover{background:var(--chov)}.cgnav svg{width:17px;height:17px;color:var(--cmut)}.cgnav em{margin-left:auto}
+.cgsr{display:flex;align-items:center;gap:8px;padding:0 10px;height:36px;border-radius:10px;color:var(--cmut)}.cgsr:focus-within{background:var(--chov)}
+.cgsr input{border:0;background:none;outline:none;flex:1;font-size:14px;color:var(--ctx)}
+.cgh{flex:1;overflow:auto;margin:8px -4px 0;padding:0 4px}
+.cghg{font-size:12px;color:var(--cmut);padding:14px 10px 6px;font-weight:500}
+.cghi{display:flex;align-items:center;border-radius:10px}.cghi:hover,.cghi.on{background:var(--chov)}
+.cghi>button:first-child{flex:1;min-width:0;text-align:left;padding:8px 10px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ctx)}
+.cghx{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:var(--cmut);opacity:0}.cghi:hover .cghx{opacity:1}.cghx:hover{color:var(--bad)}.cghx svg{width:15px;height:15px}
+.cgsf{border-top:1px solid var(--cbd);padding-top:6px;margin-top:4px;display:flex;flex-direction:column;gap:2px}
+.cgme{display:flex;align-items:center;gap:10px;padding:8px 10px}.cgme b{display:block;font-size:14px;font-weight:500}.cgme small{color:var(--cmut);font-size:12px}
+.cgm{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.cgt{display:flex;align-items:center;gap:6px;height:56px;padding:0 10px;flex:none}
+.cg:not(.noside) #cgOpen{display:none}
+.cgmod{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:600;padding:6px 10px;border-radius:10px;color:var(--ctx)}.cgmod:hover{background:var(--chov)}.cgmod svg{width:14px;height:14px;color:var(--cmut)}
+.cgsp{flex:1}
+.cgsrc{display:flex;gap:6px;margin-right:4px}
+.cgsi{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--cmut);padding:4px 9px;border:1px solid var(--cbd);border-radius:99px}
+.cgsi i{width:6px;height:6px;border-radius:50%;background:var(--cbd)}.cgsi.on i{background:#19c37d}.cgsi.on{color:var(--ctx)}
+.cgc{flex:1;overflow:auto;min-height:0}
+.cgcol{max-width:770px;margin:0 auto;padding:12px 20px 40px;display:flex;flex-direction:column;gap:26px}
+.cg.empty .cgc{display:flex;align-items:center}.cg.empty .cgcol{flex:1}
+.cgwel{text-align:center;padding:4vh 0 0}
+.cgwel h1{font:600 30px/1.2 ui-sans-serif,-apple-system,"Segoe UI",Geist,system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.cgwel>p{color:var(--cmut);font-size:17px;margin:0 0 26px}
+.cgsug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;text-align:left}
+.cgsug button{border:1px solid var(--cbd);border-radius:16px;padding:12px 16px;text-align:left;transition:background .15s}.cgsug button:hover{background:var(--chov)}
+.cgsug b{display:block;font-weight:500;font-size:14px}.cgsug span{color:var(--cmut);font-size:13px}
+.cgsetc{text-align:left;max-width:620px;margin:0 auto;background:var(--cbg);border-color:var(--cbd)}
+.cu{display:flex;flex-direction:column;align-items:flex-end}
+.cub{background:var(--cbub);padding:10px 18px;border-radius:22px;max-width:min(560px,85%);white-space:pre-wrap;font-size:15px;line-height:1.55}
+.ca{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px}
+.caav{width:30px;height:30px;border-radius:50%;border:1px solid var(--cbd);display:grid;place-items:center;color:var(--ctx)}.caav svg{width:15px;height:15px}
+.caav.run svg{animation:agpulse 1s ease-in-out infinite}
+.cab{min-width:0;padding-top:3px}
+.ca .agt{font-size:15.5px;line-height:1.7}
+.ca .agt p{margin:0 0 12px}.ca .agt p:last-child{margin-bottom:0}.ca .agt ul,.ca .agt ol{margin:4px 0 12px;padding-left:22px}.ca .agt li{margin:5px 0}
+.ca .agt h4{font-size:16px;margin:16px 0 6px}.ca .agt code{background:var(--cbub);padding:1px 5px;border-radius:5px;font-size:13.5px}
+.ca .agt a{color:light-dark(#2747f5,#8ab4ff);word-break:break-word}
+.ca.err .agt{color:var(--bad)}
+.cst{margin:0 0 10px;color:var(--cmut);font-size:14px}
+.cst summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px}.cst summary::-webkit-details-marker{display:none}
+.cst summary::after{content:"›";transition:transform .2s;display:inline-block}.cst[open] summary::after{transform:rotate(90deg)}
+.cst ul{list-style:none;margin:8px 0 4px;padding:0 0 0 12px;border-left:2px solid var(--cbd);display:flex;flex-direction:column;gap:5px}
+.cst li{display:flex;align-items:center;gap:7px;font-size:13px}.cst li svg{width:14px;height:14px;flex:none}.cst li b{color:var(--ctx);font-weight:500}
+.cst li.run svg{animation:agpulse 1s ease-in-out infinite;color:#2747f5}
+.caact{display:flex;gap:2px;margin-top:6px;opacity:.85}
+.dots{display:inline-flex;gap:4px;padding:8px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--cmut);animation:dot 1.2s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.cur{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ctx);margin-left:4px;vertical-align:middle;animation:agpulse 1s infinite}
+.cgdock{flex:none;padding:0 20px 14px}
+.cg.empty .cgdock{display:none}
+.cgin{position:relative;max-width:770px;margin:0 auto;background:light-dark(#fff,#303030);border:1px solid var(--cbd);border-radius:28px;padding:10px 10px 8px 16px;box-shadow:0 2px 14px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.3));text-align:left}
+.cgin textarea{width:100%;border:0;outline:none;background:none;resize:none;font:inherit;font-size:16px;line-height:1.5;color:var(--ctx);padding:6px 4px 4px;max-height:220px}
+.cgin textarea::placeholder{color:var(--cmut)}
+.cgrow{display:flex;align-items:center;gap:6px}
+.cgpill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--cbd);font-size:13px;color:var(--cmut)}
+.cgpill.ic1{width:36px;padding:0;justify-content:center}.cgpill svg{width:17px;height:17px}
+.cgpill:hover{background:var(--chov)}.cgpill[aria-pressed=true]{color:light-dark(#2747f5,#8ab4ff);background:light-dark(#eef1ff,#24304f);border-color:transparent}
+.cgsend{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ctx);color:var(--cbg);transition:opacity .15s}
+.cgsend:disabled{opacity:.25;cursor:default}
+.cgctx{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 6px}
+.cgpop{position:absolute;bottom:calc(100% + 8px);left:0;width:min(380px,92vw);background:var(--cbg);border:1px solid var(--cbd);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:8px;z-index:20}
+.cgpop input{width:100%;border:1px solid var(--cbd);border-radius:10px;padding:8px 10px;background:none;color:var(--ctx);outline:none;font-size:14px}
+.cgpl{max-height:320px;overflow:auto;margin-top:6px}
+.cgnote{text-align:center;font-size:12px;color:var(--cmut);margin:8px 0 0}
+.cgop{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cbg);border-left:1px solid var(--cbd);box-shadow:-12px 0 40px rgba(0,0,0,.12);transform:translateX(105%);transition:transform .3s var(--ease);z-index:30;display:flex;flex-direction:column}
+.cgop.on{transform:none}
+.cgoph{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-bottom:1px solid var(--cbd);font-size:16px}
+#agOut{flex:1;overflow:auto;padding:14px}
+.cgscrim{display:none}
+@media(max-width:900px){
+  .cg,.cg.noside{grid-template-columns:minmax(0,1fr)}
+  .cgs{position:absolute;inset:0 auto 0 0;z-index:40;box-shadow:8px 0 30px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+  .cg.noside .cgs{transform:translateX(-105%)}
+  .cg:not(.noside) .cgscrim{display:block;position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:35}
+  .cg:not(.noside) #cgOpen{display:inline-grid}
+  .cgsrc{display:none}.cgsug{grid-template-columns:1fr}.cgcol{padding:8px 14px 30px}.cgdock{padding:0 10px 10px}
+  .cgwel h1{font-size:24px}
+}
+
+/* ---------- simpler pages ---------- */
+.navsec{margin-top:14px}
+.tbmore{background:var(--sub);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:-4px}
+.seg .segl{height:26px;padding:0 10px;border-radius:5px;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-weight:500;font-size:13px;text-decoration:none!important;white-space:nowrap}.seg .segl[aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg .segl svg{width:14px;height:14px}
+.cocell{display:flex;align-items:center;gap:10px;text-align:left}.cocell span{display:flex;flex-direction:column;line-height:1.25}.cocell small{color:var(--ink3);font-size:12px}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.lane{background:var(--sub);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:300px;transition:border-color .2s,background .2s}
+.lane.over{border-color:var(--acc);background:var(--acc-s)}
+.lane header{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.lane header b{font-size:14px}.lane header .n{font:500 12px "Geist Mono",monospace;color:var(--ink3)}.lane header small{grid-column:1/-1;color:var(--ink3);font-size:12px}
+.lane .cards{padding:10px;display:flex;flex-direction:column;gap:8px}
+.pc{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;cursor:grab}
+.pc:hover{border-color:var(--line2)}.pc.drag{opacity:.4}
+.pch{display:flex;align-items:center;gap:10px;text-align:left;width:100%}.pch b{display:block;font-weight:500;font-size:14px}
+.pch small{display:flex;align-items:center;gap:6px;color:var(--ink3);font-size:12px}.pch small .lgo,.pch small .av{width:16px;height:16px;font-size:7px;border-radius:4px}.pch small .lgo img{padding:1px;border-radius:4px}
+.pcs{width:100%;font-size:12px}
+.lempty{padding:10px 4px;text-align:center}
+@media(max-width:760px){.lanes{grid-template-columns:repeat(4,minmax(240px,82vw));scroll-snap-type:x mandatory}.lane{scroll-snap-align:start}}
+
+/* ---------- analytics hero and workflow ---------- */
+.stick{background:radial-gradient(120% 90% at 70% 30%,#16213b 0%,#0b1020 55%,#070a13 100%)}
+.htip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:rgba(14,18,32,.92);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 11px;max-width:230px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.htip b{font-size:13px;color:#fff}.htip span{font-size:12px;color:#c9cde0;line-height:1.35}.htip small{font-size:11px;color:#8f95ad}
+.htip[hidden]{display:none}
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.flow4::before{content:"";position:absolute;left:6%;right:6%;top:46px;height:2px;background:linear-gradient(90deg,var(--acc),var(--vi));opacity:.25;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease) .2s}
+.flow4.in::before{transform:scaleX(1)}
+@media(max-width:1000px){.flow4{grid-template-columns:repeat(2,minmax(0,1fr))}.flow4::before{display:none}}
+@media(max-width:560px){.flow4{grid-template-columns:1fr}}
+.fstep{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;outline:none}
+.fico{width:56px;height:56px;border-radius:14px;background:var(--acc-s);display:grid;place-items:center;position:relative;z-index:1}
+.fico svg{width:34px;height:34px}.fico .s1{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.fico .s2{fill:none;stroke:var(--vi);stroke-width:2.4;stroke-linecap:round}.fico .d{fill:var(--vi)}
+.fstep h3{margin:4px 0 0;font-size:17px;font-weight:600}
+.fstep>p{margin:0;color:var(--ink2);font-size:14px}
+.ftools{display:flex;flex-wrap:wrap;gap:5px}
+.fex{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--ink2);display:grid;gap:3px;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .35s}
+.fex b{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}
+.fstep:hover .fex,.fstep:focus .fex,.fstep:focus-within .fex{max-height:160px;opacity:1}
+@media(hover:none){.fex{max-height:none;opacity:1}}
 </style>
 <script>
 {
@@ -742,29 +877,32 @@ const stagePill=n=>`<span class="pp ${n>=6?'s4':n>=3?'s3':n>=1?'s1':'s0'}"><i></
 const priTag=p=>p?`<span class="${'pri'+p}" title="${PRI[p]} priority">${ic('flag')}</span>`:'';
 const statusSel=(a,cls='inl')=>`<select class="${cls}" data-as="${esc(a.key)}" aria-label="Status for ${esc(a.co)}"><option value="">Not tracked</option>${STATUSES.map(s=>`<option${a.as===s?' selected':''}>${s}</option>`).join('')}</select>`;
 /* ---------- company logos ---------- */
-const DOM={'amazon':'amazon.com','amazon web services':'aws.amazon.com','amazon web services aws':'aws.amazon.com','aws':'aws.amazon.com','emerson collective':'emersoncollective.com','new york state department of financial services':'dfs.ny.gov','coinbase':'coinbase.com','atlassian':'atlassian.com','fanatics':'fanatics.com','icapital':'icapitalnetwork.com','amgen':'amgen.com','national academy of social insurance':'nasi.org','stripe':'stripe.com','meitu inc':'meitu.com','pwc singapore':'pwc.com','pwc':'pwc.com','figma':'figma.com','wsp in the us':'wsp.com','illumio':'illumio.com','anduril industries':'anduril.com','ibm':'ibm.com','revelyst':'revelyst.com','zoox':'zoox.com','salesforce':'salesforce.com','icf':'icf.com','takeda':'takeda.com','bbva':'bbva.com','simon kucher':'simon-kucher.com','nestle nespresso sa':'nespresso.com','wtw':'wtwco.com','pinterest':'pinterest.com','docusign':'docusign.com','lazard':'lazard.com','keysight technologies':'keysight.com','centene':'centene.com','tencent':'tencent.com','relativity space':'relativityspace.com','crowe':'crowe.com','symetra':'symetra.com','bmo us':'bmo.com','citi':'citi.com','abbvie':'abbvie.com','synapxe':'synapxe.sg','mufg':'mufg.jp','hermes':'hermes.com','mongodb':'mongodb.com','adobe':'adobe.com','zipline':'flyzipline.com','gofundme':'gofundme.com','schonfeld':'schonfeld.com','alphasights':'alphasights.com','honeywell aerospace':'honeywell.com','honeywell technologies':'honeywell.com','cboe global markets':'cboe.com','aflac':'aflac.com','boll branch':'bollandbranch.com','giorgio armani':'armani.com','iheartmedia':'iheartmedia.com','maximus':'maximus.com','vizient':'vizientinc.com','tradeweb':'tradeweb.com','marvell technology':'marvell.com','proofpoint':'proofpoint.com','intuit':'intuit.com','zebra technologies':'zebra.com','momentive':'momentive.ai','regeneron':'regeneron.com','jpmorganchase':'jpmorganchase.com','t mobile':'t-mobile.com','smartsheet':'smartsheet.com','pnc':'pnc.com','davey tree':'davey.com','shamrock foods':'shamrockfoods.com','state street':'statestreet.com','northwell health':'northwell.edu','newyork presbyterian hospital':'nyp.org','jll':'jll.com','rosendin':'rosendin.com','micron technology':'micron.com','linde':'linde.com','linde advanced material technologies':'linde-amt.com','point72':'point72.com','thornton tomasetti':'thorntontomasetti.com','workday':'workday.com','encyclopaedia britannica inc':'britannica.com','lucid motors':'lucidmotors.com','foodpanda':'foodpanda.com','the ascott limited':'discoverasr.com','genentech':'gene.com','asml':'asml.com','kpmg singapore':'kpmg.com','colliers engineering design':'collierseng.com','national football league nfl':'nfl.com','income insurance limited':'income.com.sg','shopee':'shopee.com','tiktok':'tiktok.com','santander':'santander.com','santander us':'santanderus.com','barclays':'barclays.com','ramp':'ramp.com','together ai':'together.ai','capcom':'capcom.com','reyes coca cola bottling':'reyescocacola.com','bdo usa':'bdo.com','tapestry':'tapestry.com','national basketball players association nbpa':'nbpa.com','liquidnet':'liquidnet.com','vertex inc':'vertexinc.com','meta':'meta.com','marsh':'marsh.com','denali therapeutics':'denalitherapeutics.com','rippling':'rippling.com','leidos':'leidos.com','hudson river trading':'hudsonrivertrading.com','howmet aerospace':'howmet.com','legrand':'legrand.us','optimum':'optimum.com','allstate':'allstate.com','metropolitan transportation authority':'mta.info','barrys':'barrys.com','betanxt':'betanxt.com','caresource':'caresource.com','jack henry':'jackhenry.com','tractor supply company':'tractorsupply.com','world vision':'worldvision.org','amplify':'amplify.com','highmark':'highmark.com','highmark health':'highmarkhealth.org','molina healthcare':'molinahealthcare.com','ey':'ey.com','hr a advisors':'hraadvisors.com','samsung':'samsung.com','activision':'activision.com','biomed realty':'biomedrealty.com','riot games':'riotgames.com','new york power authority':'nypa.gov','energy and environmental economics inc':'ethree.com','constellation brands':'cbrands.com','addepar':'addepar.com','tiaa':'tiaa.org','bayesian health':'bayesianhealth.com','united concordia dental':'unitedconcordia.com','biospace':'biospace.com','cicero group':'cicerogroup.com','kinsale insurance':'kinsalecapitalgroup.com','commonwealth fusion systems':'cfs.energy','nasdaq':'nasdaq.com','stifel':'stifel.com','apexanalytix':'apexanalytix.com','panasonic':'panasonic.com','fieldpulse':'fieldpulse.com','princess cruises':'princess.com','gm financial':'gmfinancial.com','lowes':'lowes.com','baxter international':'baxter.com','genmab':'genmab.com','valmont industries':'valmont.com','transunion':'transunion.com','national life group':'nationallife.com','epri':'epri.com','bny':'bny.com','cargill':'cargill.com','forvis mazars':'forvismazars.us','interactive brokers':'interactivebrokers.com','marsh mclennan mercer':'mercer.com','calamos investments':'calamos.com','new york life':'newyorklife.com','ramboll':'ramboll.com','crusoe':'crusoe.ai','binance':'binance.com','creative artists agency':'caa.com','nxp semiconductors':'nxp.com','eastdil secured savills':'eastdilsecured.com','credit agricole cib':'ca-cib.com','fox corporation':'foxcorporation.com','hatch':'hatch.com','eluvio':'eluv.io','sphere entertainment co':'sphereentertainmentco.com','eisneramper':'eisneramper.com','brevan howard':'brevanhoward.com','b braun medical inc us':'bbraunusa.com','amtrak':'amtrak.com','symphony':'symphony.com','equitable':'equitable.com','vaneck':'vaneck.com','voya financial':'voya.com','motorola solutions':'motorolasolutions.com','infineon technologies':'infineon.com','southern poverty law center':'splcenter.org','sanofi':'sanofi.com','moet hennessy':'mhusa.com','toll brothers':'tollbrothers.com','opensesame':'opensesame.com','sap':'sap.com','manatt health strategies':'manatt.com','hcltech':'hcltech.com','amtrust financial services inc':'amtrustfinancial.com','lockton':'lockton.com','cintas':'cintas.com','swiss re':'swissre.com','berkeley lab':'lbl.gov','verkada':'verkada.com','rivian':'rivian.com','rivian and volkswagen group technologies':'rivian.com','s p global':'spglobal.com','cantor fitzgerald':'cantor.com','qbe insurance':'qbe.com','robinhood':'robinhood.com','apex fintech solutions':'apexfintechsolutions.com','new york state department of health':'health.ny.gov','capstone investment advisors':'capstoneco.com','louis vuitton':'louisvuitton.com','pepsico':'pepsico.com','sentinelone':'sentinelone.com','webull financial':'webull.com','paylocity':'paylocity.com','ge aerospace':'geaerospace.com','planet':'planet.com','oaktree':'oaktreecapital.com','mott macdonald':'mottmac.com','port authority of ny nj':'panynj.gov','vertiv':'vertiv.com','air liquide':'airliquide.com','blizzard entertainment':'blizzard.com','the heineken company':'theheinekencompany.com','skydio':'skydio.com','heartflow':'heartflow.com','blackrock':'blackrock.com','kbra':'kbra.com','msig':'msig.com.sg','ceva logistics':'cevalogistics.com','sas':'sas.com','arcadis':'arcadis.com','hazen and sawyer':'hazenandsawyer.com','bae systems inc':'baesystems.com','jacobs':'jacobs.com','citadel':'citadel.com','munich re':'munichre.com','ttm technologies':'ttm.com','two sigma':'twosigma.com','simons foundation':'simonsfoundation.org','biogen':'biogen.com','atome':'atome.sg','businessolver':'businessolver.com','briggs stratton':'briggsandstratton.com','lila sciences':'lila.ai','quinstreet':'quinstreet.com','shopback':'shopback.com','valeo':'valeo.com','ares management':'aresmgmt.com','first american':'firstam.com','lincoln international':'lincolninternational.com','mks inc':'mks.com','harris williams':'harriswilliams.com','loreal':'loreal.com','bridgewater associates':'bridgewater.com','neuberger':'nb.com','langan engineering environmental services':'langan.com','ross stores inc':'rossstores.com','rilla':'rillavoice.com','parspec':'parspec.io','welltower inc nyse well':'welltower.com','tevora':'tevora.com','advance ai':'advance.ai','duetti':'duetti.co','corient':'corient.com','resolution economics':'resecon.com','druva':'druva.com','enterprise':'enterprise.com','salas obrien':'salasobrien.com','sigma':'sigmacomputing.com','corning museum of glass':'cmog.org','acpi':'acpi.com','verition':'verition.com','wealthspire':'wealthspire.com','dual north america':'dualinsurance.com','rose associates':'roseassoc.com','vertex':'vertex.com','the vertex companies llc':'vertexeng.com','plaud':'plaud.ai','octaura':'octaura.com','sponsorunited':'sponsorunited.com','genesee regional bank':'grbbank.com','sammons financial group':'sammonsfinancialgroup.com','viega llc':'viega.us','harbor group management company':'harborgroupmanagement.com','church pension group':'cpg.org','obra capital':'obracapital.com','businessolver inc':'businessolver.com','divergent':'divergent3d.com','skills workforce development agency swda':'swda.gov.ph','national youth council singapore':'nyc.gov.sg','laboratoires pierre fabre':'pierre-fabre.com','porsche design of america':'porsche-design.com','w e oneil construction':'weoneil.com','creative spirit us':'creativespirit.org','eden ii programs serving people with autism':'eden2.org','kastle':'kastle.com','peak energy':'peakenergy.com','commonwealth fusion':'cfs.energy','micron':'micron.com','keysight':'keysight.com','apple':'apple.com','google':'google.com','microsoft':'microsoft.com','deloitte':'deloitte.com','mckinsey':'mckinsey.com','bain':'bain.com','boston consulting group':'bcg.com','accenture':'accenture.com','kpmg':'kpmg.com'};
-const conorm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[™®©]/g,'').replace(/[&'’.(),:+\/-]/g,' ').replace(/\s+/g,' ').trim();
+const DOM={'amazon':'amazon.com','amazon web services':'aws.amazon.com','amazon web services aws':'aws.amazon.com','aws':'aws.amazon.com','emerson collective':'emersoncollective.com','new york state department of financial services':'dfs.ny.gov','coinbase':'coinbase.com','atlassian':'atlassian.com','fanatics':'fanatics.com','icapital':'icapitalnetwork.com','amgen':'amgen.com','national academy of social insurance':'nasi.org','stripe':'stripe.com','meitu inc':'meitu.com','pwc singapore':'pwc.com','pwc':'pwc.com','figma':'figma.com','wsp in the us':'wsp.com','illumio':'illumio.com','anduril industries':'anduril.com','ibm':'ibm.com','revelyst':'revelyst.com','zoox':'zoox.com','salesforce':'salesforce.com','icf':'icf.com','takeda':'takeda.com','bbva':'bbva.com','simon kucher':'simon-kucher.com','nestle nespresso sa':'nespresso.com','wtw':'wtwco.com','pinterest':'pinterest.com','docusign':'docusign.com','lazard':'lazard.com','keysight technologies':'keysight.com','centene':'centene.com','tencent':'tencent.com','relativity space':'relativityspace.com','crowe':'crowe.com','symetra':'symetra.com','bmo us':'bmo.com','citi':'citi.com','abbvie':'abbvie.com','synapxe':'synapxe.sg','mufg':'mufg.jp','hermes':'hermes.com','mongodb':'mongodb.com','adobe':'adobe.com','zipline':'flyzipline.com','gofundme':'gofundme.com','schonfeld':'schonfeld.com','alphasights':'alphasights.com','honeywell aerospace':'honeywell.com','honeywell technologies':'honeywell.com','cboe global markets':'cboe.com','aflac':'aflac.com','boll branch':'bollandbranch.com','giorgio armani':'armani.com','iheartmedia':'iheartmedia.com','maximus':'maximus.com','vizient':'vizientinc.com','tradeweb':'tradeweb.com','marvell technology':'marvell.com','proofpoint':'proofpoint.com','intuit':'intuit.com','zebra technologies':'zebra.com','momentive':'momentive.ai','regeneron':'regeneron.com','jpmorganchase':'jpmorganchase.com','t mobile':'t-mobile.com','smartsheet':'smartsheet.com','pnc':'pnc.com','davey tree':'davey.com','shamrock foods':'shamrockfoods.com','state street':'statestreet.com','northwell health':'northwell.edu','newyork presbyterian hospital':'nyp.org','jll':'jll.com','rosendin':'rosendin.com','micron technology':'micron.com','linde':'linde.com','linde advanced material technologies':'linde-amt.com','point72':'point72.com','thornton tomasetti':'thorntontomasetti.com','workday':'workday.com','encyclopaedia britannica inc':'britannica.com','lucid motors':'lucidmotors.com','foodpanda':'foodpanda.com','the ascott limited':'discoverasr.com','genentech':'gene.com','asml':'asml.com','kpmg singapore':'kpmg.com','colliers engineering design':'collierseng.com','national football league nfl':'nfl.com','income insurance limited':'income.com.sg','shopee':'shopee.com','tiktok':'tiktok.com','santander':'santander.com','santander us':'santanderus.com','barclays':'barclays.com','ramp':'ramp.com','together ai':'together.ai','capcom':'capcom.com','reyes coca cola bottling':'reyescocacola.com','bdo usa':'bdo.com','tapestry':'tapestry.com','national basketball players association nbpa':'nbpa.com','liquidnet':'liquidnet.com','vertex inc':'vertexinc.com','meta':'meta.com','marsh':'marsh.com','denali therapeutics':'denalitherapeutics.com','rippling':'rippling.com','leidos':'leidos.com','hudson river trading':'hudsonrivertrading.com','howmet aerospace':'howmet.com','legrand':'legrand.us','optimum':'optimum.com','allstate':'allstate.com','metropolitan transportation authority':'mta.info','barrys':'barrys.com','betanxt':'betanxt.com','caresource':'caresource.com','jack henry':'jackhenry.com','tractor supply company':'tractorsupply.com','world vision':'worldvision.org','amplify':'amplify.com','highmark':'highmark.com','highmark health':'highmarkhealth.org','molina healthcare':'molinahealthcare.com','ey':'ey.com','hr a advisors':'hraadvisors.com','samsung':'samsung.com','activision':'activision.com','biomed realty':'biomedrealty.com','riot games':'riotgames.com','new york power authority':'nypa.gov','energy and environmental economics inc':'ethree.com','constellation brands':'cbrands.com','addepar':'addepar.com','tiaa':'tiaa.org','bayesian health':'bayesianhealth.com','united concordia dental':'unitedconcordia.com','biospace':'biospace.com','cicero group':'cicerogroup.com','kinsale insurance':'kinsalecapitalgroup.com','commonwealth fusion systems':'cfs.energy','nasdaq':'nasdaq.com','stifel':'stifel.com','apexanalytix':'apexanalytix.com','panasonic':'panasonic.com','fieldpulse':'fieldpulse.com','princess cruises':'princess.com','gm financial':'gmfinancial.com','lowes':'lowes.com','baxter international':'baxter.com','genmab':'genmab.com','valmont industries':'valmont.com','transunion':'transunion.com','national life group':'nationallife.com','epri':'epri.com','bny':'bny.com','cargill':'cargill.com','forvis mazars':'forvismazars.us','interactive brokers':'interactivebrokers.com','marsh mclennan mercer':'mercer.com','calamos investments':'calamos.com','new york life':'newyorklife.com','ramboll':'ramboll.com','crusoe':'crusoe.ai','binance':'binance.com','creative artists agency':'caa.com','nxp semiconductors':'nxp.com','eastdil secured savills':'eastdilsecured.com','credit agricole cib':'ca-cib.com','fox corporation':'foxcorporation.com','hatch':'hatch.com','eluvio':'eluv.io','sphere entertainment co':'sphereentertainmentco.com','eisneramper':'eisneramper.com','brevan howard':'brevanhoward.com','b braun medical inc us':'bbraunusa.com','amtrak':'amtrak.com','symphony':'symphony.com','equitable':'equitable.com','vaneck':'vaneck.com','voya financial':'voya.com','motorola solutions':'motorolasolutions.com','infineon technologies':'infineon.com','southern poverty law center':'splcenter.org','sanofi':'sanofi.com','moet hennessy':'mhusa.com','toll brothers':'tollbrothers.com','opensesame':'opensesame.com','sap':'sap.com','manatt health strategies':'manatt.com','hcltech':'hcltech.com','amtrust financial services inc':'amtrustfinancial.com','lockton':'lockton.com','cintas':'cintas.com','swiss re':'swissre.com','berkeley lab':'lbl.gov','verkada':'verkada.com','rivian':'rivian.com','rivian and volkswagen group technologies':'rivian.com','s p global':'spglobal.com','cantor fitzgerald':'cantor.com','qbe insurance':'qbe.com','robinhood':'robinhood.com','apex fintech solutions':'apexfintechsolutions.com','new york state department of health':'health.ny.gov','capstone investment advisors':'capstoneco.com','louis vuitton':'louisvuitton.com','pepsico':'pepsico.com','sentinelone':'sentinelone.com','webull financial':'webull.com','paylocity':'paylocity.com','ge aerospace':'geaerospace.com','planet':'planet.com','oaktree':'oaktreecapital.com','mott macdonald':'mottmac.com','port authority of ny nj':'panynj.gov','vertiv':'vertiv.com','air liquide':'airliquide.com','blizzard entertainment':'blizzard.com','the heineken company':'theheinekencompany.com','skydio':'skydio.com','heartflow':'heartflow.com','blackrock':'blackrock.com','kbra':'kbra.com','msig':'msig.com.sg','ceva logistics':'cevalogistics.com','sas':'sas.com','arcadis':'arcadis.com','hazen and sawyer':'hazenandsawyer.com','bae systems inc':'baesystems.com','jacobs':'jacobs.com','citadel':'citadel.com','munich re':'munichre.com','ttm technologies':'ttm.com','two sigma':'twosigma.com','simons foundation':'simonsfoundation.org','biogen':'biogen.com','atome':'atome.sg','businessolver':'businessolver.com','briggs stratton':'briggsandstratton.com','lila sciences':'lila.ai','quinstreet':'quinstreet.com','shopback':'shopback.com','valeo':'valeo.com','ares management':'aresmgmt.com','first american':'firstam.com','lincoln international':'lincolninternational.com','mks inc':'mks.com','harris williams':'harriswilliams.com','loreal':'loreal.com','bridgewater associates':'bridgewater.com','neuberger':'nb.com','langan engineering environmental services':'langan.com','ross stores inc':'rossstores.com','rilla':'rillavoice.com','parspec':'parspec.io','welltower inc nyse well':'welltower.com','tevora':'tevora.com','advance ai':'advance.ai','duetti':'duetti.co','corient':'corient.com','resolution economics':'resecon.com','druva':'druva.com','enterprise':'enterprise.com','salas obrien':'salasobrien.com','sigma':'sigmacomputing.com','corning museum of glass':'cmog.org','acpi':'acpi.com','verition':'verition.com','wealthspire':'wealthspire.com','dual north america':'dualinsurance.com','rose associates':'roseassoc.com','vertex':'vertex.com','the vertex companies llc':'vertexeng.com','plaud':'plaud.ai','octaura':'octaura.com','sponsorunited':'sponsorunited.com','genesee regional bank':'grbbank.com','sammons financial group':'sammonsfinancialgroup.com','viega llc':'viega.us','harbor group management company':'harborgroupmanagement.com','church pension group':'cpg.org','obra capital':'obracapital.com','businessolver inc':'businessolver.com','divergent':'divergent3d.com','skills workforce development agency swda':'swda.gov.ph','national youth council singapore':'nyc.gov.sg','laboratoires pierre fabre':'pierre-fabre.com','porsche design of america':'porsche-design.com','we oneil construction':'weoneil.com','creative spirit us':'creativespirit.org','eden ii programs serving people with autism':'eden2.org','kastle':'kastle.com','peak energy':'peakenergy.com','commonwealth fusion':'cfs.energy','micron':'micron.com','keysight':'keysight.com','apple':'apple.com','google':'google.com','microsoft':'microsoft.com','deloitte':'deloitte.com','mckinsey':'mckinsey.com','bain':'bain.com','boston consulting group':'bcg.com','accenture':'accenture.com','kpmg':'kpmg.com','lifeway christian resources':'lifeway.com','springs window fashions':'springswindowfashions.com','dayton freight':'daytonfreight.com','kentucky farm bureau':'kyfb.com','new york city housing development corporation':'nychdc.com','simon wiesenthal center':'wiesenthal.com','yazaki of north america inc':'yazaki-na.com','bloomsbury usa':'bloomsbury.com','datacor inc':'datacor.com','mexc':'mexc.com','asm':'asm.com','ryan':'ryan.com','marmon foodservice technologies':'marmonfoodservice.com','greater new york insurance companies':'gny.com','blackstone launchpad':'blackstonelaunchpad.org','university of alaska fairbanks petroleum engineering':'uaf.edu','vibrantz technologies':'vibrantz.com','world insurance associates llc':'worldinsurance.com','jencap':'jencapgroup.com','p2s':'p2sinc.com','peckham industries inc':'peckham.com','rf smart':'rfsmart.com','tekwissen':'tekwissen.com','pcb piezotronics inc':'pcb.com','north atlantic industries':'naii.com','nyc mayors office of contract services':'nyc.gov'};
+const conorm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[™®©'’.]/g,'').replace(/[&(),:+\/-]/g,' ').replace(/\s+/g,' ').trim();
 const domainOf=co=>DOM[conorm(co)]||DOM[conorm(co).replace(/ (inc|llc|ltd|limited|corp|corporation|co|company|group)$/,'')]||'';
 const LOGO_BAD=new Set();
 function logo(co,cls=''){const d=domainOf(co);const mono=av(co,cls);if(!d||LOGO_BAD.has(d))return mono;
   return `<span class="lgo ${cls}" data-dom="${esc(d)}" aria-hidden="true">${mono}<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=128" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`}
 /* image load and error do not bubble, so listen in the capture phase */
-document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.parentNode||!im.parentNode.classList.contains('lgo'))return;
-  if(im.naturalWidth<=16){LOGO_BAD.add(im.parentNode.dataset.dom);im.remove();return}im.parentNode.classList.add('ok')},true);
-document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.parentNode||!im.parentNode.classList||!im.parentNode.classList.contains('lgo'))return;LOGO_BAD.add(im.parentNode.dataset.dom);im.remove()},true);
+const logoNext=im=>{const d=im.parentNode.dataset.dom;if(!im.dataset.alt){im.dataset.alt='1';im.src=`https://icons.duckduckgo.com/ip3/${encodeURIComponent(d)}.ico`;return}LOGO_BAD.add(d);im.remove()};
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.parentNode||!im.parentNode.classList||!im.parentNode.classList.contains('lgo'))return;
+  if((!im.dataset.alt&&im.naturalWidth<=16)||im.naturalWidth<8){logoNext(im);return}im.parentNode.classList.add('ok')},true);
+document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.parentNode||!im.parentNode.classList||!im.parentNode.classList.contains('lgo'))return;logoNext(im)},true);
 /* ---------- router ---------- */
 const VIEWS={};let CUR='home',DR=null;
-const TITLES={overview:'Overview',applications:'Applications',contacts:'Contacts',referrals:'Referral pipeline',companies:'Companies',interviews:'Interviews',analytics:'Analytics',calendar:'Calendar and tasks',outreach:'Outreach templates'};
+const TITLES={overview:'Dashboard',applications:'Applications',contacts:'People',referrals:'Referral pipeline',companies:'Companies',interviews:'Interviews',analytics:'Analytics',calendar:'Calendar',outreach:'Message templates'};
 function go(v){if(!VIEWS[v])v='home';if(location.hash!=='#'+v)location.hash=v;else route()}
 function route(){const v=(location.hash||'#home').slice(1);const nx=VIEWS[v]?v:'home';$('#rail').classList.remove('open');
   const sw=()=>{CUR=nx;$('#view').dataset.v='';render();$('#scroll').scrollTop=0;SM.on=false};
   if(nx!==CUR&&document.startViewTransition&&!RM())document.startViewTransition(sw);else sw()}
 function render(){
   if(!loaded)return;
-  $$('.nv[data-v]').forEach(a=>a.setAttribute('aria-current',a.dataset.v===CUR?'page':'false'));
-  const act=$(`.nv[data-v="${CUR}"]`);if(act)$('#pill').style.transform=`translateY(${act.offsetTop}px)`;
+  const NV=CUR==='referrals'?'contacts':CUR;$$('.nv[data-v]').forEach(a=>a.setAttribute('aria-current',a.dataset.v===NV?'page':'false'));
+  const act=$(`.nv[data-v="${NV}"]`);if(act)$('#pill').style.transform=`translateY(${act.offsetTop}px)`;
   $('#crumb').innerHTML=`<span>Payton Nguyen</span>${ic('chev')}<b>${esc(TITLES[CUR])}</b>`;
   if(CUR==='home'&&$('#view').dataset.v==='home'){if(DR)DR();return}
+  $('#app').classList.toggle('chatmode',CUR==='agent');
+  if(CUR==='agent'&&$('#view').dataset.v==='agent'&&VIEWS.agent_soft){VIEWS.agent_soft();if(DR)DR();return}
   const y=$('#scroll').scrollTop;$('#view').innerHTML=VIEWS[CUR]();$('#view').dataset.v=CUR;$('#view').classList.toggle('vhome',CUR==='home');$('#view').classList.toggle('vagent',CUR==='agent');$('#scroll').classList.toggle('noscroll',CUR==='agent');$('#scroll').scrollTop=y;
   const post=VIEWS[CUR+'_after'];post&&post();
   if(DR)DR();
@@ -835,7 +973,7 @@ VIEWS.overview=()=>{
 /* ---------- applications ---------- */
 const COLS=[['co','Company'],['role','Role'],['as','Status'],['cat','Category'],['loc','Location'],['hook','Your hook'],['dl','Deadline'],['pay','Compensation'],['posted','Posted'],['src','Source'],['tags','Tags'],['smart','Fit score']];
 const AV={mode:'table',q:'',cat:'',scope:'open',el:'ok',reg:'',tag:'',sort:'smart',dir:-1,page:0,sel:new Set(),xp:new Set(),focus:true,group:true,gcol:new Set(),gall:new Set()};
-function avCols(){const s=new Set(PREFS().cols||['co','role','as','cat','loc','hook','dl']);s.delete('pri');return s}
+function avCols(){const s=new Set(PREFS().cols||['co','role','loc','as','dl']);s.delete('pri');return s}
 function filteredApps(){
   const q=norm(AV.q);const NOTDONE=['Rejected','Withdrawn'];
   let L=APPS.filter(a=>{
@@ -864,18 +1002,22 @@ VIEWS.applications=()=>{
   const L=filteredApps(),cols=avCols(),N=50,pages=Math.max(1,Math.ceil(L.length/N));AV.page=Math.min(AV.page,pages-1);
   const regs=[...new Set(APPS.map(a=>a.reg).filter(Boolean))].sort(),tags=[...new Set(APPS.flatMap(a=>a.tags))].sort();
   const catCount=k=>APPS.filter(a=>!a.arch&&a.c.includes(k)&&(a.el==='yes'||a.el==='check'||a.as)).length;
-  const head=`<div class="vh"><div><h1>Applications.</h1><p>${APPS.length} postings from LinkedIn, Handshake, outside lists and the daily search${FIND.length?`, ${FIND.length} found by the daily search`:''}. Grouped by job category and ranked by fit, deadlines and networking progress.</p></div>
-  <div class="acts"><div class="seg" role="group" aria-label="View"><button data-mode="table" aria-pressed="${AV.mode==='table'}">${ic('table')}Table</button><button data-mode="board" aria-pressed="${AV.mode==='board'}">${ic('board')}Board</button></div><button class="btn" id="saveView">${ic('star')}Save view</button><button class="btn pri" data-qa="app">${ic('plus')}Add</button></div></div>
-  <div class="chipsel one" style="margin-bottom:10px"><button class="chip" data-cat="" aria-pressed="${!AV.cat}">All categories</button>${CATS.map(([k,n])=>{const c=catCount(k);return c?`<button class="chip" data-cat="${k}" aria-pressed="${AV.cat===k}">${esc(n)}<span class="n">${c}</span></button>`:''}).join('')}</div>
+  const head=`<div class="vh"><div><h1>Applications.</h1><p>${APPS.length} Summer 2027 roles, grouped by job category. Search, filter, and set a status to track one.</p></div>
+  <div class="acts"><button class="btn pri" data-qa="app">${ic('plus')}Add role</button></div></div>
+  <div class="chipsel one" style="margin-bottom:12px"><button class="chip" data-cat="" aria-pressed="${!AV.cat}">All</button>${PRIO.map(k=>{const c=catCount(k);return c?`<button class="chip" data-cat="${k}" aria-pressed="${AV.cat===k}">${esc(CATN[k])}<span class="n">${c}</span></button>`:''}).join('')}</div>
   <div class="tb">
-   <div style="position:relative;flex:1 1 220px;max-width:340px">${ic('search','" style="position:absolute;left:9px;top:8px;color:var(--ink3)')}<input class="inp" id="aq" placeholder="Filter by company, role, tag or note" value="${esc(AV.q)}" style="padding-left:30px" aria-label="Filter"></div>
-   <select class="inp" id="ascope" style="width:auto" aria-label="Scope"><option value="open">Open opportunities</option><option value="pipeline">My pipeline</option><option value="untracked">Not tracked yet</option><option value="all">Everything</option><option value="archived">Archived</option></select>
-   <select class="inp" id="ael" style="width:auto" aria-label="Eligibility"><option value="ok">Eligible or check</option><option value="all">Any eligibility</option><option value="stretch">Stretch roles</option><option value="no">Not eligible</option></select>
+   <div style="position:relative;flex:1 1 240px;max-width:380px">${ic('search','" style="position:absolute;left:9px;top:8px;color:var(--ink3)')}<input class="inp" id="aq" placeholder="Search company or role" value="${esc(AV.q)}" style="padding-left:30px" aria-label="Search"></div>
    <select class="inp" id="areg" style="width:auto" aria-label="Location"><option value="">All locations</option>${regs.map(r=>`<option${AV.reg===r?' selected':''}>${esc(r)}</option>`).join('')}</select>
+   <select class="inp" id="ascope" style="width:auto" aria-label="Show"><option value="open">All open roles</option><option value="pipeline">Roles I'm tracking</option><option value="untracked">Not tracked yet</option><option value="all">Everything</option><option value="archived">Archived</option></select>
+   <button class="btn" id="aMore" aria-expanded="${!!AV.more}">${ic('cols')}${AV.more?'Fewer options':'More options'}</button>
+  </div>
+  ${AV.more?`<div class="tb tbmore">
+   <select class="inp" id="ael" style="width:auto" aria-label="Eligibility"><option value="ok">Eligible or check</option><option value="all">Any eligibility</option><option value="stretch">Stretch roles</option><option value="no">Not eligible</option></select>
    ${tags.length?`<select class="inp" id="atag" style="width:auto" aria-label="Tag"><option value="">Any tag</option>${tags.map(t=>`<option${AV.tag===t?' selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
-   <label class="chip" style="cursor:pointer"><input type="checkbox" id="afocus" ${AV.focus?'checked':''} style="accent-color:var(--acc)"> My focus areas</label>
+   <label class="chip" style="cursor:pointer"><input type="checkbox" id="afocus" ${AV.focus?'checked':''} style="accent-color:var(--acc)"> Only my focus areas</label>
+   <div class="seg" role="group" aria-label="View"><button data-mode="table" aria-pressed="${AV.mode==='table'}">${ic('table')}List</button><button data-mode="board" aria-pressed="${AV.mode==='board'}">${ic('board')}Board</button></div>
    ${AV.mode==='table'?`<div class="seg" role="group" aria-label="Layout"><button data-grpmode="1" aria-pressed="${AV.group}">By category</button><button data-grpmode="0" aria-pressed="${!AV.group}">One list</button></div><button class="btn" id="colsBtn">${ic('cols')}Columns</button>`:''}
-  </div>`;
+   <button class="btn" id="saveView">${ic('star')}Save view</button></div>`:''}`;
   if(AV.mode==='board'){
     const T=L.filter(a=>a.as);
     return head+`<p class="note" style="margin:0 0 10px">Drag cards between stages, or use the menu on each card. Showing ${plural(T.length,'tracked application')} that match your filters. Set a status in Table view to add more.</p><div class="board" id="board">${STATUSES.map(s=>{const cs=T.filter(a=>a.as===s);return `<section class="col" data-drop="${esc(s)}" aria-label="${esc(s)}"><header>${statusPill(s)}<span class="n">${cs.length}</span></header><div class="cards">${cs.map(a=>`<div class="kc" draggable="true" data-card="${esc(a.key)}" tabindex="0"><div class="h">${logo(a.co)}<span>${esc(a.co)}</span></div><div class="r">${esc(a.role)}</div><div class="f">${a.dl?`<span class="${dayDiff(a.dl)<=3?'pri1':''}">${ic('flag')} ${esc(fd(a.dl))}</span>`:''}${a.c.slice(0,1).map(k=>`<span class="tagx">${esc(CATN[k])}</span>`).join('')}${CONTACTS.some(c=>c.coN===norm(a.co))?`<span title="You have contacts here">${ic('users')}</span>`:''}</div>${statusSel(a,'show-s')}</div>`).join('')||'<div class="note" style="padding:6px 4px">Drop here</div>'}</div></section>`}).join('')}</div>`}
@@ -937,16 +1079,16 @@ const CV={q:'',stage:'',co:'',due:false,sort:'due'};
 VIEWS.contacts=()=>{
   const q=norm(CV.q);let L=CONTACTS.filter(c=>(!q||norm(c.name+' '+c.co+' '+c.title+' '+c.notes+' '+(c.tl||[]).map(t=>t.text).join(' ')).includes(q))&&(CV.stage===''||c.stage===+CV.stage)&&(!CV.due||c.due));
   L.sort((a,b)=>CV.sort==='name'?a.name.localeCompare(b.name):CV.sort==='last'?(b.lastAt-a.lastAt):((b.due?b.due.lvl:0)-(a.due?a.due.lvl:0))||b.stage-a.stage||a.name.localeCompare(b.name));
-  return `<div class="vh"><div><h1>Contacts.</h1><p>Everyone who can open a door. ${CONTACTS.filter(c=>c.due).length?`<b>${plural(CONTACTS.filter(c=>c.due).length,'person')}</b> need a follow-up.`:'No follow-ups due right now.'} Contacts from the outside list stay marked unverified until you confirm them.</p></div><div class="acts"><button class="btn pri" data-qa="contact">${ic('plus')}Add contact</button></div></div>
+  return `<div class="vh"><div><h1>People.</h1><p>Everyone who can help you get a referral. ${CONTACTS.filter(c=>c.due).length?`<b>${plural(CONTACTS.filter(c=>c.due).length,'person')}</b> need a follow-up.`:'No follow-ups due right now.'} </p></div><div class="acts">${peopleTabs('contacts')}<button class="btn pri" data-qa="contact">${ic('plus')}Add person</button></div></div>
   <div class="tb"><div style="position:relative;flex:1 1 220px;max-width:340px">${ic('search','" style="position:absolute;left:9px;top:8px;color:var(--ink3)')}<input class="inp" id="cq" placeholder="Search names, companies, notes" value="${esc(CV.q)}" style="padding-left:30px" aria-label="Search contacts"></div>
    <select class="inp" id="cstage" style="width:auto" aria-label="Stage"><option value="">All stages</option>${STAGES.map((s,i)=>`<option value="${i}"${CV.stage===String(i)?' selected':''}>${s}</option>`).join('')}</select>
    <select class="inp" id="csort" style="width:auto" aria-label="Sort"><option value="due">Follow-ups first</option><option value="last"${CV.sort==='last'?' selected':''}>Last interaction</option><option value="name"${CV.sort==='name'?' selected':''}>Name</option></select>
    <label class="chip" style="cursor:pointer"><input type="checkbox" id="cdue" ${CV.due?'checked':''} style="accent-color:var(--acc)"> Needs follow-up</label></div>
-  <div class="tw"><table class="dt"><thead><tr><th>Name</th><th>Company</th><th>Title</th><th>Stage</th><th>Strength</th><th>Referral potential</th><th>Last interaction</th><th>Next follow-up</th><th></th></tr></thead><tbody>
-  ${L.map(c=>`<tr><td class="co">${av(c.name)}<button data-contact="${esc(c.key)}" style="font-weight:500">${esc(c.name)}</button>${c.alum?'<span class="pp s1" style="height:18px">Berkeley</span>':''}${c.base&&!c.verified?'<span class="pp" style="height:18px" title="From an outside list, not verified">Unverified</span>':''}</td><td><button data-company="${esc(c.coN)}">${esc(c.co)}</button></td><td>${esc(c.title||c.type||'')}</td>
+  <div class="tw"><table class="dt"><thead><tr><th>Name</th><th>Company</th><th>Stage</th><th>Follow-up</th><th></th></tr></thead><tbody>
+  ${L.map(c=>`<tr><td class="co">${av(c.name)}<button data-contact="${esc(c.key)}" style="font-weight:500">${esc(c.name)}</button>${c.alum?'<span class="pp s1" style="height:18px">Berkeley</span>':''}</td><td><button class="cocell" data-company="${esc(c.coN)}">${logo(c.co)}<span>${esc(c.co)}<small>${esc(c.title||c.type||'')}</small></span></button></td>
   <td><select class="inl" data-stage="${esc(c.key)}" aria-label="Stage for ${esc(c.name)}">${STAGES.map((s,i)=>`<option value="${i}"${c.stage===i?' selected':''}>${s}</option>`).join('')}</select></td>
-  <td><span class="mono" title="Relationship strength">${'●'.repeat(c.strength)}${'○'.repeat(3-c.strength)}</span></td><td>${esc(c.potential)}</td><td>${c.lastAt?esc(fts(c.lastAt)):'<span class="note">Never</span>'}</td>
-  <td>${c.due?`<span class="pp s3">${esc(c.due.why)}</span>`:c.nextAt?esc(fd(c.nextAt)):'<span class="note">—</span>'}</td><td style="text-align:right">${safe(c.url)?`<a class="btn ghost ic sm" href="${esc(safe(c.url))}" target="_blank" rel="noopener" aria-label="LinkedIn">${ic('ext')}</a>`:''}<button class="btn ghost ic sm" data-ctc="${esc(c.key)}" aria-label="More">${ic('dots')}</button></td></tr>`).join('')||`<tr><td colspan="9"><div class="empty"><b>No contacts match</b>Add someone you met, or clear the filters.</div></td></tr>`}
+  
+  <td>${c.due?`<span class="pp s3">${esc(c.due.why)}</span>`:c.nextAt?esc(fd(c.nextAt)):c.lastAt?`<span class="note">Last ${esc(fd(ymd(new Date(c.lastAt))))}</span>`:'<span class="note">Not contacted</span>'}</td><td style="text-align:right">${safe(c.url)?`<a class="btn ghost ic sm" href="${esc(safe(c.url))}" target="_blank" rel="noopener" aria-label="LinkedIn">${ic('ext')}</a>`:''}<button class="btn ghost ic sm" data-ctc="${esc(c.key)}" aria-label="More">${ic('dots')}</button></td></tr>`).join('')||`<tr><td colspan="5"><div class="empty"><b>No people match</b>Add someone you met, or clear the filters.</div></td></tr>`}
   </tbody></table></div>`};
 function findContact(k){return CONTACTS.find(c=>c.key===k)}
 let CTAB='timeline';
@@ -984,9 +1126,15 @@ function chatPrep(c){return `<div class="qa"><details open><summary>${ic('check'
   <details><summary>${ic('star')}Ending well</summary><div class="body"><p>Save the last three minutes. Thank them, then ask in your own words whether they would feel comfortable referring you for the role, and offer to send your resume, the job link and a short blurb. Log the chat here right after, and set a follow-up date.</p></div></details></div>`}
 
 /* ---------- referral pipeline ---------- */
-VIEWS.referrals=()=>{const conv=CONTACTS.filter(c=>c.stage>=5),got=CONTACTS.filter(c=>c.stage>=6);
-  return `<div class="vh"><div><h1>Referral pipeline.</h1><p>Move each person from first contact to a submitted application. Drag cards between stages. Follow-ups surface automatically six days after outreach with no reply, or on the date you set.</p></div><div class="acts"><span class="pp s1">${got.length} of ${conv.length||0} requested referrals received</span><button class="btn pri" data-qa="contact">${ic('plus')}Add contact</button></div></div>
-  <div class="board" id="board">${STAGES.map((s,i)=>{const cs=CONTACTS.filter(c=>c.stage===i);return `<section class="col" data-dropstage="${i}" aria-label="${esc(s)}"><header>${stagePill(i)}<span class="n">${cs.length}</span></header><div class="cards">${cs.map(c=>`<div class="kc" draggable="true" data-ccard="${esc(c.key)}" tabindex="0"><div class="h">${av(c.name)}<span>${esc(c.name)}</span></div><div class="r">${esc(c.co)}${c.title?' · '+esc(c.title):''}</div><div class="f">${c.due?`<span class="pp s3">${esc(c.due.why)}</span>`:c.lastAt?`<span>${ic('clock')} ${esc(fd(ymd(new Date(c.lastAt))))}</span>`:''}${c.alum?'<span class="tagx">Berkeley</span>':''}</div><select class="show-s" data-stage="${esc(c.key)}" aria-label="Stage">${STAGES.map((x,j)=>`<option value="${j}"${c.stage===j?' selected':''}>${x}</option>`).join('')}</select></div>`).join('')||'<div class="note" style="padding:6px 4px">Drop here</div>'}</div></section>`}).join('')}</div>`};
+const LANES=[['To reach out',[0],'People you have not contacted yet'],['Reached out',[1,2],'Waiting on a reply, or replied'],['Talking',[3,4],'Coffee chat booked or done'],['Referral',[5,6,7],'Asked, received, or applied']];
+const peopleTabs=on=>`<div class="seg" role="group" aria-label="People view"><a class="segl" href="#contacts" aria-pressed="${on==='contacts'}">${ic('users')}List</a><a class="segl" href="#referrals" aria-pressed="${on==='referrals'}">${ic('flow')}Referral pipeline</a></div>`;
+VIEWS.referrals=()=>{const asked=CONTACTS.filter(c=>c.stage>=5),got=CONTACTS.filter(c=>c.stage>=6);
+  return `<div class="vh"><div><h1>People.</h1><p>Move each person toward a referral. Drag a card to another column, or change its stage on the card. ${got.length} of ${asked.length} requested referrals received.</p></div><div class="acts">${peopleTabs('referrals')}<button class="btn pri" data-qa="contact">${ic('plus')}Add person</button></div></div>
+  <div class="lanes" id="board">${LANES.map(([n,st,d])=>{const cs=CONTACTS.filter(c=>st.includes(c.stage)).sort((a,b)=>(b.due?1:0)-(a.due?1:0)||b.stage-a.stage);
+    return `<section class="lane" data-dropstage="${st[0]}" aria-label="${esc(n)}"><header><b>${esc(n)}</b><span class="n">${cs.length}</span><small>${esc(d)}</small></header><div class="cards">${cs.map(c=>`<div class="pc" draggable="true" data-ccard="${esc(c.key)}" tabindex="0">
+      <button class="pch" data-contact="${esc(c.key)}">${av(c.name)}<span><b>${esc(c.name)}</b><small>${logo(c.co)}${esc(c.co)}</small></span></button>
+      ${c.due?`<span class="pp s3">${esc(c.due.why)}</span>`:''}
+      <select class="inl pcs" data-stage="${esc(c.key)}" aria-label="Stage for ${esc(c.name)}">${STAGES.map((x,j)=>`<option value="${j}"${c.stage===j?' selected':''}>${x}</option>`).join('')}</select></div>`).join('')||'<div class="note lempty">Drop someone here</div>'}</div></section>`}).join('')}</div>`};
 
 /* ---------- companies ---------- */
 const KV={q:'',only:'active'};
@@ -1090,7 +1238,7 @@ VIEWS.calendar=()=>{
   const ws=weekStart(),week=[...Array(7)].map((_,i)=>ymd(addD(KV2.m&&KV2.mode==='week'?pd(KV2.m):ws,i)));
   const T=TASKS().filter(t=>KV2.tf==='all'||(KV2.tf==='open'&&!t.done)||(KV2.tf==='today'&&!t.done&&t.due&&dayDiff(t.due)<=0)||(KV2.tf==='week'&&!t.done&&t.due&&dayDiff(t.due)<=7)).sort((a,b)=>(a.done-b.done)||((a.pri||2)-(b.pri||2))||(a.due||'9').localeCompare(b.due||'9'));
   const evb=x=>{RUN.push(x.run);return `<button class="ev k-${x.k}" data-run="${RUN.length-1}" title="${esc(x.t)}">${x.tm?esc(x.tm)+' ':''}${esc(x.t)}</button>`};
-  return `<div class="vh"><div><h1>Calendar and tasks.</h1><p>Deadlines, interviews, coffee chats, follow-ups and your own tasks in one place.</p></div><div class="acts"><div class="seg" role="group"><button data-cmode="month" aria-pressed="${KV2.mode==='month'}">Month</button><button data-cmode="week" aria-pressed="${KV2.mode==='week'}">Week</button></div><button class="btn pri" data-qa="task">${ic('plus')}Add task or event</button></div></div>
+  return `<div class="vh"><div><h1>Calendar.</h1><p>Deadlines, interviews, coffee chats, follow-ups and your own tasks in one place.</p></div><div class="acts"><div class="seg" role="group"><button data-cmode="month" aria-pressed="${KV2.mode==='month'}">Month</button><button data-cmode="week" aria-pressed="${KV2.mode==='week'}">Week</button></div><button class="btn pri" data-qa="task">${ic('plus')}Add task or event</button></div></div>
   <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:start" id="calwrap">
   <div><div class="tb"><button class="btn ic" data-mnav="-1" aria-label="Previous">${ic('chev','" style="transform:rotate(180deg)')}</button><b style="font-size:16px;min-width:9em;text-align:center">${esc(KV2.mode==='month'?m0.toLocaleDateString(undefined,{month:'long',year:'numeric'}):'Week of '+fd(week[0]))}</b><button class="btn ic" data-mnav="1" aria-label="Next">${ic('chev')}</button><button class="btn sm" data-mnav="0">Today</button>
    <span class="note" style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">${[['deadline','Deadline'],['interview','Interview'],['chat','Coffee chat'],['follow','Follow-up'],['task','Task'],['event','Event']].map(([k,n])=>`<span class="ev k-${k}" style="width:auto;background:none">${n}</span>`).join('')}</span></div>
@@ -1118,7 +1266,7 @@ function tplText(kind){const c=findContact(OV.ck),N=(c?c.name.split(' ')[0]:'')|
  return `Hi ${N}, I wanted to give you a quick update. I heard back about the ${R}, and I really appreciate you taking the time to help. I hope the rest of your month goes well!`}
 const TPLS=[['connect','Connection note','Day 0','A short, specific LinkedIn note, 300 characters at most.'],['ask','Ask for a call','Day 1 to 2','Right after they accept. Make yes easy.'],['email','Cold email','Day 0 or 7','When you cannot connect, or as a second channel.'],['nudge','Follow-up nudge','Day 7','One nudge if no reply, then move on.'],['refer','Referral ask','End of call','In your own words, with an easy way out.'],['thanks','Thank-you and packet','Within 24 hours','Everything they need to refer you in two minutes.'],['close','Close the loop','When you hear back','Keeps the door open next cycle.']];
 VIEWS.outreach=()=>{const c=findContact(OV.ck),txt=tplText(OV.kind),apps=c?APPS.filter(a=>norm(a.co)===c.coN):[];
-  return `<div class="vh"><div><h1>Outreach templates.</h1><p>Seven messages that turn a cold note into a call and a referral. Pick the person and role, copy the message, and log it on their timeline in one click. Each one is written in your style, professional and free of colons and long dashes.</p></div></div>
+  return `<div class="vh"><div><h1>Message templates.</h1><p>Seven messages that turn a cold note into a call and a referral. Pick the person and role, copy the message, and log it on their timeline in one click. Each one is written in your style, professional and free of colons and long dashes.</p></div></div>
   <div class="grid" style="grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start" id="owrap">
    <div class="card"><label class="fld"><span>Person</span><select class="inp" id="oc"><option value="">Anyone</option>${CONTACTS.map(x=>`<option value="${esc(x.key)}"${x.key===OV.ck?' selected':''}>${esc(x.name)} · ${esc(x.co)}</option>`).join('')}</select></label>
     <label class="fld"><span>Role</span>${apps.length?`<select class="inp" id="orsel"><option value="">Type below or choose</option>${apps.map(a=>`<option${OV.role===a.role?' selected':''}>${esc(a.role)}</option>`).join('')}</select>`:''}<input class="inp" id="or" value="${esc(OV.role)}" placeholder="Summer 2027 Business Analyst Intern"></label>
@@ -1137,15 +1285,12 @@ const ASPIRE=[
  {cats:['pm','ps'],t:'Product management',tag:'Long-term goal',d:'Owning where a product goes next, grounded in how people actually think and behave.',ic:'board'},
  {cats:['sc','mc','hc','su'],t:'Strategy consulting',tag:'Near-term path',d:'Structured problem-solving for clients, with a particular interest in healthcare and sustainability.',ic:'flow'},
  {cats:['da','ai','tc'],t:'Data, AI and transformation',tag:'Always in the toolkit',d:'Analytics and AI strategy that turn models into outcomes a business can measure.',ic:'bolt'}];
-const LOBES=[
- {id:'fr',n:'Frontal lobe',f:'Planning, judgment, and decisions',s:'In strategy work, I break a messy client problem into a clear structure and a recommendation someone can act on.'},
- {id:'pa',n:'Parietal lobe',f:'Numbers and spatial reasoning',s:'I build quantitative models in Python with pandas and scikit-learn, from regression models to discrete-event queueing simulations.'},
- {id:'oc',n:'Occipital lobe',f:'Visual processing',s:'I design data visualizations and dashboards, including this site. If a chart needs a paragraph of explanation, it is the wrong chart.'},
- {id:'te',n:'Temporal lobe',f:'Language and memory',s:'I am fluent in Vietnamese, speak intermediate Spanish, and spent three years translating between Vietnamese and English for patients with M.E.M.O. Medical Outreach.'},
- {id:'ce',n:'Cerebellum',f:'Coordination and timing',s:'Tennis, from NCAA Division III at Occidental to Cal Club Tennis and three years of coaching, taught me that consistent practice and good timing beat raw talent.'},
- {id:'bs',n:'Brainstem',f:'Keeping everything running',s:'At DirectPath Financial, a regulated broker-dealer, I traced account workflows, fixed recurring documentation errors, and audited records for SEC compliance.'}];
-let LOBE='fr';
 const PRIO=['ba','da','pm','ps','sc','ai','tc','hc','su','mc','bas','ops','tpm','prg','fin'];
+const FLOW=[
+ {t:'Frame the question',d:'Start from the decision someone actually has to make, and define what a good answer looks like.',tools:['Stakeholder interviews','Requirements'],ex:'At RSM, I translate client business requirements into process improvement and technology adoption recommendations.',svg:'<svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" class="s1"/><path d="m30 30 9 9" class="s1"/><path d="M17 17h8M17 22h6" class="s2"/></svg>'},
+ {t:'Find and clean the data',d:'Pull the records, trace where they come from, and fix the gaps before anything gets modeled.',tools:['SQL','Python','pandas','Excel'],ex:'At DirectPath, I traced account-opening workflows across NetX360 and Docupace to close status gaps.',svg:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="12" rx="13" ry="5" class="s1"/><path d="M11 12v24c0 2.8 5.8 5 13 5s13-2.2 13-5V12M11 24c0 2.8 5.8 5 13 5s13-2.2 13-5" class="s1"/></svg>'},
+ {t:'Model and test',d:'Fit the simplest model that answers the question, then test the scenarios that matter.',tools:['scikit-learn','Simulation','R','Statistics'],ex:'I simulated open-play queueing across five public parks with NOAA weather data to test court allocation.',svg:'<svg viewBox="0 0 48 48"><path d="M8 40h34M8 40V8" class="s1"/><circle cx="15" cy="31" r="2.4" class="d"/><circle cx="22" cy="27" r="2.4" class="d"/><circle cx="28" cy="20" r="2.4" class="d"/><circle cx="36" cy="14" r="2.4" class="d"/><path d="M11 35 40 11" class="s2"/></svg>'},
+ {t:'Decide and communicate',d:'Turn the result into a recommendation, a dashboard, or a tool people can use without me in the room.',tools:['Dashboards','Decision memos','JavaScript'],ex:'I built Degree Ledger, a public tool that checks coursework against every L&S major and CDSS minor at Berkeley.',svg:'<svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="26" rx="3" class="s1"/><path d="M14 29v-6M21 29V18M28 29v-8M35 29V15" class="s2"/><path d="M18 41h12" class="s1"/></svg>'}];
 function primCat(a){return PRIO.find(k=>a.c&&a.c.includes(k))||'ot'}
 function homeData(){
   const A=APPS.filter(a=>!a.custom);const by={};A.forEach(a=>{const k=primCat(a);by[k]=(by[k]||0)+1});
@@ -1165,20 +1310,20 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   const slide=(i,eb,h,p,extra='')=>`<div class="slide" data-slide="${i}"><span class="eb">${eb}</span>${i?`<h2>${h}</h2>`:`<h1>${h}</h1>`}<p>${p}</p>${extra}</div>`;
   return `<div class="home">
   <section class="story" id="story"><div class="stick" id="stick">
-    <canvas id="brain" aria-label="An animated network of points shaped like a brain that turns into a chart of ${fmt(A.length)} internship roles by focus area as you scroll" role="img"></canvas>
-    <div class="glow" id="hglow" aria-hidden="true"></div>
+    <canvas id="brain" aria-label="An animated chart of ${fmt(A.length)} internship roles that moves from a fit score scatter to a histogram to counts by focus area as you scroll" role="img"></canvas>
+    <div class="glow" id="hglow" aria-hidden="true"></div><div class="htip" id="htip" hidden></div>
     <div class="slides">
       ${slide(0,'UC Berkeley · Data Science and Cognitive Science','I’m Payton Nguyen.','I study data science and cognitive science at UC Berkeley, which means learning both how people think and what the data says. I want to work where the two meet.',`<div class="cta"><a class="btn pri mag" href="#applications">${ic('brief')}Browse ${fmt(A.length)} roles</a><a class="btn mag ghostd" href="#overview">${ic('board')}Open my dashboard</a></div>`)}
-      ${slide(1,'Cognitive science','How people think, decide, and choose.','It is the question beneath every product decision and every client problem.')}
-      ${slide(2,'Data science','What the numbers actually say.','I use Python, SQL, and R to find the signal, then turn it into a recommendation that holds up.')}
-      ${slide(3,'Summer 2027','Every dot is a real opening.',`Of the ${fmt(A.length)} roles I track, ${fmt(cols.reduce((x,c)=>x+c.c,0))} fall within my top focus areas. Hover over a column to see its count, or click it to open the list.`)}
+      ${slide(1,'Business analytics','Every dot is a real opening.',`Each point is one of the ${fmt(A.length)} roles I track, placed by how well it fits my goals. Hover over a dot to see the role, or click it to open it.`)}
+      ${slide(2,'Data science','Then look at the distribution.','The same roles, binned by fit score. I use Python, SQL, and R to find the signal, then turn it into a recommendation that holds up.')}
+      ${slide(3,'Summer 2027','Where the openings are.',`Of the ${fmt(A.length)} roles I track, ${fmt(cols.reduce((x,c)=>x+c.c,0))} fall within my top focus areas. Hover over a column to see its count, or click it to open the list.`)}
     </div>
     <div class="hint" id="hint" aria-hidden="true"><span class="mouse"><i></i></span>Scroll to explore</div>
     <div class="prog" aria-hidden="true"><i id="hprog"></i></div>
   </div></section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">Career aspirations</span><h2 class="ser">Where I’m headed.</h2><p>I am aiming for business analyst roles first, product management in the long run, and strategy consulting along the way. Each card shows how many roles in this hub fit that path.</p></div>
+    <div class="sh" data-rv><span class="eb2">Career aspirations</span><h2 class="ser">The roles I’m pursuing.</h2><p>I am pursuing business analyst, product management, strategy consulting, and data and AI roles for Summer 2027, all at once. Each card shows how many roles in this hub fit that path.</p></div>
     <div class="asp">${ASPIRE.map((x,i)=>{const n=A.filter(a=>a.c.some(k=>x.cats.includes(k))).length,e=A.filter(a=>a.el==='yes'&&a.c.some(k=>x.cats.includes(k))).length;
       return `<button class="acard tilt" data-rv style="--d:${i*80}ms" data-aspire="${x.cats[0]}"><span class="ai">${ic(x.ic)}</span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span><span class="foot"><span><em class="num" data-count="${n}">0</em> roles</span><span><em class="num" data-count="${e}">0</em> eligible now</span>${ic('chev')}</span></button>`}).join('')}</div>
   </section>
@@ -1200,11 +1345,8 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   </section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">Cognitive science</span><h2 class="ser">How I think, mapped to a brain.</h2><p>A playful map that pairs what each region of the brain is known for with a skill I bring. Hover over or select a region to explore.</p></div>
-    <div class="bmap" data-rv>
-      <div class="bwrap tilt3" id="bwrap">${brainSVG()}</div>
-      <div class="bcard" id="bcard">${lobeCard()}</div>
-    </div>
+    <div class="sh" data-rv><span class="eb2">How I work</span><h2 class="ser">From a question to a decision.</h2><p>The same four steps run through my internships, projects, and client work. Hover over a step to see where I have used it.</p></div>
+    <div class="flow4" data-rv>${FLOW.map((f,i)=>`<article class="fstep tilt" style="--d:${i*90}ms" tabindex="0"><div class="fico">${f.svg}</div><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><div class="ftools">${f.tools.map(x=>`<span class="tk">${esc(x)}</span>`).join('')}</div><div class="fex"><b>Where I used it</b><span>${esc(f.ex)}</span></div></article>`).join('')}</div>
   </section>
 
   <section class="hsec">
@@ -1230,93 +1372,66 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   </section>
   </div>`};
 
-function lobeCard(){const L=LOBES.find(x=>x.id===LOBE);return `<span class="eb2">${esc(L.n)}</span><h3 class="ser">${esc(L.f)}</h3><p>${esc(L.s)}</p><div class="lobes">${LOBES.map(x=>`<button class="chip" data-lobe="${x.id}" aria-pressed="${x.id===LOBE}">${esc(x.n)}</button>`).join('')}</div>`}
-function brainSVG(){const g=(id,d,extra='')=>`<g class="lobe" data-lobe="${id}" tabindex="0" role="button" aria-label="${esc(LOBES.find(x=>x.id===id).n)}"><path class="lf" d="${d}"/>${extra}</g>`;
-  const s=p=>`<path class="sul" d="${p}"/>`;
-  return `<svg viewBox="60 30 520 400" class="bsvg" aria-label="A side view of a brain with six clickable regions">
-  <defs><radialGradient id="bgl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-  ${g('bs','M372 296C380 330 384 370 392 412L426 412C420 372 424 334 438 298Z',s('M386 330C398 334 412 334 426 330')+s('M390 372C402 376 414 376 424 372'))}
-  ${g('ce','M430 282C462 268 520 262 550 258C572 288 556 334 508 344C470 352 434 334 428 302Z',s('M440 292C480 284 520 280 552 276')+s('M436 306C476 300 520 298 556 296')+s('M442 322C480 318 516 318 546 316')+s('M462 336C486 336 510 336 528 334'))}
-  ${g('te','M232 252C248 222 268 190 292 160C330 176 372 190 410 200C420 220 432 240 446 262C414 296 356 314 300 312C246 310 196 298 176 282C190 266 210 258 232 252Z',s('M214 270C260 252 330 238 400 236')+s('M206 290C262 284 330 276 420 266')+s('M270 214C300 218 340 222 372 216'))}
-  ${g('fr','M92 262C72 186 120 104 200 70C236 55 270 48 300 46C298 84 294 122 292 160C268 190 248 222 232 252C186 262 136 266 92 262Z',s('M118 230C110 180 140 130 196 98')+s('M150 246C140 196 170 150 232 118')+s('M200 240C196 200 220 160 270 130')+s('M130 150C170 150 210 140 256 96')+s('M260 70C262 100 256 130 262 150'))}
-  ${g('pa','M300 46C364 44 432 68 478 108C452 140 430 172 410 200C372 190 330 176 292 160C294 122 298 84 300 46Z',s('M320 60C318 92 316 124 312 156')+s('M340 120C380 110 420 118 452 130')+s('M360 70C392 84 410 110 418 150')+s('M330 168C350 150 380 150 400 176'))}
-  ${g('oc','M478 108C532 146 566 196 556 236C526 254 486 262 446 262C432 240 420 220 410 200C430 172 452 140 478 108Z',s('M490 140C510 170 524 200 526 234')+s('M450 170C470 196 484 222 486 252')+s('M520 200C500 212 470 218 440 214'))}
-  <path d="M300 46C298 84 294 122 292 160" class="fis"/><path d="M232 252C268 196 340 186 410 200" class="fis"/>
-  
-  </svg>`}
-
-/* canvas brain that becomes a chart */
-const BR={raf:0,pts:null,edges:null,mx:-9e3,my:-9e3,rx:0,ry:0,tx:0,ty:0,pulses:[],t:0,cols:null,hot:-1};
-function rng(seed){let s=seed>>>0;return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-function buildBrain(N){const R=rng(7),P=[];
-  for(let i=0;P.length<N;i++){const r=R();let x,y,z;
-    if(r<.84){const u=R()*Math.PI*2,v=Math.acos(2*R()-1),dx=Math.sin(v)*Math.cos(u),dy=Math.cos(v),dz=Math.sin(v)*Math.sin(u);const hemi=dx>=0?1:-1;
-      const f=1+.055*Math.sin(9*u+3*Math.sin(5*v))*Math.sin(11*v)+.03*Math.sin(17*v+u*4);const dep=R()<.12?.55+R()*.4:1;
-      x=dx*.6*f*dep+hemi*.035;y=(dy<0?dy*.62:dy*.56)*f*dep+.1;z=dz*.88*f*dep;if(y<-.28&&z<-.2)continue}
-    else if(r<.95){const u=R()*Math.PI*2,v=Math.acos(2*R()-1);x=Math.sin(v)*Math.cos(u)*.4;y=Math.cos(v)*.17-.36;z=Math.sin(v)*Math.sin(u)*.24-.56}
-    else{const a=R()*Math.PI*2;x=Math.cos(a)*.09;z=Math.sin(a)*.09-.3;y=-.3-R()*.5}
-    P.push({x,y,z,h:R(),k:0,sx:0,sy:0,cx:0,cy:0,dl:R()})}
-  const E=[];for(let i=0;i<P.length;i++){let c=0;for(let j=i+1;j<P.length&&c<3;j++){const a=P[i],b=P[j],d=(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2;if(d<.011){E.push([i,j]);c++}}}
-  return {P,E}}
+/* hero chart: every dot is a role */
+const BR={raf:0,mx:-9e3,my:-9e3,hot:-1,hp:-1};
 function homeAfter(){
   cancelAnimationFrame(BR.raf);const cv=$('#brain');if(!cv)return;const sc=$('#scroll');
-  const {A,cols}=homeData();const N=Math.min(A.length,900);
-  if(!BR.pts){const b=buildBrain(1300);BR.pts=b.P;BR.edges=b.E}
-  const order=A.slice(0,N).map(a=>cols.findIndex(c=>c.k===primCat(a)));
-  BR.pts.forEach((p,i)=>{p.k=i<N?order[i]:-1});
-  BR.cols=cols;const ctx=cv.getContext('2d');let W=0,H=0,dpr=1;
-  const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;layout()};
-  let colX=[],colW=0,base=0,top=0,dot=0;
-  function layout(){const mob=W<760;const x0=mob?W*.08:W*.44,x1=W*.95;base=mob?H*.62:H*.80;top=mob?H*.16:H*.14;const n=cols.length;colW=(x1-x0)/n;colX=cols.map((c,i)=>x0+colW*i+colW/2);
-    const cnt=cols.map(()=>0);const per=Math.max(2,Math.floor((colW*.72)/7));dot=Math.min(7,Math.max(3.2,(colW*.72)/per));
-    const maxRows=Math.max(1,...cols.map((c,i)=>Math.ceil(order.filter(o=>o===i).length/per)));const step=Math.min(dot,(base-top)/Math.max(1,maxRows));
-    BR.pts.forEach(p=>{if(p.k<0)return;const j=cnt[p.k]++;const cx=j%per,cy=Math.floor(j/per);p.cx=colX[p.k]-((per-1)*dot)/2+cx*dot;p.cy=base-cy*step});BR.step=step;BR.per=per}
+  const {A,cols}=homeData();const ctx=cv.getContext('2d');let W=0,H=0,dpr=1;
+  const sm=A.map(a=>a.smart),lo=Math.min(...sm),hi=Math.max(...sm),fit=a=>(a.smart-lo)/Math.max(1,hi-lo);
+  const P=A.map((a,i)=>({a,k:cols.findIndex(c=>c.k===primCat(a)),f:fit(a),dl:((i*2654435761)>>>0)/4294967296}));
+  let G={};
+  function layout(){const mob=W<760;const x0=mob?W*.08:W*.45,x1=W*.95,top=mob?H*.12:H*.16,base=mob?H*.6:H*.78,mid=(top+base)/2;const r=Math.max(2.6,Math.min(4.2,(x1-x0)/150));
+    // beeswarm by fit score
+    const buckets={};P.forEach(p=>{p.bx=x0+p.f*(x1-x0);const b=Math.round(p.bx/(r*2.2));const j=buckets[b]=(buckets[b]||0)+1;const off=Math.ceil((j-1)/2)*(r*2.2)*((j%2)?1:-1);p.by=mid+off});
+    // histogram, 12 bins
+    const NB=12,bw=(x1-x0)/NB,per=Math.max(2,Math.floor(bw*.78/(r*2.2))),hc=Array(NB).fill(0);
+    P.slice().sort((a,b)=>a.f-b.f).forEach(p=>{const b=Math.min(NB-1,Math.floor(p.f*NB));const j=hc[b]++;p.hx=x0+b*bw+bw/2-((per-1)*r*2.2)/2+(j%per)*r*2.2;p.hy=base-Math.floor(j/per)*r*2.2});
+    // bars by category
+    const n=cols.length,cw=(x1-x0)/n,colX=cols.map((c,i)=>x0+cw*i+cw/2),cnt=cols.map(()=>0),per2=Math.max(2,Math.floor((cw*.72)/(r*2.2)));
+    const rows=Math.max(1,...cols.map((c,i)=>Math.ceil(P.filter(p=>p.k===i).length/per2)));const step=Math.min(r*2.2,(base-top)/rows);
+    P.forEach(p=>{if(p.k<0){p.cx=p.hx;p.cy=base+30;return}const j=cnt[p.k]++;p.cx=colX[p.k]-((per2-1)*r*2.2)/2+(j%per2)*r*2.2;p.cy=base-Math.floor(j/per2)*step});
+    G={x0,x1,top,base,mid,r,colX,cw,step,per2,NB,bw,mob}}
+  const size=()=>{const rc=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=rc.width;H=rc.height;cv.width=W*dpr;cv.height=H*dpr;layout()};
   size();const ro=new ResizeObserver(size);ro.observe(cv);
-  const story=$('#story'),stick=$('#stick');
+  const story=$('#story'),stick=$('#stick'),tip=$('#htip');
   const prog=()=>{const a=sc.getBoundingClientRect(),b=story.getBoundingClientRect();return Math.max(0,Math.min(1,(a.top-b.top)/Math.max(1,b.height-stick.offsetHeight)))};
   const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
-  const slides=$$('.slide');let last=0;const reduced=RM();
-  function frame(now){if(!cv.isConnected){ro.disconnect();return}
-    const dt=Math.min(50,now-(last||now));last=now;BR.t+=dt;const t=prog();
-    // slides
-    const seg=[[0,.2],[.2,.42],[.42,.6],[.68,1.01]];slides.forEach((s,i)=>{const [a,b]=seg[i];const fin=i?ss(a,a+.06,t):1,fout=i<3?1-ss(b-.06,b,t):1;const o=Math.min(fin,fout);s.style.opacity=o;s.style.transform=`translateY(${(1-fin)*24-(1-fout)*24}px)`;s.style.pointerEvents=o>.6?'auto':'none'});
-    $('#hprog').style.transform=`scaleX(${t})`;$('#hint').style.opacity=1-ss(0,.06,t);
-    const m=ss(.6,.82,t);
-    BR.rx+=(BR.tx-BR.rx)*.06;BR.ry+=(BR.ty-BR.ry)*.06;
-    const yaw=-.9+t*4.2+BR.rx*.8+(reduced?0:BR.t*.00008),pitch=.12+BR.ry*.5;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-    const mob=W<760,scl=Math.min(W*(mob?.55:.4),H*.62)*(1+ss(.2,.5,t)*.12-m*.1),ox=mob?W*.5:W*(.66-ss(.42,.6,t)*.04),oy=mob?H*.28:H*.48;
+  const slides=$$('.slide');const reduced=RM();let tt=0,last=0;
+  function frame(now){if(!cv.isConnected){ro.disconnect();return}const dt=Math.min(50,now-(last||now));last=now;tt+=dt;const t=prog();
+    const seg=[[0,.18],[.18,.4],[.4,.6],[.66,1.01]];slides.forEach((s2,i)=>{const [a,b]=seg[i];const fin=i?ss(a,a+.05,t):1,fout=i<3?1-ss(b-.05,b,t):1;const o=Math.min(fin,fout);s2.style.opacity=o;s2.style.transform=`translateY(${(1-fin)*24-(1-fout)*24}px)`;s2.style.pointerEvents=o>.6?'auto':'none'});
+    $('#hprog').style.transform=`scaleX(${t})`;$('#hint').style.opacity=1-ss(0,.05,t);
+    const p0=ss(.1,.22,t),p1=ss(.36,.5,t),p2=ss(.6,.78,t);
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    const P=BR.pts;
-    for(const p of P){const x=p.x*cy-p.z*sy,z0=p.x*sy+p.z*cy;const y=p.y*cp-z0*sp,z=p.y*sp+z0*cp;const f=2.6/(2.6+z);
-      let sx=ox+x*scl*f,sy2=oy-y*scl*f;
-      if(p.k>=0){const mm=ss(p.dl*.35,p.dl*.35+.65,m);sx+=(p.cx-sx)*mm;sy2+=(p.cy-sy2)*mm;p.m=mm}else p.m=m;
-      const dx=sx-BR.mx,dy=sy2-BR.my,d2=dx*dx+dy*dy;if(d2<14400&&m<.95){const d=Math.sqrt(d2)||1,push=(1-d/120)*26*(1-m);sx+=dx/d*push;sy2+=dy/d*push;p.hot=1-d/120}else p.hot=0;
-      p.sx=sx;p.sy=sy2;p.f=f}
-    // edges
-    if(m<.98){ctx.lineWidth=.6;for(const [i,j] of BR.edges){const a=P[i],b=P[j];const al=(.13+(a.hot+b.hot)*.25)*(1-m)*(a.f+b.f-1.4);if(al<=.01)continue;ctx.strokeStyle=`rgba(140,160,255,${al.toFixed(3)})`;ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);ctx.stroke()}}
-    // pulses
-    if(!reduced&&m<.9){if(BR.pulses.length<26&&Math.random()<.35)BR.pulses.push({e:BR.edges[(Math.random()*BR.edges.length)|0],u:0,hop:0});
-      BR.pulses=BR.pulses.filter(q=>{q.u+=dt*.004;if(q.u>=1){q.hop++;if(q.hop>5)return false;const nb=BR.edges.filter(e=>e[0]===q.e[1]);if(!nb.length)return false;q.e=nb[(Math.random()*nb.length)|0];q.u=0}
-        const a=P[q.e[0]],b=P[q.e[1]],x=a.sx+(b.sx-a.sx)*q.u,y=a.sy+(b.sy-a.sy)*q.u;const g=ctx.createRadialGradient(x,y,0,x,y,9);g.addColorStop(0,`rgba(200,215,255,${.9*(1-m)})`);g.addColorStop(1,'rgba(125,147,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();return true})}
-    // points
-    for(const p of P){if(p.k<0&&p.m>.97)continue;const al=p.k<0?(1-p.m):1;const r=p.k>=0?(1.1+.9*p.f)*(1-p.m)+(dot*.36)*p.m:(1.1+.9*p.f);
-      let col;if(p.k>=0&&p.m>.02){col=HCOL[p.k%HCOL.length];if(BR.hot>=0&&p.m>.9&&p.k!==BR.hot)ctx.globalAlpha=.42}else{const lum=p.h<.18?'#5fd0a0':p.h<.45?'#a99bff':'#7d93ff';col=lum}
-      ctx.globalAlpha*=Math.max(0,Math.min(1,al*(.45+.55*(p.f-.6)+p.hot)));ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.sx,p.sy,Math.max(.6,r+p.hot*1.6),0,7);ctx.fill();ctx.globalAlpha=1}
-    // chart labels
-    if(m>.85){const la=ss(.85,1,m);ctx.globalAlpha=la;ctx.textAlign='center';ctx.font=`500 ${mob?10:11}px Geist, sans-serif`;
-      BR.cols.forEach((c,i)=>{const n=order.filter(o=>o===i).length;const hi=BR.hot===i;ctx.fillStyle=hi?'#fff':'rgba(220,224,240,.72)';
-        const words=c.n.split(' ');const lines=[];words.forEach(w=>{const l=lines[lines.length-1];if(l&&ctx.measureText(l+' '+w).width<colW*.95)lines[lines.length-1]=l+' '+w;else lines.push(w)});
-        lines.slice(0,2).forEach((l,k)=>ctx.fillText(l,colX[i],base+18+k*13));
-        const rows=Math.ceil(n/BR.per);ctx.font=`500 ${mob?11:13}px "Geist Mono", monospace`;ctx.fillStyle=hi?'#fff':HCOL[i%HCOL.length];ctx.fillText(String(n),colX[i],base-rows*BR.step-10);ctx.font=`500 ${mob?10:11}px Geist, sans-serif`});
-      ctx.globalAlpha=1}
-    BR.hit=m>.95?(x,y)=>{if(y<top-30||y>base+40)return -1;const i=Math.floor((x-(colX[0]-colW/2))/colW);return i>=0&&i<colX.length?i:-1}:null;
-    BR.raf=requestAnimationFrame(frame)}
+    // gridlines and axes
+    ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;for(let i=0;i<=5;i++){const y=G.top+(G.base-G.top)*i/5;ctx.beginPath();ctx.moveTo(G.x0-10,y);ctx.lineTo(G.x1+10,y);ctx.stroke()}
+    ctx.strokeStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.moveTo(G.x0-10,G.base+8);ctx.lineTo(G.x1+10,G.base+8);ctx.stroke();
+    const axA=Math.max(0,1-p2);if(axA>.02){ctx.globalAlpha=axA;ctx.fillStyle='rgba(220,224,240,.7)';ctx.font=`500 ${G.mob?10:11}px Geist, sans-serif`;ctx.textAlign='left';ctx.fillText('Lower fit',G.x0,G.base+26);ctx.textAlign='right';ctx.fillText('Higher fit',G.x1,G.base+26);
+      ctx.textAlign='center';ctx.fillText(p1<.5?'Each dot is one role, by fit score':'Number of roles in each fit score range',(G.x0+G.x1)/2,G.base+26);ctx.globalAlpha=1}
+    // dots
+    const wob=reduced?0:1;let best=-1,bd=1e9;
+    for(let i=0;i<P.length;i++){const p=P[i];const d1=ss(p.dl*.3,.7+p.dl*.3,p1),d2=ss(p.dl*.3,.7+p.dl*.3,p2);
+      const sx0=(G.x0+G.x1)/2+(p.bx-(G.x0+G.x1)/2)*(.5+.5*p0),sy0=G.mid+(p.by-G.mid)*(.5+.5*p0)+wob*Math.sin(tt*.0012+i)*1.6*(1-p1);
+      let x=sx0+(p.hx-sx0)*d1,y=sy0+(p.hy-sy0)*d1;x+=(p.cx-x)*d2;y+=(p.cy-y)*d2;p.x=x;p.y=y;
+      const dx=x-BR.mx,dy=y-BR.my,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i}}
+    BR.hp=bd<14*14&&p2<.9?best:-1;
+    for(let i=0;i<P.length;i++){const p=P[i];let al=p.k<0?1-p2:1;if(BR.hot>=0&&p2>.9&&p.k!==BR.hot)al*=.35;if(al<=.01)continue;
+      const col=p.k>=0?HCOL[p.k%HCOL.length]:'#9a9aa6';ctx.globalAlpha=al*(p2<.5?(.55+.45*p.f):1);ctx.fillStyle=p2<.5&&p.k<0?'#8f95ad':col;ctx.beginPath();ctx.arc(p.x,p.y,G.r*(i===BR.hp?1.9:1),0,7);ctx.fill()}
+    ctx.globalAlpha=1;
+    if(BR.hp>=0){const p=P[BR.hp];ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,G.r*2.6,0,7);ctx.stroke();
+      tip.hidden=false;tip.innerHTML=`<b>${esc(p.a.co)}</b><span>${esc(p.a.role)}</span><small>${esc(p.a.loc||'')}${p.k>=0?' · '+esc(cols[p.k].n):''}</small>`;
+      const tx=Math.min(W-240,Math.max(8,p.x+14)),ty=Math.max(8,p.y-70);tip.style.transform=`translate(${tx}px,${ty}px)`}else tip.hidden=true;
+    // category labels
+    if(p2>.85){const la=ss(.85,1,p2);ctx.globalAlpha=la;ctx.textAlign='center';
+      cols.forEach((c,i)=>{const n=P.filter(p=>p.k===i).length;const hi2=BR.hot===i;ctx.font=`500 ${G.mob?10:11}px Geist, sans-serif`;ctx.fillStyle=hi2?'#fff':'rgba(220,224,240,.72)';
+        const words=c.n.split(' ');const lines=[];words.forEach(w=>{const l=lines[lines.length-1];if(l&&ctx.measureText(l+' '+w).width<G.cw*.95)lines[lines.length-1]=l+' '+w;else lines.push(w)});
+        lines.slice(0,2).forEach((l,k)=>ctx.fillText(l,G.colX[i],G.base+26+k*13));ctx.font=`500 ${G.mob?11:13}px "Geist Mono", monospace`;ctx.fillStyle=hi2?'#fff':HCOL[i%HCOL.length];ctx.fillText(String(n),G.colX[i],G.base-Math.ceil(n/G.per2)*G.step-10)});ctx.globalAlpha=1}
+    BR.hit=p2>.95?(x,y)=>{if(y<G.top-30||y>G.base+40)return -1;const i=Math.floor((x-(G.colX[0]-G.cw/2))/G.cw);return i>=0&&i<cols.length?i:-1}:null;
+    BR.P=P;BR.cols=cols;BR.raf=requestAnimationFrame(frame)}
   BR.raf=requestAnimationFrame(frame);
-  stick.onpointermove=e=>{const r=cv.getBoundingClientRect();BR.mx=e.clientX-r.left;BR.my=e.clientY-r.top;BR.tx=(BR.mx/r.width-.5)*2;BR.ty=(BR.my/r.height-.5)*2;
-    const gl=$('#hglow');gl.style.transform=`translate(${BR.mx-300}px,${BR.my-300}px)`;
-    const h=BR.hit?BR.hit(BR.mx,BR.my):-1;if(h!==BR.hot){BR.hot=h;cv.style.cursor=h>=0?'pointer':''}};
-  stick.onpointerleave=()=>{BR.mx=BR.my=-9e3;BR.tx=BR.ty=0;BR.hot=-1;cv.style.cursor=''};
-  cv.onclick=()=>{if(BR.hot>=0)openCat(BR.cols[BR.hot].k)};
+  stick.onpointermove=e=>{const r=cv.getBoundingClientRect();BR.mx=e.clientX-r.left;BR.my=e.clientY-r.top;$('#hglow').style.transform=`translate(${BR.mx-300}px,${BR.my-300}px)`;
+    const h=BR.hit?BR.hit(BR.mx,BR.my):-1;if(h!==BR.hot)BR.hot=h;cv.style.cursor=h>=0||BR.hp>=0?'pointer':''};
+  stick.onpointerleave=()=>{BR.mx=BR.my=-9e3;BR.hot=-1;cv.style.cursor='';tip.hidden=true};
+  cv.onclick=()=>{if(BR.hp>=0&&BR.P){openApp(BR.P[BR.hp].a.key);return}if(BR.hot>=0)openCat(BR.cols[BR.hot].k)};
   homeMotion();
 }
 VIEWS.home_after=homeAfter;
@@ -1334,22 +1449,18 @@ document.addEventListener('pointermove',e=>{if(CUR!=='home'||RM()||e.pointerType
   if(t){const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;t.classList.add('tl');t.style.transform=`perspective(900px) rotateX(${(.5-py)*7}deg) rotateY(${(px-.5)*9}deg) translateY(-2px)`;t.style.setProperty('--mx',px*100+'%');t.style.setProperty('--my',py*100+'%')}
   const m=e.target.closest&&e.target.closest('.mag');$$('.mag.ml').forEach(x=>{if(x!==m){x.classList.remove('ml');x.style.transform=''}});
   if(m){const r=m.getBoundingClientRect();m.classList.add('ml');m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`}
-  const b=e.target.closest&&e.target.closest('#bwrap');const bw=$('#bwrap');if(bw){if(b){const r=bw.getBoundingClientRect();bw.style.transform=`perspective(1000px) rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*12}deg)`}else bw.style.transform=''}
 },{passive:true});
 const SM={on:false,y:0,tgt:0};
 function smLoop(){const sc=$('#scroll');SM.y+=(SM.tgt-SM.y)*.12;if(Math.abs(SM.tgt-SM.y)<.5){SM.y=SM.tgt;SM.on=false}sc.scrollTop=SM.y;if(SM.on)requestAnimationFrame(smLoop)}
 addEventListener('wheel',e=>{if(CUR!=='home'||e.ctrlKey||RM())return;const sc=$('#scroll');if(!sc.contains(e.target)||e.target.closest('.drawer,.modal,.pal,.menu'))return;
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(!SM.on){SM.y=sc.scrollTop;SM.tgt=sc.scrollTop}
   SM.tgt=Math.max(0,Math.min(sc.scrollHeight-sc.clientHeight,SM.tgt+e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?sc.clientHeight:1)));if(!SM.on){SM.on=true;requestAnimationFrame(smLoop)}},{passive:false});
-function setLobe(id){if(!id||id===LOBE)return;LOBE=id;const c=$('#bcard');if(!c)return;$$('.lobe').forEach(g=>g.classList.toggle('on',g.dataset.lobe===LOBE));c.classList.remove('sw');void c.offsetWidth;c.innerHTML=lobeCard();c.classList.add('sw')}
-document.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.closest('.lobe');if(g)setLobe(g.dataset.lobe)});
-document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.lobe');if(g)setLobe(g.dataset.lobe)});
-document.addEventListener('click',e=>{const l=e.target.closest('[data-lobe]');if(l&&l.closest('.home')){setLobe(l.dataset.lobe);return}
+document.addEventListener('click',e=>{
   const a=e.target.closest('[data-aspire]');if(a&&a.closest('.home')){e.preventDefault();openCat(a.dataset.aspire)}});
 /* ---------- AI agent team ---------- */
 TITLES.agent='AI agent';
 const AG={sam:null,mcp:null,tried:false,busy:false,ctl:null,live:[],steps:[]};
-const AGENTS={scout:['Scout','Finds and explains roles from your inventory','search'],research:['Researcher','Finds people, emails, and profile links','users'],writer:['Writer','Drafts personalized messages for each contact','msg'],review:['Reviewer','Checks facts, tone, and style rules','check'],sender:['Sender','Sends from Gmail once you approve','bolt']};
+const AGENTS={scout:['Scout','Searches roles and companies','search'],planner:['Planner','Reads your pipeline, calendar, and interviews','cal'],research:['Researcher','Finds people, emails, and profile links','users'],writer:['Writer','Drafts personalized messages for each contact','msg'],review:['Reviewer','Checks facts, tone, and style rules','check'],sender:['Sender','Sends from Gmail once you approve','bolt']};
 const ME=`Payton Nguyen, UC Berkeley, B.A. Data Science and B.A. Cognitive Science. Email paytonnguyen@berkeley.edu. LinkedIn https://www.linkedin.com/in/payton-nguyen-berkeley. Portfolio https://paytonnguyen-creator.github.io.
 Coursework includes Computational Models of Cognition, Foundations of Data Science, Statistics, Data Structures, Linear Algebra, Financial Accounting, Microeconomics and Macroeconomics. Earlier 4.00 GPA at Occidental College and 3.88 at Irvine Valley College.
 Now Catamaran Managed Services Intern, AI, Product and Analytics, at RSM US in San Francisco (since Oct 2026). Supports digital transformation engagements for managed services clients, integrating AI-enabled products, analytics and UX, and translates client business requirements into process improvement and technology adoption recommendations.
@@ -1358,7 +1469,7 @@ Cofounder and VP of Operations and Strategy at AI Solutions @ Berkeley, a studen
 Projects. Degree Ledger, a public browser-based tool that checks coursework against every Berkeley L&S major and CDSS minor. Public Pickleball Court Demand Simulation, a discrete-event simulation across five parks using NOAA weather data, turned into scheduling recommendations for park operators. More case studies on the portfolio.
 Also Occidental College Finance Club associate writing investment theses, NCAA Division III tennis at Occidental, Cal Club Tennis, years as a tennis instructor, and Vietnamese-English translation for M.E.M.O. medical outreach.
 Skills Python (pandas, scikit-learn), R, SQL, MATLAB, C++, JavaScript, Excel, PowerPoint. Fluent Vietnamese, intermediate Spanish.
-Goals for Summer 2027, main target business analyst roles that work with data, while staying competitive for product management, data analyst and strategy consulting roles, with interest in healthcare and sustainability consulting. Long-term goal product management.`;
+Goals for Summer 2027, actively pursuing all of these at once with equal priority, business analyst roles that work with data, product management and product strategy, strategy and management consulting (including healthcare and sustainability consulting), data analytics, and AI and digital transformation roles.`;
 const STYLE=`Writing rules for anything drafted in Payton's voice. Professional, warm and specific. Never use em dashes or en dashes. Never use colons anywhere in the subject or body (write "Hi Sarah," not "Hi Sarah:"). No exclamation-heavy hype, no flattery, no clichés like "I hope this email finds you well". Emails 90 to 150 words, one clear ask (usually a 15 minute call), sign off "Best,\\nPayton". LinkedIn connection notes under 300 characters. Only use facts given to you about Payton, the person and the role. Never invent shared history, mutual friends, or details about the person.`;
 const AGK_KEY='hub-agent-api-v1';
 const AGK=(()=>{try{return JSON.parse(localStorage.getItem(AGK_KEY)||'{}')}catch(e){return {}}})();
@@ -1371,9 +1482,16 @@ function agSetHTML(){return `<h3>${ic('bolt')}Run the agent in this browser</h3>
   <form id="agSetForm" class="agsetf"><label class="fld"><span>API key</span><input class="inp mono" id="agKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." value="${esc(AGK.key||'')}"></label>
   <label class="fld"><span>Model</span><select class="inp" id="agModel">${AGK_MODELS.map(([v,n])=>`<option value="${v}"${(AGK.model||'claude-opus-5-5')===v?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
   <label class="chip" style="cursor:pointer;width:max-content"><input type="checkbox" id="agWeb" ${AGK.web!==false?'checked':''} style="accent-color:var(--acc)"> Let the Researcher search the web</label>
+  ${AG.mcp?'':`<label class="fld"><span>Google client ID for Gmail (optional)</span><input class="inp mono" id="agGcid" autocomplete="off" spellcheck="false" placeholder="1234-abc.apps.googleusercontent.com" value="${esc(AGK.gcid||'')}"></label>
+  <details class="gsteps"><summary>How to get a Google client ID (about 5 minutes, free)</summary><ol>
+   <li>Go to <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">console.cloud.google.com</a> and create a project.</li>
+   <li>In APIs and Services, open Library, search for Gmail API, and enable it.</li>
+   <li>Open the OAuth consent screen, choose External, keep it in Testing, and add your own Gmail address as a test user.</li>
+   <li>Open Credentials, create an OAuth client ID of type Web application, and add ${esc(location.origin)} as an authorized JavaScript origin.</li>
+   <li>Copy the client ID, which ends in .apps.googleusercontent.com, and paste it above.</li></ol></details>`}
   <p class="note" id="agSetMsg" style="margin:0"></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">${ic('check')}Save and test</button>${AGK.key?`<button class="btn" type="button" id="agKeyDel">${ic('trash')}Remove key</button>`:''}</div></form>
-  <p class="note" style="margin:12px 0 0">Emails open in Gmail, ready to send, because a public page cannot hold your Gmail login. In the private Claude version, the agent sends from Gmail directly.</p>`}
+  <p class="note" style="margin:12px 0 0">${AG.mcp?'Gmail is connected through Claude, so the agent can search your email and send after you approve.':'With a Google client ID, the agent can search your Gmail and send emails after you approve. Your Google sign-in lasts about an hour and stays in this tab only. Without one, emails open in Gmail, ready to send.'}</p>`}
 async function apiCall(body,signal){let r;
   try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':AGK.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
   catch(e){if(e&&e.name==='AbortError'){const x=new Error('Stopped');x.code='cancelled';throw x}const x=new Error('Could not reach the Anthropic API. Check your connection.');x.code='network';throw x}
@@ -1384,18 +1502,18 @@ async function llmJSON(prompt,tier,signal){
   if(agEngine()==='claude')return AG.sam.json(prompt,{modelTier:tier,signal,cache:false});
   const j=await apiCall({model:tier==='quick'?'claude-haiku-5-5':(AGK.model||'claude-opus-5-5'),max_tokens:1500,messages:[{role:'user',content:prompt+'\n\nReply with only the JSON value, no other text.'}]},signal);
   const t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');const m=t.match(/[\[{][\s\S]*[\]}]/);if(!m)throw new Error('The model did not return JSON');return JSON.parse(m[0])}
-async function apiRun(turns,tools,signal){
+async function apiRun(turns,tools,signal,onText,web){
   const system=turns[0].content;const msgs=[];turns.slice(1).forEach(t=>{const l=msgs[msgs.length-1];if(l&&l.role===t.role&&typeof l.content==='string')l.content+='\n\n'+t.content;else msgs.push({role:t.role,content:t.content})});
   if(msgs[0]&&msgs[0].role!=='user')msgs.shift();
   const defs=tools.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema||{type:'object',properties:{}}}));
-  if(AGK.web!==false)defs.push({type:'web_search_20250305',name:'web_search',max_uses:6});
-  const src=new Map();let final='';
+  if(web!==false&&AGK.web!==false)defs.push({type:'web_search_20250305',name:'web_search',max_uses:6});
+  const src=new Map();let final='',all='';
   for(let round=0;round<12;round++){
     const res=await apiCall({model:AGK.model||'claude-opus-5-5',max_tokens:4096,system,messages:msgs,tools:defs},signal);
     const C=res.content||[];msgs.push({role:'assistant',content:C});
     C.forEach(b=>{if(b.type==='server_tool_use'&&b.name==='web_search')stepAdd('research',`Searched the web for “${String(b.input&&b.input.query||'').slice(0,80)}”`);
       if(b.type==='text'&&b.citations)b.citations.forEach(c=>{if(c.url&&/^https:\/\//.test(c.url))src.set(c.url,c.title||c.url)})});
-    const txt=C.filter(b=>b.type==='text').map(b=>b.text).join('');if(txt){const el=$('#agStream');if(el)el.innerHTML=fmtAgent(txt)}
+    const txt=C.filter(b=>b.type==='text').map(b=>b.text).join('');if(txt){all+=(all?'\n\n':'')+txt;onText&&onText(all)}
     if(res.stop_reason==='tool_use'){const out=[];
       for(const b of C.filter(b=>b.type==='tool_use')){const t=tools.find(x=>x.name===b.name);let r,err=false;
         try{r=t?await t.execute(b.input||{},{signal}):{error:'Unknown tool'}}catch(e){if(signal&&signal.aborted)throw e;r={error:String(e&&e.message||e)};err=true}
@@ -1405,16 +1523,6 @@ async function apiRun(turns,tools,signal){
     final=txt;break}
   if(src.size)final+='\n\nSources\n'+[...src].slice(0,8).map(([u,t])=>`- ${t} ${u}`).join('\n');
   return final||'Done.'}
-function agOutbox(){return Object.keys(TR).filter(k=>k.startsWith('ob_')&&TR[k]).map(k=>({key:k,...TR[k]})).sort((a,b)=>b.ts-a.ts)}
-function agLog(){return (TR.agent_chat&&TR.agent_chat.m)||[]}
-function agSaveLog(m){put('agent_chat',{m:m.slice(-30)})}
-function stepAdd(agent,text){AG.steps.push({agent,text});drawTeam();const el=$('#agLive');if(el)el.innerHTML=stepsHTML(AG.steps,true)}
-function stepsHTML(S,live){return S.length?`<div class="agsteps">${S.map((s,i)=>`<span class="ags ${live&&i===S.length-1?'run':''}">${ic(AGENTS[s.agent][2])}<b>${AGENTS[s.agent][0]}</b>${esc(s.text)}</span>`).join('')}</div>`:''}
-function fmtAgent(t){const lines=esc(t).split('\n');let out='',ul=false;
-  for(const l of lines){const li=/^\s*[-•*]\s+/.test(l);if(li&&!ul){out+='<ul>';ul=true}if(!li&&ul){out+='</ul>';ul=false}
-    const h=(li?l.replace(/^\s*[-•*]\s+/,''):l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
-    out+=li?`<li>${h}</li>`:(h.trim()?`<p>${h}</p>`:'')}
-  return out+(ul?'</ul>':'')}
 const catKey=s=>{s=String(s||'').toLowerCase().trim();if(!s)return'';if(CATN[s])return s;const f=CATS.find(([k,n])=>n.toLowerCase()===s)||CATS.find(([k,n])=>n.toLowerCase().includes(s)||s.includes(n.toLowerCase()));return f?f[0]:''};
 const roleOut=a=>({id:a.key,company:a.co,role:a.role,location:a.loc,category:a.c.length?a.c.map(k=>CATN[k]).slice(0,2).join(', '):'Other',eligibility:a.el==='yes'?'eligible':a.el==='no'?'not eligible'+(a.why?' ('+a.why+')':''):a.el+(a.why?' ('+a.why+')':''),status:a.as||'not tracked',link:safe(a.link)||''});
 function targetFor(co){const n=norm(co);return NET.targets.find(t=>norm(t.company)===n)||NET.targets.find(t=>n&&(norm(t.company).includes(n)||n.includes(norm(t.company))))}
@@ -1488,142 +1596,316 @@ GOAL ${i.goal}. CHANNEL ${i.channel||'email'}. ${i.extra_context?'EXTRA '+i.extr
   inputSchema:{type:'object',properties:{id:{type:'string'},status:{type:'string'}},required:['id','status']},
   execute(i){const a=findApp(String(i.id));const s=STATUSES.find(x=>x.toLowerCase()===String(i.status).toLowerCase());if(!a||!s)throw new Error('Unknown role id or status');setAs(a,s,true);refresh();stepAdd('scout',`Moved ${a.co} to ${s}`);return {ok:true}}}].filter(t=>t.name!=='gmail_lookup'||AG.mcp)}
 
-function agRules(){const cats=CATS.map(([k,n])=>{const c=APPS.filter(a=>!a.arch&&a.c.includes(k)).length;return c?`${n} ${c}`:''}).filter(Boolean).join(', ');
-  return `You are the coordinator of Payton's internship agent team inside his recruiting hub. You direct four specialists through tools. Scout (search_roles, category_overview, role_details, set_status) knows the inventory of ${APPS.length} Summer 2027 roles. Researcher (find_people, guess_email${AG.mcp?', gmail_lookup':''}${agEngine()==='api'&&AGK.web!==false?', web_search':''}, save_contact) finds people and emails. Writer and Reviewer (write_message) draft and check messages. Sender (queue_email) puts emails in the Outbox, where Payton approves and sends them himself.
+/* ---------- Gmail, through Claude's connector or Google sign-in ---------- */
+const GM={tok:null,exp:0};
+const gmailVia=()=>AG.mcp?'mcp':(AGK.gcid&&GM.tok&&Date.now()<GM.exp-30000?'google':'');
+const gmailCan=()=>AG.mcp||AGK.gcid;
+function loadGIS(){return window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error('Could not load Google sign-in.'));document.head.appendChild(s)})}
+async function gConnect(){if(!AGK.gcid){openSettings();return}
+  try{await loadGIS();await new Promise((res,rej)=>{const c=google.accounts.oauth2.initTokenClient({client_id:AGK.gcid,scope:'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send',
+    callback:r=>{if(r.error){rej(new Error('Google sign-in failed ('+r.error+').'));return}GM.tok=r.access_token;GM.exp=Date.now()+(+r.expires_in||3600)*1000;res()},error_callback:()=>rej(new Error('Google sign-in was closed or blocked.'))});c.requestAccessToken()});
+    toast('Gmail connected for this session');agSoft()}catch(e){toast(e.message||'Gmail sign-in failed')}}
+async function gfetch(path,opt={}){if(gmailVia()!=='google')throw new Error('Gmail is not connected right now. Click Connect Gmail, then try again.');
+  const r=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/'+path,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+GM.tok}});
+  if(r.status===401){GM.tok=null;agSoft();throw new Error('Your Gmail sign-in expired. Click Connect Gmail again.')}
+  if(!r.ok){const j=await r.json().catch(()=>null);throw new Error('Gmail error. '+((j&&j.error&&j.error.message)||r.status))}return r.json()}
+const hdr=(m,n)=>((m.payload&&m.payload.headers)||[]).find(h=>h.name.toLowerCase()===n.toLowerCase())?.value||'';
+async function gmailSearch(q,max,signal){max=Math.min(8,max||5);
+  if(gmailVia()==='google'){const L=await gfetch(`messages?maxResults=${max}&q=${encodeURIComponent(q)}`);const out=[];
+    for(const m of (L.messages||[]).slice(0,max)){const g=await gfetch(`messages/${m.id}?format=metadata&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Subject&metadataHeaders=Date`);out.push({from:hdr(g,'From'),to:hdr(g,'To'),subject:hdr(g,'Subject'),date:hdr(g,'Date'),snippet:(g.snippet||'').slice(0,220)})}return out}
+  if(AG.mcp){const r=await AG.mcp.callTool('Gmail','search_threads',{query:q,pageSize:max,view:'THREAD_VIEW_IDS_ONLY'},{signal});const ids=((r.payload&&r.payload.threads)||[]).map(t=>t.id).filter(Boolean).slice(0,max);const out=[];
+    for(const id of ids){const g=await AG.mcp.callTool('Gmail','get_thread',{threadId:id,messageFormat:'MINIMAL'},{signal});const ms=(g.payload&&g.payload.messages)||[];const m=ms[ms.length-1]||{};
+      const nm=a=>{const n=m.addressDisplayNames||{};const s=typeof a==='string'?a:(a&&(a.email||a.address))||'';return (typeof n==='object'&&!Array.isArray(n)&&n[s]?n[s]+' ':'')+(s?'<'+s+'>':'')};
+      out.push({from:nm(m.sender),to:(m.toRecipients||[]).map(nm).join(', '),subject:m.subject||'',date:m.date||'',snippet:String(m.snippet||'').slice(0,220),messages_in_thread:ms.length})}return out}
+  throw new Error('Gmail is not connected. Connect it from the composer.')}
+async function gmailSend(to,subject,body){
+  if(AG.mcp){const r=await AG.mcp.callTool('Gmail','send_message',{to:[to],subject,body});const p=r.payload||{};return {id:p.id||'',url:p.viewUrl||''}}
+  const b64=s=>{const u=new TextEncoder().encode(s);let b='';u.forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
+  const raw=b64(`To: ${to}\r\nSubject: =?UTF-8?B?${b64(subject)}?=\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(body).replace(/.{76}/g,'$&\r\n')}`).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const j=await gfetch('messages/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({raw})});return {id:j.id||'',url:j.id?`https://mail.google.com/mail/u/0/#sent/${j.id}`:''}}
+
+/* ---------- chats ---------- */
+AG.cid=null;AG.live='';AG.side=innerWidth>900;AG.web=AGK.web!==false;AG.ctx=[];AG.pop=false;AG.pq='';AG.ob=false;
+function chatList(){if(!TR.agent_chats&&TR.agent_chat&&TR.agent_chat.m&&TR.agent_chat.m.length){const id=uid6();TR['agc_'+id]={m:TR.agent_chat.m};TR.agent_chats={list:[{id,title:(TR.agent_chat.m.find(x=>x.r==='user')||{}).t?.slice(0,60)||'Earlier chat',ts:Date.now()}]};save('agc_'+id);save('agent_chats')}
+  return ((TR.agent_chats&&TR.agent_chats.list)||[]).slice().sort((a,b)=>b.ts-a.ts)}
+function agLog(){return AG.cid&&TR['agc_'+AG.cid]?TR['agc_'+AG.cid].m||[]:[]}
+function agSaveLog(m){let L=chatList();if(!AG.cid){AG.cid=uid6();const first=(m.find(x=>x.r==='user')||{}).t||'New chat';L.push({id:AG.cid,title:first.replace(/\s+/g,' ').slice(0,60),ts:Date.now()})}
+  else L=L.map(c=>c.id===AG.cid?{...c,ts:Date.now()}:c);
+  L.sort((a,b)=>b.ts-a.ts);const drop_=L.slice(40);L=L.slice(0,40);drop_.forEach(c=>drop('agc_'+c.id));
+  put('agc_'+AG.cid,{m:m.slice(-40)});put('agent_chats',{list:L})}
+function agOutbox(){return Object.keys(TR).filter(k=>k.startsWith('ob_')&&TR[k]).map(k=>({key:k,...TR[k]})).sort((a,b)=>b.ts-a.ts)}
+
+/* ---------- formatting ---------- */
+function fmtAgent(t){const lines=esc(t).split('\n');let out='',lst='';
+  const inl=h=>h.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,]|$)/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\[([^\]]+)\]\((#[a-z-]+)\)/g,'<a href="$2" class="inlk">$1</a>').replace(/(^|[\s(])(https:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  const close=()=>{if(lst){out+=`</${lst}>`;lst=''}};
+  for(const l of lines){let m;
+    if(m=l.match(/^\s*[-•*]\s+(.*)/)){if(lst!=='ul'){close();out+='<ul>';lst='ul'}out+=`<li>${inl(m[1])}</li>`;continue}
+    if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(lst!=='ol'){close();out+='<ol>';lst='ol'}out+=`<li>${inl(m[1])}</li>`;continue}
+    close();if(m=l.match(/^#{1,4}\s+(.*)/)){out+=`<h4>${inl(m[1])}</h4>`;continue}
+    if(l.trim())out+=`<p>${inl(l)}</p>`}
+  close();return out}
+const SVG={send:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',stop:'<svg viewBox="0 0 24 24" width="14" height="14"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg>',retry:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>',globe:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',mail:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',edit:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'};
+function stepAdd(agent,text){AG.steps.push({agent,text});const el=$('#agLive');if(el){el.innerHTML=stepsList(AG.steps,true);const s=$('#agLiveSum');if(s)s.textContent=stepSum(AG.steps,true)}}
+const stepSum=(S,live)=>live?(S.length?`${AGENTS[S[S.length-1].agent][0]} is working`:'Thinking'):`Worked through ${S.length} step${S.length===1?'':'s'} with ${[...new Set(S.map(s=>AGENTS[s.agent][0]))].join(', ')}`;
+function stepsList(S,live){return S.map((s,i)=>`<li class="${live&&i===S.length-1?'run':''}">${ic(AGENTS[s.agent][2])}<b>${AGENTS[s.agent][0]}</b><span>${esc(s.text)}</span></li>`).join('')}
+
+/* ---------- more tools: everything in the hub ---------- */
+function moreTools(){return [
+ {name:'search_everything',description:'Scout. Search across the whole hub at once, including roles, companies, contacts, interviews, tasks, STAR stories, and Payton\'s notes. Returns the best matches of each kind with their ids.',
+  inputSchema:{type:'object',properties:{query:{type:'string'}},required:['query']},
+  execute(i){const q=norm(i.query||'');const toks=q.split(' ').filter(Boolean);const hit=s=>toks.every(t=>norm(s).includes(t));stepAdd('scout',`Searched the whole hub for “${i.query}”`);
+   return {roles:APPS.filter(a=>!a.arch&&hit(a.co+' '+a.role+' '+a.loc+' '+a.notes+' '+a.c.map(k=>CATN[k]).join(' '))).sort((x,y)=>y.smart-x.smart).slice(0,8).map(roleOut),
+    companies:COMPANIES.filter(c=>hit(c.name+' '+(c.target?c.target.hook+' '+c.target.roles:'')+' '+(c.v.notes||''))).slice(0,5).map(c=>({company:c.name,open_roles:c.eligible,contacts:c.contacts.length,tier:c.target?c.target.tier:''})),
+    contacts:CONTACTS.filter(c=>hit(c.name+' '+c.co+' '+(c.title||'')+' '+(c.notes||'')+' '+(c.said||''))).slice(0,8).map(c=>({contact_key:c.key,name:c.name,company:c.co,title:c.title||c.type||'',stage:STAGES[c.stage],email:c.email||''})),
+    interviews:IVS().filter(v=>hit((v.co||'')+' '+(v.stage||'')+' '+(v.notes||''))).slice(0,5).map(v=>({company:v.co,stage:v.stage,at:v.at||''})),
+    tasks:TASKS().filter(t=>hit((t.title||'')+' '+(t.notes||''))).slice(0,5).map(t=>({title:t.title,due:t.due||'',done:!!t.done})),
+    stories:STORIES().filter(s=>hit((s.title||'')+' '+(s.tags||[]).join(' ')+' '+(s.s||'')+' '+(s.a||''))).slice(0,5).map(s=>({title:s.title,tags:s.tags||[]}))}}},
+ {name:'company_profile',description:'Scout. Everything the hub knows about one company, including outreach notes, tier, Payton\'s rank and research notes, every role there with ids, and every saved contact.',
+  inputSchema:{type:'object',properties:{company:{type:'string'}},required:['company']},
+  execute(i){const n=norm(i.company);const c=COMPANIES.find(x=>x.n===n)||COMPANIES.find(x=>n&&(x.n.includes(n)||n.includes(x.n)));if(!c)throw new Error('No company by that name in the hub.');stepAdd('scout',`Opened the ${c.name} profile`);
+   return {company:c.name,tier:c.target?c.target.tier:'',hook:c.target?c.target.hook:'',who_to_reach:c.target?c.target.who:'',email_pattern:c.target&&/@/.test(c.target.email)?c.target.email:'',roles_to_watch:c.target?c.target.roles:'',rank:c.rank||'auto',deadline:c.v.dl||'',target_teams:c.v.depts||'',research_notes:c.v.notes||'',
+    roles:c.apps.filter(a=>!a.arch).sort((a,b)=>b.smart-a.smart).slice(0,12).map(roleOut),contacts:c.contacts.map(p=>({contact_key:p.key,name:p.name,title:p.title||p.type||'',stage:STAGES[p.stage],email:p.email||''}))}}},
+ {name:'pipeline_summary',description:'Planner. Payton\'s current recruiting state, including tracked applications by status, contacts by referral stage, follow-ups due, deadlines in the next 30 days, upcoming interviews, and open tasks.',
+  execute(){stepAdd('planner','Read your pipeline');const T=APPS.filter(a=>a.as&&!a.arch);const by={};T.forEach(a=>{(by[a.as]=by[a.as]||[]).push(`${a.co}, ${a.role} (${a.key})`)});const cs={};CONTACTS.forEach(c=>{if(c.stage>0)(cs[STAGES[c.stage]]=cs[STAGES[c.stage]]||[]).push(`${c.name} at ${c.co}`)});
+   return {applications_by_status:by,contacts_by_stage:cs,follow_ups_due:CONTACTS.filter(c=>c.due).map(c=>({contact_key:c.key,name:c.name,company:c.co,why:c.due.why})),
+    deadlines:APPS.filter(a=>a.dl&&dayDiff(a.dl)>=0&&dayDiff(a.dl)<=30).map(a=>({id:a.key,company:a.co,role:a.role,deadline:a.dl})),interviews:IVS().filter(v=>v.at&&dayDiff(v.at.slice(0,10))>=-1).map(v=>({company:v.co,stage:v.stage,at:v.at,with:v.with||''})),
+    open_tasks:TASKS().filter(t=>!t.done).slice(0,15).map(t=>({title:t.title,due:t.due||''})),today:today()}}},
+ {name:'interview_prep',description:'Planner. Interviews on file (optionally for one company) with notes, plus Payton\'s STAR stories, for interview preparation.',
+  inputSchema:{type:'object',properties:{company:{type:'string'}}},
+  execute(i){const n=norm(i.company||'');stepAdd('planner',`Gathered interviews and STAR stories${i.company?' for '+i.company:''}`);
+   return {interviews:IVS().filter(v=>!n||norm(v.co).includes(n)).map(v=>({company:v.co,stage:v.stage,format:v.fmt||'',at:v.at||'',with:v.with||'',notes:v.notes||''})),stories:STORIES().map(s=>({title:s.title,tags:s.tags||[],situation:s.s||'',task:s.t||'',action:s.a||'',result:s.r||''}))}}},
+ {name:'add_task',description:'Planner. Add a task or reminder to Payton\'s calendar. Due is YYYY-MM-DD.',
+  inputSchema:{type:'object',properties:{title:{type:'string'},due:{type:'string'},notes:{type:'string'},role_id:{type:'string'}},required:['title']},
+  execute(i){const k='tk_'+uid6();const due=/^\d{4}-\d{2}-\d{2}$/.test(String(i.due||''))?String(i.due):'';put(k,{title:String(i.title),due,time:'',kind:'task',pri:2,notes:String(i.notes||''),done:false,app:String(i.role_id||'')});refresh();stepAdd('planner',`Added a task, ${i.title}`);return {added:true,task_key:k}}},
+ {name:'update_contact',description:'Researcher. Update a saved contact, including referral stage (one of '+STAGES.join(', ')+'), email, title, or a note on their timeline.',
+  inputSchema:{type:'object',properties:{contact_key:{type:'string'},stage:{type:'string'},email:{type:'string'},title:{type:'string'},note:{type:'string'}},required:['contact_key']},
+  execute(i){const c=findContact(String(i.contact_key));if(!c)throw new Error('Unknown contact_key');const p={};if(i.email&&EMAIL_RE.test(String(i.email)))p.email=String(i.email);if(i.title)p.title=String(i.title);
+   const st=i.stage?STAGES.findIndex(s=>s.toLowerCase()===String(i.stage).toLowerCase()):-1;if(st>=0)p.stage=st;patchContact(c,p,i.note?{kind:'note',text:String(i.note)}:(st>=0?{kind:'stage',text:`Moved to ${STAGES[st]} by the agent`}:null));refresh();stepAdd('research',`Updated ${c.name}`);return {ok:true}}},
+ {name:'gmail_search',description:'Researcher. Search Payton\'s Gmail with Gmail search syntax (for example from:recruiter, subject:interview, newer_than:30d, a company name). Returns sender, recipients, subject, date, and a snippet for each match.',
+  inputSchema:{type:'object',properties:{query:{type:'string'},max:{type:'number'}},required:['query']},
+  async execute(i,ctx){stepAdd('research',`Searched your Gmail for “${i.query}”`);const r=await gmailSearch(String(i.query),+i.max||5,ctx&&ctx.signal);return {results:r,count:r.length}}},
+ {name:'get_template',description:'Writer. The hub\'s outreach template text for a kind (connect, ask, email, nudge, refer, thanks, close), filled for a contact and role when given. Use it as a starting point.',
+  inputSchema:{type:'object',properties:{kind:{type:'string',enum:['connect','ask','email','nudge','refer','thanks','close']},contact_key:{type:'string'},role_title:{type:'string'}},required:['kind']},
+  execute(i){const old={...OV};OV.ck=String(i.contact_key||'');OV.role=String(i.role_title||'');const c=findContact(OV.ck);OV.hook=c&&c.alum?'alum':c&&/recruit/i.test(c.title||c.type||'')?'rec':'';let t;try{t=tplText(String(i.kind))}finally{Object.assign(OV,old)}stepAdd('writer',`Pulled the ${i.kind} template`);return {template:t}}}]}
+
+function editTools(){return [
+ {name:'add_role',description:'Scout. Add a new role to the Applications page (for example one Payton found himself or one found on the web). Returns the new role id.',
+  inputSchema:{type:'object',properties:{company:{type:'string'},role:{type:'string'},location:{type:'string'},link:{type:'string'},status:{type:'string'},deadline:{type:'string'},pay:{type:'string'},notes:{type:'string'}},required:['company','role']},
+  execute(i){const co=String(i.company),ro=String(i.role);const dup=APPS.find(a=>norm(a.co)===norm(co)&&norm(a.role)===norm(ro));if(dup)return {already_exists:true,id:dup.key};
+   const id=uid6(),k='x_'+id,c=catsOf(ro,co);const st=STATUSES.find(x=>x.toLowerCase()===String(i.status||'').toLowerCase())||'Interested';const dl=/^\d{4}-\d{2}-\d{2}$/.test(String(i.deadline||''))?String(i.deadline):'';
+   const post={id,co,role:ro,loc:String(i.location||''),reg:'Other US',cats:[],el:'yes',why:'',hk:'',hook:'',easy:false,pay:String(i.pay||''),posted:'Added '+fd(today()),src:'Added by the AI agent',link:safe(String(i.link||'')),note:'',score:70+(c.some(x=>RELW[x]>=.8)?30:0)};
+   put(k,{post,as:st,dl,notes:String(i.notes||''),tags:[],hist:[{ts:Date.now(),t:'Added as '+st+' by the AI agent',kind:'status'}]});refresh();stepAdd('scout',`Added ${co}, ${ro} to Applications`);return {added:true,id:k}}},
+ {name:'update_role',description:'Scout. Change a role on the Applications page by id. Any of status ('+STATUSES.join(', ')+', or none to untrack), deadline (YYYY-MM-DD), notes (replaces), add_note (appends), tags (array), archived (true or false).',
+  inputSchema:{type:'object',properties:{id:{type:'string'},status:{type:'string'},deadline:{type:'string'},notes:{type:'string'},add_note:{type:'string'},tags:{type:'array',items:{type:'string'}},archived:{type:'boolean'}},required:['id']},
+  execute(i){const a=findApp(String(i.id));if(!a)throw new Error('No role with that id. Use search_roles first.');const done=[];
+   if(i.status!==undefined){const s=STATUSES.find(x=>x.toLowerCase()===String(i.status).toLowerCase());if(s){setAs(a,s,true);done.push('status '+s)}else if(/^(none|untrack|not tracked)$/i.test(String(i.status))){setAs(a,'',true);done.push('untracked')}}
+   const v={...(TR[a.key]||{})};if(a.custom&&!v.post)v.post=a;
+   if(i.deadline!==undefined&&/^(\d{4}-\d{2}-\d{2})?$/.test(String(i.deadline))){v.dl=String(i.deadline);done.push('deadline')}
+   if(i.notes!==undefined){v.notes=String(i.notes);done.push('notes')}if(i.add_note){v.notes=((v.notes||'')+(v.notes?'\n':'')+String(i.add_note)).slice(0,4000);done.push('note')}
+   if(Array.isArray(i.tags)){v.tags=i.tags.map(String).slice(0,8);done.push('tags')}if(i.archived!==undefined){v.arch=!!i.archived;done.push(i.archived?'archived':'restored')}
+   if(done.some(d=>!/^status|untracked/.test(d))){histAdd(v,'Updated by the AI agent','edit');put(a.key,v)}refresh();stepAdd('scout',`Updated ${a.co}, ${done.join(', ')||'no changes'}`);return {ok:true,changed:done}}},
+ {name:'update_company',description:'Scout. Change a company on the Companies page. Any of rank (top, high, normal, auto), research_notes (replaces), add_note (appends), target_teams, recruiting_deadline (YYYY-MM-DD).',
+  inputSchema:{type:'object',properties:{company:{type:'string'},rank:{type:'string'},research_notes:{type:'string'},add_note:{type:'string'},target_teams:{type:'string'},recruiting_deadline:{type:'string'}},required:['company']},
+  execute(i){const n=norm(i.company);const c=COMPANIES.find(x=>x.n===n)||COMPANIES.find(x=>n&&(x.n.includes(n)||n.includes(x.n)));if(!c)throw new Error('No company by that name in the hub.');const v={...(TR[c.key]||{})};
+   if(i.rank!==undefined){const r={top:1,high:2,normal:3,auto:null}[String(i.rank).toLowerCase()];if(r!==undefined)v.rank=r}
+   if(i.research_notes!==undefined)v.notes=String(i.research_notes);if(i.add_note)v.notes=((v.notes||'')+(v.notes?'\n':'')+String(i.add_note)).slice(0,4000);
+   if(i.target_teams!==undefined)v.depts=String(i.target_teams);if(i.recruiting_deadline!==undefined&&/^(\d{4}-\d{2}-\d{2})?$/.test(String(i.recruiting_deadline)))v.dl=String(i.recruiting_deadline);
+   put(c.key,v);refresh();stepAdd('scout',`Updated the ${c.name} company page`);return {ok:true}}},
+ {name:'log_interaction',description:'Researcher. Record something that happened with a contact on their timeline, such as a LinkedIn message, reply, coffee chat, referral, or follow-up. kind is one of outreach, reply, chat, referral, followup, note.',
+  inputSchema:{type:'object',properties:{contact_key:{type:'string'},kind:{type:'string',enum:['outreach','reply','chat','referral','followup','note']},text:{type:'string'},next_follow_up:{type:'string'}},required:['contact_key','kind','text']},
+  execute(i){const c=findContact(String(i.contact_key));if(!c)throw new Error('Unknown contact_key');const p={};const stageFor={outreach:1,reply:2,chat:4,referral:5};if(stageFor[i.kind]&&c.stage<stageFor[i.kind])p.stage=stageFor[i.kind];
+   if(/^\d{4}-\d{2}-\d{2}$/.test(String(i.next_follow_up||'')))p.nextAt=String(i.next_follow_up);if(i.kind==='chat')p.chatAt=today();
+   patchContact(c,p,{kind:String(i.kind),text:String(i.text)});if(i.kind==='outreach')logEvent('outreach',/recruit/i.test(c.title||c.type||'')?'rec':'conn');refresh();stepAdd('research',`Logged ${i.kind} with ${c.name}`);return {ok:true}}},
+ {name:'add_interview',description:'Planner. Add an interview round to the Interviews page and calendar. at is YYYY-MM-DDTHH:MM local time. stage is one of '+IVSTAGES.join(', ')+'.',
+  inputSchema:{type:'object',properties:{role_id:{type:'string'},stage:{type:'string'},at:{type:'string'},format:{type:'string'},with_who:{type:'string'}},required:['role_id']},
+  execute(i){const a=findApp(String(i.role_id));if(!a)throw new Error('No role with that id');const k='iv_'+uid6();const at=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(String(i.at||''))?String(i.at):'';
+   put(k,{app:a.key,co:a.co,stage:IVSTAGES.find(x=>x.toLowerCase()===String(i.stage||'').toLowerCase())||String(i.stage||'Interview'),fmt:String(i.format||''),at,with:String(i.with_who||'')});if(!['Interviewing','Offer'].includes(a.as))setAs(a,'Interviewing',true);refresh();stepAdd('planner',`Added a ${a.co} interview`);return {added:true}}},
+ {name:'add_story',description:'Planner. Save a STAR story (situation, task, action, result) to the Interviews page for interview prep.',
+  inputSchema:{type:'object',properties:{title:{type:'string'},situation:{type:'string'},task:{type:'string'},action:{type:'string'},result:{type:'string'},tags:{type:'array',items:{type:'string'}}},required:['title']},
+  execute(i){const k='st_'+uid6();put(k,{title:String(i.title),tags:(i.tags||[]).map(String).slice(0,6),s:String(i.situation||''),t:String(i.task||''),a:String(i.action||''),r:String(i.result||'')});refresh();stepAdd('planner',`Saved the STAR story ${i.title}`);return {saved:true}}},
+ {name:'complete_task',description:'Planner. Mark a task done by its title (or part of it).',
+  inputSchema:{type:'object',properties:{title:{type:'string'}},required:['title']},
+  execute(i){const t=TASKS().find(x=>!x.done&&norm(x.title).includes(norm(i.title)));if(!t)throw new Error('No open task matches');put(t.key,{...TR[t.key],done:true});refresh();stepAdd('planner',`Checked off ${t.title}`);return {ok:true}}}]}
+function gmailLookupTool(){return {name:'gmail_lookup',description:'Researcher. Find a person\'s real email address from past emails in Payton\'s Gmail. Returns addresses with the subject and date of the email they came from.',
+  inputSchema:{type:'object',properties:{name:{type:'string'},company:{type:'string'}},required:['name']},
+  async execute(i,ctx){const nm=String(i.name||'').trim();stepAdd('research',`Looked for ${nm} in your Gmail`);const toks=norm(nm).split(' ').filter(x=>x.length>1);const R=await gmailSearch(`"${nm.replace(/"/g,'')}"`,6,ctx&&ctx.signal);const found=new Map();
+   R.forEach(m=>[m.from,m.to].join(', ').split(/,(?![^<]*>)/).forEach(part=>{const mm=part.match(/^\s*"?([^"<]*)"?\s*<([^>]+@[^>]+)>|([^\s<>]+@[^\s<>]+)/);if(!mm)return;const dn=(mm[1]||'').trim(),ad=(mm[2]||mm[3]||'').trim();if(!ad||/paytonnguyen/i.test(ad))return;
+    const hay=norm(dn+' '+ad.split('@')[0]);if(toks.some(t=>hay.includes(t))&&!found.has(ad.toLowerCase()))found.set(ad.toLowerCase(),{email:ad,display_name:dn,subject:m.subject,date:m.date})}));
+   return {matches:[...found.values()].slice(0,5),note:found.size?'From real emails in Payton\'s Gmail.':'No past emails with this person.'}}}}
+function allTools(){const base=agTools().filter(t=>t.name!=='gmail_lookup');const more=moreTools().filter(t=>t.name!=='gmail_search'||gmailOn());return [...base.filter(t=>t.name!=='set_status'),...more,...editTools(),...(gmailOn()?[gmailLookupTool()]:[])]}
+const gmailOn=()=>!!(AG.mcp||gmailVia()==='google')&&AG.gmail!==false;
+
+function chatRules(){const cats=CATS.map(([k,n])=>{const c=APPS.filter(a=>!a.arch&&a.c.includes(k)).length;return c?`${n} ${c}`:''}).filter(Boolean).join(', ');const web=agEngine()==='api'&&AG.web;
+  return `You are Payton's recruiting agent, a coordinator that directs specialist agents through tools and answers in a friendly, direct, ChatGPT-like way.
+Scout (search_roles, search_everything, category_overview, role_details, company_profile, add_role, update_role, update_company) knows and edits all ${APPS.length} Summer 2027 roles across ${COMPANIES.length} companies.
+Planner (pipeline_summary, interview_prep, add_task, complete_task, add_interview, add_story) knows and updates Payton's tracked applications, referral pipeline, deadlines, calendar, interviews, and STAR stories.
+Researcher (find_people, guess_email, save_contact, update_contact, log_interaction${gmailOn()?', gmail_search, gmail_lookup':''}${web?', web_search':''}) finds people, emails${gmailOn()?', reads Payton\'s Gmail':''}${web?', and searches the internet':''}.
+Writer and Reviewer (get_template, write_message) draft personal messages and check them. Sender (queue_email) puts emails in the Outbox for Payton to approve.
 
 ABOUT PAYTON
 ${ME}
 
-INVENTORY BY CATEGORY ${cats}.
+INVENTORY BY CATEGORY ${cats}. Today is ${today()}.
 
 HOW TO WORK
-Use tools instead of guessing. Keep tool calls few. For outreach, find the role, find the person and the best address, write with write_message, then queue_email. Prefer ${AG.mcp?'an address from gmail_lookup or ':''}a saved contact or an address published on the web over a guess. When you use a guessed address, say so plainly. Never invent a person, an email, a profile or a posting. ${agEngine()==='api'&&AGK.web!==false?'You can search the web. Use it to find real people on the target team (public LinkedIn profiles, company pages, news), and the company email format. Report each person with the page you found them on, and save promising people with save_contact. Never claim an email is confirmed unless a page shows that exact address.':'You cannot browse the web, so when nobody is saved at a company, give Payton the LinkedIn search links and ask him for names.'} Never claim an email was sent. It only goes out when Payton sends it from the Outbox.
+Pull from every source that helps before answering, and use tools instead of guessing. Run independent lookups together. For outreach, find the role, find the person and the best address, write with write_message, then queue_email. Prefer ${gmailOn()?'an address from Gmail, ':''}a saved contact, or an address published on the web over a guess, and say plainly when an address is a guess. Never invent a person, email, profile, posting, or fact. ${web?'Search the web for people on the target team, company news, and email formats, and say which page each finding came from. Save promising people with save_contact.':'You cannot browse the internet in this session, so give LinkedIn search links when no one is saved at a company.'}${gmailOn()?'':' Gmail is not connected right now.'} Never claim an email was sent. It only goes out when Payton approves it in the Outbox.
+You can change every page of the hub (Applications, Contacts, Companies, Calendar, Interviews) with your tools. When Payton asks for a change, make it, then say exactly what changed and link the page, for example [Applications](#applications), [Contacts](#contacts), [Companies](#companies), [Calendar](#calendar), [Interviews](#interviews).
 
 ANSWER STYLE
-Short and scannable. Group roles by category. For each role give company, role, location and a one-line how to apply. Use plain lines and "- " bullets, no tables, no headings.`}
+Conversational and well organized, like a strong assistant. Lead with the answer. Use short paragraphs, "- " bullets, **bold** for company names, and numbered steps for how to apply. Group roles by category when listing several. No tables.`}
 
-async function agRun(text){if(AG.busy||!text.trim())return;if(!agAvail()){toast('Add your API key in Agent settings first');return}
-  const cx=ctxText(),cn=ctxItems().map(x=>x.t+(x.kind==='role'?', '+x.s:''));const log=agLog().slice();log.push({r:'user',t:text,cx,cn,ts:Date.now()});AG.ctx=[];agSaveLog(log);AG.busy=true;AG.steps=[];AG.ctl=new AbortController();
-  drawChat('Thinking...');
-  const turns=[{role:'user',content:agRules()},...log.slice(-10).map(m=>({role:m.r==='user'?'user':'assistant',content:m.t+(m.cx||'')}))];
-  try{const out=agEngine()==='api'?await apiRun(turns,agTools(),AG.ctl.signal):(await AG.sam(turns,{tools:agTools(),signal:AG.ctl.signal,modelTier:'default',onText:({text:t})=>{const el=$('#agStream');if(el)el.innerHTML=fmtAgent(t)}})).text;
+/* ---------- run ---------- */
+async function agRun(text,retry){if(AG.busy)return;if(!retry&&!String(text||'').trim())return;if(!agAvail()){openSettings();return}
+  const log=agLog().slice();
+  if(!retry){const cx=ctxText(),cn=ctxItems().map(x=>x.t+(x.kind==='role'?', '+x.s:''));log.push({r:'user',t:text,cx,cn,ts:Date.now()});AG.ctx=[]}
+  else{while(log.length&&log[log.length-1].r!=='user')log.pop();if(!log.length)return}
+  agSaveLog(log);AG.busy=true;AG.steps=[];AG.live='';AG.ctl=new AbortController();drawSide();drawMsgs();drawComposer();
+  const turns=[{role:'user',content:chatRules()},...log.slice(-12).map(m=>({role:m.r==='user'?'user':'assistant',content:m.t+(m.cx||'')}))];
+  const onText=t=>{AG.live=t;const el=$('#agStream');if(el)el.innerHTML=fmtAgent(t)+'<span class="cur"></span>';scrollDown()};
+  try{const out=agEngine()==='api'?await apiRun(turns,allTools(),AG.ctl.signal,onText,AG.web):(await AG.sam(turns,{tools:allTools(),signal:AG.ctl.signal,modelTier:'default',onText:({text:t})=>onText(t)})).text;
     log.push({r:'agent',t:out,steps:AG.steps.slice(),ts:Date.now()})}
-  catch(e){const msg={cancelled:'Stopped.',not_granted:'The agent was not allowed to use Claude in this view. Reload the hub and choose Allow to use it.',rate_limited:'You have hit a usage limit for now. Try again in a little while.',tools_unavailable:'This Claude app cannot run the agent tools. Open the hub on claude.ai in a browser.',sampling_disabled:'Claude is not available for this account here.',session_expired:'Your Claude session expired. Sign in again and reload.',refused:'Claude declined that request. Try rephrasing it.'}[e&&e.code]||(agEngine()==='api'&&e&&e.message?e.message:'Something went wrong reaching Claude. Try again.');
-    log.push({r:'agent',t:(e&&e.text?e.text+'\n\n':'')+msg,steps:AG.steps.slice(),ts:Date.now(),err:true});if(e&&e.code==='not_granted')AG.sam=null}
-  AG.busy=false;AG.ctl=null;agSaveLog(log);refresh()}
+  catch(e){const msg={cancelled:'Stopped.',not_granted:'The agent was not allowed to use Claude in this view. Reload the hub and choose Allow.',rate_limited:'You have hit a usage limit for now. Try again in a little while.',tools_unavailable:'This Claude app cannot run the agent tools. Open the hub on claude.ai in a browser.',sampling_disabled:'Claude is not available for this account here.',session_expired:'Your Claude session expired. Sign in again and reload.',refused:'Claude declined that request. Try rephrasing it.'}[e&&e.code]||(e&&e.message)||'Something went wrong. Try again.';
+    log.push({r:'agent',t:(e&&e.text?e.text+'\n\n':(AG.live&&e&&e.code==='cancelled'?AG.live+'\n\n':''))+msg,steps:AG.steps.slice(),ts:Date.now(),err:e&&e.code!=='cancelled'});if(e&&e.code==='not_granted')AG.sam=null}
+  AG.busy=false;AG.ctl=null;AG.live='';agSaveLog(log);refresh();agSoft()}
 
-const AG_SUGG=['Find 5 eligible business analyst roles in the Bay Area and who I should contact for each','Who have I saved at Atlassian? Draft a coffee chat email to the best person','How do I apply to the Stripe roles, and what should I do first?','Which healthcare and sustainability consulting roles can I apply to now?','Search my Gmail for a recruiter I have talked to and draft a follow-up','Find two people on the strategy team at Atlassian and their email format'];
-function drawChat(pending){const el=$('#agChat');if(!el)return;const L=agLog();
-  el.innerHTML=(L.length?'':`<div class="agempty">${ic('bolt')}<b>Tell the team what you need</b><p>They work from your ${APPS.length} roles and your saved contacts${AG.mcp?' and your Gmail':''}${agEngine()==='api'&&AGK.web!==false?', and can search the web':''}. Try one of these.</p><div class="agsug">${AG_SUGG.filter(x=>AG.mcp?!/Find two people/.test(x):!/my Gmail/.test(x)).map(s=>`<button class="chip" data-agsug="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`)+
-   L.map(m=>m.r==='user'?`<div class="agm me"><div>${esc(m.t)}</div>${m.cn&&m.cn.length?`<small class="agcx">${ic('plus')}${esc(m.cn.join(' · '))}</small>`:''}</div>`:`<div class="agm bot${m.err?' err':''}">${stepsHTML(m.steps||[])}<div class="agt">${fmtAgent(m.t)}</div></div>`).join('')+
-   (pending?`<div class="agm bot"><div id="agLive">${stepsHTML(AG.steps,true)}</div><div class="agt" id="agStream"><p class="thinking">${esc(pending)}</p></div></div>`:'');
-  el.scrollTop=el.scrollHeight}
-function drawOutbox(){const el=$('#agOut');if(!el)return;const O=agOutbox(),P=O.filter(o=>o.status!=='sent'),S=O.filter(o=>o.status==='sent');
+/* ---------- attachments ---------- */
+function ctxItems(){return AG.ctx.map(k=>k.startsWith('p_')||k.startsWith('x_')?(a=>a&&{k,kind:'role',t:a.co,s:a.role,lg:a.co})(findApp(k)):(c=>c&&{k,kind:'person',t:c.name,s:c.co,av:c.name})(findContact(k))).filter(Boolean)}
+function ctxText(){const L=ctxItems();return L.length?'\n\n(Attached. '+L.map(x=>x.kind==='role'?`Role id ${x.k}, ${x.t}, ${x.s}`:`Contact key ${x.k}, ${x.t} at ${x.s}`).join('. ')+'.)':''}
+
+/* ---------- view ---------- */
+const AG_SUGG=[['Find business analyst roles in the Bay Area','and who I should contact for each'],['What should I do today?','across my pipeline, follow-ups, and deadlines'],['Draft a coffee chat email','to my best contact at Atlassian'],['How do I apply to the Stripe roles?','step by step, with people to reach'],['Find people on the strategy team at Intuit','and their email format'],['Check my Gmail for recruiter emails','and draft replies']];
+function greet(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
+VIEWS.agent=()=>{if(innerWidth<=900)AG.side=false;return `<div class="cg${AG.side?'':' noside'}" id="cg">
+  <aside class="cgs" id="cgs">
+    <div class="cgsh"><a class="cgb" href="#home" title="Back to the hub"><span class="mark">PN</span><b>Payton's Agent</b></a><button class="cgi" data-cg="side" aria-label="Close sidebar">${ic('side')}</button></div>
+    <button class="cgnew" data-cg="new">${SVG.edit}<span>New chat</span></button>
+    <div class="cgsr">${ic('search')}<input id="cgq" placeholder="Search chats" aria-label="Search chats" value="${esc(AG.cq||'')}"></div>
+    <button class="cgnav" data-cg="outbox">${ic('msg')}<span>Outbox</span><em id="cgObN"></em></button>
+    <a class="cgnav" href="#applications">${ic('brief')}<span>Applications</span></a>
+    <a class="cgnav" href="#contacts">${ic('users')}<span>Contacts</span></a>
+    <div class="cgh" id="cgHist"></div>
+    <div class="cgsf"><a class="cgnav" href="#home">${ic('home')}<span>Back to the hub</span></a><button class="cgnav" data-cg="settings">${ic('cols')}<span>Settings</span></button>
+      <div class="cgme"><span class="av" style="background:#2747f5">PN</span><div><b>Payton Nguyen</b><small>UC Berkeley</small></div></div></div>
+  </aside>
+  <div class="cgscrim" data-cg="side"></div>
+  <main class="cgm">
+    <header class="cgt"><button class="cgi" data-cg="side" aria-label="Open sidebar" id="cgOpen">${ic('side')}</button><button class="cgmod" data-cg="model">${esc(agEngine()==='api'?(AGK_MODELS.find(m=>m[0]===(AGK.model||'claude-opus-5-5'))||[0,'Opus 5.5'])[1].split(',')[0]:agEngine()==='claude'?'Claude':'Agent')}${ic('down')}</button><span class="cgsp"></span>
+      <div class="cgsrc" id="cgSrc"></div><button class="cgi cgob" data-cg="outbox" aria-label="Outbox">${ic('msg')}<em id="cgObN2"></em></button><button class="cgi" data-cg="new" aria-label="New chat">${SVG.edit}</button></header>
+    <div class="cgc" id="cgc"><div class="cgcol" id="cgMsgs"></div></div>
+    <div class="cgdock" id="cgDock"></div>
+  </main>
+  <aside class="cgop${AG.ob?' on':''}" id="cgOp" aria-label="Outbox"><div class="cgoph"><b>Outbox</b><button class="cgi" data-cg="outbox" aria-label="Close">${ic('x')}</button></div><div id="agOut"></div></aside>
+</div>`};
+function composerHTML(){const L=ctxItems();const web=agEngine()==='api';const gm=gmailVia()?'on':gmailCan()?'off':'';
+  return `<div id="agWrap"><form class="cgin" id="agForm">${L.length?`<div class="cgctx">${L.map(x=>`<span class="ctxc">${x.lg?logo(x.lg):av(x.av)}<span>${esc(x.t)}<small>${esc(x.s)}</small></span><button type="button" data-ctxdel="${esc(x.k)}" aria-label="Remove ${esc(x.t)}">${ic('x')}</button></span>`).join('')}</div>`:''}
+   <textarea id="agQ" rows="1" placeholder="${AG.busy?'The agent is working...':'Ask anything about your search'}" aria-label="Message">${esc(AG.draft||'')}</textarea>
+   <div class="cgrow"><button type="button" class="cgpill ic1" data-cg="attach" aria-label="Attach a role or person" aria-expanded="${AG.pop}">${ic('plus')}</button>
+    ${web?`<button type="button" class="cgpill" data-cg="web" aria-pressed="${AG.web}">${SVG.globe}<span>Search</span></button>`:''}
+    ${gm?`<button type="button" class="cgpill" data-cg="gmail" aria-pressed="${gm==='on'&&AG.gmail!==false}">${SVG.mail}<span>${gm==='on'?'Gmail':'Connect Gmail'}</span></button>`:''}
+    <span class="cgsp"></span>${AG.busy?`<button type="button" class="cgsend stop" id="agStop" aria-label="Stop">${SVG.stop}</button>`:`<button class="cgsend" id="agGo" type="submit" aria-label="Send" ${agAvail()?'':'disabled'}>${SVG.send}</button>`}</div>
+   ${AG.pop?attachPop():''}</form><p class="cgnote">The agent can make mistakes. Check names, addresses, and facts before you send anything.</p></div>`}
+function attachPop(){const q=norm(AG.pq||'');const R=APPS.filter(a=>!a.arch&&(a.el==='yes'||a.el==='check'||a.as)&&(!q||norm(a.co+' '+a.role).includes(q))).sort((x,y)=>y.smart-x.smart).slice(0,6);const P=CONTACTS.filter(c=>!q||norm(c.name+' '+c.co).includes(q)).slice(0,6);
+  return `<div class="cgpop" id="cgPop"><input id="cgPq" placeholder="Search roles and people" value="${esc(AG.pq||'')}" aria-label="Search roles and people"><div class="cgpl">${R.length?'<div class="pgh">Roles</div>':''}${R.map(a=>`<button type="button" class="pit${AG.ctx.includes(a.key)?' on':''}" data-ctxadd="${esc(a.key)}">${logo(a.co)}<span><b>${esc(a.co)}</b><small>${esc(a.role)}</small></span>${ic(AG.ctx.includes(a.key)?'check':'plus')}</button>`).join('')}${P.length?'<div class="pgh">People</div>':''}${P.map(c=>`<button type="button" class="pit${AG.ctx.includes(c.key)?' on':''}" data-ctxadd="${esc(c.key)}">${av(c.name)}<span><b>${esc(c.name)}</b><small>${esc(c.co)}</small></span>${ic(AG.ctx.includes(c.key)?'check':'plus')}</button>`).join('')}${!R.length&&!P.length?'<div class="empty">Nothing matches</div>':''}</div></div>`}
+function drawSide(){const el=$('#cgHist');if(!el)return;const q=norm(AG.cq||'');const L=chatList().filter(c=>!q||norm(c.title).includes(q));const now=Date.now(),day=864e5;
+  const grp=c=>{const d=now-c.ts;return d<day?'Today':d<2*day?'Yesterday':d<7*day?'Previous 7 days':d<30*day?'Previous 30 days':'Older'};let g='',h='';
+  L.forEach(c=>{const G=grp(c);if(G!==g){h+=`<div class="cghg">${G}</div>`;g=G}h+=`<div class="cghi${c.id===AG.cid?' on':''}"><button data-chat="${esc(c.id)}" title="${esc(c.title)}">${esc(c.title)}</button><button class="cghx" data-chatdel="${esc(c.id)}" aria-label="Delete chat">${ic('trash')}</button></div>`});
+  el.innerHTML=h||`<div class="cghg">${q?'No chats match':'Your chats will appear here'}</div>`;
+  const n=agOutbox().filter(o=>o.status!=='sent').length;['#cgObN','#cgObN2'].forEach(s=>{const e=$(s);if(e)e.textContent=n||''})}
+function drawSrc(){const el=$('#cgSrc');if(!el)return;const S=[['Roles',true],['Contacts',true],['Gmail',gmailOn()],['Web',agEngine()==='api'&&AG.web]];el.innerHTML=S.map(([n,on])=>`<span class="cgsi${on?' on':''}" title="${n} ${on?'connected':'off'}"><i></i>${n}</span>`).join('')}
+function drawMsgs(){const el=$('#cgMsgs');if(!el)return;const L=agLog();const empty=!L.length&&!AG.busy;$('#cg').classList.toggle('empty',empty);
+  if(empty){el.innerHTML=agAvail()?`<div class="cgwel"><h1>${greet()}, Payton.</h1><p>What can I help with?</p><div id="cgDockHere"></div><div class="cgsug">${AG_SUGG.filter(s=>gmailOn()||!/Gmail/.test(s[0])).slice(0,4).map(([a,b])=>`<button data-agsug="${esc(a+' '+b)}"><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('')}</div></div>`
+    :`<div class="cgwel"><h1>Set up your agent.</h1><p>Connect a model once and the agent can search your roles, contacts, Gmail, and the web.</p><div class="card agset cgsetc">${agSetHTML()}</div></div>`}
+  else el.innerHTML=L.map((m,i)=>m.r==='user'?`<div class="cu"><div class="cub">${esc(m.t)}</div>${m.cn&&m.cn.length?`<small class="agcx">${ic('plus')}${esc(m.cn.join(' · '))}</small>`:''}</div>`
+    :`<div class="ca${m.err?' err':''}"><span class="caav">${ic('bolt')}</span><div class="cab">${m.steps&&m.steps.length?`<details class="cst"><summary>${esc(stepSum(m.steps))}</summary><ul>${stepsList(m.steps)}</ul></details>`:''}<div class="agt" data-mi="${i}">${fmtAgent(m.t)}</div>
+      <div class="caact"><button class="cgi sm" data-cpy="${i}" aria-label="Copy">${ic('copy')}</button>${i===L.length-1&&!AG.busy?`<button class="cgi sm" data-cg="retry" aria-label="Regenerate">${SVG.retry}</button>`:''}</div></div></div>`).join('')
+    +(AG.busy?`<div class="ca"><span class="caav run">${ic('bolt')}</span><div class="cab"><details class="cst" open><summary id="agLiveSum">${esc(stepSum(AG.steps,true))}</summary><ul id="agLive">${stepsList(AG.steps,true)}</ul></details><div class="agt" id="agStream">${AG.live?fmtAgent(AG.live)+'<span class="cur"></span>':'<span class="dots"><i></i><i></i><i></i></span>'}</div></div></div>`:'');
+  drawComposer();scrollDown(true)}
+function drawComposer(){const host=$('#cgDockHere')||$('#cgDock');const f=$('#agWrap');if(f)f.remove();if(!host)return;if(!agAvail()&&!agLog().length){return}
+  host.insertAdjacentHTML('beforeend',composerHTML());const q=$('#agQ');if(q){autosize(q);if(!AG.busy&&matchMedia('(pointer:fine)').matches)q.focus({preventScroll:true})}
+  if(AG.pop){const p=$('#cgPq');p&&p.focus()}}
+function autosize(t){t.style.height='auto';t.style.height=Math.min(220,t.scrollHeight)+'px'}
+function scrollDown(force){const c=$('#cgc');if(!c)return;if(force||c.scrollHeight-c.scrollTop-c.clientHeight<160)c.scrollTop=c.scrollHeight}
+function agSoft(){if(CUR!=='agent')return;drawSide();drawSrc();if(!AG.busy)drawMsgs();else drawComposer();drawOutbox();const m=$('.cgmod');}
+VIEWS.agent_after=()=>{drawSide();drawSrc();drawMsgs();drawOutbox()};
+VIEWS.agent_soft=()=>{drawSide();drawSrc();drawOutbox();if(!AG.busy&&!$('#agQ:focus'))drawMsgs()};
+function openSettings(){if(agEngine()==='claude'){openModal('Agent settings',`<div class="mb agset"><h3>${ic('bolt')}Running on your Claude plan</h3><p class="note" style="margin:8px 0">The agent uses Claude through this page, with no API key and no extra cost. It reads your roles, people, companies, calendar, and interviews, and it can search and send from your Gmail once you allow it.</p><p class="note" style="margin:0">Live web search is only available on your GitHub site, where the agent runs on your own Anthropic API key.</p></div>`);return}openModal('Agent settings',`<div class="mb agset">${agSetHTML()}</div>`)}
+function agFull(){if(CUR!=='agent')return;$('#view').dataset.v='';render()}
+
+/* ---------- outbox ---------- */
+function drawOutbox(){const el=$('#agOut');if(!el)return;const O=agOutbox(),P=O.filter(o=>o.status!=='sent'),S=O.filter(o=>o.status==='sent');const canSend=!!(AG.mcp||gmailVia()==='google');
   const srcN={gmail:['From your Gmail','s4'],saved:['Saved contact','s1'],guess:['Guessed from pattern, may bounce','s3'],payton:['You gave it','s1']};
-  el.innerHTML=`<h3>${ic('msg')}Outbox<span class="more note">${P.length} waiting</span></h3>${P.length?'':'<div class="empty"><b>Nothing waiting</b>Emails the agent writes land here for you to check and send.</div>'}
+  el.innerHTML=`${P.length?'':'<div class="empty"><b>Nothing waiting</b>Emails the agent writes land here for you to check and send.</div>'}
   ${P.map(o=>`<div class="obi" data-ob="${esc(o.key)}"><div class="obh">${logo(o.co||'')}<div><b>${esc(o.name)}</b><small>${esc(o.co)}</small></div><span class="pp ${(srcN[o.src]||srcN.payton)[1]}">${esc((srcN[o.src]||srcN.payton)[0])}</span></div>
    <label class="fld"><span>To</span><input class="inp" data-obf="to" value="${esc(o.to)}"></label><label class="fld"><span>Subject</span><input class="inp" data-obf="subject" value="${esc(o.subject)}"></label><label class="fld"><span>Message</span><textarea class="inp" rows="8" data-obf="body">${esc(o.body)}</textarea></label>
    ${o.status==='failed'?`<p class="note" style="color:var(--bad)">${esc(o.err||'Sending failed')}</p>`:''}
-   <div class="obb">${AG.mcp?'':`<button class="btn acc sm" data-obgmail="${esc(o.key)}">${ic('ext')}${o.status==='opened'?'Open in Gmail again':'Open in Gmail to send'}</button>${o.status==='opened'?`<button class="btn sm" data-obdone="${esc(o.key)}">${ic('check')}I sent it</button>`:''}`}<button class="btn acc sm" ${AG.mcp?'':'hidden'} data-obsend="${esc(o.key)}" ${o.status==='sending'?'disabled':''}>${ic('bolt')}${o.status==='sending'?'Sending...':AG.armed===o.key?'Click again to send to '+esc(o.to):'Send from Gmail'}</button><button class="btn sm" data-obcopy="${esc(o.key)}">${ic('copy')}Copy</button><button class="btn ghost sm" data-obdel="${esc(o.key)}">Discard</button></div></div>`).join('')}
-  ${S.length?`<details class="obsent"><summary>Sent ${S.length}</summary>${S.slice(0,20).map(o=>`<div class="li"><span class="t"><b>${esc(o.name)} · ${esc(o.co)}</b><small>${esc(o.subject)} · ${esc(fts(o.sentAt||o.ts))}</small></span>${safe(o.url)?`<a class="btn ghost ic sm" href="${esc(safe(o.url))}" target="_blank" rel="noopener" aria-label="Open in Gmail">${ic('ext')}</a>`:''}</div>`).join('')}</details>`:''}`}
-
-AG.ctx=AG.ctx||[];AG.ptab='roles';AG.pq='';AG.pcat='';AG.mtab='chat';AG.focus=false;
-function ctxItems(){return AG.ctx.map(k=>k.startsWith('p_')||k.startsWith('x_')?(a=>a&&{k,kind:'role',t:a.co,s:a.role,lg:a.co})(findApp(k)):(c=>c&&{k,kind:'person',t:c.name,s:c.co,av:c.name})(findContact(k))).filter(Boolean)}
-function ctxText(){const L=ctxItems();return L.length?'\n\n(Attached from the workspace. '+L.map(x=>x.kind==='role'?`Role id ${x.k}, ${x.t}, ${x.s}`:`Contact key ${x.k}, ${x.t} at ${x.s}`).join('. ')+'.)':''}
-function drawPanel(){const el=$('#agPanel');if(!el)return;const st=$('#agPList')?$('#agPList').scrollTop:(AG.pst||0);const q=norm(AG.pq);
-  let list='';
-  if(AG.ptab==='roles'){const L=APPS.filter(a=>!a.arch&&(a.el==='yes'||a.el==='check'||a.as)&&(!AG.pcat||primCat(a)===AG.pcat)&&(!q||norm(a.co+' '+a.role+' '+a.loc).includes(q)));const G={};L.forEach(a=>{const k=primCat(a);(G[k]=G[k]||[]).push(a)});
-    list=[...PRIO,'ot'].filter(k=>G[k]).map(k=>`<div class="pgh">${esc(k==='ot'?'Other roles':CATN[k])}<span>${G[k].length}</span></div>`+G[k].sort((x,y)=>y.smart-x.smart).slice(0,AG.pcat||q?60:6).map(a=>`<button class="pit${AG.ctx.includes(a.key)?' on':''}" data-ctxadd="${esc(a.key)}" title="Attach to your next request">${logo(a.co)}<span><b>${esc(a.co)}</b><small>${esc(a.role)}</small></span>${ic(AG.ctx.includes(a.key)?'check':'plus')}</button>`).join('')).join('')}
-  else{const L=CONTACTS.filter(c=>!q||norm(c.name+' '+c.co+' '+(c.title||'')).includes(q)).sort((a,b)=>(b.due?1:0)-(a.due?1:0)||b.stage-a.stage);
-    list=L.map(c=>`<button class="pit${AG.ctx.includes(c.key)?' on':''}" data-ctxadd="${esc(c.key)}">${av(c.name)}<span><b>${esc(c.name)}</b><small>${esc(c.co)} · ${esc(STAGES[c.stage])}${c.email?' · has email':''}</small></span>${ic(AG.ctx.includes(c.key)?'check':'plus')}</button>`).join('')}
-  el.innerHTML=`<div class="ph"><div class="seg" role="group" aria-label="Browse"><button data-ptab="roles" aria-pressed="${AG.ptab==='roles'}">Roles</button><button data-ptab="people" aria-pressed="${AG.ptab==='people'}">People</button></div></div>
-   <div class="pf"><input class="inp" id="agPq" placeholder="Search ${AG.ptab==='roles'?'roles':'people'}" value="${esc(AG.pq)}" aria-label="Search">${AG.ptab==='roles'?`<select class="inp" id="agPcat" aria-label="Category"><option value="">All categories</option>${PRIO.filter(k=>APPS.some(a=>primCat(a)===k)).map(k=>`<option value="${k}"${AG.pcat===k?' selected':''}>${esc(CATN[k])}</option>`).join('')}</select>`:''}</div>
-   <p class="note" style="margin:0 14px 6px">Click to attach to your next request.</p>
-   <div class="plist" id="agPList">${list||'<div class="empty">Nothing matches</div>'}</div>`;
-  $('#agPList').scrollTop=st}
-function drawCtx(){const el=$('#agCtx');if(!el)return;const L=ctxItems();el.innerHTML=L.map(x=>`<span class="ctxc">${x.lg?logo(x.lg):av(x.av)}<span>${esc(x.t)}<small>${esc(x.s)}</small></span><button data-ctxdel="${esc(x.k)}" aria-label="Remove ${esc(x.t)}">${ic('x')}</button></span>`).join('');el.hidden=!L.length}
-function drawTeam(){const el=$('#agTeam');if(!el)return;const cur=AG.busy&&AG.steps.length?AG.steps[AG.steps.length-1].agent:'';const used=new Set(AG.steps.map(s=>s.agent));
-  el.innerHTML=Object.entries(AGENTS).map(([k,[n,d,i]])=>`<span class="tm${cur===k?' act':''}${AG.busy&&used.has(k)&&cur!==k?' done':''}" title="${esc(d)}">${ic(i)}<b>${n}</b></span>`).join('')}
-
-VIEWS.agent=()=>{const on=agAvail();
-  if(!on)return `<div class="vh"><div><h1>AI agent.</h1><p>A team of agents that finds roles and people, searches the web, writes personal messages and queues emails for you to send.</p></div></div>
-  <div class="agteam">${Object.entries(AGENTS).map(([k,[n,d,i]])=>`<div class="agc">${ic(i)}<b>${n}</b><small>${esc(d)}</small></div>`).join('')}</div>
-  <div class="card agset" style="max-width:720px">${agSetHTML()}</div>`;
-  const O=agOutbox().filter(o=>o.status!=='sent').length;
-  return `<div class="agws">
-  <header class="agbar"><div class="agt1">${ic('bolt')}<b>Agent workspace</b></div><div class="agteam2" id="agTeam"></div>
-    <div class="agbtns"><div class="seg agmtabs" role="group" aria-label="Pane"><button data-mtab="ctx" aria-pressed="${AG.mtab==='ctx'}">Browse</button><button data-mtab="chat" aria-pressed="${AG.mtab==='chat'}">Chat</button><button data-mtab="out" aria-pressed="${AG.mtab==='out'}">Outbox${O?' '+O:''}</button></div>
-    ${agEngine()==='api'?`<button class="btn sm" id="agSettings">${ic('cols')}<span class="hide-s">Agent settings</span></button>`:''}<button class="btn sm hide-s" id="agFocus" aria-pressed="${AG.focus}">${ic('side')}${AG.focus?'Show sidebar':'Focus mode'}</button><button class="btn sm" id="agClear">${ic('trash')}<span class="hide-s">Clear chat</span></button></div></header>
-  <div class="agpanes" data-m="${AG.mtab}">
-    <aside class="agp agpl" id="agPanel"></aside>
-    <section class="agp agpc"><div class="agchat" id="agChat"></div>
-      <form class="agin" id="agForm"><div class="ctxrow" id="agCtx" hidden></div><div class="agrow"><textarea class="inp" id="agQ" rows="2" placeholder="Tell the team what to do. For example, draft a referral ask to my Intuit contact for the strategy role"></textarea><button class="btn pri" id="agGo" type="submit">${ic('bolt')}Run</button><button class="btn" id="agStop" type="button" hidden>Stop</button></div><p class="note agk">Enter to run, Shift Enter for a new line. Nothing sends until you approve it in the Outbox.</p></form></section>
-    <aside class="agp agpr" id="agOut"></aside>
-  </div></div>`};
-VIEWS.agent_after=()=>{if(!agAvail())return;const q=$('#agQ');if(q&&AG.draft)q.value=AG.draft;drawPanel();drawCtx();drawTeam();drawChat(AG.busy?'Working...':'');drawOutbox();$('#agStop').hidden=!AG.busy;$('#agGo').disabled=AG.busy};
-function setFocus(v){AG.focus=v;$('#app').classList.toggle('agfocus',v);const b=$('#agFocus');if(b){b.setAttribute('aria-pressed',v);b.innerHTML=`${ic('side')}${v?'Show sidebar':'Focus mode'}`}}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-ctxadd],[data-ctxdel],[data-ptab],[data-mtab],#agFocus');if(!t||!t.closest('.agws'))return;
-  if(t.dataset.ctxadd){const k=t.dataset.ctxadd;AG.ctx=AG.ctx.includes(k)?AG.ctx.filter(x=>x!==k):[...AG.ctx,k].slice(-6);drawPanel();drawCtx();$('#agQ').focus();return}
-  if(t.dataset.ctxdel){AG.ctx=AG.ctx.filter(x=>x!==t.dataset.ctxdel);drawPanel();drawCtx();return}
-  if(t.dataset.ptab){AG.ptab=t.dataset.ptab;AG.pq='';drawPanel();return}
-  if(t.dataset.mtab){AG.mtab=t.dataset.mtab;$('.agpanes').dataset.m=AG.mtab;$$('[data-mtab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mtab===AG.mtab));return}
-  if(t.id==='agFocus'){setFocus(!AG.focus)}});
-document.addEventListener('input',e=>{if(e.target.id==='agPq'){AG.pq=e.target.value;clearTimeout(AG.pqt);AG.pqt=setTimeout(()=>{drawPanel();const i=$('#agPq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},180)}});
-document.addEventListener('change',e=>{if(e.target.id==='agPcat'){AG.pcat=e.target.value;drawPanel()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&AG.focus&&CUR==='agent'&&!document.querySelector('.drawer.on,.modal.on,.pal.on'))setFocus(false)});
-addEventListener('hashchange',()=>{if(location.hash!=='#agent'&&AG.focus)setFocus(false)});
-
+   <div class="obb">${canSend?`<button class="btn acc sm" data-obsend="${esc(o.key)}" ${o.status==='sending'?'disabled':''}>${ic('bolt')}${o.status==='sending'?'Sending...':AG.armed===o.key?'Click again to send to '+esc(o.to):'Send from Gmail'}</button>`:`<button class="btn acc sm" data-obgmail="${esc(o.key)}">${ic('ext')}${o.status==='opened'?'Open in Gmail again':'Open in Gmail to send'}</button>${o.status==='opened'?`<button class="btn sm" data-obdone="${esc(o.key)}">${ic('check')}I sent it</button>`:''}`}<button class="btn sm" data-obcopy="${esc(o.key)}">${ic('copy')}Copy</button><button class="btn ghost sm" data-obdel="${esc(o.key)}">Discard</button></div></div>`).join('')}
+  ${S.length?`<details class="obsent"><summary>Sent ${S.length}</summary>${S.slice(0,20).map(o=>`<div class="li"><span class="t"><b>${esc(o.name)} · ${esc(o.co)}</b><small>${esc(o.subject)} · ${esc(fts(o.sentAt||o.ts))}</small></span>${safe(o.url)?`<a class="btn ghost ic sm" href="${esc(safe(o.url))}" target="_blank" rel="noopener" aria-label="Open in Gmail">${ic('ext')}</a>`:''}</div>`).join('')}</details>`:''}`;drawSide()}
 async function obSend(k){const o=TR[k];if(!o||o.status==='sending'||o.status==='sent')return;const card=$(`[data-ob="${k}"]`);
   const get=f=>card?$(`[data-obf="${f}"]`,card).value:o[f];const to=get('to').trim(),subject=get('subject'),body=get('body');
-  if(!EMAIL_RE.test(to)){toast('Check the email address first');return}if(!AG.mcp){toast('Gmail is not available in this view');return}
+  if(!EMAIL_RE.test(to)){toast('Check the email address first');return}
   if(AG.armed!==k){AG.armed=k;clearTimeout(AG.armT);AG.armT=setTimeout(()=>{AG.armed=null;drawOutbox()},6000);put(k,{...o,to,subject,body});drawOutbox();return}
-  AG.armed=null;
-  put(k,{...o,to,subject,body,status:'sending'});drawOutbox();
-  try{const r=await AG.mcp.callTool('Gmail','send_message',{to:[to],subject,body});const p=r.payload||{};
-    obLogSent(k,p.viewUrl||'',p.id||'');}
-  catch(e){obFail(k,e)}}
+  AG.armed=null;put(k,{...o,to,subject,body,status:'sending'});drawOutbox();
+  try{const r=await gmailSend(to,subject,body);obLogSent(k,r.url,r.id)}catch(e){obFail(k,e)}}
 function obLogSent(k,url,gid){const o=TR[k];if(!o)return;const to=o.to,subject=o.subject;
-    put(k,{...o,status:'sent',sentAt:Date.now(),url:url||'',gid:gid||''});
-    let c=(o.ck&&findContact(o.ck))||CONTACTS.find(x=>x.email&&x.email.toLowerCase()===to.toLowerCase())||CONTACTS.find(x=>norm(x.name)===norm(o.name)&&x.coN===norm(o.co));
-    if(!c){const ck='ct_'+uid6();put(ck,{name:o.name,co:o.co,title:'',email:to,url:'',school:'',alum:false,potential:'Medium',strength:1,stage:0,apps:o.role?[o.role]:[],tl:[],verified:o.src!=='guess'});refresh();c=findContact(ck)}
-    patchContact(c,{email:c.email||to,stage:Math.max(c.stage||0,1)},{kind:'outreach',text:`Email sent. ${subject}`});logEvent('outreach',/recruit/i.test(c.title||c.type||'')?'rec':'conn');
-    refresh();toast(`Logged as sent to ${o.name}`)}
-function obFail(k,e){{const m={needs_reauth:'Reconnect Gmail in claude.ai Settings, Connectors, then try again.',server_not_connected:'Add the Gmail connector in claude.ai Settings, Connectors.',not_in_manifest:'Gmail is turned off for this page. Allow it when asked, then try again.',approval_required:'Sending needs your approval. Click Send again and choose Allow.',blocked_by_policy:'Sending email is unavailable for this account here.',server_unavailable:'Gmail did not answer, and the email may or may not have sent. Check your Gmail Sent folder before trying again.',upstream_error:'Gmail did not confirm, and the email may or may not have sent. Check your Gmail Sent folder before trying again.',tool_error:'Gmail refused it. '+((e&&e.message)||'')}[e&&e.code]||'Sending failed. Check your Gmail Sent folder before trying again.';
-    put(k,{...TR[k],status:'failed',err:m});drawOutbox()}}
+  put(k,{...o,status:'sent',sentAt:Date.now(),url:url||'',gid:gid||''});
+  let c=(o.ck&&findContact(o.ck))||CONTACTS.find(x=>x.email&&x.email.toLowerCase()===to.toLowerCase())||CONTACTS.find(x=>norm(x.name)===norm(o.name)&&x.coN===norm(o.co));
+  if(!c){const ck='ct_'+uid6();put(ck,{name:o.name,co:o.co,title:'',email:to,url:'',school:'',alum:false,potential:'Medium',strength:1,stage:0,apps:o.role?[o.role]:[],tl:[],verified:o.src!=='guess'});refresh();c=findContact(ck)}
+  patchContact(c,{email:c.email||to,stage:Math.max(c.stage||0,1)},{kind:'outreach',text:`Email sent. ${subject}`});logEvent('outreach',/recruit/i.test(c.title||c.type||'')?'rec':'conn');
+  refresh();drawOutbox();toast(`Logged as sent to ${o.name}`)}
+function obFail(k,e){const m={needs_reauth:'Reconnect Gmail in claude.ai Settings, Connectors, then try again.',server_not_connected:'Add the Gmail connector in claude.ai Settings, Connectors.',not_in_manifest:'Gmail is turned off for this page. Allow it when asked, then try again.',approval_required:'Sending needs your approval. Click Send again and choose Allow.',blocked_by_policy:'Sending email is unavailable for this account here.',server_unavailable:'Gmail did not answer, and the email may or may not have sent. Check your Sent folder before trying again.',upstream_error:'Gmail did not confirm, and the email may or may not have sent. Check your Sent folder before trying again.',tool_error:'Gmail refused it. '+((e&&e.message)||'')}[e&&e.code]||(e&&e.message)||'Sending failed. Check your Sent folder before trying again.';
+  put(k,{...TR[k],status:'failed',err:m});drawOutbox()}
 
-document.addEventListener('submit',e=>{if(e.target.id!=='agForm')return;e.preventDefault();const q=$('#agQ');const v=q.value;q.value='';AG.draft='';agRun(v);VIEWS.agent_after()});
-document.addEventListener('keydown',e=>{if(e.target.id==='agQ'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#agForm').requestSubmit()}},true);
-document.addEventListener('click',e=>{const t=e.target.closest('[data-agsug],#agStop,#agClear,[data-obsend],[data-obcopy],[data-obdel],[data-grp],[data-gall],[data-grpmode]');if(!t)return;
-  if(t.dataset.agsug){agRun(t.dataset.agsug);VIEWS.agent_after();return}
+/* ---------- events ---------- */
+document.addEventListener('submit',e=>{if(e.target.id!=='agForm')return;e.preventDefault();const q=$('#agQ');const v=q.value;if(!v.trim())return;AG.draft='';AG.pop=false;agRun(v)});
+document.addEventListener('keydown',e=>{if(e.target.id==='agQ'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#agForm').requestSubmit()}
+  if(e.key==='Escape'&&CUR==='agent'){if(AG.pop){AG.pop=false;drawComposer()}else if(AG.ob){AG.ob=false;$('#cgOp').classList.remove('on')}}},true);
+document.addEventListener('input',e=>{const id=e.target.id;
+  if(id==='agQ'){AG.draft=e.target.value;autosize(e.target);return}
+  if(id==='cgq'){AG.cq=e.target.value;drawSide();return}
+  if(id==='cgPq'){AG.pq=e.target.value;const p=$('#cgPop');if(p){p.outerHTML=attachPop();const i=$('#cgPq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}return}
+  const f=e.target.dataset&&e.target.dataset.obf;if(!f)return;const k=e.target.closest('[data-ob]').dataset.ob;const o=TR[k];if(o){TR[k]={...o,[f]:e.target.value};clearTimeout(AG.svt);AG.svt=setTimeout(()=>save(k),600)}});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-grp],[data-gall],[data-grpmode]');
+  if(g){if(g.dataset.grp){const k=g.dataset.grp;AV.gcol.has(k)?AV.gcol.delete(k):AV.gcol.add(k);render();return}if(g.dataset.gall){AV.gall.add(g.dataset.gall);render();return}AV.group=g.dataset.grpmode==='1';AV.page=0;render();return}
+  if(CUR!=='agent'&&!e.target.closest('#modal'))return;
+  if(AG.pop&&!e.target.closest('#cgPop,[data-cg="attach"],[data-ctxadd]')){AG.pop=false;drawComposer()}
+  const t=e.target.closest('[data-cg],[data-agsug],[data-chat],[data-chatdel],[data-cpy],[data-ctxadd],[data-ctxdel],#agStop,[data-obsend],[data-obcopy],[data-obdel],[data-obgmail],[data-obdone],#agKeyDel');if(!t)return;const a=t.dataset.cg;
+  if(a==='side'){AG.side=!AG.side;$('#cg').classList.toggle('noside',!AG.side);return}
+  if(a==='new'){if(AG.busy)return;AG.cid=null;AG.ctx=[];AG.draft='';if(innerWidth<=900){AG.side=false;$('#cg').classList.add('noside')}drawSide();drawMsgs();return}
+  if(a==='outbox'){AG.ob=!AG.ob;$('#cgOp').classList.toggle('on',AG.ob);return}
+  if(a==='settings'||a==='model'){openSettings();return}
+  if(a==='attach'){AG.pop=!AG.pop;AG.pq='';drawComposer();return}
+  if(a==='web'){AG.web=!AG.web;AGK.web=AG.web;agkSave();t.setAttribute('aria-pressed',AG.web);drawSrc();return}
+  if(a==='gmail'){if(gmailVia()){AG.gmail=AG.gmail===false;t.setAttribute('aria-pressed',AG.gmail!==false);drawSrc()}else gConnect();return}
+  if(a==='retry'){agRun('',true);return}
+  if(t.dataset.agsug){agRun(t.dataset.agsug);return}
+  if(t.dataset.chat){if(AG.busy)return;AG.cid=t.dataset.chat;if(innerWidth<=900){AG.side=false;$('#cg').classList.add('noside')}drawSide();drawMsgs();return}
+  if(t.dataset.chatdel){if(AG.busy)return;const id=t.dataset.chatdel;const old=TR['agc_'+id],ol=TR.agent_chats;put('agent_chats',{list:chatList().filter(c=>c.id!==id)});drop('agc_'+id);if(AG.cid===id)AG.cid=null;drawSide();drawMsgs();toast('Chat deleted',()=>{put('agc_'+id,old);put('agent_chats',ol);drawSide()});return}
+  if(t.dataset.cpy!==undefined){const m=agLog()[+t.dataset.cpy];if(m){copy(m.t);toast('Copied')}return}
+  if(t.dataset.ctxadd){const k=t.dataset.ctxadd;AG.ctx=AG.ctx.includes(k)?AG.ctx.filter(x=>x!==k):[...AG.ctx,k].slice(-6);drawComposer();return}
+  if(t.dataset.ctxdel){AG.ctx=AG.ctx.filter(x=>x!==t.dataset.ctxdel);drawComposer();return}
   if(t.id==='agStop'){AG.ctl&&AG.ctl.abort();return}
-  if(t.id==='agClear'){const old=TR.agent_chat;put('agent_chat',{m:[]});refresh();toast('Chat cleared',()=>{put('agent_chat',old);refresh()});return}
   if(t.dataset.obsend){obSend(t.dataset.obsend);return}
-  if(t.dataset.obcopy){const o=TR[t.dataset.obcopy];const card=t.closest('[data-ob]');copy(`To ${$('[data-obf="to"]',card).value}\nSubject ${$('[data-obf="subject"]',card).value}\n\n${$('[data-obf="body"]',card).value}`);toast('Copied');return}
+  if(t.dataset.obcopy){const card=t.closest('[data-ob]');copy(`To ${$('[data-obf="to"]',card).value}\nSubject ${$('[data-obf="subject"]',card).value}\n\n${$('[data-obf="body"]',card).value}`);toast('Copied');return}
   if(t.dataset.obdel){const k=t.dataset.obdel,o=TR[k];drop(k);drawOutbox();toast('Discarded',()=>{put(k,o);drawOutbox()});return}
-  if(t.dataset.grp){const k=t.dataset.grp;AV.gcol.has(k)?AV.gcol.delete(k):AV.gcol.add(k);render();return}
-  if(t.dataset.gall){AV.gall.add(t.dataset.gall);render();return}
-  if(t.dataset.grpmode!==undefined){AV.group=t.dataset.grpmode==='1';AV.page=0;render();return}});
-document.addEventListener('input',e=>{if(e.target.id==='agQ'){AG.draft=e.target.value;return}const f=e.target.dataset&&e.target.dataset.obf;if(!f)return;const k=e.target.closest('[data-ob]').dataset.ob;const o=TR[k];if(o){TR[k]={...o,[f]:e.target.value};clearTimeout(AG.svt);AG.svt=setTimeout(()=>save(k),600)}});
-if(window.claude&&window.claude.use){
-  window.claude.use('sample').then(s=>{AG.sam=s||null;AG.tried=true;if(CUR==='agent')render();const n=$('.nv[data-v="agent"]');if(n)n.hidden=false}).catch(()=>{AG.tried=true});
-  window.claude.use('mcp').then(m=>{AG.mcp=m||null}).catch(()=>{});
-}else AG.tried=true;
-
-document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='agPList')AG.pst=e.target.scrollTop},true);
-
-document.addEventListener('submit',async e=>{if(e.target.id!=='agSetForm')return;e.preventDefault();const k=$('#agKey').value.trim(),m=$('#agModel').value,w=$('#agWeb').checked,msg=$('#agSetMsg');
-  if(!/^sk-ant-/.test(k)){msg.textContent='That does not look like an Anthropic API key. It starts with sk-ant-';msg.style.color='var(--bad)';return}
-  msg.style.color='';msg.textContent='Testing the key...';const old={...AGK};Object.assign(AGK,{key:k,model:m,web:w});
-  try{await apiCall({model:'claude-haiku-5-5',max_tokens:5,messages:[{role:'user',content:'Reply OK'}]});agkSave();closeModal&&$('#modal').classList.contains('on')&&closeModal();toast('Agent ready');refresh()}
-  catch(err){Object.keys(AGK).forEach(x=>delete AGK[x]);Object.assign(AGK,old);msg.style.color='var(--bad)';msg.textContent=err.message||'The key did not work.'}});
-document.addEventListener('click',e=>{const t=e.target.closest('#agKeyDel,#agSettings,[data-obgmail],[data-obdone]');if(!t)return;
-  if(t.id==='agKeyDel'){Object.keys(AGK).forEach(x=>delete AGK[x]);try{localStorage.removeItem(AGK_KEY)}catch(e){}if($('#modal').classList.contains('on'))closeModal();toast('Key removed from this browser');refresh();return}
-  if(t.id==='agSettings'){openModal('Agent settings',`<div class="mb agset">${agSetHTML()}</div>`);return}
   if(t.dataset.obgmail){const k=t.dataset.obgmail,o=TR[k],card=t.closest('[data-ob]');const to=$('[data-obf="to"]',card).value.trim(),su=$('[data-obf="subject"]',card).value,bo=$('[data-obf="body"]',card).value;
     if(!EMAIL_RE.test(to)){toast('Check the email address first');return}
-    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(bo)}`,'_blank','noopener');
-    put(k,{...o,to,subject:su,body:bo,status:'opened'});drawOutbox();return}
-  if(t.dataset.obdone){obLogSent(t.dataset.obdone,'');return}});
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(bo)}`,'_blank','noopener');put(k,{...o,to,subject:su,body:bo,status:'opened'});drawOutbox();return}
+  if(t.dataset.obdone){obLogSent(t.dataset.obdone,'');return}
+  if(t.id==='agKeyDel'){Object.keys(AGK).forEach(x=>delete AGK[x]);try{localStorage.removeItem(AGK_KEY)}catch(e){}GM.tok=null;if($('#modal').classList.contains('on'))closeModal();toast('Key removed from this browser');agFull();return}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='agSetForm')return;e.preventDefault();const k=$('#agKey').value.trim(),m=$('#agModel').value,w=$('#agWeb').checked,gc=$('#agGcid')?$('#agGcid').value.trim():AGK.gcid,msg=$('#agSetMsg');
+  const bad=t=>{msg.style.color='var(--bad)';msg.textContent=t};
+  if(!/^sk-ant-/.test(k))return bad('That does not look like an Anthropic API key. It starts with sk-ant-');
+  if(gc&&!/\.apps\.googleusercontent\.com$/.test(gc))return bad('The Google client ID should end in .apps.googleusercontent.com');
+  msg.style.color='';msg.textContent='Testing the key...';const old={...AGK};Object.assign(AGK,{key:k,model:m,web:w,gcid:gc||''});AG.web=w;
+  try{await apiCall({model:'claude-haiku-5-5',max_tokens:5,messages:[{role:'user',content:'Reply OK'}]});agkSave();if($('#modal').classList.contains('on'))closeModal();toast('Agent ready');agFull()}
+  catch(err){Object.keys(AGK).forEach(x=>delete AGK[x]);Object.assign(AGK,old);bad(err.message||'The key did not work.')}});
+addEventListener('resize',()=>{if(CUR==='agent'&&innerWidth<=900&&AG.side){AG.side=false;const c=$('#cg');c&&c.classList.add('noside')}});
+if(window.claude&&window.claude.use){
+  window.claude.use('sample').then(s=>{AG.sam=s||null;AG.tried=true;agFull()}).catch(()=>{AG.tried=true});
+  window.claude.use('mcp').then(m=>{AG.mcp=m||null;agSoft()}).catch(()=>{});
+}else AG.tried=true;
 /* ---------- quick add ---------- */
 function quickAdd(kind='app',pre={}){
   const K=[['app','Application'],['contact','Contact'],['task','Task or event'],['interview','Interview'],['story','STAR story']];
@@ -1691,7 +1973,7 @@ $('#pall').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');b&
 
 function help(){openModal('Keyboard shortcuts',`<div class="mb"><div class="props" style="grid-template-columns:9em minmax(0,1fr)">${[['⌘K or Ctrl K','Search and commands'],['/','Filter the current list'],['N','Create something new'],['G then H','Home'],['G then O','Overview'],['G then A','Applications'],['G then C','Contacts'],['G then R','Referral pipeline'],['G then W','Companies'],['G then I','Interviews'],['G then L','Analytics'],['G then K','Calendar and tasks'],['G then T','Outreach templates'],['B','Table or board, in Applications'],['[','Collapse the sidebar'],['Esc','Close panels']].map(([k,d])=>`<span>${k.split(' ').map(x=>/^(then|or)$/.test(x)?x:`<kbd>${esc(x)}</kbd>`).join(' ')}</span><span>${d}</span>`).join('')}</div></div>`)}
 function toggleRail(){const m=!$('#app').classList.contains('mini');$('#app').classList.toggle('mini',m);setPref({mini:m});setTimeout(render,240)}
-function savedViews(){const V=PREFS().views||[];$('#savedViews').innerHTML=V.map(v=>`<div style="display:flex;align-items:center"><button class="nv" style="flex:1" data-view="${esc(v.id)}">${ic('star')}<span>${esc(v.name)}</span></button><button class="btn ghost ic sm hide-s" data-delview="${esc(v.id)}" aria-label="Delete view ${esc(v.name)}" style="width:26px;height:26px">${ic('x')}</button></div>`).join('')||'<p class="note" style="padding:0 9px;margin:0">Save filters from Applications to pin them here.</p>'}
+function savedViews(){const V=PREFS().views||[];$('#savedViews').hidden=!V.length;$('#savedViews').innerHTML=(V.length?'<div class="sec">Saved views</div>':'')+V.map(v=>`<div style="display:flex;align-items:center"><button class="nv" style="flex:1" data-view="${esc(v.id)}">${ic('star')}<span>${esc(v.name)}</span></button><button class="btn ghost ic sm hide-s" data-delview="${esc(v.id)}" aria-label="Delete view ${esc(v.name)}" style="width:26px;height:26px">${ic('x')}</button></div>`).join('')||'<p class="note" style="padding:0 9px;margin:0">Save filters from Applications to pin them here.</p>'}
 
 /* ---------- events ---------- */
 let dragK=null,dragC=null;
@@ -1774,11 +2056,11 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
 document.addEventListener('contextmenu',e=>{const r=e.target.closest('[data-row],[data-card]');if(!r)return;e.preventDefault();appMenu(findApp(r.dataset.row||r.dataset.card),e.clientX,e.clientY)});
 document.addEventListener('dblclick',e=>{const r=e.target.closest('[data-row]');if(r&&!e.target.closest('select,input,button,a'))openApp(r.dataset.row)});
 document.addEventListener('dragstart',e=>{const c=e.target.closest('[data-card],[data-ccard]');if(!c)return;dragK=c.dataset.card||null;dragC=c.dataset.ccard||null;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragK||dragC)}catch(x){}});
-document.addEventListener('dragend',e=>{$$('.kc.drag').forEach(x=>x.classList.remove('drag'));$$('.col.over').forEach(x=>x.classList.remove('over'))});
-document.addEventListener('dragover',e=>{const col=e.target.closest('[data-drop],[data-dropstage]');if(!col)return;e.preventDefault();$$('.col.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
+document.addEventListener('dragend',e=>{$$('.kc.drag,.pc.drag').forEach(x=>x.classList.remove('drag'));$$('.col.over,.lane.over').forEach(x=>x.classList.remove('over'))});
+document.addEventListener('dragover',e=>{const col=e.target.closest('[data-drop],[data-dropstage]');if(!col)return;e.preventDefault();$$('.col.over,.lane.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over')});
 document.addEventListener('drop',e=>{const col=e.target.closest('[data-drop],[data-dropstage]');if(!col)return;e.preventDefault();
   if(dragK&&col.dataset.drop){const a=findApp(dragK);setAs(a,col.dataset.drop);refresh()}
-  if(dragC&&col.dataset.dropstage!==undefined){const c=findContact(dragC);setStage(c,+col.dataset.dropstage);refresh()}dragK=dragC=null});
+  if(dragC&&col.dataset.dropstage!==undefined){const c=findContact(dragC);const ln=LANES.find(l=>l[1][0]===+col.dataset.dropstage);if(!(ln&&ln[1].includes(c.stage)))setStage(c,+col.dataset.dropstage);refresh()}dragK=dragC=null});
 document.addEventListener('keydown',e=>{const k=e.key;
   if(k==='Enter'){const c=e.target.closest&&e.target.closest('[data-card],[data-ccard]');if(c){c.dataset.card?openApp(c.dataset.card):openContact(c.dataset.ccard);return}}
   if((e.metaKey||e.ctrlKey)&&k.toLowerCase()==='k'){e.preventDefault();$('#pal').classList.contains('on')?closePal():openPal();return}
@@ -1810,6 +2092,8 @@ Promise.all([fetch('data/postings.json').then(r=>{if(!r.ok)throw 0;return r.json
   if(uid){const snap=await db.collection('data/users/'+uid).get();clearTimeout(tm);const remote={};snap.docs.forEach(d=>{const x=d.data();if(x&&x.k)remote[x.k]=x.v});
     const localOnly=Object.keys(TR).filter(k=>!(k in remote));TR={...TR,...remote};local();for(const k of localOnly)await save(k);if(loaded){if(PREFS().mini&&innerWidth>760)$('#app').classList.add('mini');savedViews();refresh()}}
 }catch(e){saveUI()}})();
+
+document.addEventListener('click',e=>{if(e.target.closest('#aMore')){AV.more=!AV.more;render()}});
 }
 </script>
 </body>
