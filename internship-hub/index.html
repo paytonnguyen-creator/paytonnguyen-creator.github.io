@@ -598,7 +598,7 @@ const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
 const AVC=['#2747f5','#127a52','#a65d00','#5b47c7','#c2361f','#0e7490','#4d5560','#9d3f8c'];
 const initials=s=>String(s||'?').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
 const av=(name,cls='')=>`<span class="av ${cls}" style="background:${AVC[hue(name)%AVC.length]}" aria-hidden="true">${esc(initials(name))}</span>`;
-const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const plural=(n,w,p)=>`${n} ${n===1?w:(p||w+'s')}`;
 
 /* ---------- vocabulary ---------- */
 const STATUSES=['Interested','Researching','Networking','Referral Pending','Ready to Apply','Applied','Online Assessment','Interviewing','Offer','Rejected','Withdrawn'];
@@ -808,9 +808,9 @@ VIEWS.overview=()=>{
     dls=APPS.filter(a=>a.dl&&dayDiff(a.dl)>=0&&dayDiff(a.dl)<=30&&!['Rejected','Withdrawn','Offer'].includes(a.as)).sort((a,b)=>a.dl.localeCompare(b.dl)).slice(0,5),
     opp=APPS.filter(a=>!a.arch&&(a.el==='yes'||a.el==='check')&&(!a.as||['Interested','Researching','Networking','Referral Pending','Ready to Apply'].includes(a.as))).sort((x,y)=>y.smart-x.smart).slice(0,6),
     pend=CONTACTS.filter(c=>c.stage===5),fol=CONTACTS.filter(c=>c.due),act=activity();
-  return `<div class="vh"><div><h1>${greet}</h1><p>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}. ${pr.length?`${plural(pr.length,'thing')} worth doing today, best first.`:'Nothing urgent. Pick a strong fit below and start networking.'}</p></div><div class="acts"><button class="btn" data-go="applications">${ic('brief')}Applications</button><button class="btn pri" data-qa="app">${ic('plus')}Add application</button></div></div>
+  return `<div class="vh"><div><h1>${greet}</h1><p>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}. ${pr.length?`${plural(pr.length,'priority','priorities')} for today, most important first.`:'Nothing urgent. Pick a strong fit below and start networking.'}</p></div><div class="acts"><button class="btn" data-go="applications">${ic('brief')}Applications</button><button class="btn pri" data-qa="app">${ic('plus')}Add application</button></div></div>
   <div class="grid g4 stag">
-   ${[['In pipeline',tr.length,`${APPS.filter(a=>!a.as&&(a.el==='yes')).length} more open roles fit`],['Applied',ap.length,ap.length?`${Math.round(iv.length/Math.max(1,ap.length)*100)}% reached an assessment or interview`:'Mark applications as you submit them'],['Assessments and interviews',iv.length,`${IVS().filter(i=>i.at&&dayDiff(i.at.slice(0,10))>=0).length} scheduled`],['Referrals received',rr,`${pend.length} pending, ${of.length} ${of.length===1?'offer':'offers'}`]].map(([l,v,d])=>`<div class="card stat"><h3>${l}</h3><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join('')}
+   ${[['In pipeline',tr.length,`${APPS.filter(a=>!a.as&&(a.el==='yes')).length} more open roles match your focus`],['Applied',ap.length,ap.length?`${Math.round(iv.length/Math.max(1,ap.length)*100)}% reached an assessment or interview`:'Mark applications as you submit them'],['Assessments and interviews',iv.length,`${IVS().filter(i=>i.at&&dayDiff(i.at.slice(0,10))>=0).length} scheduled`],['Referrals received',rr,`${pend.length} pending, ${of.length} ${of.length===1?'offer':'offers'}`]].map(([l,v,d])=>`<div class="card stat"><h3>${l}</h3><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join('')}
   </div>
   <div class="card" style="margin-top:14px"><h3>Pipeline<span class="more note">${plural(tr.length,'tracked application')}</span></h3>
    ${tr.length?`<div style="display:flex;height:14px;border-radius:4px;overflow:hidden;margin:12px 0 10px;gap:2px">${gs.filter(g=>g.v).map(g=>`<span title="${g.n} ${g.v}" style="flex:${g.v};background:${g.c}"></span>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--ink2)">${gs.map(g=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${g.c};margin-right:6px"></i>${g.n} <b class="mono">${g.v}</b></span>`).join('')}</div>`:`<div class="empty"><b>No applications tracked yet</b>Set a status on any posting in Applications, or drag it onto the board.</div>`}
@@ -828,8 +828,8 @@ VIEWS.overview=()=>{
   </div>
   <div class="grid g3" style="margin-top:14px;align-items:start">
    <div class="card" style="grid-column:span 2"><h3>${ic('star')}Priority opportunities<button class="more lnk" data-go="applications">See all</button></h3>${runList(opp.map(a=>({lg:a.co,t:`${a.co} · ${a.role}`,s:[a.hook,a.c.slice(0,2).map(k=>CATN[k]).join(', '),a.loc].filter(Boolean).join(' · '),r:a.as||'',run:()=>openApp(a.key)})))}</div>
-   <div class="card"><h3>${ic('clock')}Needs a follow-up</h3>${fol.length?runList(fol.slice(0,5).map(c=>({av:c.name,t:c.name,s:c.due.why,run:()=>openContact(c.key)}))):'<div class="empty"><b>No follow-ups due</b>Log outreach on a contact and reminders appear here after 6 days.</div>'}
-    <h3 style="margin-top:18px">Recent activity</h3>${act.length?runList(act.map(x=>({...x,ic:'clock',s:`${x.s} · ${fts(x.ts)}`}))):'<div class="empty">Changes you make show up here.</div>'}</div>
+   <div class="card"><h3>${ic('clock')}Needs a follow-up</h3>${fol.length?runList(fol.slice(0,5).map(c=>({av:c.name,t:c.name,s:c.due.why,run:()=>openContact(c.key)}))):'<div class="empty"><b>No follow-ups due</b>Log outreach on a contact, and a reminder will appear here after six days.</div>'}
+    <h3 style="margin-top:18px">Recent activity</h3>${act.length?runList(act.map(x=>({...x,ic:'clock',s:`${x.s} · ${fts(x.ts)}`}))):'<div class="empty">Your recent changes will appear here.</div>'}</div>
   </div>`};
 
 /* ---------- applications ---------- */
@@ -1103,22 +1103,22 @@ function openTask(k){const t=TR[k];if(!t)return;quickAdd('task',{...t,key:k})}
 
 /* ---------- outreach templates ---------- */
 const OV={ck:'',kind:'connect',hook:'alum',role:'',team:'',detail:''};
-function tplText(kind){const c=findContact(OV.ck),N=(c?c.name.split(' ')[0]:'')||'there',C=(c&&c.co)||'the company',R=OV.role||'the Summer 2027 internship',T=OV.team||'team',D=OV.detail||`your team's recent work`;
- const me='a junior at UC Berkeley double majoring in data science and cognitive science, currently interning at RSM on AI, product and analytics work';
+function tplText(kind){const c=findContact(OV.ck),N=(c?c.name.split(' ')[0]:'')||'there',C=(c&&c.co)||'the company',R=OV.role?OV.role+' role':'Summer 2027 internship',RJ=OV.role||'____',T=OV.team||'team',D=OV.detail||`your team's recent work`;
+ const me='a junior at UC Berkeley double majoring in data science and cognitive science, currently interning at RSM on AI, product, and analytics work';
  const H=OV.hook;
- if(kind==='connect'){if(H==='warm')return `Hi ${N}, hope you're well! I saw you're at ${C} now and I'm applying to the ${R}. I'd love to hear how you like it and what the ${T} is like. Would you have 15 minutes for a quick call soon?`;
-  if(H==='alum')return `Hi ${N}, fellow Golden Bear here! I study data science and cognitive science and intern at RSM on AI and product work. I'm applying to ${C}'s ${R} and would value 15 minutes to hear about your path to the ${T}. Open to connecting?`;
-  if(H==='rec')return `Hi ${N}, I'm a UC Berkeley junior in data science and cognitive science, interning at RSM on AI and analytics. I'm applying to ${C}'s ${R} and would appreciate a quick word on timeline and eligibility for students graduating in May 2028. Thank you!`;
+ if(kind==='connect'){if(H==='warm')return `Hi ${N}, I hope you're well. I saw that you're at ${C}, and I'm applying to the ${R}. I would love to hear what working on the ${T} is like. Would you have 15 minutes for a quick call soon?`;
+  if(H==='alum')return `Hi ${N}, fellow Golden Bear here! I study data science and cognitive science and intern at RSM in AI and product. I'm applying to ${C}'s ${R} and would value 15 minutes to hear about your path to the ${T}. Open to connecting?`;
+  if(H==='rec')return `Hi ${N}, I'm a UC Berkeley junior in data science and cognitive science, interning at RSM in AI and analytics. I'm applying to ${C}'s ${R} and would appreciate a quick word on timeline and eligibility for students graduating in May 2028. Thank you!`;
   return `Hi ${N}, I'm a UC Berkeley junior in data science and cognitive science and an AI and analytics intern at RSM. I'm applying to ${C}'s ${R} and would love to hear how you got into the ${T}. Open to connecting?`}
  if(kind==='ask')return `Thanks for connecting, ${N}! I've been reading about ${D}, and it's a big reason ${C} is near the top of my list. I'm applying to the ${R} and would love to learn how your team works and what makes interns successful there.\n\nWould you have 15 minutes for a quick call in the next two weeks? I'm happy to work around your schedule.\n\nBest,\nPayton`;
- if(kind==='email')return `Hi ${N},\n\nI hope your week is going well. My name is Payton Nguyen, and I'm ${me}. I've also built analytics case studies on user retention and AI support automation.\n\nI came across your profile while researching ${C}, and your work on the ${T} stood out to me. I'm applying for the ${R} this cycle and would really appreciate 15 minutes to hear about your experience and any advice you have.\n\nWould you be open to a short call in the next couple of weeks? I'm happy to work around your schedule.\n\nBest,\nPayton Nguyen\nUC Berkeley, Data Science and Cognitive Science`;
- if(kind==='nudge')return `Hi ${N}, just bumping this in case it got buried. I know things get busy, so no worries if now isn't a good time. I'd still really value even 10 minutes to hear about your experience at ${C}.`;
- if(kind==='refer')return `This was really helpful, thank you. I'm planning to apply for the ${R} this week, and based on what we talked about I think it fits my background well. Would you feel comfortable referring me? And if that's not something you can do, is there someone on the team you'd suggest I talk to next?`;
- if(kind==='thanks')return `Hi ${N},\n\nThank you again for taking the time to chat today. Your point about ${D} really changed how I'm thinking about the role.\n\nAs mentioned, here is everything for the referral so it's quick on your end.\nRole ${R}, job ID ____, posting link ____\nResume attached\nShort blurb you're welcome to paste in. Payton is ${me}. He cofounded AI Solutions @ Berkeley and has built analytics projects on user retention and AI support automation.\n\nThanks so much, and I'll keep you posted on how it goes.\n\nBest,\nPayton Nguyen`;
+ if(kind==='email')return `Hi ${N},\n\nI hope your week is going well. My name is Payton Nguyen, and I'm ${me}. I have also built Degree Ledger, a Berkeley degree requirement tracker, and a court demand simulation for public parks.\n\nI came across your profile while researching ${C}, and your work on the ${T} stood out to me. I'm applying for the ${R} this cycle and would really appreciate 15 minutes to hear about your experience and any advice you have.\n\nWould you be open to a short call in the next couple of weeks? I'm happy to work around your schedule.\n\nBest,\nPayton Nguyen\nUC Berkeley, Data Science and Cognitive Science`;
+ if(kind==='nudge')return `Hi ${N}, I wanted to follow up in case my last message got buried. I know things get busy, so no worries if now isn't a good time. I would still value even 10 minutes to hear about your experience at ${C}.`;
+ if(kind==='refer')return `This was really helpful, thank you. I'm planning to apply for the ${R} this week, and based on our conversation, I think it fits my background well. Would you feel comfortable referring me? And if that's not something you can do, is there someone on the team you'd suggest I talk to next?`;
+ if(kind==='thanks')return `Hi ${N},\n\nThank you again for taking the time to chat today. Your point about ${D} really changed how I'm thinking about the role.\n\nAs mentioned, here is everything for the referral so it's quick on your end.\nRole ${RJ}, job ID ____, posting link ____\nResume attached\nShort blurb you're welcome to paste in. Payton is ${me}. He cofounded AI Solutions @ Berkeley and built Degree Ledger, a public Berkeley degree requirement tracker.\n\nThanks so much, and I'll keep you posted on how it goes.\n\nBest,\nPayton Nguyen`;
  return `Hi ${N}, I wanted to give you a quick update. I heard back about the ${R}, and I really appreciate you taking the time to help. I hope the rest of your month goes well!`}
 const TPLS=[['connect','Connection note','Day 0','A short, specific LinkedIn note, 300 characters at most.'],['ask','Ask for a call','Day 1 to 2','Right after they accept. Make yes easy.'],['email','Cold email','Day 0 or 7','When you cannot connect, or as a second channel.'],['nudge','Follow-up nudge','Day 7','One nudge if no reply, then move on.'],['refer','Referral ask','End of call','In your own words, with an easy way out.'],['thanks','Thank-you and packet','Within 24 hours','Everything they need to refer you in two minutes.'],['close','Close the loop','When you hear back','Keeps the door open next cycle.']];
 VIEWS.outreach=()=>{const c=findContact(OV.ck),txt=tplText(OV.kind),apps=c?APPS.filter(a=>norm(a.co)===c.coN):[];
-  return `<div class="vh"><div><h1>Outreach templates.</h1><p>Seven messages that turn a cold note into a call and a referral. Pick the person and role, copy the message, and log it on their timeline in one click. Written to your style: professional, no colons or long dashes.</p></div></div>
+  return `<div class="vh"><div><h1>Outreach templates.</h1><p>Seven messages that turn a cold note into a call and a referral. Pick the person and role, copy the message, and log it on their timeline in one click. Each one is written in your style, professional and free of colons and long dashes.</p></div></div>
   <div class="grid" style="grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start" id="owrap">
    <div class="card"><label class="fld"><span>Person</span><select class="inp" id="oc"><option value="">Anyone</option>${CONTACTS.map(x=>`<option value="${esc(x.key)}"${x.key===OV.ck?' selected':''}>${esc(x.name)} · ${esc(x.co)}</option>`).join('')}</select></label>
     <label class="fld"><span>Role</span>${apps.length?`<select class="inp" id="orsel"><option value="">Type below or choose</option>${apps.map(a=>`<option${OV.role===a.role?' selected':''}>${esc(a.role)}</option>`).join('')}</select>`:''}<input class="inp" id="or" value="${esc(OV.role)}" placeholder="Summer 2027 Business Analyst Intern"></label>
@@ -1133,17 +1133,17 @@ TITLES.home='Home';
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HCOL=['#7d93ff','#a99bff','#5fd0a0','#f0b65a','#ff8b74','#6cc7f0','#e48bd6','#c9d46a','#9a9aa6'];
 const ASPIRE=[
- {cats:['ba','bas','da'],t:'Business analyst',tag:'Main target',d:'Working with data to help teams decide what to build, fix and fund. The role I am aiming for first.',ic:'chart'},
+ {cats:['ba','bas','da'],t:'Business analyst',tag:'Main target',d:'Using data to help teams decide what to build, fix, and fund.',ic:'chart'},
  {cats:['pm','ps'],t:'Product management',tag:'Long-term goal',d:'Owning where a product goes next, grounded in how people actually think and behave.',ic:'board'},
- {cats:['sc','mc','hc','su'],t:'Strategy consulting',tag:'Near-term path',d:'Structured problem solving for clients, with a real pull toward healthcare and sustainability work.',ic:'flow'},
+ {cats:['sc','mc','hc','su'],t:'Strategy consulting',tag:'Near-term path',d:'Structured problem-solving for clients, with a particular interest in healthcare and sustainability.',ic:'flow'},
  {cats:['da','ai','tc'],t:'Data, AI and transformation',tag:'Always in the toolkit',d:'Analytics and AI strategy that turn models into outcomes a business can measure.',ic:'bolt'}];
 const LOBES=[
- {id:'fr',n:'Frontal lobe',f:'Planning, judgment and decisions',s:'Strategy work. Breaking a messy client problem into a clear structure and a recommendation someone can act on.'},
- {id:'pa',n:'Parietal lobe',f:'Numbers and spatial reasoning',s:'Quantitative modeling in Python with pandas and scikit-learn, from logistic regression to queueing simulations.'},
- {id:'oc',n:'Occipital lobe',f:'Vision',s:'Data visualization and dashboards, like this site. If a chart needs a paragraph to explain it, it is the wrong chart.'},
- {id:'te',n:'Temporal lobe',f:'Language and memory',s:'Communication. Fluent in Vietnamese with intermediate Spanish, and years of Vietnamese and English translation at medical outreach clinics.'},
- {id:'ce',n:'Cerebellum',f:'Coordination and timing',s:'Execution. Club tennis at Cal and years of coaching taught me that reps and timing beat talent.'},
- {id:'bs',n:'Brainstem',f:'Keeps everything running',s:'Business operations. Audits, documentation pipelines and compliance logs at a regulated broker-dealer.'}];
+ {id:'fr',n:'Frontal lobe',f:'Planning, judgment, and decisions',s:'In strategy work, I break a messy client problem into a clear structure and a recommendation someone can act on.'},
+ {id:'pa',n:'Parietal lobe',f:'Numbers and spatial reasoning',s:'I build quantitative models in Python with pandas and scikit-learn, from regression models to discrete-event queueing simulations.'},
+ {id:'oc',n:'Occipital lobe',f:'Visual processing',s:'I design data visualizations and dashboards, including this site. If a chart needs a paragraph of explanation, it is the wrong chart.'},
+ {id:'te',n:'Temporal lobe',f:'Language and memory',s:'I am fluent in Vietnamese, speak intermediate Spanish, and spent three years translating between Vietnamese and English for patients with M.E.M.O. Medical Outreach.'},
+ {id:'ce',n:'Cerebellum',f:'Coordination and timing',s:'Tennis, from NCAA Division III at Occidental to Cal Club Tennis and three years of coaching, taught me that consistent practice and good timing beat raw talent.'},
+ {id:'bs',n:'Brainstem',f:'Keeping everything running',s:'At DirectPath Financial, a regulated broker-dealer, I traced account workflows, fixed recurring documentation errors, and audited records for SEC compliance.'}];
 let LOBE='fr';
 const PRIO=['ba','da','pm','ps','sc','ai','tc','hc','su','mc','bas','ops','tpm','prg','fin'];
 function primCat(a){return PRIO.find(k=>a.c&&a.c.includes(k))||'ot'}
@@ -1157,7 +1157,7 @@ const fmt=n=>Number(n).toLocaleString('en-US');
 VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==='hc'||k==='su')).length;const fit=A.filter(a=>a.el==='yes'&&a.c.some(k=>RELW[k]>=.8)).length;
   const cos=new Set(A.map(a=>norm(a.co))).size,bay=A.filter(a=>a.reg==='Bay Area').length,fresh=APPS.filter(a=>a.isNew).length;
   const reg={};A.forEach(a=>{reg[a.reg||'Other']=(reg[a.reg||'Other']||0)+1});const R=Object.entries(reg).sort((a,b)=>b[1]-a[1]);const rmax=R[0]?R[0][1]:1;
-  const EL=[['yes','Eligible','var(--ok)'],['stretch','Stretch','var(--acc)'],['check','Check details','var(--warn)'],['no','Not eligible','var(--ink3)']].map(([k,n,c])=>({k,n,c,v:A.filter(a=>a.el===k).length}));
+  const EL=[['yes','Eligible','var(--ok)'],['stretch','Stretch','var(--acc)'],['check','Needs review','var(--warn)'],['no','Not eligible','var(--ink3)']].map(([k,n,c])=>({k,n,c,v:A.filter(a=>a.el===k).length}));
   const CO=COMPANIES.map(c=>({c,n:c.apps.filter(a=>!a.custom).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,8);const cmax=CO[0]?CO[0].n:1;
   const mq=[...new Map(A.filter(a=>domainOf(a.co)).map(a=>[domainOf(a.co),a.co])).values()].slice(0,36);
   const tracked=APPS.filter(a=>a.as&&!a.arch);const ST=STATUSES.map(s=>({s,v:tracked.filter(a=>a.as===s).length})).filter(x=>x.v);
@@ -1168,17 +1168,17 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
     <canvas id="brain" aria-label="An animated network of points shaped like a brain that turns into a chart of ${fmt(A.length)} internship roles by focus area as you scroll" role="img"></canvas>
     <div class="glow" id="hglow" aria-hidden="true"></div>
     <div class="slides">
-      ${slide(0,'UC Berkeley · Data and Cognitive Science','I’m Payton Nguyen.','Data science and cognitive science at UC Berkeley. I study how people think and what the data says, and I want to work where those two meet.',`<div class="cta"><a class="btn pri mag" href="#applications">${ic('brief')}Browse ${fmt(A.length)} roles</a><a class="btn mag ghostd" href="#overview">${ic('board')}Open my dashboard</a></div>`)}
-      ${slide(1,'Cognitive science','How people think, decide and choose.','The question underneath every product decision and every client problem.')}
-      ${slide(2,'Data science','What the numbers actually say.','Python, SQL and R to find the signal, then a recommendation that holds up.')}
-      ${slide(3,'Summer 2027','Every dot is a real opening.',`${fmt(cols.reduce((x,c)=>x+c.c,0))} of the ${fmt(A.length)} roles I track sit in my top focus areas. Point at a column to read it, click to open that list.`)}
+      ${slide(0,'UC Berkeley · Data Science and Cognitive Science','I’m Payton Nguyen.','I study data science and cognitive science at UC Berkeley, which means learning both how people think and what the data says. I want to work where the two meet.',`<div class="cta"><a class="btn pri mag" href="#applications">${ic('brief')}Browse ${fmt(A.length)} roles</a><a class="btn mag ghostd" href="#overview">${ic('board')}Open my dashboard</a></div>`)}
+      ${slide(1,'Cognitive science','How people think, decide, and choose.','It is the question beneath every product decision and every client problem.')}
+      ${slide(2,'Data science','What the numbers actually say.','I use Python, SQL, and R to find the signal, then turn it into a recommendation that holds up.')}
+      ${slide(3,'Summer 2027','Every dot is a real opening.',`Of the ${fmt(A.length)} roles I track, ${fmt(cols.reduce((x,c)=>x+c.c,0))} fall within my top focus areas. Hover over a column to see its count, or click it to open the list.`)}
     </div>
     <div class="hint" id="hint" aria-hidden="true"><span class="mouse"><i></i></span>Scroll to explore</div>
     <div class="prog" aria-hidden="true"><i id="hprog"></i></div>
   </div></section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">Career aspirations</span><h2 class="ser">Where I’m headed.</h2><p>Business analyst first, product management in the long run, and strategy consulting along the way. The numbers show how many roles in this hub fit each path.</p></div>
+    <div class="sh" data-rv><span class="eb2">Career aspirations</span><h2 class="ser">Where I’m headed.</h2><p>I am aiming for business analyst roles first, product management in the long run, and strategy consulting along the way. Each card shows how many roles in this hub fit that path.</p></div>
     <div class="asp">${ASPIRE.map((x,i)=>{const n=A.filter(a=>a.c.some(k=>x.cats.includes(k))).length,e=A.filter(a=>a.el==='yes'&&a.c.some(k=>x.cats.includes(k))).length;
       return `<button class="acard tilt" data-rv style="--d:${i*80}ms" data-aspire="${x.cats[0]}"><span class="ai">${ic(x.ic)}</span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span><span class="foot"><span><em class="num" data-count="${n}">0</em> roles</span><span><em class="num" data-count="${e}">0</em> eligible now</span>${ic('chev')}</span></button>`}).join('')}</div>
   </section>
@@ -1187,20 +1187,20 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
     <div class="sh" data-rv><span class="eb2">About me</span><h2 class="ser">What I’m doing now.</h2></div>
     <div class="about">
       <div class="tl2" data-rv>
-        ${[['Now','Catamaran Managed Services Intern, AI, Product and Analytics','RSM US · San Francisco · Fall 2026'],['Building','Cofounder and VP of Operations and Strategy','AI Solutions @ Berkeley · client projects with Life360 and Squarelink AI'],['Before','Business Operations Intern','DirectPath Financial · Costa Mesa · Summer 2026'],['Studying','Data Science and Cognitive Science','UC Berkeley · double major']].map(([k,t,s],i)=>`<div class="tli" style="--d:${i*90}ms"><span class="k">${k}</span><div><b>${esc(t)}</b><small>${esc(s)}</small></div></div>`).join('')}
+        ${[['Current','Catamaran Managed Services Intern (AI, Product & Analytics)','RSM US LLP · San Francisco · October 2026 to present'],['Leadership','Cofounder and Vice President of Operations & Strategy','AI Solutions @ Berkeley · Client engagements with Life360 and Squarelink AI'],['Previous','Business Operations Intern','DirectPath Financial · Costa Mesa · May to August 2026'],['Education','B.A. Data Science and B.A. Cognitive Science','University of California, Berkeley · Expected May 2028']].map(([k,t,s],i)=>`<div class="tli" style="--d:${i*90}ms"><span class="k">${k}</span><div><b>${esc(t)}</b><small>${esc(s)}</small></div></div>`).join('')}
       </div>
       <div class="snap" data-rv style="--d:120ms">
-        <div class="st"><em class="num" data-count="2">0</em><span>Majors, one for people and one for data</span></div>
+        <div class="st"><em class="num" data-count="2">0</em><span>Majors, one focused on people and one on data</span></div>
         <div class="st"><em class="num" data-count="8">0</em><span>Case studies on my portfolio</span></div>
-        <div class="st"><em class="num" data-count="4">0</em><span>Client projects with AI Solutions this fall</span></div>
-        <div class="st"><em class="num" data-count="3">0</em><span>Languages, English, Vietnamese and Spanish</span></div>
+        <div class="st"><em class="num" data-count="4">0</em><span>Client projects with AI Solutions @ Berkeley this fall</span></div>
+        <div class="st"><em class="num" data-count="3">0</em><span>Languages, including fluent Vietnamese and intermediate Spanish</span></div>
         <div class="tools"><span class="eb2">Toolkit</span><div>${['Python','pandas','scikit-learn','SQL','R','MATLAB','C++','JavaScript','Excel','PowerPoint'].map(t=>`<span class="tk">${t}</span>`).join('')}</div><a class="lnk2" href="https://paytonnguyen-creator.github.io" target="_blank" rel="noopener">See my case studies ${ic('ext')}</a></div>
       </div>
     </div>
   </section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">Cognitive science</span><h2 class="ser">How I think, mapped to a brain.</h2><p>A playful map of what each region is known for and the skill I bring that matches it. Point at a region.</p></div>
+    <div class="sh" data-rv><span class="eb2">Cognitive science</span><h2 class="ser">How I think, mapped to a brain.</h2><p>A playful map that pairs what each region of the brain is known for with a skill I bring. Hover over or select a region to explore.</p></div>
     <div class="bmap" data-rv>
       <div class="bwrap tilt3" id="bwrap">${brainSVG()}</div>
       <div class="bcard" id="bcard">${lobeCard()}</div>
@@ -1208,24 +1208,24 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   </section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">Live numbers</span><h2 class="ser">The search, by the numbers.</h2><p>Counted from the postings in this hub every time the page loads. Nothing here is typed in by hand.</p></div>
-    <div class="kpis">${[[A.length,'Roles tracked','brief'],[cos,'Companies hiring','build'],[fit,'Strong fits for my focus','star'],[bay,'In the Bay Area','flag'],[CONTACTS.length,'People mapped for outreach','users'],[hcsu,'In healthcare and sustainability','flow']].map(([v,l,i],j)=>`<div class="kpi tilt" data-rv style="--d:${j*60}ms">${ic(i)}<em class="num" data-count="${v}">0</em><span>${l}</span></div>`).join('')}</div>
+    <div class="sh" data-rv><span class="eb2">Live numbers</span><h2 class="ser">The search, by the numbers.</h2><p>These figures are calculated from the postings in this hub each time the page loads. None are entered by hand.</p></div>
+    <div class="kpis">${[[A.length,'Roles tracked','brief'],[cos,'Companies hiring','build'],[fit,'Strong fits for my focus areas','star'],[bay,'Roles in the Bay Area','flag'],[CONTACTS.length,'Contacts identified for outreach','users'],[hcsu,'Healthcare and sustainability roles','flow']].map(([v,l,i],j)=>`<div class="kpi tilt" data-rv style="--d:${j*60}ms">${ic(i)}<em class="num" data-count="${v}">0</em><span>${l}</span></div>`).join('')}</div>
     <div class="dash">
       <div class="dc tilt" data-rv><h3>Roles by focus area</h3><p class="note">Click a bar to open that list.</p><div class="bars">${cols.filter(c=>c.k!=='ot').map((c,i)=>`<button class="hbar" data-aspire="${c.k}"><span class="l">${esc(c.n)}</span><span class="t"><i style="--w:${(c.c/cmaxA*100).toFixed(1)}%;--c:${HCOL[i%HCOL.length]};--d:${i*70}ms"></i></span><span class="v num">${c.c}</span></button>`).join('')}</div></div>
-      <div class="dc tilt" data-rv style="--d:80ms"><h3>Where the roles are</h3><p class="note">By region of the posting.</p><div class="bars">${R.map(([k,v],i)=>`<div class="hbar"><span class="l">${esc(k)}</span><span class="t"><i style="--w:${(v/rmax*100).toFixed(1)}%;--c:var(--acc);--d:${i*70}ms"></i></span><span class="v num">${v}</span></div>`).join('')}</div></div>
-      <div class="dc tilt" data-rv><h3>Can I apply?</h3><p class="note">Based on each posting’s class year and requirements.</p><div class="stack">${EL.map(e=>`<i style="--w:${(e.v/A.length*100).toFixed(2)}%;background:${e.c}" title="${e.n} ${e.v}"></i>`).join('')}</div><div class="leg">${EL.map(e=>`<span><i style="background:${e.c}"></i>${e.n}<b class="num">${e.v}</b></span>`).join('')}</div>
-        <h3 style="margin-top:22px">Most roles by company</h3><div class="cos">${CO.map((x,i)=>`<button class="corow" data-company="${esc(x.c.n)}">${logo(x.c.name)}<span class="nm">${esc(x.c.name)}</span><span class="t"><i style="--w:${(x.n/cmax*100).toFixed(1)}%;--c:var(--vi);--d:${i*60}ms"></i></span><span class="num">${x.n}</span></button>`).join('')}</div></div>
-      <div class="dc tilt" data-rv style="--d:80ms"><h3>My pipeline</h3><p class="note">Saved privately in this browser. Each visitor sees their own.</p>${ST.length?`<div class="bars">${ST.map((x,i)=>`<div class="hbar"><span class="l">${esc(x.s)}</span><span class="t"><i style="--w:${(x.v/Math.max(...ST.map(y=>y.v))*100).toFixed(1)}%;--c:${HCOL[i%HCOL.length]};--d:${i*70}ms"></i></span><span class="v num">${x.v}</span></div>`).join('')}</div>`:`<div class="empty" style="margin-top:14px"><b>Nothing tracked yet</b>Set a status on any role and this fills in.</div><a class="btn acc sm" href="#applications" style="margin-top:6px">${ic('brief')}Start tracking</a>`}</div>
+      <div class="dc tilt" data-rv style="--d:80ms"><h3>Where the roles are</h3><p class="note">Grouped by posting region.</p><div class="bars">${R.map(([k,v],i)=>`<div class="hbar"><span class="l">${esc(k)}</span><span class="t"><i style="--w:${(v/rmax*100).toFixed(1)}%;--c:var(--acc);--d:${i*70}ms"></i></span><span class="v num">${v}</span></div>`).join('')}</div></div>
+      <div class="dc tilt" data-rv><h3>Eligibility</h3><p class="note">Based on each posting’s class year and requirements.</p><div class="stack">${EL.map(e=>`<i style="--w:${(e.v/A.length*100).toFixed(2)}%;background:${e.c}" title="${e.n} ${e.v}"></i>`).join('')}</div><div class="leg">${EL.map(e=>`<span><i style="background:${e.c}"></i>${e.n}<b class="num">${e.v}</b></span>`).join('')}</div>
+        <h3 style="margin-top:22px">Companies with the most roles</h3><div class="cos">${CO.map((x,i)=>`<button class="corow" data-company="${esc(x.c.n)}">${logo(x.c.name)}<span class="nm">${esc(x.c.name)}</span><span class="t"><i style="--w:${(x.n/cmax*100).toFixed(1)}%;--c:var(--vi);--d:${i*60}ms"></i></span><span class="num">${x.n}</span></button>`).join('')}</div></div>
+      <div class="dc tilt" data-rv style="--d:80ms"><h3>My pipeline</h3><p class="note">Saved privately in this browser. Each visitor sees their own.</p>${ST.length?`<div class="bars">${ST.map((x,i)=>`<div class="hbar"><span class="l">${esc(x.s)}</span><span class="t"><i style="--w:${(x.v/Math.max(...ST.map(y=>y.v))*100).toFixed(1)}%;--c:${HCOL[i%HCOL.length]};--d:${i*70}ms"></i></span><span class="v num">${x.v}</span></div>`).join('')}</div>`:`<div class="empty" style="margin-top:14px"><b>Nothing tracked yet</b>Set a status on any role to populate this chart.</div><a class="btn acc sm" href="#applications" style="margin-top:6px">${ic('brief')}Start tracking</a>`}</div>
     </div>
   </section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">Companies</span><h2 class="ser">Who’s hiring in my lane.</h2></div>
+    <div class="sh" data-rv><span class="eb2">Companies</span><h2 class="ser">Companies hiring in my focus areas.</h2></div>
     <div class="mq" data-rv><div class="mqt" id="mqt">${[0,1].map(r=>`<div class="mqg"${r?' aria-hidden="true"':''}>${mq.map(co=>`<button class="mqi" data-company="${esc(norm(co))}" ${r?'tabindex="-1"':''}>${logo(co,'lg')}<span>${esc(co)}</span></button>`).join('')}</div>`).join('')}</div></div>
   </section>
 
   <section class="hsec endc" data-rv>
-    <h2 class="ser">Let’s talk.</h2><p>Recruiting for Summer 2027 in business analytics, product and strategy. I would love to hear what your team is working on.</p>
+    <h2 class="ser">Let’s talk.</h2><p>I am recruiting for Summer 2027 internships in business analytics, product, and strategy, and I would love to hear what your team is working on.</p>
     <div class="cta" style="justify-content:center"><a class="btn pri mag" href="https://www.linkedin.com/in/payton-nguyen-berkeley" target="_blank" rel="noopener">${ic('users')}Connect on LinkedIn</a><a class="btn mag" href="https://paytonnguyen-creator.github.io" target="_blank" rel="noopener">${ic('ext')}Portfolio</a><a class="btn mag" href="mailto:paytonnguyen@berkeley.edu">${ic('msg')}paytonnguyen@berkeley.edu</a></div>
   </section>
   </div>`};
@@ -1349,7 +1349,7 @@ document.addEventListener('click',e=>{const l=e.target.closest('[data-lobe]');if
 /* ---------- AI agent team ---------- */
 TITLES.agent='AI agent';
 const AG={sam:null,mcp:null,tried:false,busy:false,ctl:null,live:[],steps:[]};
-const AGENTS={scout:['Scout','Finds and explains roles from your inventory','search'],research:['Researcher','Finds people, emails and profile links','users'],writer:['Writer','Drafts messages personal to each person','msg'],review:['Reviewer','Checks facts, tone and your style rules','check'],sender:['Sender','Sends from your Gmail after you approve','bolt']};
+const AGENTS={scout:['Scout','Finds and explains roles from your inventory','search'],research:['Researcher','Finds people, emails, and profile links','users'],writer:['Writer','Drafts personalized messages for each contact','msg'],review:['Reviewer','Checks facts, tone, and style rules','check'],sender:['Sender','Sends from Gmail once you approve','bolt']};
 const ME=`Payton Nguyen, UC Berkeley, B.A. Data Science and B.A. Cognitive Science. Email paytonnguyen@berkeley.edu. LinkedIn https://www.linkedin.com/in/payton-nguyen-berkeley. Portfolio https://paytonnguyen-creator.github.io.
 Coursework includes Computational Models of Cognition, Foundations of Data Science, Statistics, Data Structures, Linear Algebra, Financial Accounting, Microeconomics and Macroeconomics. Earlier 4.00 GPA at Occidental College and 3.88 at Irvine Valley College.
 Now Catamaran Managed Services Intern, AI, Product and Analytics, at RSM US in San Francisco (since Oct 2026). Supports digital transformation engagements for managed services clients, integrating AI-enabled products, analytics and UX, and translates client business requirements into process improvement and technology adoption recommendations.
@@ -1373,7 +1373,7 @@ function agSetHTML(){return `<h3>${ic('bolt')}Run the agent in this browser</h3>
   <label class="chip" style="cursor:pointer;width:max-content"><input type="checkbox" id="agWeb" ${AGK.web!==false?'checked':''} style="accent-color:var(--acc)"> Let the Researcher search the web</label>
   <p class="note" id="agSetMsg" style="margin:0"></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">${ic('check')}Save and test</button>${AGK.key?`<button class="btn" type="button" id="agKeyDel">${ic('trash')}Remove key</button>`:''}</div></form>
-  <p class="note" style="margin:12px 0 0">Emails open in Gmail ready to send, since a public page cannot hold your Gmail login. In the private Claude version the agent sends from Gmail directly.</p>`}
+  <p class="note" style="margin:12px 0 0">Emails open in Gmail, ready to send, because a public page cannot hold your Gmail login. In the private Claude version, the agent sends from Gmail directly.</p>`}
 async function apiCall(body,signal){let r;
   try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':AGK.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
   catch(e){if(e&&e.name==='AbortError'){const x=new Error('Stopped');x.code='cancelled';throw x}const x=new Error('Could not reach the Anthropic API. Check your connection.');x.code='network';throw x}
@@ -1689,7 +1689,7 @@ $('#palq').addEventListener('input',()=>{PS=0;palRender()});
 $('#palq').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){PS=Math.min(PI.length-1,PS+1);palRender();e.preventDefault()}else if(e.key==='ArrowUp'){PS=Math.max(0,PS-1);palRender();e.preventDefault()}else if(e.key==='Enter'){palRun(PS);e.preventDefault()}});
 $('#pall').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');b&&palRun(+b.dataset.pi)});
 
-function help(){openModal('Keyboard shortcuts',`<div class="mb"><div class="props" style="grid-template-columns:9em minmax(0,1fr)">${[['⌘K or Ctrl K','Search and commands'],['/','Filter the current list'],['N','Create something new'],['G then O','Overview'],['G then A','Applications'],['G then C','Contacts'],['G then R','Referral pipeline'],['G then W','Companies'],['G then I','Interviews'],['G then L','Analytics'],['G then K','Calendar and tasks'],['G then T','Outreach templates'],['B','Table or board, in Applications'],['[','Collapse the sidebar'],['Esc','Close panels']].map(([k,d])=>`<span>${k.split(' ').map(x=>/^(then|or)$/.test(x)?x:`<kbd>${esc(x)}</kbd>`).join(' ')}</span><span>${d}</span>`).join('')}</div></div>`)}
+function help(){openModal('Keyboard shortcuts',`<div class="mb"><div class="props" style="grid-template-columns:9em minmax(0,1fr)">${[['⌘K or Ctrl K','Search and commands'],['/','Filter the current list'],['N','Create something new'],['G then H','Home'],['G then O','Overview'],['G then A','Applications'],['G then C','Contacts'],['G then R','Referral pipeline'],['G then W','Companies'],['G then I','Interviews'],['G then L','Analytics'],['G then K','Calendar and tasks'],['G then T','Outreach templates'],['B','Table or board, in Applications'],['[','Collapse the sidebar'],['Esc','Close panels']].map(([k,d])=>`<span>${k.split(' ').map(x=>/^(then|or)$/.test(x)?x:`<kbd>${esc(x)}</kbd>`).join(' ')}</span><span>${d}</span>`).join('')}</div></div>`)}
 function toggleRail(){const m=!$('#app').classList.contains('mini');$('#app').classList.toggle('mini',m);setPref({mini:m});setTimeout(render,240)}
 function savedViews(){const V=PREFS().views||[];$('#savedViews').innerHTML=V.map(v=>`<div style="display:flex;align-items:center"><button class="nv" style="flex:1" data-view="${esc(v.id)}">${ic('star')}<span>${esc(v.name)}</span></button><button class="btn ghost ic sm hide-s" data-delview="${esc(v.id)}" aria-label="Delete view ${esc(v.name)}" style="width:26px;height:26px">${ic('x')}</button></div>`).join('')||'<p class="note" style="padding:0 9px;margin:0">Save filters from Applications to pin them here.</p>'}
 
