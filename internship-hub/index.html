@@ -1489,6 +1489,7 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
       <div class="mcol mid">${MAP.majors.map(m=>`<button class="mnode m" data-mn="${m.id}"><b>${esc(m.n)}</b><small>${esc(m.s)}</small></button>`).join('')}</div>
       <div class="mcol">${MAP.roles.map(r=>`<button class="mnode r" data-mn="${r.id}" style="--ac:${{ba:'#4f6bff',pm:'#8b5cf6',sc:'#10b981',dt:'#f59e0b'}[r.id]}"><span class="mdot" style="background:var(--ac)"></span><b>${esc(r.n)}</b></button>`).join('')}</div>
     </div>
+    <div class="mexp" id="mexp" aria-live="polite">${mapExp('ba')}</div>
   </section>
 
   <section class="hsec">
@@ -1598,7 +1599,7 @@ function homeAfter(){const v=$('#hvis'),hero=$('#hero'),sc=$('#scroll');if(!v)re
     P.forEach((n,k)=>{const el=$(`[data-n="${n}"]`,tr);el&&el.classList.add('on');if(k)$(`[data-e="${P[k-1]}-${n}"]`,tr)?.classList.add('on')})};
   setTimeout(()=>{step();if(!reduced)BR.tree=setInterval(step,2200)},2600);
   BR.map=null;drawMap(BR.map);const mm=$('#mmap');if(mm){const ro=new ResizeObserver(()=>drawMap(BR.mapOn));ro.observe(mm);
-    const pick=id=>{BR.mapOn=id;drawMap(id)};
+    const pick=id=>{BR.mapOn=id;drawMap(id);const x=$('#mexp');if(x)x.innerHTML=mapExp(id||'ba')};
     mm.onpointerover=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)};mm.onpointerleave=()=>pick(null);
     mm.onfocusin=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)};mm.onclick=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)}}
   homeMotion()}
