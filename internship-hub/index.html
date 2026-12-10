@@ -798,7 +798,7 @@ button.hbar:hover{background:var(--hover)}
 .uses{display:flex;flex-wrap:wrap;gap:5px}.uses i{font-style:normal;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--ink2)}
 .uses .u-computer{border-color:#7d93ff66}.uses .u-statistics{border-color:#5fd0a066}.uses .u-psychology{border-color:#f0b65a77}
 /* ---------- rankings ---------- */
-.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .rk{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;color:var(--ink);text-decoration:none!important}
 .rk em{font:400 56px/1 "Instrument Serif",serif;font-style:normal;color:var(--acc)}.rk em small{font-size:28px;vertical-align:top;margin-right:2px}
 .rk b{font-size:16px;margin-top:6px}.rk span{color:var(--ink2);font-size:13px}
@@ -1405,11 +1405,9 @@ function drawMap(active){const box=$('#mmap'),svg=$('#mlinks');if(!box||!svg)ret
   svg.innerHTML=E.map(([a,b])=>{const p=pos(a),q=pos(b);const x1=p.r,x2=q.l,mx=(x1+x2)/2;const on=!L||(L.has(a)&&L.has(b));const col=(MAP.fields.find(f=>f.id===a)||{}).c||'var(--acc)';
     return `<path d="M${x1} ${p.y}C${mx} ${p.y} ${mx} ${q.y} ${x2} ${q.y}" class="${on?'on':''}" style="--c:${col}"/>`}).join('');
   $$('.mnode',box).forEach(n=>n.classList.toggle('dim',!!L&&!L.has(n.dataset.mn)));}
-const RANKS=[{n:1,t:'Data Science',s:'Undergraduate program, U.S. News 2026',src:'Berkeley CDSS',u:'https://cdss.berkeley.edu/news/uc-berkeley-ranked-1-data-science-and-2-computer-science-2026'},
- {n:2,t:'Computer Science',s:'Undergraduate program, U.S. News 2026',src:'Berkeley CDSS',u:'https://cdss.berkeley.edu/news/uc-berkeley-ranked-1-data-science-and-2-computer-science-2026'},
- {n:2,t:'Statistics',s:'Graduate program and #1 among public universities, U.S. News 2026',src:'Berkeley Statistics',u:'https://statistics.berkeley.edu/node/8849'},
- {n:1,t:'Psychology',s:'Graduate program, U.S. News 2025',src:'Berkeley News',u:'https://news.berkeley.edu/2025/09/22/uc-berkeley-named-top-public-school-in-the-country-by-us-news/'},
- {n:1,t:'Public university',s:'In the United States, U.S. News 2026',src:'Berkeley News',u:'https://news.berkeley.edu/2025/09/22/uc-berkeley-named-top-public-school-in-the-country-by-us-news/'}];
+const RANKS=[{n:'1',h:'#',t:'Data Science',s:'Best undergraduate Data Science program in the country, U.S. News 2026',src:'Berkeley CDSS',u:'https://cdss.berkeley.edu/news/uc-berkeley-ranked-1-data-science-and-2-computer-science-2026'},
+ {n:'40+',h:'',t:'Cognitive Science',s:'Affiliated faculty across departments, at one of relatively few universities with an undergraduate Cognitive Science major',src:'Berkeley Cognitive Science',u:'https://discovery.berkeley.edu/node/401'},
+ {n:'1',h:'#',t:'Public university',s:'Top public university in the United States, U.S. News 2026',src:'Berkeley News',u:'https://news.berkeley.edu/2025/09/22/uc-berkeley-named-top-public-school-in-the-country-by-us-news/'}];
 function primCat(a){return PRIO.find(k=>a.c&&a.c.includes(k))||'ot'}
 function homeData(){
   const A=APPS.filter(a=>!a.custom);const by={};A.forEach(a=>{const k=primCat(a);by[k]=(by[k]||0)+1});
@@ -1447,9 +1445,8 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   </section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">UC Berkeley</span><h2 class="ser">Where I’m studying it.</h2><p>Berkeley’s programs in the fields behind both majors rank among the best in the country.</p></div>
-    <div class="ranks">${RANKS.map((r,i)=>`<a class="rk tilt" data-rv style="--d:${i*70}ms" href="${r.u}" target="_blank" rel="noopener"><em><small>#</small>${r.n}</em><b>${esc(r.t)}</b><span>${esc(r.s)}</span><i>${esc(r.src)} ${ic('ext')}</i></a>`).join('')}</div>
-    <p class="note rknote" data-rv>Cognitive Science is not ranked as its own field by U.S. News, so the fields it is built from are shown instead.</p>
+    <div class="sh" data-rv><span class="eb2">UC Berkeley</span><h2 class="ser">Where I’m studying it.</h2><p>Berkeley has the top-ranked undergraduate Data Science program in the country and one of the few undergraduate Cognitive Science majors.</p></div>
+    <div class="ranks">${RANKS.map((r,i)=>`<a class="rk tilt" data-rv style="--d:${i*70}ms" href="${r.u}" target="_blank" rel="noopener"><em>${r.h?'<small>#</small>':''}${esc(r.n)}</em><b>${esc(r.t)}</b><span>${esc(r.s)}</span><i>${esc(r.src)} ${ic('ext')}</i></a>`).join('')}</div>
   </section>
 
   <section class="hsec">
