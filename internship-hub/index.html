@@ -264,7 +264,7 @@ table.dt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
 <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
-<symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H14a3 3 0 0 1 3 3v6.5"/><path d="m14.5 13 2.5 2.5 2.5-2.5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></symbol><symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H14a3 3 0 0 1 3 3v6.5"/><path d="m14.5 13 2.5 2.5 2.5-2.5"/></symbol>
 <symbol id="i-build" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M15 9h3a2 2 0 0 1 2 2v10M2 21h20M8 7h3M8 11h3M8 15h3"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M11 10v8M15 12v6M19 6v12"/></symbol>
@@ -853,6 +853,25 @@ button.hbar:hover{background:var(--hover)}
 .mt{display:flex;flex-direction:column;gap:1px;min-width:0}.mt small{color:var(--ink3);font-size:12px;line-height:1.35}
 .mnode.m .mcomp{font:500 11px "Geist Mono",monospace;color:var(--acc);margin-bottom:2px}
 .mnode.m small{line-height:1.35}
+/* majors equations + shared programming badge */
+.meq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.eqr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.eqr:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:var(--line2)}
+.eqr i{font:400 22px/1 "Instrument Serif",serif;color:var(--ink3);font-style:normal}
+.eqp{display:flex;flex-direction:column;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,var(--sheet));border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.eqp b{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.eqp small{font-size:11px;color:var(--ink3)}
+.eqp.eqprog{--c:#7d93ff}
+.eqp svg,.mprog svg{width:15px;height:15px;flex:none}
+.eqm{font:400 24px/1.1 "Instrument Serif",serif;color:var(--ink)}
+.mprog{align-self:center;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,#7d93ff 18%,var(--sheet));border:1px dashed color-mix(in srgb,#7d93ff 70%,transparent);color:var(--ink);text-align:left;transition:opacity .3s,transform .3s var(--ease)}
+.mprog b{font-size:13px;font-weight:600;display:block}
+.mprog small{display:block;font-size:11px;color:var(--ink3)}
+.mprog:hover{transform:scale(1.04)}
+.mprog.dim{opacity:.35}
+@media(max-width:900px){.meq{grid-template-columns:minmax(0,1fr)}}
+.eqres{flex-basis:100%;display:flex;align-items:center;gap:10px;margin-top:2px}
+@media(max-width:700px){.mprog{align-self:flex-start}.eqm{font-size:20px}}
 </style>
 <script>
 {
@@ -1394,31 +1413,52 @@ VIEWS.calendar_after=()=>{const w=$('#calwrap');if(w&&innerWidth<900)w.style.gri
 function openTask(k){const t=TR[k];if(!t)return;quickAdd('task',{...t,key:k})}
 
 /* ---------- outreach templates ---------- */
-const OV={ck:'',kind:'connect',hook:'alum',role:'',team:'',detail:''};
+const OV={ck:'',kind:'connect',hook:'alum',role:'',team:'',detail:'',area:'',common:''};
+const AREAS={
+ ba:{n:'Business Analyst',s:'I love turning messy data into a clear recommendation',why:'I really enjoy turning messy data into a clear recommendation that someone can act on',proof:'In an independent retention project, I built a logistic regression model on e-commerce data and turned the results into a short PRD and an executive presentation',bg:'analytics and business problem solving'},
+ pm:{n:'Product Management',s:'I\'m fascinated by how people decide what to use',why:'Cognitive Science has made me curious about how people make decisions, and product is where that curiosity turns into something people actually use',proof:'At RSM I work on AI-enabled digital products and product strategy, which has made me even more excited about product work',bg:'product strategy and user behavior'},
+ mc:{n:'Management Consulting',s:'I enjoy breaking big problems into clear answers',why:'I enjoy taking a big, ambiguous problem, breaking it into pieces, and building the case for a decision',proof:'I cofounded AI Solutions @ Berkeley, where we run client projects for companies like Life360',bg:'structured problem solving and client work'},
+ hc:{n:'Healthcare Consulting',s:'healthcare is personal to me after years of medical volunteering',why:'Healthcare is personal for me. I spent three years volunteering with a medical outreach nonprofit in Vietnam and California, helping with patient intake and Vietnamese and English translation',proof:'I would love to bring that perspective together with my background in data',bg:'data and healthcare outreach'},
+ su:{n:'Sustainability Consulting',s:'I want to help make sustainability goals measurable',why:'I am interested in how data can make sustainability goals measurable and practical for a business',proof:'At AI Solutions @ Berkeley, our consulting work touches on both strategy and sustainability',bg:'data and strategy'},
+ dt:{n:'Digital Transformation',s:'I work on AI and digital transformation at RSM',why:'I have seen how much the right technology can change the way a team works, and I want to help organizations make that shift well',proof:'At RSM I support AI, analytics, and digital transformation work, and I cofounded AI Solutions @ Berkeley',bg:'AI and digital transformation'},
+ da:{n:'Data Analytics',s:'I love finding the story in a dataset',why:'I love the moment a dataset finally explains what is going on',proof:'I work in Python, SQL, and R, and I built a retention model and Degree Ledger, a Berkeley degree requirement tracker',bg:'data analysis in Python and SQL'}};
+function areaOf(t){t=String(t||'').toLowerCase();
+ if(/health|life science|pharma|biotech|hospital|payer|provider/.test(t)&&/consult|strateg|advis/.test(t))return 'hc';
+ if(/sustainab|esg|climate|energy transition|decarbon/.test(t))return 'su';
+ if(/product (manag|owner|strateg|analy)|\bapm\b|\bpm\b/.test(t))return 'pm';
+ if(/digital|transformation|technology consult|tech consult|\bai\b|automation/.test(t))return 'dt';
+ if(/consult|strateg|advisory|summer associate/.test(t))return 'mc';
+ if(/data analy|analytics intern|data science/.test(t))return 'da';
+ if(/business analy|business intelligence|\bbi\b|operations analy/.test(t))return 'ba';
+ return ''}
 function tplText(kind){const c=findContact(OV.ck),N=(c?c.name.split(' ')[0]:'')||'there',C=(c&&c.co)||'the company',R=OV.role?OV.role+' role':'Summer 2027 internship',RJ=OV.role||'____',T=OV.team||'team',D=OV.detail||`your team's recent work`;
- const me='a junior at UC Berkeley double majoring in data science and cognitive science, currently interning at RSM on AI, product, and analytics work';
+ const ak=OV.area||areaOf(OV.role)||'ba',A=AREAS[ak];const CM=String(OV.common||'').trim().replace(/[.!]+$/,'');
+ const me='a junior at UC Berkeley double majoring in Data Science and Cognitive Science, currently interning at RSM on AI, product, and analytics work';
  const H=OV.hook;
- if(kind==='connect'){if(H==='warm')return `Hi ${N}, I hope you're well. I saw that you're at ${C}, and I'm applying to the ${R}. I would love to hear what working on the ${T} is like. Would you have 15 minutes for a quick call soon?`;
-  if(H==='alum')return `Hi ${N}, fellow Golden Bear here! I study data science and cognitive science and intern at RSM in AI and product. I'm applying to ${C}'s ${R} and would value 15 minutes to hear about your path to the ${T}. Open to connecting?`;
-  if(H==='rec')return `Hi ${N}, I'm a UC Berkeley junior in data science and cognitive science, interning at RSM in AI and analytics. I'm applying to ${C}'s ${R} and would appreciate a quick word on timeline and eligibility for students graduating in May 2028. Thank you!`;
-  return `Hi ${N}, I'm a UC Berkeley junior in data science and cognitive science and an AI and analytics intern at RSM. I'm applying to ${C}'s ${R} and would love to hear how you got into the ${T}. Open to connecting?`}
- if(kind==='ask')return `Thanks for connecting, ${N}! I've been reading about ${D}, and it's a big reason ${C} is near the top of my list. I'm applying to the ${R} and would love to learn how your team works and what makes interns successful there.\n\nWould you have 15 minutes for a quick call in the next two weeks? I'm happy to work around your schedule.\n\nBest,\nPayton`;
- if(kind==='email')return `Hi ${N},\n\nI hope your week is going well. My name is Payton Nguyen, and I'm ${me}. I have also built Degree Ledger, a Berkeley degree requirement tracker, and a court demand simulation for public parks.\n\nI came across your profile while researching ${C}, and your work on the ${T} stood out to me. I'm applying for the ${R} this cycle and would really appreciate 15 minutes to hear about your experience and any advice you have.\n\nWould you be open to a short call in the next couple of weeks? I'm happy to work around your schedule.\n\nBest,\nPayton Nguyen\nUC Berkeley, Data Science and Cognitive Science`;
- if(kind==='nudge')return `Hi ${N}, I wanted to follow up in case my last message got buried. I know things get busy, so no worries if now isn't a good time. I would still value even 10 minutes to hear about your experience at ${C}.`;
- if(kind==='refer')return `This was really helpful, thank you. I'm planning to apply for the ${R} this week, and based on our conversation, I think it fits my background well. Would you feel comfortable referring me? And if that's not something you can do, is there someone on the team you'd suggest I talk to next?`;
- if(kind==='thanks')return `Hi ${N},\n\nThank you again for taking the time to chat today. Your point about ${D} really changed how I'm thinking about the role.\n\nAs mentioned, here is everything for the referral so it's quick on your end.\nRole ${RJ}, job ID ____, posting link ____\nResume attached\nShort blurb you're welcome to paste in. Payton is ${me}. He cofounded AI Solutions @ Berkeley and built Degree Ledger, a public Berkeley degree requirement tracker.\n\nThanks so much, and I'll keep you posted on how it goes.\n\nBest,\nPayton Nguyen`;
- return `Hi ${N}, I wanted to give you a quick update. I heard back about the ${R}, and I really appreciate you taking the time to help. I hope the rest of your month goes well!`}
+ if(kind==='connect'){const cm=CM?`I saw ${CM}, so I had to say hi! `:'';const RS=OV.role?OV.role.replace(/^summer 2027\s*/i,'').replace(/\s*[,(|].*$/,'')+' role':'Summer 2027 internship';
+  if(H==='warm')return `Hi ${N}, hope you're well! ${cm}I'm applying to ${C}'s ${RS}, and ${A.s}. I'd love to hear what the ${T} is like. Do you have 15 minutes to chat?`;
+  if(H==='alum')return `Hi ${N}, fellow Golden Bear here! ${cm}I study Data Science and Cognitive Science, and ${A.s}. I'm applying to ${C}'s ${RS} and would love to hear about your path. Open to connecting?`;
+  if(H==='rec')return `Hi ${N}, I'm a Berkeley junior in Data Science and Cognitive Science, and ${A.s}. I'm excited about ${C}'s ${RS} and would appreciate a quick word on timing for May 2028 grads. Thank you!`;
+  return `Hi ${N}, ${cm}I'm a Berkeley junior in Data Science and Cognitive Science, and ${A.s}. Your path at ${C} stood out to me as I apply to the ${RS}. Open to connecting?`}
+ if(kind==='ask')return `Thanks so much for connecting, ${N}! ${CM?`It was fun to see that ${CM}. `:''}I've been reading about ${D}, and it's a big part of why ${C} is high on my list. ${A.why}.\n\nI'm applying to the ${R} and would love to hear how your team works and what helps interns do well there. Would you have 15 minutes sometime in the next two weeks? I'm happy to work around your schedule.\n\nBest,\nPayton`;
+ if(kind==='email')return `Hi ${N},\n\nI hope your week is going well! My name is Payton Nguyen, and I'm a junior at UC Berkeley studying Data Science and Cognitive Science.${CM?` I also noticed ${CM}, which made me want to reach out.`:''}\n\nI'm applying for the ${R} at ${C} this cycle. ${A.why}. ${A.proof}.\n\nYour work on the ${T} stood out to me${OV.detail?`, especially ${D}`:''}. Would you be open to a 15 minute call in the next couple of weeks to share your experience and any advice? I'm happy to work around your schedule.\n\nBest,\nPayton Nguyen\nUC Berkeley, Data Science and Cognitive Science`;
+ if(kind==='nudge')return `Hi ${N}, I hope the week is treating you well! I wanted to follow up in case my last note got buried. I know things get busy, so no pressure at all. I would still really value even 10 minutes to hear about your experience at ${C}.`;
+ if(kind==='refer')return `This was so helpful, thank you. Hearing about ${D} made me even more excited about the ${R}. I'm planning to apply this week, and I think it lines up well with my background in ${A.bg}. Would you feel comfortable referring me? If that's not something you can do, no worries at all, and I would be grateful for the name of anyone else on the team I should talk to.`;
+ if(kind==='thanks')return `Hi ${N},\n\nThank you again for taking the time to chat today. I really enjoyed hearing about ${D}, and it changed how I'm thinking about the role.\n\nAs promised, here is everything for the referral so it's quick on your end.\nRole ${RJ}, job ID ____, posting link ____\nResume attached\nShort blurb you're welcome to paste in. Payton is ${me}. He cofounded AI Solutions @ Berkeley and built Degree Ledger, a public Berkeley degree requirement tracker.\n\nThanks so much, and I'll keep you posted on how it goes.\n\nBest,\nPayton Nguyen`;
+ return `Hi ${N}, I wanted to share a quick update. I heard back about the ${R}, and I'm really grateful you took the time to help along the way. I hope the rest of your month goes well, and I'd love to stay in touch!`}
 const TPLS=[['connect','Connection note','Day 0','A short, specific LinkedIn note, 300 characters at most.'],['ask','Ask for a call','Day 1 to 2','Right after they accept. Make yes easy.'],['email','Cold email','Day 0 or 7','When you cannot connect, or as a second channel.'],['nudge','Follow-up nudge','Day 7','One nudge if no reply, then move on.'],['refer','Referral ask','End of call','In your own words, with an easy way out.'],['thanks','Thank-you and packet','Within 24 hours','Everything they need to refer you in two minutes.'],['close','Close the loop','When you hear back','Keeps the door open next cycle.']];
 VIEWS.outreach=()=>{const c=findContact(OV.ck),txt=tplText(OV.kind),apps=c?APPS.filter(a=>norm(a.co)===c.coN):[];
-  return `<div class="vh"><div><h1>Message templates.</h1><p>Seven messages that turn a cold note into a call and a referral. Pick the person and role, copy the message, and log it on their timeline in one click. Each one is written in your style, professional and free of colons and long dashes.</p></div></div>
+  return `<div class="vh"><div><h1>Message templates.</h1><p>Seven messages that turn a cold note into a call and a referral. Each one adapts to the person, the role area, and anything you have in common, so it reads like you wrote it for them. Copy it, then log it on their timeline in one click.</p></div></div>
   <div class="grid" style="grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start" id="owrap">
    <div class="card"><label class="fld"><span>Person</span><select class="inp" id="oc"><option value="">Anyone</option>${CONTACTS.map(x=>`<option value="${esc(x.key)}"${x.key===OV.ck?' selected':''}>${esc(x.name)} · ${esc(x.co)}</option>`).join('')}</select></label>
     <label class="fld"><span>Role</span>${apps.length?`<select class="inp" id="orsel"><option value="">Type below or choose</option>${apps.map(a=>`<option${OV.role===a.role?' selected':''}>${esc(a.role)}</option>`).join('')}</select>`:''}<input class="inp" id="or" value="${esc(OV.role)}" placeholder="Summer 2027 Business Analyst Intern"></label>
     <label class="fld"><span>Their team</span><input class="inp" id="ot" value="${esc(OV.team)}" placeholder="strategy and operations team"></label>
     <label class="fld"><span>A specific detail about their work</span><input class="inp" id="od" value="${esc(OV.detail)}" placeholder="your team's launch of AI pricing tools"></label>
+    <label class="fld"><span>Role area</span><select class="inp" id="oa"><option value="">Auto from the role${(()=>{const k=areaOf(OV.role);return k?' ('+AREAS[k].n+')':''})()}</option>${Object.entries(AREAS).map(([k,a])=>`<option value="${k}"${OV.area===k?' selected':''}>${esc(a.n)}</option>`).join('')}</select></label>
+    <label class="fld"><span>Something you have in common (optional)</span><input class="inp" id="ocm" value="${esc(OV.common)}" placeholder="we both played college tennis"></label>
     <label class="fld"><span>What you share</span><select class="inp" id="oh">${[['alum','Berkeley alum'],['warm','Someone you know'],['cold','No shared link'],['rec','A recruiter']].map(([v,n])=>`<option value="${v}"${OV.hook===v?' selected':''}>${n}</option>`).join('')}</select></label></div>
    <div><div class="stages" role="tablist">${TPLS.map(([k,n])=>`<button data-tpl="${k}" class="${OV.kind===k?'on':''}">${esc(n)}</button>`).join('')}</div>
-    ${(()=>{const t=TPLS.find(x=>x[0]===OV.kind);return `<div class="card"><h3 style="color:var(--ink);font-size:15px">${esc(t[1])}<span class="more note">${esc(t[2])}</span></h3><p class="note" style="margin:4px 0 12px">${esc(t[3])}</p><div class="msgbox" id="otxt">${esc(txt)}</div><div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap"><button class="btn acc" id="ocopy">${ic('copy')}Copy</button>${c?`<button class="btn" id="olog">${ic('check')}Copy and log on ${esc(c.name.split(' ')[0])}'s timeline</button>`:''}<span class="note" style="${OV.kind==='connect'&&txt.length>300?'color:var(--bad)':''}">${OV.kind==='connect'?txt.length+' of 300 characters':''}</span></div></div>`})()}</div></div>`};
+    ${(()=>{const t=TPLS.find(x=>x[0]===OV.kind);return `<div class="card"><h3 style="color:var(--ink);font-size:15px">${esc(t[1])}<span class="more note">${esc(t[2])}</span></h3><p class="note" style="margin:4px 0 12px">${esc(t[3])}</p><div class="msgbox" id="otxt">${esc(txt)}</div><div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap"><button class="btn acc" id="ocopy">${ic('copy')}Copy</button>${c?`<button class="btn" id="olog">${ic('check')}Copy and log on ${esc(c.name.split(' ')[0])}'s timeline</button>`:''}<span class="note" id="ocnt" style="${OV.kind==='connect'&&txt.length>300?'color:var(--bad)':''}">${OV.kind==='connect'?txt.length+' of 300 characters':''}</span></div></div>`})()}</div></div>`};
 VIEWS.outreach_after=()=>{const w=$('#owrap');if(w&&innerWidth<900)w.style.gridTemplateColumns='minmax(0,1fr)'};
 /* ---------- home ---------- */
 TITLES.home='Home';
@@ -1449,13 +1489,14 @@ function mapLinks(id){const L=new Set([id]);const up=x=>{const m=MAP.majors.find
 function mapExp(id){const r=MAP.roles.find(r=>r.id===id),m=MAP.majors.find(m=>m.id===id),f=MAP.fields.find(f=>f.id===id);
   if(r)return `<b>${esc(r.n)}</b><p>${esc(r.why)}</p>`;
   if(m)return `<b>${esc(m.n)}</b><p>${esc(m.s)}. It feeds ${esc(MAP.roles.filter(x=>x.from.includes(m.id)).map(x=>x.n).join(', '))}.</p>`;
+  if(f&&f.id==='cs')return `<b>Programming, the shared skill</b><p>Computer Science, and programming in particular, is part of both Data Science and Cognitive Science. It is the thread that connects my two majors to every role I am pursuing.</p>`;
   if(f)return `<b>${esc(f.n)}</b><p>Part of ${esc(MAP.majors.filter(x=>x.from.includes(f.id)).map(x=>x.n).join(' and '))}.</p>`;return ''}
 function drawMap(active){const box=$('#mmap'),svg=$('#mlinks');if(!box||!svg)return;const B=box.getBoundingClientRect();const pos=id=>{const e=$(`[data-mn="${id}"]`,box);const r=e.getBoundingClientRect();return {l:r.left-B.left,r:r.right-B.left,y:r.top-B.top+r.height/2}};
   const L=active?mapLinks(active):null;const E=[];MAP.majors.forEach(m=>m.from.forEach(f=>E.push([f,m.id])));MAP.roles.forEach(r=>r.from.forEach(m=>E.push([m,r.id])));
   svg.setAttribute('viewBox',`0 0 ${B.width} ${B.height}`);
   svg.innerHTML=E.map(([a,b])=>{const p=pos(a),q=pos(b);const x1=p.r,x2=q.l,mx=(x1+x2)/2;const on=!L||(L.has(a)&&L.has(b));const col=(MAP.fields.find(f=>f.id===a)||{}).c||'var(--acc)';
     return `<path d="M${x1} ${p.y}C${mx} ${p.y} ${mx} ${q.y} ${x2} ${q.y}" class="${on?'on':''}" style="--c:${col}"/>`}).join('');
-  $$('.mnode',box).forEach(n=>n.classList.toggle('dim',!!L&&!L.has(n.dataset.mn)));}
+  $$('.mnode,.mprog',box).forEach(n=>n.classList.toggle('dim',!!L&&!L.has(n.dataset.mn)));}
 const RANKS=[{n:'1',h:'#',t:'Data Science',s:'Best undergraduate Data Science program in the country, U.S. News 2026',src:'Berkeley CDSS',u:'https://cdss.berkeley.edu/news/uc-berkeley-ranked-1-data-science-and-2-computer-science-2026'},
  {n:'40+',h:'',t:'Cognitive Science',s:'Affiliated faculty across departments, at one of relatively few universities with an undergraduate Cognitive Science major',src:'Berkeley Cognitive Science',u:'https://discovery.berkeley.edu/node/401'},
  {n:'1',h:'#',t:'Public university',s:'Top public university in the United States, U.S. News 2026',src:'Berkeley News',u:'https://news.berkeley.edu/2025/09/22/uc-berkeley-named-top-public-school-in-the-country-by-us-news/'}];
@@ -1485,11 +1526,15 @@ VIEWS.home=()=>{const {A,cols}=homeData();const hcsu=A.filter(a=>a.c.some(k=>k==
   </section>
 
   <section class="hsec">
-    <div class="sh" data-rv><span class="eb2">Two majors, three fields</span><h2 class="ser">Where my majors meet the roles.</h2><p>Data Science blends Statistics and Computer Science. Cognitive Science blends Computer Science and Psychology. Hover over or tap any box to see how it connects to the roles I am pursuing.</p></div>
+    <div class="sh" data-rv><span class="eb2">Two majors, three fields</span><h2 class="ser">Where my majors meet the roles.</h2><p>Data Science blends Statistics and Computer Science. Cognitive Science blends Computer Science and Psychology. Programming is the thread that runs through both. Hover over or tap any box to see how it connects to the roles I am pursuing.</p></div>
+    <div class="meq" id="meq" data-rv>
+      <div class="eqr" data-eq="ds"><span class="eqp" style="--c:#5fd0a0"><b>Statistics</b><small>Inference and modeling</small></span><i>+</i><span class="eqp eqprog"><b>${ic('code')}Programming</b><small>Computer Science</small></span><span class="eqres"><i>=</i><span class="eqm">Data Science</span></span></div>
+      <div class="eqr" data-eq="cg"><span class="eqp" style="--c:#f0b65a"><b>Psychology</b><small>How people think and decide</small></span><i>+</i><span class="eqp eqprog"><b>${ic('code')}Programming</b><small>Computer Science</small></span><span class="eqres"><i>=</i><span class="eqm">Cognitive Science</span></span></div>
+    </div>
     <div class="mmap" id="mmap" data-rv>
       <svg class="mlinks" id="mlinks" aria-hidden="true"></svg>
       <div class="mcol">${MAP.fields.map(f=>`<button class="mnode f" data-mn="${f.id}"><span class="mdot" style="background:${f.c}"></span><span class="mt"><b>${esc(f.n)}</b><small>${esc(f.s)}</small></span></button>`).join('')}</div>
-      <div class="mcol mid">${MAP.majors.map(m=>`<button class="mnode m" data-mn="${m.id}"><b>${esc(m.n)}</b><small class="mcomp">${esc(m.s)}</small><small>${esc(m.d)}</small></button>`).join('')}</div>
+      <div class="mcol mid">${MAP.majors.map(m=>`<button class="mnode m" data-mn="${m.id}"><b>${esc(m.n)}</b><small class="mcomp">${esc(m.s)}</small><small>${esc(m.d)}</small></button>`).join('<button class="mprog" data-mn="cs">'+ic('code')+'<span><b>Programming</b><small>Shared by both majors</small></span></button>')}</div>
       <div class="mcol">${MAP.roles.map(r=>`<button class="mnode r" data-mn="${r.id}" style="--ac:${{ba:'#4f6bff',pm:'#8b5cf6',sc:'#10b981',dt:'#f59e0b'}[r.id]}"><span class="mdot" style="background:var(--ac)"></span><span class="mt"><b>${esc(r.n)}</b><small>${esc(r.s)}</small></span></button>`).join('')}</div>
     </div>
     <div class="mexp" id="mexp" aria-live="polite">${mapExp('ba')}</div>
@@ -1604,7 +1649,7 @@ function homeAfter(){const v=$('#hvis'),hero=$('#hero'),sc=$('#scroll');if(!v)re
   BR.map=null;drawMap(BR.map);const mm=$('#mmap');if(mm){const ro=new ResizeObserver(()=>drawMap(BR.mapOn));ro.observe(mm);
     const pick=id=>{BR.mapOn=id;drawMap(id);const x=$('#mexp');if(x)x.innerHTML=mapExp(id||'ba')};
     mm.onpointerover=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)};mm.onpointerleave=()=>pick(null);
-    mm.onfocusin=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)};mm.onclick=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)}}
+    mm.onfocusin=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)};mm.onclick=e=>{const n=e.target.closest('[data-mn]');if(n)pick(n.dataset.mn)};const eq=$('#meq');if(eq){eq.onpointerover=e=>{const r=e.target.closest('[data-eq]');if(r)pick(r.dataset.eq)};eq.onpointerleave=()=>pick(null);eq.onclick=e=>{const r=e.target.closest('[data-eq]');if(r)pick(r.dataset.eq)}}}
   homeMotion()}
 VIEWS.home_after=homeAfter;
 function openCat(k){Object.assign(AV,{cat:k,page:0,mode:'table',q:''});go('applications')}
@@ -1752,7 +1797,7 @@ function agTools(){const eng=agEngine();return [
    const facts=`PERSON ${i.person_name}${i.person_title?', '+i.person_title:''} at ${i.company}.${c&&c.said?' Known context '+c.said+'.':''}${c&&c.alum?' Berkeley alum.':''}${c&&c.notes?' Payton\'s notes '+c.notes:''}
 ROLE ${a?`${a.role} at ${a.co}, ${a.loc}. Category ${a.c.map(k=>CATN[k]).join(', ')}.${a.notes?' Payton\'s notes '+a.notes:''}`:'none named'}
 COMPANY NOTES ${t?t.hook+'. '+t.roles:'none'}
-GOAL ${i.goal}. CHANNEL ${i.channel||'email'}. ${i.extra_context?'EXTRA '+i.extra_context:''}`;
+${(()=>{const k=areaOf((a?a.role+' ':'')+(i.goal||'')+' '+(i.extra_context||''));return k?`PERSONAL ANGLE FOR ${AREAS[k].n.toUpperCase()} ${AREAS[k].why}. ${AREAS[k].proof}.\n`:''})()}GOAL ${i.goal}. CHANNEL ${i.channel||'email'}. ${i.extra_context?'EXTRA '+i.extra_context:''}`;
    stepAdd('writer',`Drafting ${i.channel==='linkedin'?'a LinkedIn note':'an email'} to ${i.person_name}`);
    const d=await llmJSON(`You are the Writer agent. Draft one ${i.channel==='linkedin'?'LinkedIn connection note (under 300 characters, no subject)':'email'} from Payton to the person below.\n\nABOUT PAYTON\n${ME}\n\n${STYLE}\n\nFACTS YOU MAY USE\n${facts}\n\nPick the one or two things about Payton most relevant to this person and role. Make the ask specific to the goal. Reply with only JSON {"subject": string, "body": string}.`,'default',ctx&&ctx.signal);
    stepAdd('review',`Checking the draft to ${i.person_name}`);
@@ -2209,7 +2254,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.prep){const k=d.prep;put(k,{...(TR[k]||{}),[d.i]:t.checked});return}
   if(d.tdone){const k=d.tdone;put(k,{...TR[k],done:t.checked});refresh();if(t.checked)toast('Task done',()=>{put(k,{...TR[k],done:false});refresh()});return}
   if(t.id==='linkApp'&&t.value){const c=findContact(d.ck);patchContact(c,{apps:[...(c.apps||[]),t.value]},{kind:'note',text:'Linked to '+findApp(t.value).role});refresh();return}
-  const F={ascope:v=>AV.scope=v,ael:v=>AV.el=v,areg:v=>AV.reg=v,atag:v=>AV.tag=v,cstage:v=>CV.stage=v,csort:v=>CV.sort=v,oc:v=>{OV.ck=v;OV.role=''},orsel:v=>OV.role=v,oh:v=>OV.hook=v};
+  const F={ascope:v=>AV.scope=v,ael:v=>AV.el=v,areg:v=>AV.reg=v,atag:v=>AV.tag=v,cstage:v=>CV.stage=v,csort:v=>CV.sort=v,oc:v=>{OV.ck=v;OV.role=''},orsel:v=>OV.role=v,oh:v=>OV.hook=v,oa:v=>OV.area=v};
   if(F[t.id]){F[t.id](t.value);AV.page=0;render();return}
   if(t.id==='afocus'){AV.focus=t.checked;AV.page=0;render();return}if(t.id==='cdue'){CV.due=t.checked;render();return}
 });
@@ -2218,7 +2263,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
   if(t.id==='aq'){AV.q=t.value;AV.page=0;later('aq',()=>{render();const x=$('#aq');x.focus();x.setSelectionRange(x.value.length,x.value.length)},180);return}
   if(t.id==='cq'){CV.q=t.value;later('cq',()=>{render();const x=$('#cq');x.focus();x.setSelectionRange(x.value.length,x.value.length)},180);return}
   if(t.id==='kq'){KV.q=t.value;later('kq',()=>{render();const x=$('#kq');x.focus();x.setSelectionRange(x.value.length,x.value.length)},180);return}
-  if(['or','ot','od'].includes(t.id)){OV[{or:'role',ot:'team',od:'detail'}[t.id]]=t.value;const x=$('#otxt');if(x)x.textContent=tplText(OV.kind);return}
+  if(['or','ot','od','ocm'].includes(t.id)){OV[{or:'role',ot:'team',od:'detail',ocm:'common'}[t.id]]=t.value;const x=$('#otxt'),tx=tplText(OV.kind);if(x)x.textContent=tx;const n=$('#ocnt');if(n&&OV.kind==='connect'){n.textContent=tx.length+' of 300 characters';n.style.color=tx.length>300?'var(--bad)':''}return}
   if(d.notes){const a=findApp(d.notes);later('n'+a.key,()=>{patchApp(a,{notes:t.value});APPS=allApps();APPS.forEach(x=>x.smart=smart(x))});return}
   if(d.jd){const a=findApp(d.jd);later('j'+a.key,()=>patchApp(a,{jd:t.value}));return}
   if(d.cnotes){const c=findContact(d.cnotes);later('c'+c.key,()=>{patchContact(c,{notes:t.value});CONTACTS=allContacts()});return}
