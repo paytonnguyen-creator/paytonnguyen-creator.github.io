@@ -972,9 +972,9 @@ function patchApp(a,patch,note){const v={...(TR[a.key]||{}),...patch};if(note)hi
 const LSTAGE={'Not started':0,'Connection sent':1,'Chatting':2,'Call booked':3,'Referral asked':5,'Referred':6,'No reply':1};
 function allContacts(){
   const base=NET.contacts.map(c=>{const key='c_'+c.name+'_'+c.co;const v=TR[key]||{};const rec=c.type==='Recruiter';
-    return {key,base:true,name:c.name,co:c.co,title:v.title??(rec?'Recruiter':''),url:v.url??c.url,email:v.email||'',school:v.school??(/berkeley/i.test(c.said)?'UC Berkeley':''),
+    return {key,base:true,name:c.name,co:c.co,title:v.title??c.title??(rec?'Recruiter':''),url:v.url??c.url,email:v.email||c.email||'',school:v.school??(/berkeley/i.test(c.said)?'UC Berkeley':''),
       alum:v.alum??/berkeley/i.test(c.said),strength:v.strength||1,potential:v.potential||(rec?'Medium':'Medium'),type:c.type,said:c.said,
-      stage:v.stage??(LSTAGE[v.status]??0),chatAt:v.chatAt||'',nextAt:v.nextAt||'',notes:v.notes||'',tl:v.tl||[],apps:v.apps||[],verified:!!v.verified}});
+      stage:v.stage??(LSTAGE[v.status]??c.stage??0),chatAt:v.chatAt||'',nextAt:v.nextAt||c.nextAt||'',notes:v.notes||c.notes||'',tl:v.tl||c.tl||[],apps:v.apps||c.apps||[],verified:!!(v.verified??c.verified)}});
   const cus=Object.keys(TR).filter(k=>k.startsWith('ct_')&&TR[k]).map(k=>({key:k,base:false,stage:0,strength:1,potential:'Medium',tl:[],apps:[],...TR[k]}));
   return base.concat(cus).map(c=>{const ints=(c.tl||[]).filter(x=>x.kind!=='stage'&&x.kind!=='note');c.lastAt=ints.length?Math.max(...ints.map(x=>x.ts)):0;c.coN=norm(c.co);c.due=dueOf(c);return c});
 }
