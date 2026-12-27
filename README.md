@@ -19,6 +19,8 @@ outer-banks-release-strategy.html release-strategy simulator (interactive)
 degree-ledger/index.html          Berkeley requirement tracker (interactive)
 crossroads/                       Crossroads cut planner (interactive, menus refresh daily)
 internship-hub/                   Summer 2027 internship hub (interactive, noindex)
+career-signal/                    Career Signal, career discovery for students (interactive, noindex, built from apps/)
+apps/career-signal/               its Next.js source, tests and product documents
 src/                              the tracker's React source
 404.html, robots.txt, sitemap.xml
 assets/                           styling, script, portrait, résumé
