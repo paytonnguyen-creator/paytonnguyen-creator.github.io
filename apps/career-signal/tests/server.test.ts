@@ -6,8 +6,8 @@ import { rateLimit, readBody, sameOrigin } from "@/lib/server/guard";
 import { DraftRequestSchema } from "@/lib/domain/ai";
 
 /* The model is replaced here, so these cover our handling and not its writing. */
-const { disciplines, experiences, interests } = PERSONAS[1].profile;
-const req = { lensId: "business-analytics", profile: { disciplines, experiences, interests } };
+const { disciplines, minors, experiences, interests } = PERSONAS[1].profile;
+const req = { lensId: "business-analytics", profile: { disciplines, minors, experiences, interests } };
 const good = { headline: "Student", value: "I study data.", linkedin: "Student", intro: "I study.", evidence: ["theo-1"] };
 const client = (r: unknown) => ({ messages: { parse: vi.fn(async () => { if (r instanceof Error) throw r; return r; }) } }) as never;
 const status = (r: unknown) => createDraft(req, client(r)).then(() => 200, (e) => e.status);

@@ -8,11 +8,14 @@ export type SkillEvidence = { skill: SkillId; level: EvidenceLevel; strength: nu
 export type EvidenceMap = Record<SkillId, SkillEvidence>;
 
 export const DISCIPLINE_STRENGTH = 0.35;
+export const MINOR_STRENGTH = 0.25;
+/** What the engine needs to know about a person. Minors are optional so that a map can be drawn from fields alone. */
+export type Background = Pick<Profile, "disciplines" | "experiences"> & { minors?: DisciplineId[] };
 const REPEAT_BONUS = 0.1;
 
 /* Strength is the best single source plus a small bonus for each further one,
  * so ten class mentions can never outrank one real application by much. */
-export function gatherEvidence(profile: Pick<Profile, "disciplines" | "experiences">): EvidenceMap {
+export function gatherEvidence(profile: Background): EvidenceMap {
   const map = {} as EvidenceMap;
   for (const id of SKILL_IDS) map[id] = { skill: id, level: "none", strength: 0, sources: [] };
   const best = {} as Record<SkillId, number>;
@@ -32,6 +35,8 @@ export function gatherEvidence(profile: Pick<Profile, "disciplines" | "experienc
       add(s, EXPERIENCE_KINDS[x.kind].strength, x.kind === "course" ? "studied" : "demonstrated", { type: "experience", id: x.id, label: x.title });
   for (const d of profile.disciplines)
     for (const s of DISCIPLINES[d].builds) add(s, DISCIPLINE_STRENGTH, "studied", { type: "discipline", id: d, label: DISCIPLINES[d].label });
+  for (const d of profile.minors ?? [])
+    if (!profile.disciplines.includes(d)) for (const s of DISCIPLINES[d].builds) add(s, MINOR_STRENGTH, "studied", { type: "discipline", id: d, label: minorName(d) });
   return map;
 }
 
@@ -53,6 +58,10 @@ export function joinList(items: string[]): string {
 }
 
 export const disciplineNames = (ids: DisciplineId[]) => joinList(ids.filter((d) => d !== "undeclared").map((d) => DISCIPLINES[d].label));
+
+export const minorName = (d: DisciplineId) => `${DISCIPLINES[d].label} minor`;
+/** Majors and minors in one phrase, such as "Data Science and Economics minor". */
+export const studyNames = (p: Pick<Profile, "disciplines" | "minors">) => joinList([...p.disciplines.filter((d) => d !== "undeclared").map((d) => DISCIPLINES[d].label), ...p.minors.map(minorName)]);
 
 /** A skill label as it reads in the middle of a sentence. */
 export const skillName = (id: SkillId) => SKILLS[id].label.toLowerCase().replace("sql", "SQL");

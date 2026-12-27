@@ -8,7 +8,7 @@ export const PERSONAS: Persona[] = [
   {
     id: "maya", tagline: "Undecided, with more evidence than she realizes",
     profile: {
-      name: "Maya", disciplines: ["psychology"], exploring: true, goals: [],
+      name: "Maya", disciplines: ["psychology"], minors: [], exploring: true, goals: [],
       interests: ["behavior", "health", "media"], work: ["interview", "research"],
       experiences: [
         { id: "maya-1", kind: "work", title: "Barista and shift lead", detail: "Trained new staff, noticed the morning line stalled at the pickup counter and suggested a new order layout.", skills: ["processImprovement", "leadership", "stakeholders", "customerService", "hiring"] },
@@ -18,9 +18,9 @@ export const PERSONAS: Persona[] = [
     },
   },
   {
-    id: "theo", tagline: "One major, varied experience, hard to sum up",
+    id: "theo", tagline: "A major, a minor and varied experience, hard to sum up",
     profile: {
-      name: "Theo", disciplines: ["datascience"], exploring: true, goals: ["strategy", "analytics"],
+      name: "Theo", disciplines: ["datascience"], minors: ["economics"], exploring: true, goals: ["strategy", "analytics"],
       interests: ["technology", "strategy", "data", "operations"], work: ["analyze", "strategize", "improve"],
       experiences: [
         { id: "theo-1", kind: "project", title: "Campus dining wait time study", detail: "Timed lunch lines over three weeks, built a spreadsheet model of staffing cost and recommended a second pickup counter.", skills: ["spreadsheets", "businessModeling", "processImprovement"] },
@@ -32,7 +32,7 @@ export const PERSONAS: Persona[] = [
   {
     id: "ines", tagline: "Aiming at product management, unsure what counts",
     profile: {
-      name: "Ines", disciplines: ["business"], exploring: false, goals: ["product", "ux"],
+      name: "Ines", disciplines: ["business"], minors: [], exploring: false, goals: ["product", "ux"],
       interests: ["design", "ai", "behavior", "technology"], work: ["strategize", "interview", "design", "analyze"],
       experiences: [
         { id: "ines-1", kind: "project", title: "Study group matching app", detail: "Interviewed twelve classmates, prototyped in Figma and dropped the chat feature after testing showed nobody needed it.", skills: ["userInterviews", "prototyping", "productSense", "prioritization"] },

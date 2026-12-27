@@ -29,6 +29,7 @@ export function draftInput(req: DraftRequest): string {
   return JSON.stringify({
     direction: { label: lens.label, focus: lens.focus },
     studies: req.profile.disciplines.map((d) => DISCIPLINES[d].label),
+    minors: req.profile.minors.map((d) => DISCIPLINES[d].label),
     interests: req.profile.interests.map((i) => INTERESTS[i].label),
     experiences: req.profile.experiences.map((x) => ({ id: x.id, kind: x.kind, title: x.title, detail: x.detail, skills: x.skills.map((s) => SKILLS[s].label) })),
     ledger: n.statements.map((s) => ({ statement: s.text, support: s.support, sources: s.sources })),

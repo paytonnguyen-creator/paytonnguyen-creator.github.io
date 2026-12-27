@@ -4,7 +4,7 @@ import { LIMITS, ProfileSchema } from "./schema";
 /* The contract for AI drafting, shared by the server route and the client. */
 export const DraftRequestSchema = z.strictObject({
   lensId: z.string().max(40),
-  profile: ProfileSchema.pick({ disciplines: true, experiences: true, interests: true }).strict(),
+  profile: ProfileSchema.pick({ disciplines: true, minors: true, experiences: true, interests: true }).strict(),
 });
 export type DraftRequest = z.infer<typeof DraftRequestSchema>;
 

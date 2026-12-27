@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PERSONAS } from "@/lib/domain/personas";
 import { PRODUCT_UX_IDS, ROLE_BY_ID, ROLES } from "@/lib/domain/roles";
 import { DEFAULT_WEIGHTS, EMPTY_PROFILE, ProfileSchema, type FeedbackSignal, type Profile } from "@/lib/domain/schema";
-import { DISCIPLINES, FAMILIES, INTERESTS, SKILLS, WORK_STYLES } from "@/lib/domain/taxonomy";
+import { PAIRINGS, pairingsFor } from "@/lib/domain/pairings";
+import { DISCIPLINES, FAMILIES, INTERESTS, MAJOR_GROUPS, MINOR_GROUPS, SKILLS, WORK_STYLES } from "@/lib/domain/taxonomy";
 import { checkClaims } from "@/lib/engine/claims";
 import { gatherEvidence, suggestSkills } from "@/lib/engine/evidence";
 import { buildPathMap, connections } from "@/lib/engine/explore";
@@ -40,6 +41,34 @@ describe("content", () => {
     expect(suggestSkills("Barista who trained new staff and handled invoices")).toEqual(expect.arrayContaining(["customerService", "hiring", "accounting"]));
   });
   it("has valid demo profiles", () => { for (const p of PERSONAS) expect(ProfileSchema.safeParse(p.profile).success).toBe(true); });
+});
+
+describe("fields of study", () => {
+  it("lists real fields once per group list and gives each one content", () => {
+    for (const groups of [MAJOR_GROUPS, MINOR_GROUPS]) { const ids = groups.flatMap((g) => g.fields); expect(new Set(ids).size).toBe(ids.length); }
+    const listed = new Set([...MAJOR_GROUPS, ...MINOR_GROUPS].flatMap((g) => g.fields));
+    for (const [id, d] of Object.entries(DISCIPLINES)) if (id !== "undeclared") { expect(listed.has(id as never), id).toBe(true); expect(d.builds.length, id).toBeGreaterThanOrEqual(3); }
+  });
+  it("points every pairing at fields and careers people can reach", () => {
+    expect(PAIRINGS).toHaveLength(15);
+    for (const p of PAIRINGS) {
+      expect(MAJOR_GROUPS.some((g) => g.fields.includes(p.major))).toBe(true);
+      expect(MINOR_GROUPS.some((g) => g.fields.includes(p.minor))).toBe(true);
+      for (const r of p.roles) expect(ROLE_BY_ID[r], r).toBeTruthy();
+      expect(pairingsFor({ disciplines: [p.major], minors: [p.minor] })).toContain(p);
+    }
+  });
+  it("counts a minor as studied, below a major, and never twice", () => {
+    const major = gatherEvidence({ disciplines: ["economics"], experiences: [] }).statistics;
+    const minor = gatherEvidence({ disciplines: [], minors: ["economics"], experiences: [] }).statistics;
+    expect(minor.level).toBe("studied"); expect(minor.strength).toBeLessThan(major.strength);
+    expect(gatherEvidence({ disciplines: ["economics"], minors: ["economics"], experiences: [] }).statistics.sources).toHaveLength(1);
+  });
+  it("still opens a profile saved before minors existed", () => expect(ProfileSchema.parse({ disciplines: ["infosci"] }).minors).toEqual([]));
+  it("names the minor in a positioning", () => {
+    const n = rankNarratives({ ...EMPTY_PROFILE, disciplines: ["physics"], minors: ["economics"] })[0];
+    expect(n.fields.headline).toContain("Physics student and Economics minor"); expect(n.fields.intro).toContain("with a minor in Economics");
+  });
 });
 
 describe("evidence", () => {

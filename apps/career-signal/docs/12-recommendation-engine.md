@@ -6,7 +6,7 @@ A set of written rules in `src/lib/engine`. The same answers always produce the 
 
 ## Inputs
 
-Fields of study, experiences with confirmed skills, interests, kinds of work, goals, four weights and the person's own saves and dismissals. The name is never used. The engine does not ask for gender, race, age, school or grades.
+Majors, minors, experiences with confirmed skills, interests, kinds of work, goals, four weights and the person's own saves and dismissals. The name is never used. The engine does not ask for gender, race, age, school or grades.
 
 ## Step 1. Evidence for each skill
 
@@ -19,6 +19,7 @@ Fields of study, experiences with confirmed skills, interests, kinds of work, go
 | Volunteering | 0.80 | Demonstrated |
 | Class project | 0.50 | Studied |
 | Major | 0.35 | Studied |
+| Minor | 0.25 | Studied |
 
 The strength of a skill is its best source plus 0.1 for each further source, with a ceiling of 1.
 
@@ -67,6 +68,10 @@ Each point moves a tag by 0.25, limited to the range from −1 to 1. The average
 - A third career in a row from one family waits until another family has appeared.
 - **Less expected** marks a career whose family is not typical for the major, is not a stated goal and has coverage of at least 0.25.
 - **Outside the usual** skips the first eight results and sorts the rest by evidence alone, ignoring preferences.
+
+## Major and minor pairings
+
+Fifteen combinations, such as Data Science with Economics, are linked to a direction and three careers in `src/lib/domain/pairings.ts`. They are editorial ideas and **never change a score**. The order already reflects the skills of both fields. A second major counts the same way as a minor.
 
 ## Explanations
 

@@ -36,7 +36,7 @@ These people are invented. They also power demonstration mode.
 
 | | Maya, undecided | Theo, interdisciplinary | Ines, ambitious |
 | --- | --- | --- | --- |
-| Background | Psychology. Barista and shift lead, memory lab assistant, peer wellness volunteer | Data Science. Dining wait time study, city transit intern, regression project | Business Administration. Study group app, product club lead, SQL class project |
+| Background | Psychology. Barista and shift lead, memory lab assistant, peer wellness volunteer | Data Science with an Economics minor. Dining wait time study, city transit intern, regression project | Business Administration. Study group app, product club lead, SQL class project |
 | Goal | Find a direction that feels real | Describe a mixed background in one line | Reach product management |
 | Believed frustration | Thinks service work does not count | Every description sounds like a list | Unsure which experience proves product skill |
 | Value we hope to give | Evidence drawn from work already done | Several focused positionings | A clear view of evidence and gaps |
@@ -80,6 +80,7 @@ RICE scores and the full backlog are in [07-prioritized-backlog.md](07-prioritiz
 | Feature | Requirement | Acceptance check |
 | --- | --- | --- |
 | Landing page | Shows the idea working before asking for anything | A visitor can change a major and an experience and see the lines move |
+| Fields of study | Forty one majors in six areas and twenty six minors | A saved profile from an earlier version still opens |
 | Onboarding | Five steps with autosave, back and skip | A reload keeps every answer |
 | Résumé paste | Optional, consent first, read on the device | The pasted text is never stored |
 | Profile | Strengths, evidence and gaps, all editable | Every strength names its source |

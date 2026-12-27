@@ -26,7 +26,7 @@ export function DiscoverFeed() {
   if (!ready) return <LoadingState />;
 
   const p = ws.profile;
-  if (!p.disciplines.length && !p.experiences.length && !p.interests.length && !p.work.length)
+  if (!p.disciplines.length && !p.minors.length && !p.experiences.length && !p.interests.length && !p.work.length)
     return <><PageHeader title="Discover" /><EmptyState title="Tell us a little first" body="Recommendations come from what you study, what you have done and what you enjoy. It takes a few minutes, and you can skip any step."><Button asChild variant="primary"><Link href="/start">Set up my profile</Link></Button><Button asChild><Link href="/paths">Browse careers instead</Link></Button></EmptyState></>;
 
   const chosen = compare.map((id) => all.find((r) => r.role.id === id)!).filter((r) => !ws.dismissed.includes(r.role.id));

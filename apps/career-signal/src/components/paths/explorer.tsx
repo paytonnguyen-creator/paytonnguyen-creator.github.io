@@ -5,9 +5,12 @@ import { useEffect, useMemo, useState } from "react";
 import { ROLE_BY_ID } from "@/lib/domain/roles";
 import { DISCIPLINE_IDS, DISCIPLINES, SKILLS, type DisciplineId, type SkillId } from "@/lib/domain/taxonomy";
 import { buildPathMap, connections, type PathMap as Data } from "@/lib/engine/explore";
+import { minorName } from "@/lib/engine/evidence";
 import { track } from "@/lib/analytics/track";
 import { useStore } from "@/lib/store";
+import { pairingsFor } from "@/lib/domain/pairings";
 import { EvidenceItem, EvidenceKey, lineFor } from "../evidence";
+import { PairingNotes } from "../pairing-notes";
 import { EmptyState, LoadingState } from "../states";
 import { Chip, Segmented } from "../ui/controls";
 import type { Selection } from "./path-map";
@@ -18,7 +21,8 @@ const name = (s: SkillId) => SKILLS[s].label;
 
 export function Explorer() {
   const { ready, ws, mode } = useStore();
-  const own = ws.profile.disciplines.filter((d) => d !== "undeclared");
+  const own = [...new Set([...ws.profile.disciplines.filter((d) => d !== "undeclared"), ...ws.profile.minors])].slice(0, 3);
+  const asMinor = (list: DisciplineId[]) => list.filter((d) => ws.profile.minors.includes(d) && !ws.profile.disciplines.includes(d));
   const [override, setOverride] = useState<DisciplineId[] | null>(null);
   const [withXp, setWithXp] = useState(true);
   const [view, setView] = useState<"map" | "list">("map");
@@ -30,8 +34,8 @@ export function Explorer() {
   const picked = override ?? (own.length || ws.profile.experiences.length ? own : FALLBACK);
   const experiences = useMemo(() => (withXp ? ws.profile.experiences.filter((x) => x.skills.length) : []), [withXp, ws.profile.experiences]);
   const key = picked.join();
-  const data = useMemo(() => buildPathMap(picked, experiences), [key, experiences]); // eslint-disable-line react-hooks/exhaustive-deps
-  const between = useMemo(() => connections({ disciplines: picked, experiences }), [key, experiences]); // eslint-disable-line react-hooks/exhaustive-deps
+  const data = useMemo(() => buildPathMap(picked.filter((d) => !asMinor(picked).includes(d)), experiences, 6, 9, asMinor(picked)), [key, experiences, ws.profile.minors, ws.profile.disciplines]); // eslint-disable-line react-hooks/exhaustive-deps
+  const between = useMemo(() => connections({ disciplines: picked.filter((d) => !asMinor(picked).includes(d)), minors: asMinor(picked), experiences }), [key, experiences, ws.profile.minors, ws.profile.disciplines]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!ready) return <LoadingState rows={2} />;
 
   const toggle = (d: DisciplineId) => { setSelection(null); setOverride(picked.includes(d) ? picked.filter((x) => x !== d) : [...picked, d]); };
@@ -42,9 +46,9 @@ export function Explorer() {
         <legend className="text-sm font-semibold">Fields of study to connect</legend>
         <p className="mb-2.5 mt-0.5 text-sm text-mute">Choose up to three. Trying a field here does not change your profile.</p>
         <div className="flex flex-wrap gap-2">
-          {chips.slice(0, 8).map((d) => <Chip key={d} on={picked.includes(d)} disabled={!picked.includes(d) && picked.length >= 3} onClick={() => toggle(d)}>{DISCIPLINES[d].label}</Chip>)}
+          {chips.slice(0, 8).map((d) => <Chip key={d} on={picked.includes(d)} disabled={!picked.includes(d) && picked.length >= 3} onClick={() => toggle(d)}>{asMinor([d]).length ? minorName(d) : DISCIPLINES[d].label}</Chip>)}
           <label className="sr-only" htmlFor="more-fields">Add another field</label>
-          <select id="more-fields" value="" disabled={picked.length >= 3} onChange={(e) => e.target.value && toggle(e.target.value as DisciplineId)} className="min-h-9 rounded-full border border-line-strong/60 bg-surface px-3 text-sm font-medium text-ink-2 disabled:opacity-50"><option value="">More fields</option>{chips.slice(8).map((d) => <option key={d} value={d}>{DISCIPLINES[d].label}</option>)}</select>
+          <select id="more-fields" value="" disabled={picked.length >= 3} onChange={(e) => e.target.value && toggle(e.target.value as DisciplineId)} className="min-h-9 rounded-full border border-line-strong/60 bg-surface px-3 text-sm font-medium text-ink-2 disabled:opacity-50"><option value="">More fields</option>{chips.slice(8).sort((a, b) => DISCIPLINES[a].label.localeCompare(DISCIPLINES[b].label)).map((d) => <option key={d} value={d}>{DISCIPLINES[d].label}</option>)}</select>
         </div>
         {ws.profile.experiences.length > 0 && <label className="mt-3 flex min-h-9 w-fit cursor-pointer items-center gap-2.5 text-[15px]"><input type="checkbox" className="size-[18px] accent-accent" checked={withXp} onChange={(e) => { setWithXp(e.target.checked); setSelection(null); }} />Include my experiences</label>}
       </fieldset>
@@ -55,6 +59,8 @@ export function Explorer() {
           {view === "map" ? <><PathMap data={data} selection={selection} onSelect={setSelection} /><Detail data={data} selection={selection} /></> : <PathList data={data} />}
         </div>
       )}
+
+      <PairingNotes pairings={pairingsFor({ disciplines: picked, minors: [] })} className="mt-10" />
 
       {between.length > 0 && (
         <section className="mt-12">

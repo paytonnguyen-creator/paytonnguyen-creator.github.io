@@ -18,6 +18,7 @@ export type Experience = z.infer<typeof ExperienceSchema>;
 export const ProfileSchema = z.object({
   name: z.string().max(LIMITS.name).default(""),
   disciplines: z.array(z.enum(DISCIPLINE_IDS)).max(3).default([]),
+  minors: z.array(z.enum(DISCIPLINE_IDS)).max(2).default([]),
   experiences: z.array(ExperienceSchema).max(LIMITS.experiences).default([]),
   interests: z.array(z.enum(INTEREST_IDS)).default([]),
   work: z.array(z.enum(WORK_STYLE_IDS)).default([]),
@@ -95,7 +96,7 @@ export const WorkspaceSchema = z.object({
 });
 export type Workspace = z.infer<typeof WorkspaceSchema>;
 
-export const EMPTY_PROFILE: Profile = { name: "", disciplines: [], experiences: [], interests: [], work: [], goals: [], exploring: true };
+export const EMPTY_PROFILE: Profile = { name: "", disciplines: [], minors: [], experiences: [], interests: [], work: [], goals: [], exploring: true };
 
 export const emptyWorkspace = (): Workspace => ({
   version: 1,

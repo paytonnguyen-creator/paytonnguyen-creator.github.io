@@ -5,7 +5,9 @@ import { INTERESTS, SKILLS } from "@/lib/domain/taxonomy";
 import { demonstrated, gatherEvidence } from "@/lib/engine/evidence";
 import { connections } from "@/lib/engine/explore";
 import { recommend } from "@/lib/engine/recommend";
+import { pairingsFor } from "@/lib/domain/pairings";
 import { EvidenceItem } from "./evidence";
+import { PairingNotes } from "./pairing-notes";
 
 const Block = ({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) => <section><h3 className="text-lg">{title}</h3>{note && <p className="mt-1 text-sm text-mute">{note}</p>}<div className="mt-3">{children}</div></section>;
 const None = ({ children }: { children: React.ReactNode }) => <p className="text-[15px] text-mute">{children}</p>;
@@ -27,6 +29,7 @@ export function ProfileSummary({ profile }: { profile: Profile }) {
         {transferable.length ? <ul className="space-y-2.5">{transferable.map((e) => <EvidenceItem key={e.skill} line="solid" source={e.sources[0].label}>{SKILLS[e.skill].label}</EvidenceItem>)}</ul> : studied.length ? <><None>Nothing beyond your strongest skills yet. Your studies also introduce these.</None><ul className="mt-3 space-y-2.5">{studied.map((e) => <EvidenceItem key={e.skill} line="dashed" source={e.sources[0].label}>{SKILLS[e.skill].label}</EvidenceItem>)}</ul></> : <None>These appear once you describe an experience.</None>}
       </Block>
       <Block title="Connections in your background" note="Two parts of your story that meet in one kind of work.">
+        <PairingNotes pairings={pairingsFor(profile)} className="mb-5" />
         {links.length ? <ul className="space-y-4">{links.map((c) => <li key={c.role.id}><Link href={`/paths/${c.role.id}`} className="link">{c.role.label}</Link><p className="mt-0.5 text-[15px] text-ink-2">{c.text}</p></li>)}</ul> : <None>Connections need at least two sources, such as a major and an experience.</None>}
       </Block>
       <Block title="Areas worth exploring" note="Paths that people may not suggest first for your background.">

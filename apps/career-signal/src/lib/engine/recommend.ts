@@ -1,7 +1,7 @@
 import { ROLE_BY_ID, ROLES, type Role } from "../domain/roles";
 import type { FeedbackSignal, Profile, Weights } from "../domain/schema";
 import { DISCIPLINES, FAMILIES, INTERESTS, WORK_STYLES, type FamilyId, type InterestId, type SkillId, type WorkStyleId } from "../domain/taxonomy";
-import { disciplineNames, gatherEvidence, hasAnyEvidence, joinList, skillName, type EvidenceMap, type SkillEvidence } from "./evidence";
+import { studyNames, gatherEvidence, hasAnyEvidence, joinList, skillName, type EvidenceMap, type SkillEvidence } from "./evidence";
 
 /* A transparent, rule based ranking. The same inputs always give the same
  * order, and every number here can be shown to the person it describes.
@@ -97,8 +97,8 @@ export function scoreRole(role: Role, profile: Profile, evidence: EvidenceMap, w
   const base = parts.reduce((n, p) => n + p.share, 0);
   const adjustment = adjustmentFor(role, aff);
 
-  const expected = new Set<FamilyId>(profile.disciplines.flatMap((d) => DISCIPLINES[d].expected));
-  const lessExpected = profile.disciplines.length > 0 && !expected.has(role.family) && !profile.goals.includes(role.family) && coverage >= 0.25;
+  const expected = new Set<FamilyId>([...profile.disciplines, ...profile.minors].flatMap((d) => DISCIPLINES[d].expected));
+  const lessExpected = profile.disciplines.length + profile.minors.length > 0 && !expected.has(role.family) && !profile.goals.includes(role.family) && coverage >= 0.25;
 
   const gaps = [...role.required.map((s) => ({ s, required: true })), ...role.preferred.map((s) => ({ s, required: false }))]
     .filter(({ s }) => evidence[s].level !== "demonstrated")
@@ -118,7 +118,7 @@ function whySentence(role: Role, profile: Profile, matched: SkillEvidence[], int
     const verb = role.required.includes(best.skill) ? "a core skill here" : "a helpful skill here";
     return `${source} shows ${skillName(best.skill)}, ${verb}.${also ? ` ${also.sources[0].label} adds ${skillName(also.skill)}.` : ""}`;
   }
-  if (matched.length) return `${disciplineNames(profile.disciplines) || "Your coursework"} introduces ${joinList(matched.slice(0, 2).map((e) => skillName(e.skill)))}. You would need to show both in practice.`;
+  if (matched.length) return `${studyNames(profile) || "Your coursework"} introduces ${joinList(matched.slice(0, 2).map((e) => skillName(e.skill)))}. You would need to show both in practice.`;
   if (interests.length || work.length) return `It connects to what you enjoy, ${joinList([...interests.map((i) => INTERESTS[i].label.toLowerCase().replace(/^ai$/, "AI")), ...work.map((w) => WORK_STYLES[w].label.toLowerCase())].slice(0, 2))}. Your background does not show evidence for it yet.`;
   return `${role.label} sits outside what you have told us so far, which can make it worth a look.`;
 }

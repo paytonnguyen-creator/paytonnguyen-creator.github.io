@@ -18,7 +18,7 @@ export function HomePage() {
   if (!ready) return <LoadingState />;
   const p = ws.profile;
   if (!ws.onboarding.completedAt) {
-    const begun = p.disciplines.length + p.experiences.length + p.interests.length > 0;
+    const begun = p.disciplines.length + p.minors.length + p.experiences.length + p.interests.length > 0;
     return <><PageHeader title="Home" /><EmptyState title={begun ? "Pick up where you left off" : "Start with what you have already done"} body={begun ? "Your answers are saved on this device. Finish the last few steps to see your profile." : "Five short steps turn your studies and experiences into a profile, and then into careers worth a look."}><Button asChild variant="primary"><Link href="/start">{begun ? "Continue" : "Set up my profile"}</Link></Button><Button asChild><Link href="/#demo">Try a sample student</Link></Button></EmptyState></>;
   }
   const shown = demonstrated(gatherEvidence(p)).slice(0, 4);

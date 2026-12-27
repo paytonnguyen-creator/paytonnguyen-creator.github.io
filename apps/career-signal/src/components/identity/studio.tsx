@@ -32,7 +32,7 @@ export function IdentityStudio() {
   const [draft, setDraft] = useState<Draft | null>(null);
   useEffect(() => { setChosen(null); setDraft(null); }, [mode]);
   const shown = (chosen ?? ranked.slice(0, 2).map((n) => n.lens.id)).map((id) => ranked.find((n) => n.lens.id === id)!);
-  const hasProfile = ws.profile.disciplines.length > 0 || ws.profile.experiences.length > 0;
+  const hasProfile = ws.profile.disciplines.length > 0 || ws.profile.minors.length > 0 || ws.profile.experiences.length > 0;
   const key = shown.map((n) => n.lens.id).join();
   useEffect(() => {
     if (!ready || !hasProfile) return;

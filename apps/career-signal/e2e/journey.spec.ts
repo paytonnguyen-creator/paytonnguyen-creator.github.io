@@ -20,6 +20,7 @@ test("a new student can finish onboarding, find a career, understand it and save
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your background is more valuable than you think.");
   await page.getByRole("link", { name: "Find my signal" }).first().click();
   await page.getByLabel("What should we call you?").fill("Sam");
+  await page.getByLabel("Search majors").fill("psych");
   await page.getByRole("button", { name: "Psychology", exact: true }).click();
   await page.getByRole("button", { name: "Add an experience" }).click();
   await page.getByRole("button", { name: "Save experience" }).click();
@@ -55,6 +56,22 @@ test("a new student can finish onboarding, find a career, understand it and save
   const e = await events(page);
   expect(e.map((x) => x.name)).toEqual(expect.arrayContaining(["onboarding_started", "onboarding_completed", "recommendation_explanation_opened", "recommendation_saved"]));
   expect(JSON.stringify(e)).not.toMatch(/Sam|Library|study habits/);
+});
+
+test("a major and a minor can be combined, shown together and removed @phone", async ({ page }) => {
+  await page.goto("./start");
+  await page.getByRole("button", { name: "Technology", exact: true }).click();
+  await page.getByRole("button", { name: "Computer Science", exact: true }).click();
+  await expect(page.getByText("Economics with Computer Science can point toward technology strategy.")).toBeVisible();
+  await page.getByLabel("Do you have a minor?").selectOption({ label: "Economics" });
+  await expect(page.getByText("Computer Science with Economics can point toward technology strategy.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Remove Economics minor" })).toBeVisible();
+  await page.goto("./paths");
+  await expect(page.getByRole("button", { name: "Economics minor", exact: true })).toBeVisible();
+  await page.goto("./start");
+  await page.getByRole("button", { name: "Remove Economics minor" }).click();
+  await expect(page.getByLabel("Do you have a minor?").locator("option", { hasText: /^Economics$/ })).toHaveCount(1);
 });
 
 test("every onboarding step can be skipped", async ({ page }) => {

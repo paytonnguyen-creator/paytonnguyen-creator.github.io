@@ -55,17 +55,19 @@ export function buildNarrative(lens: Lens, profile: Profile): Narrative {
   const studied = core.filter((e) => e.level === "studied").sort((a, b) => b.strength - a.strength);
   const missing = core.filter((e) => e.level === "none");
   const fields = disciplineNames(profile.disciplines);
-  const who = fields ? `${fields} student` : "Student";
+  const minors = disciplineNames(profile.minors);
+  const minorWord = profile.minors.length > 1 ? "minors" : "minor";
+  const who = `${fields ? `${fields} student` : "Student"}${minors ? ` and ${minors} ${minorWord}` : ""}`;
   const two = (list: SkillEvidence[]) => joinList(list.slice(0, 2).map((e) => phrase(e.skill)));
 
   const headline = shown.length ? `${who} with hands-on experience in ${two(shown)}, focused on ${lens.focus}` : studied.length ? `${who} building from coursework in ${two(studied)} toward ${lens.focus}` : `${who} exploring ${lens.focus}`;
   const value = shown.length ? `I bring practice in ${two(shown)} to teams that care about ${lens.idea}.${studied.length ? ` My coursework adds a foundation in ${two(studied)}.` : ""}` : `I want to contribute by ${lens.idea}.${studied.length ? ` My coursework gives me a foundation in ${two(studied)}, and I am looking for a place to apply it.` : " I am looking for a first project where I can show it."}`;
-  const linkedin = [fields ? `${fields} Student` : "Student", shown.length ? joinList(shown.slice(0, 2).map((e) => SKILLS[e.skill].label)) : null, `Exploring ${lens.label.toLowerCase()}`].filter(Boolean).join(" | ");
+  const linkedin = [`${fields ? `${fields} Student` : "Student"}${minors ? `, ${minors} ${minorWord === "minor" ? "Minor" : "Minors"}` : ""}`, shown.length ? joinList(shown.slice(0, 2).map((e) => SKILLS[e.skill].label)) : null, `Exploring ${lens.label.toLowerCase()}`].filter(Boolean).join(" | ");
 
   const experiences = profile.experiences.map((x) => ({ x, skills: x.skills.filter((s) => lens.core.includes(s)) })).filter((r) => r.skills.length).sort((a, b) => b.skills.length - a.skills.length);
   const gap = missing[0] ?? studied[0];
   const intro = [
-    fields ? `I study ${fields}.` : "I am a student who is still choosing a direction.",
+    fields ? `I study ${fields}${minors ? ` with a minor in ${minors}` : ""}.` : "I am a student who is still choosing a direction.",
     ...experiences.slice(0, 2).map(({ x, skills }, i) => `${i === 0 ? "In" : "Then in"} ${experienceRef(x)}, I practiced ${joinList(skills.slice(0, 2).map(phrase))}.`),
     experiences.length ? `That work connects to my interest in ${lens.focus}.` : `I am interested in ${lens.focus}, and I am looking for a first chance to practice it.`,
     gap ? `I am still developing ${skillName(gap.skill)}. My next step is to ${lower(SKILLS[gap.skill].nextStep)}` : null,

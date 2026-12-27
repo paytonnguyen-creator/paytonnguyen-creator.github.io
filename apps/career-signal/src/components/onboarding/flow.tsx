@@ -36,7 +36,7 @@ export function OnboardingFlow() {
   useEffect(() => { if (moved.current) { heading.current?.focus(); window.scrollTo({ top: 0 }); } }, [step]);
 
   const go = (n: number) => { moved.current = true; actions.step(n); };
-  const answered = [ws.profile.disciplines.length + ws.profile.experiences.length > 0, ws.profile.interests.length > 0, ws.profile.work.length > 0, ws.profile.exploring || ws.profile.goals.length > 0, true][step];
+  const answered = [ws.profile.disciplines.length + ws.profile.minors.length + ws.profile.experiences.length > 0, ws.profile.interests.length > 0, ws.profile.work.length > 0, ws.profile.exploring || ws.profile.goals.length > 0, true][step];
   const next = () => {
     track("onboarding_step_completed", { step: step + 1, skipped: !answered });
     if (step === 3 && !ws.onboarding.completedAt) {
