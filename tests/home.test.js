@@ -27,7 +27,7 @@ const bad = []; const ok = (c, m) => { console.log((c?'  ok    ':'  BUG   ')+m);
     const txt = [...document.querySelectorAll('.hero *')].filter(seen).map(e => e.textContent).join(' ');
     return { txt, cta: [...document.querySelectorAll('.hero-actions a')].filter(seen).map(a => a.getAttribute('href')) };
   });
-  for (const s of ['Payton', 'Nguyen', 'Data Science', 'Cognitive Science', 'RSM US LLP', 'AI Solutions @ Berkeley', 'product management'])
+  for (const s of ['Payton', 'Nguyen', 'Data Science', 'RSM US LLP', 'AI Solutions @ Berkeley', 'product management'])
     ok(fold.txt.includes(s), `above the fold: ${s}`);
   ok(fold.cta.includes('#work') && fold.cta.includes('#contact'), `both calls to action are visible (${fold.cta})`);
   ok(await p.locator('.nav-resume[href="assets/resume.pdf"]').isVisible(), 'résumé is one click from anywhere');

@@ -7,7 +7,7 @@ const { chromium } = require('playwright-core');
 const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const OUT = path.join(__dirname, '..', 'assets', 'og');
 const cards = [
-  ['home', 'Payton Nguyen', 'Product, analytics & AI strategy · UC Berkeley Data Science & Cognitive Science', '#002676', '#ffffff', '#fdb515', 'Portfolio'],
+  ['home', 'Payton Nguyen', 'Product, analytics & AI strategy · UC Berkeley Data Science', '#002676', '#ffffff', '#fdb515', 'Portfolio'],
   ['ai-solutions-berkeley', 'AI Solutions @ Berkeley', 'VP of Operations & Strategy · securing and scoping client work', '#03274C', '#ffffff', '#E8C160', 'Case study'],
   ['life360', 'Life360 — AI Product Development', 'In progress · through AI Solutions @ Berkeley', '#311969', '#ffffff', '#c9b6ff', 'Case study'],
   ['squarelink-ai', 'Squarelink AI — Go-to-Market & Market Testing', 'In progress · through AI Solutions @ Berkeley', '#15150F', '#ffffff', '#D6F84C', 'Case study'],

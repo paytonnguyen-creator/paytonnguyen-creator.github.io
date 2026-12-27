@@ -2,7 +2,7 @@
 
 My personal site — live at **[paytonnguyen-creator.github.io](https://paytonnguyen-creator.github.io/)**.
 
-Data Science and Cognitive Science double major at UC Berkeley. Product, analytics and AI-strategy work: client engagements, independent products and case studies.
+Data Science major at UC Berkeley. Product, analytics and AI-strategy work: client engagements, independent products and case studies.
 
 ## Layout
 
