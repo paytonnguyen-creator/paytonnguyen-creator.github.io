@@ -109,12 +109,12 @@ test("careers can be compared, and the other view differs", async ({ page }) => 
 });
 
 test("the path map works with a keyboard and has a list view", async ({ page }) => {
-  await demo(page, "Ines"); await page.goto("./paths");
-  const node = page.locator('.react-flow__node[data-id="role:product-analyst"]');
+  await demo(page, "Theo"); await page.goto("./paths");
+  const node = page.locator('.react-flow__node[data-id="role:business-analyst"]');
   await node.focus(); await page.keyboard.press("Enter");
-  await expect(page.getByRole("complementary", { name: "Selected item" })).toContainText("Product Analyst");
+  await expect(page.getByRole("complementary", { name: "Selected item" })).toContainText("Business Analyst");
   await page.getByRole("button", { name: "List", exact: true }).click();
-  await expect(page.getByRole("link", { name: "Product Analyst" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Business Analyst" }).first()).toBeVisible();
   await page.getByRole("tab", { name: "Browse careers" }).click();
   await page.getByLabel("Search careers, skills or industries").fill("energy");
   await expect(page.getByRole("link", { name: "Sustainability Strategy Analyst" })).toBeVisible();
@@ -130,14 +130,14 @@ test("a positioning can be edited, checked, saved, developed and deleted @phone"
   await expect(page.getByText("The number 40% does not appear in your experiences.")).toBeVisible();
   await page.getByRole("button", { name: "Restore the original professional headline" }).click();
   await expect(page.getByText("The number 40%")).toHaveCount(0);
-  await headline.fill("Economics student who likes measurable problems");
+  await headline.fill("Data science student who likes measurable problems");
   await page.getByLabel("Version name").fill("City roles");
   await page.getByRole("button", { name: "Save version" }).click();
   await page.getByRole("button", { name: "Back to comparison" }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "Developing this one" })).toBeVisible();
   await page.goto("./home");
-  await expect(page.getByText("Economics student who likes measurable problems")).toBeVisible();
+  await expect(page.getByText("Data science student who likes measurable problems")).toBeVisible();
   await page.goto("./identity");
   await page.getByRole("button", { name: "Delete City roles" }).click();
   await page.getByRole("button", { name: "Delete version" }).click();

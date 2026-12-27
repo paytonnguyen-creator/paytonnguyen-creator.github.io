@@ -17,7 +17,7 @@ Career Signal helps a student answer three questions.
 | Segment | Why it matters | Phase 1 priority |
 | --- | --- | --- |
 | Students who have not chosen a direction | Broadest need for discovery | Primary |
-| Students combining two or more fields | Hardest background to describe, clearest benefit from connections | Primary |
+| Students whose fields or experiences do not point to one obvious career | Hardest background to describe, clearest benefit from connections | Primary |
 | Students aiming at product, UX, analytics or consulting | Clear goal, need evidence and positioning | Primary |
 | Recent graduates changing direction | Similar need, more work history | Later |
 | Career advisers | Could use the maps in a session | Later, needs research |
@@ -36,7 +36,7 @@ These people are invented. They also power demonstration mode.
 
 | | Maya, undecided | Theo, interdisciplinary | Ines, ambitious |
 | --- | --- | --- | --- |
-| Background | Psychology. Barista and shift lead, memory lab assistant, peer wellness volunteer | Environmental Economics and Data Science. Dining waste study, city energy intern | Cognitive Science and Data Science. Study group app, product club lead |
+| Background | Psychology. Barista and shift lead, memory lab assistant, peer wellness volunteer | Data Science. Dining wait time study, city transit intern, regression project | Business Administration. Study group app, product club lead, SQL class project |
 | Goal | Find a direction that feels real | Describe a mixed background in one line | Reach product management |
 | Believed frustration | Thinks service work does not count | Every description sounds like a list | Unsure which experience proves product skill |
 | Value we hope to give | Evidence drawn from work already done | Several focused positionings | A clear view of evidence and gaps |
@@ -111,7 +111,7 @@ Formulas are in [09-analytics-tracking-plan.md](09-analytics-tracking-plan.md). 
 | --- | --- | --- |
 | Students will enter experiences by hand | The feed has little evidence to work with | Watch the experience step in usability sessions |
 | Saving is a sign of value | The primary metric misleads us | Ask why each item was saved |
-| Twenty three roles are enough to feel useful | Suggestions seem narrow | Ask which careers were missing |
+| Twenty three roles are enough to feel useful. They cover product, UX, analytics, strategy, growth, operations and sustainability | Students heading for fields such as health care, teaching, law or the arts will not find those careers | Ask which careers were missing |
 | The evidence line is understood without teaching | The main device adds noise | Ask people to explain a card in their own words |
 
 ## User research questions

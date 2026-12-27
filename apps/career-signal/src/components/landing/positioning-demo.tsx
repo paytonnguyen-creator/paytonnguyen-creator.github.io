@@ -6,7 +6,7 @@ import { EvidenceItem, lineFor } from "../evidence";
 import { Segmented } from "../ui/controls";
 
 const theo = PERSONAS[1].profile;
-const OPTIONS = ["sustainability-strategy", "business-analytics", "technology-consulting"].map((id) => ({ value: id, label: LENS_BY_ID[id].label }));
+const OPTIONS = ["business-analytics", "technology-consulting", "product-strategy"].map((id) => ({ value: id, label: LENS_BY_ID[id].label }));
 
 export function PositioningDemo() {
   const [lens, setLens] = useState(OPTIONS[0].value);
@@ -15,7 +15,7 @@ export function PositioningDemo() {
     <div className="grid items-start gap-5 lg:grid-cols-[0.8fr_1.4fr]">
       <div className="rounded-card border border-dashed border-line-strong/60 p-6">
         <h3 className="text-base">How it often starts</h3>
-        <p className="mt-3 text-lg leading-snug text-ink-2">&ldquo;Environmental economics and data science student. Did a dining waste project and interned with the city. Open to anything.&rdquo;</p>
+        <p className="mt-3 text-lg leading-snug text-ink-2">&ldquo;Data science student. Did a dining hall project and interned with the city. Open to anything.&rdquo;</p>
         <p className="mt-4 text-sm text-mute">Everything here is true. It leaves the reader to work out why it matters.</p>
       </div>
       <div className="card p-6">

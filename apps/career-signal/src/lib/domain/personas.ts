@@ -18,21 +18,21 @@ export const PERSONAS: Persona[] = [
     },
   },
   {
-    id: "theo", tagline: "Interdisciplinary, and hard to describe in one line",
+    id: "theo", tagline: "One major, varied experience, hard to sum up",
     profile: {
-      name: "Theo", disciplines: ["envecon", "datascience"], exploring: true, goals: ["strategy", "sustainability"],
-      interests: ["sustainability", "strategy", "technology", "data"], work: ["analyze", "strategize", "improve"],
+      name: "Theo", disciplines: ["datascience"], exploring: true, goals: ["strategy", "analytics"],
+      interests: ["technology", "strategy", "data", "operations"], work: ["analyze", "strategize", "improve"],
       experiences: [
-        { id: "theo-1", kind: "project", title: "Campus dining waste study", detail: "Weighed food waste over three weeks, built a spreadsheet model of cost and carbon and recommended smaller default portions.", skills: ["sustainability", "spreadsheets", "businessModeling", "processImprovement"] },
-        { id: "theo-2", kind: "work", title: "City energy office intern", detail: "Prepared building energy data and presented a dashboard to department staff.", skills: ["dataviz", "dataQuality", "stakeholders", "presenting"] },
-        { id: "theo-3", kind: "course", title: "Regression project on transit ridership", detail: "Modeled ridership against price and weather in R.", skills: ["statistics", "programming"] },
+        { id: "theo-1", kind: "project", title: "Campus dining wait time study", detail: "Timed lunch lines over three weeks, built a spreadsheet model of staffing cost and recommended a second pickup counter.", skills: ["spreadsheets", "businessModeling", "processImprovement"] },
+        { id: "theo-2", kind: "work", title: "City transit office intern", detail: "Prepared ridership data and presented a dashboard to department staff.", skills: ["dataviz", "dataQuality", "stakeholders", "presenting"] },
+        { id: "theo-3", kind: "course", title: "Regression project on housing prices", detail: "Modeled price against size and location in R.", skills: ["statistics", "programming"] },
       ],
     },
   },
   {
     id: "ines", tagline: "Aiming at product management, unsure what counts",
     profile: {
-      name: "Ines", disciplines: ["cogsci", "datascience"], exploring: false, goals: ["product", "ux"],
+      name: "Ines", disciplines: ["business"], exploring: false, goals: ["product", "ux"],
       interests: ["design", "ai", "behavior", "technology"], work: ["strategize", "interview", "design", "analyze"],
       experiences: [
         { id: "ines-1", kind: "project", title: "Study group matching app", detail: "Interviewed twelve classmates, prototyped in Figma and dropped the chat feature after testing showed nobody needed it.", skills: ["userInterviews", "prototyping", "productSense", "prioritization"] },

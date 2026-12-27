@@ -8,7 +8,7 @@ import { EvidenceMark, lineFor, strokeOf } from "../evidence";
 import { Chip } from "../ui/controls";
 
 /* The same engine the product uses, fed with a two answer profile. */
-const MAJORS: DisciplineId[] = ["psychology", "envecon", "compsci", "english"];
+const MAJORS: DisciplineId[] = ["psychology", "business", "biology", "english", "compsci"];
 const EXPERIENCES: (Experience & { short: string; interests: InterestId[] })[] = [
   { id: "x1", short: "Coffee shop shift lead", kind: "work", title: "Coffee shop shift lead", detail: "", skills: ["processImprovement", "leadership", "stakeholders"], interests: ["operations", "behavior"] },
   { id: "x2", short: "Campus research assistant", kind: "research", title: "Campus research assistant", detail: "", skills: ["synthesis", "surveys", "dataQuality"], interests: ["behavior", "data"] },
