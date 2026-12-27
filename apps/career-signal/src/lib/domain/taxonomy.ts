@@ -49,7 +49,13 @@ export const SKILLS = {
   stakeholders: { label: "Stakeholder communication", group: "People", phrase: "working with stakeholders", transferable: true, terms: ["stakeholder", "client", "cross functional", "cross-functional", "partnered", "customers"], nextStep: "Interview two people who want different outcomes from the same project and write a shared goal." },
   storytelling: { label: "Marketing and messaging", group: "Strategy", phrase: "messaging and positioning", terms: ["marketing", "campaign", "social media", "brand", "messaging", "content strategy"], nextStep: "Write positioning for one product, including who it is not for, and test it with three people." },
   sustainability: { label: "Sustainability knowledge", group: "Strategy", phrase: "sustainability analysis", terms: ["sustainab", "climate", "carbon", "environment", "emission", "energy audit", "esg"], nextStep: "Read one company sustainability report and list which claims are measured and which are goals." },
-  finance: { label: "Financial analysis", group: "Analysis", phrase: "financial analysis", terms: ["financial", "accounting", "valuation", "investment", "budget"], nextStep: "Read one annual report and explain in a page how the company makes and spends money." },
+  finance: { label: "Financial analysis", group: "Analysis", phrase: "financial analysis", terms: ["financial", "valuation", "investment", "budget"], nextStep: "Read one annual report and explain in a page how the company makes and spends money." },
+  accounting: { label: "Accounting", group: "Analysis", phrase: "accounting", terms: ["accounting", "bookkeep", "reconcil", "invoice", "treasurer", "payroll", "quickbooks"], nextStep: "Reconcile one real budget to its receipts and write down how you resolved each difference." },
+  sales: { label: "Sales", group: "People", phrase: "sales", terms: ["sales", "sold ", "upsell", "fundrais", "sponsor", "prospect"], nextStep: "Secure one sponsor or donation for a real event and write down what persuaded them." },
+  customerService: { label: "Customer service", group: "People", phrase: "serving customers", transferable: true, terms: ["customer service", "served customers", "helped customers", "cashier", "barista", "front desk", "help desk", "support tickets"], nextStep: "Help three people with a recurring problem and write a short guide that prevents it." },
+  hiring: { label: "Hiring and training", group: "People", phrase: "hiring and training people", terms: ["recruit", "hiring", "onboard", "trained", "training new"], nextStep: "Write an onboarding checklist for a group you belong to and test it with one new member." },
+  compliance: { label: "Compliance and controls", group: "Strategy", phrase: "checking work against rules", terms: ["compliance", "audit", "regulat", "hipaa", "ferpa", "safety inspection"], nextStep: "Turn one policy into a checklist and use it to review a real process." },
+  security: { label: "Information security", group: "Technical", phrase: "information security", terms: ["cybersecurity", "information security", "vulnerabil", "penetration test", "phishing"], nextStep: "Complete one beginner security lab and write up how you investigated it." },
 } as const satisfies Record<string, SkillDef>;
 
 export type SkillId = keyof typeof SKILLS;
@@ -69,6 +75,8 @@ export const INTERESTS = {
   operations: { label: "Operations", hint: "Making work run better" },
   health: { label: "Health", hint: "Care, wellbeing and access" },
   media: { label: "Media and culture", hint: "Stories, brands and audiences" },
+  people: { label: "People and workplaces", hint: "How teams hire, grow and work together" },
+  law: { label: "Law and policy", hint: "Rules, rights and how they are applied" },
 } as const;
 export type InterestId = keyof typeof INTERESTS;
 export const INTEREST_IDS = Object.keys(INTERESTS) as [InterestId, ...InterestId[]];
@@ -82,6 +90,8 @@ export const WORK_STYLES = {
   build: { label: "Building technology", hint: "Code, tools, systems" },
   improve: { label: "Improving business processes", hint: "Mapping, simplifying, measuring" },
   research: { label: "Conducting research", hint: "Methods, sources, careful claims" },
+  advise: { label: "Helping people and clients", hint: "Questions, guidance, relationships" },
+  communicate: { label: "Writing and communicating", hint: "Messages, stories, presentations" },
 } as const;
 export type WorkStyleId = keyof typeof WORK_STYLES;
 export const WORK_STYLE_IDS = Object.keys(WORK_STYLES) as [WorkStyleId, ...WorkStyleId[]];
@@ -89,10 +99,15 @@ export const WORK_STYLE_IDS = Object.keys(WORK_STYLES) as [WorkStyleId, ...WorkS
 export const FAMILIES = {
   product: { label: "Product", goal: "Product management" },
   ux: { label: "User experience", goal: "UX research or design" },
-  analytics: { label: "Analytics", goal: "Business or product analytics" },
+  analytics: { label: "Analytics", goal: "Analytics or data science" },
   strategy: { label: "Strategy and consulting", goal: "Consulting or strategy" },
-  growth: { label: "Growth and marketing", goal: "Growth or product marketing" },
-  operations: { label: "Operations", goal: "Operations or program work" },
+  growth: { label: "Marketing and growth", goal: "Marketing or communications" },
+  operations: { label: "Operations", goal: "Operations, supply chain or project work" },
+  finance: { label: "Finance and accounting", goal: "Finance or accounting" },
+  people: { label: "People and HR", goal: "HR, recruiting or training" },
+  sales: { label: "Sales and customer success", goal: "Sales or client work" },
+  technology: { label: "Technology and security", goal: "Software, systems or security" },
+  risk: { label: "Risk and compliance", goal: "Risk or compliance" },
   sustainability: { label: "Sustainability", goal: "Sustainability work" },
 } as const;
 export type FamilyId = keyof typeof FAMILIES;
@@ -112,15 +127,16 @@ type DisciplineDef = {
 
 export const DISCIPLINES = {
   cogsci: { label: "Cognitive Science", builds: ["behavioral", "statistics", "synthesis", "experimentation", "programming"], expected: ["ux"], contributes: "Explains how people perceive, decide and learn, which supports research, product decisions and the design of AI tools.", caution: "Theory needs to be paired with evidence that you have studied real users or shipped a decision." },
-  psychology: { label: "Psychology", builds: ["behavioral", "statistics", "surveys", "experimentation", "synthesis"], expected: ["ux"], contributes: "Behavioral research methods support user discovery, experimentation and customer understanding.", caution: "Employers will still look for applied work with products or customers." },
+  psychology: { label: "Psychology", builds: ["behavioral", "statistics", "surveys", "experimentation", "synthesis"], expected: ["ux", "people"], contributes: "Behavioral research methods support user discovery, experimentation and customer understanding.", caution: "Employers will still look for applied work with products or customers." },
   datascience: { label: "Data Science", builds: ["statistics", "programming", "sql", "dataviz", "machineLearning", "dataQuality"], expected: ["analytics"], contributes: "Turns messy questions into measurable ones and makes product and business decisions testable.", caution: "Technical skill is easier to trust when a project shows the decision it informed." },
-  compsci: { label: "Computer Science", builds: ["programming", "systems", "machineLearning", "sql"], expected: ["product"], contributes: "Technical expertise supports feasibility judgments, engineering collaboration and technical product strategy.", caution: "Customer understanding and communication need their own evidence." },
-  business: { label: "Business Administration", builds: ["marketResearch", "segmentation", "businessModeling", "strategy", "finance", "presenting"], expected: ["strategy", "growth", "operations"], contributes: "Market analysis, customer segmentation and business modeling support product and strategy decisions.", caution: "Coursework frameworks carry more weight once applied to a real organization or customer." },
-  economics: { label: "Economics", builds: ["statistics", "businessModeling", "spreadsheets", "strategy", "finance"], expected: ["strategy", "analytics"], contributes: "Incentives, tradeoffs and quantitative reasoning carry into pricing, analytics and strategy.", caution: "You will need examples that show analysis leading to a recommendation." },
+  compsci: { label: "Computer Science", builds: ["programming", "systems", "machineLearning", "sql"], expected: ["product", "technology"], contributes: "Technical expertise supports feasibility judgments, engineering collaboration and technical product strategy.", caution: "Customer understanding and communication need their own evidence." },
+  business: { label: "Business Administration", builds: ["marketResearch", "segmentation", "businessModeling", "strategy", "finance", "presenting"], expected: ["strategy", "growth", "operations", "finance", "sales"], contributes: "Market analysis, customer segmentation and business modeling support product and strategy decisions.", caution: "Coursework frameworks carry more weight once applied to a real organization or customer." },
+  accounting: { label: "Accounting and Finance", builds: ["accounting", "finance", "spreadsheets", "businessModeling", "compliance"], expected: ["finance", "risk"], contributes: "Reading and testing financial statements supports finance, audit, risk and strategy roles.", caution: "Show judgment and communication as well as technical accuracy." },
+  economics: { label: "Economics", builds: ["statistics", "businessModeling", "spreadsheets", "strategy", "finance"], expected: ["strategy", "analytics", "finance"], contributes: "Incentives, tradeoffs and quantitative reasoning carry into pricing, analytics and strategy.", caution: "You will need examples that show analysis leading to a recommendation." },
   envecon: { label: "Environmental Economics", builds: ["sustainability", "statistics", "businessModeling", "spreadsheets", "systems"], expected: ["sustainability"], contributes: "Connects environmental impact with cost, incentives and policy, which many business questions now require.", caution: "Show that the same reasoning works outside environmental topics if you want broader roles." },
   envsci: { label: "Environmental Science", builds: ["sustainability", "dataQuality", "statistics", "systems", "synthesis"], expected: ["sustainability"], contributes: "Field data, systems thinking and careful measurement transfer to operations and analytics.", caution: "Business vocabulary and stakeholder examples will help employers see the connection." },
   statistics: { label: "Statistics", builds: ["statistics", "programming", "dataviz", "experimentation", "dataQuality"], expected: ["analytics"], contributes: "Rigor about uncertainty is valuable wherever teams run experiments or forecast.", caution: "Practice explaining results to people who will never read the model." },
-  infosci: { label: "Information Science", builds: ["interactionDesign", "userInterviews", "sql", "usability", "systems"], expected: ["ux", "product"], contributes: "Sits between people and systems, which is where most product decisions happen.", caution: "Breadth reads best when one or two projects show depth." },
+  infosci: { label: "Information Science", builds: ["interactionDesign", "userInterviews", "sql", "usability", "systems"], expected: ["ux", "product", "technology"], contributes: "Sits between people and systems, which is where most product decisions happen.", caution: "Breadth reads best when one or two projects show depth." },
   design: { label: "Design", builds: ["interactionDesign", "prototyping", "usability", "storytelling"], expected: ["ux"], contributes: "Making ideas tangible early helps teams test direction before they invest.", caution: "Document the reasoning and results behind the work, not only the final screens." },
   sociology: { label: "Sociology", builds: ["userInterviews", "surveys", "synthesis", "statistics", "writing"], expected: [], contributes: "Interviewing, coding qualitative data and seeing group patterns support research and strategy.", caution: "Translate academic projects into the decision they could inform." },
   anthropology: { label: "Anthropology", builds: ["userInterviews", "synthesis", "behavioral", "writing"], expected: [], contributes: "Ethnographic methods reveal needs that surveys miss.", caution: "Practice shorter research cycles than an academic calendar allows." },

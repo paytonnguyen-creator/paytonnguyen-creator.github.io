@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:"/career-signal/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:"/career-signal/_next/static/chunks/2fmv81-6f_5yw.js"
+5:"/career-signal/_next/static/chunks/1zx0f94lp6njs.js"
+6:I[58298,["$2","$4","$5"],"default"]
+7:I[37457,["$2"],"default"]
+8:"/career-signal/_next/static/chunks/2-ue40fbvxqhl.js"
+9:I[22016,["$2","$8"],""]
+b:"/career-signal/_next/static/chunks/44hhz-nbd9g2x.js"
+c:"/career-signal/_next/static/chunks/3l-_iud-wxtc5.js"
+d:"/career-signal/_next/static/chunks/3r8f2cw6f-qh4.js"
+e:"/career-signal/_next/static/chunks/1clw16cf1jw59.js"
+f:"/career-signal/_next/static/chunks/3pqkbxccmr-6m.js"
+10:I[99258,["$2","$b","$5","$c","$d","$e","$f"],"AppShell"]
+16:"ViewportBoundary"
+17:I[97367,["$2"],"$16"]
+19:"MetadataBoundary"
+1a:I[97367,["$2"],"$19"]
+1b:"$Sreact.suspense"
+1d:I[68027,["$2"],"default",1]
+:HL["/career-signal/_next/static/chunks/3kw274zisjx25.css","style"]
+:HC["/",""]
+12:X
+14:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L15","p":false,"v":null}}]]
+13:[["children",{"s":{"n":"slug","t":"d","k":"recruiter","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$12"},"c":"$Q14"}]]
+11:[["children",{"s":"paths","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$12"},"c":"$Q13"}]]
+a:[["children",{"s":"(app)","h":262656,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/career-signal/_next/static/chunks/44hhz-nbd9g2x.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/career-signal/_next/static/chunks/1zx0f94lp6njs.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/career-signal/_next/static/chunks/3l-_iud-wxtc5.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/career-signal/_next/static/chunks/3r8f2cw6f-qh4.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/career-signal/_next/static/chunks/1clw16cf1jw59.js","async":true,"nonce":"$undefined"}],["$","script","script-5",{"src":"/career-signal/_next/static/chunks/3pqkbxccmr-6m.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"mx-auto max-w-xl px-6 py-24","children":[["$","h1",null,{"className":"text-3xl","children":"This page does not exist"}],["$","p",null,{"className":"mt-3 text-ink-2","children":"The link may be old or mistyped. Your saved work is not affected."}],["$","div",null,{"className":"mt-6 flex gap-3","children":[["$","$L9",null,{"href":"/home","children":"Go home","className":"inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium transition-colors duration-150 disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 bg-accent text-white hover:bg-accent-deep min-h-11 px-4 text-[15px]","ref":null}],["$","$L9",null,{"href":"/paths","children":"Browse careers","className":"inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium transition-colors duration-150 disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 border border-line-strong bg-surface text-ink hover:bg-sunken min-h-11 px-4 text-[15px]","ref":null}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],"p":false,"v":null},"c":"$Q11"}]]
+0:{"P":null,"c":["","paths","recruiter",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/career-signal/_next/static/chunks/3kw274zisjx25.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/career-signal/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$6","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/career-signal/_next/static/chunks/2fmv81-6f_5yw.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/career-signal/_next/static/chunks/1zx0f94lp6njs.js","async":true,"nonce":"$undefined"}]],"template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"mx-auto max-w-xl px-6 py-24","children":[["$","h1",null,{"className":"text-3xl","children":"This page does not exist"}],["$","p",null,{"className":"mt-3 text-ink-2","children":"The link may be old or mistyped. Your saved work is not affected."}],["$","div",null,{"className":"mt-6 flex gap-3","children":[["$","$L9",null,{"href":"/home","children":"Go home","className":"inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium transition-colors duration-150 disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 bg-accent text-white hover:bg-accent-deep min-h-11 px-4 text-[15px]","ref":null}],["$","$L9",null,{"href":"/paths","children":"Browse careers","className":"inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium transition-colors duration-150 disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 border border-line-strong bg-surface text-ink hover:bg-sunken min-h-11 px-4 text-[15px]","ref":null}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":"$L18"}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1d",[["$","link","0",{"rel":"stylesheet","href":"/career-signal/_next/static/chunks/3kw274zisjx25.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"8u4A3GlooE2pfZ0TPHsUE"}
+1f:I[97367,["$2"],"OutletBoundary"]
+12:C
+15:["$","$1","c",{"children":["$L1e",[["$","script","script-0",{"src":"/career-signal/_next/static/chunks/1vuo6a2nvnhu6.js","async":true,"nonce":"$undefined"}]],["$","$L1f",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@20"}]}]]}]
+21:"/career-signal/_next/static/chunks/1vuo6a2nvnhu6.js"
+22:I[59400,["$2","$b","$5","$c","$d","$e","$f","$21"],"RoleDetail"]
+1e:["$","$L22",null,{"id":"recruiter"}]
+18:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f7f5f0"}]]
+23:I[27201,["$2"],"IconMark"]
+1c:[["$","title","0",{"children":"Recruiter | Career Signal"}],["$","meta","1",{"name":"description","content":"Finds, meets and guides candidates so that teams hire people who fit the work."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/career-signal/icon.svg?icon.2le55g8c6azv_.svg","sizes":"any","type":"image/svg+xml"}],["$","$L23","4",{}]]
+20:null

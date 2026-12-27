@@ -74,7 +74,7 @@ The sentence on a card is built from the strongest demonstrated skill, with requ
 
 ## Positioning
 
-Eight directions each have five core skills. Fit is 65 percent average evidence and 35 percent shared interests. Every statement is labeled supported, studied or aspiration.
+Eleven directions each have five core skills. Fit is 65 percent average evidence and 35 percent shared interests. Every statement is labeled supported, studied or aspiration.
 
 Claim checks look for numbers absent from the profile, words of seniority, results that no experience mentions, leadership without evidence and skills without evidence. They are rules, so they can miss a false claim or question a true one. The interface asks the person to judge.
 
@@ -96,7 +96,7 @@ With only the evidence and interest parts answered, and one shared interest of t
 | Paid work ranks above volunteering | May undervalue unpaid work and care | Ask about this in research |
 | Skill suggestions rely on English terms | Unusual wording is missed | People choose skills directly |
 | Self reported evidence | Cannot be verified | Labels name the source |
-| Twenty three roles | Narrow range | Usability sessions ask what was missing, and Phase 3 plans a larger library |
+| Forty four roles, all corporate | Other careers are absent | Usability sessions ask what was missing, and Phase 3 plans a larger library |
 
 ## Tests
 

@@ -11,7 +11,7 @@ export const PERSONAS: Persona[] = [
       name: "Maya", disciplines: ["psychology"], exploring: true, goals: [],
       interests: ["behavior", "health", "media"], work: ["interview", "research"],
       experiences: [
-        { id: "maya-1", kind: "work", title: "Barista and shift lead", detail: "Trained new staff, noticed the morning line stalled at the pickup counter and suggested a new order layout.", skills: ["processImprovement", "leadership", "stakeholders"] },
+        { id: "maya-1", kind: "work", title: "Barista and shift lead", detail: "Trained new staff, noticed the morning line stalled at the pickup counter and suggested a new order layout.", skills: ["processImprovement", "leadership", "stakeholders", "customerService", "hiring"] },
         { id: "maya-2", kind: "research", title: "Memory lab research assistant", detail: "Ran study sessions with participants, cleaned survey responses and summarized findings for weekly lab meetings.", skills: ["behavioral", "surveys", "synthesis", "dataQuality"] },
         { id: "maya-3", kind: "volunteer", title: "Peer wellness volunteer", detail: "Talked with students about stress and presented workshops in residence halls.", skills: ["presenting", "userInterviews"] },
       ],

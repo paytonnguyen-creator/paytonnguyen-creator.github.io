@@ -29,6 +29,16 @@ describe("content", () => {
     for (const l of LENSES) for (const r of l.roles) expect(ROLE_BY_ID[r]).toBeTruthy();
     expect(PRODUCT_UX_IDS).toHaveLength(12);
   });
+  it("covers every area with at least two careers and complete content", () => {
+    for (const f of Object.keys(FAMILIES)) expect(ROLES.filter((r) => r.family === f).length, f).toBeGreaterThanOrEqual(2);
+    for (const r of ROLES) for (const list of [r.responsibilities, r.required, r.preferred, r.industries, r.backgrounds, r.useful, r.learn, r.positioning, r.related]) expect(list.length, r.id).toBeGreaterThanOrEqual(2);
+  });
+  it("reaches corporate functions from ordinary evidence", () => {
+    const top = (p: Partial<Profile>) => rec({ ...EMPTY_PROFILE, ...p }).slice(0, 4).map((r) => r.role.family);
+    expect(top({ disciplines: ["accounting"], interests: ["finance"] })).toContain("finance");
+    expect(top({ interests: ["people"], work: ["advise"], experiences: [{ id: "a", kind: "work", title: "Camp trainer", detail: "", skills: ["hiring", "stakeholders"] }] })).toContain("people");
+    expect(suggestSkills("Barista who trained new staff and handled invoices")).toEqual(expect.arrayContaining(["customerService", "hiring", "accounting"]));
+  });
   it("has valid demo profiles", () => { for (const p of PERSONAS) expect(ProfileSchema.safeParse(p.profile).success).toBe(true); });
 });
 

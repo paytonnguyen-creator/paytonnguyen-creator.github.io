@@ -18,7 +18,7 @@ Students do not lack career information. They lack a trustworthy connection betw
 
 ## Where we play first
 
-United States college students exploring product, UX, analytics, strategy, technology and sustainability work. The narrow scope keeps role content accurate enough to review by hand.
+United States college students exploring corporate jobs. That covers product, UX, analytics, strategy, marketing, operations, sustainability, finance, HR, sales, technology and risk. Product and UX have the deepest guide. Keeping to corporate work keeps the role content small enough to review by hand.
 
 ## How the product could earn trust
 
@@ -35,7 +35,7 @@ United States college students exploring product, UX, analytics, strategy, techn
 | --- | --- | --- |
 | Rules in place of a model for ranking | Reasons that are exact and repeatable | Flexibility with unusual backgrounds |
 | Profile stored in the browser | Privacy and no account | Sync between devices |
-| Twenty three hand written roles | Reviewable content | Breadth |
+| Forty four hand written corporate roles | Reviewable content | Careers outside corporate work |
 | No labor market numbers | Nothing invented or out of date | Pay and demand questions stay unanswered |
 | AI limited to optional wording | Low risk of false claims | Less of a conversational experience |
 

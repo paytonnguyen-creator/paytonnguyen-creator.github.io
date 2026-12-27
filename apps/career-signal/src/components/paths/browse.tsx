@@ -14,6 +14,7 @@ function RoleList() {
   const list = useMemo(() => { const t = q.trim().toLowerCase(); return ROLES.filter((r) => (!family || r.family === family) && (!t || [r.label, r.summary, ...r.industries, ...[...r.required, ...r.preferred].map((s) => SKILLS[s].label)].join(" ").toLowerCase().includes(t))); }, [q, family]);
   return (
     <div>
+      <p className="mb-5 max-w-[62ch] text-ink-2">{ROLES.length} corporate careers, from finance and HR to product and technology. Fields outside the corporate world, such as nursing or teaching, are not included.</p>
       <label htmlFor="role-q" className="mb-1.5 block text-sm font-semibold">Search careers, skills or industries</label>
       <input id="role-q" type="search" className="field max-w-md" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Interviews, energy, dashboards" />
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by area"><Chip on={!family} onClick={() => setFamily(null)}>All areas</Chip>{FAMILY_IDS.map((f) => <Chip key={f} on={f === family} onClick={() => setFamily(f === family ? null : f)}>{FAMILIES[f].label}</Chip>)}</div>

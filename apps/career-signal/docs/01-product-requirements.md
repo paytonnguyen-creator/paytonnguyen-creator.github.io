@@ -84,13 +84,14 @@ RICE scores and the full backlog are in [07-prioritized-backlog.md](07-prioritiz
 | Résumé paste | Optional, consent first, read on the device | The pasted text is never stored |
 | Profile | Strengths, evidence and gaps, all editable | Every strength names its source |
 | Discover | Ranked cards with save, dismiss, explain, similar and compare | Moving a weight changes the order at once and can be reset |
-| Career Paths | Map, list, search and a guide to product and UX roles | Usable with only a keyboard |
+| Career Paths | Map, list, search and a guide to product and UX roles | Usable with only a keyboard. Search covers forty four roles in twelve areas |
 | Identity Studio | At least three positionings with evidence and gaps | A number that is not in the profile is flagged |
 | Saved | Careers, positionings and next steps | Items can be removed and restored |
 | Analytics | Sixteen defined events and six metrics | No field can hold free text |
 
 ## Non-goals
 
+- Careers outside corporate jobs, such as nursing, teaching, legal practice or the arts. The app says so where careers are listed
 - Job listings, applications and salary estimates
 - Predicting success or ranking students against each other
 - Accounts and sync between devices in Phase 1
@@ -111,7 +112,7 @@ Formulas are in [09-analytics-tracking-plan.md](09-analytics-tracking-plan.md). 
 | --- | --- | --- |
 | Students will enter experiences by hand | The feed has little evidence to work with | Watch the experience step in usability sessions |
 | Saving is a sign of value | The primary metric misleads us | Ask why each item was saved |
-| Twenty three roles are enough to feel useful. They cover product, UX, analytics, strategy, growth, operations and sustainability | Students heading for fields such as health care, teaching, law or the arts will not find those careers | Ask which careers were missing |
+| Forty four corporate roles are enough to feel useful | Suggestions seem narrow or miss a common job | Ask which careers were missing |
 | The evidence line is understood without teaching | The main device adds noise | Ask people to explain a card in their own words |
 
 ## User research questions

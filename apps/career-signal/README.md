@@ -2,7 +2,7 @@
 
 A career discovery product for college students. It connects what a student has studied and done to work they may not have considered, shows the evidence and helps them describe themselves honestly.
 
-This is a portfolio project. The sample students are invented, no user research has been run yet and the role content is an editorial summary, not labor market data.
+This is a portfolio project. The sample students are invented, no user research has been run yet and the role content covers corporate jobs only, as an editorial summary, not labor market data.
 
 ## Run it
 

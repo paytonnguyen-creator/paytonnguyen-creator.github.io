@@ -10,7 +10,7 @@ import { Chip } from "../ui/controls";
 /* The same engine the product uses, fed with a two answer profile. */
 const MAJORS: DisciplineId[] = ["psychology", "business", "biology", "english", "compsci"];
 const EXPERIENCES: (Experience & { short: string; interests: InterestId[] })[] = [
-  { id: "x1", short: "Coffee shop shift lead", kind: "work", title: "Coffee shop shift lead", detail: "", skills: ["processImprovement", "leadership", "stakeholders"], interests: ["operations", "behavior"] },
+  { id: "x1", short: "Coffee shop shift lead", kind: "work", title: "Coffee shop shift lead", detail: "", skills: ["processImprovement", "leadership", "customerService"], interests: ["operations", "behavior"] },
   { id: "x2", short: "Campus research assistant", kind: "research", title: "Campus research assistant", detail: "", skills: ["synthesis", "surveys", "dataQuality"], interests: ["behavior", "data"] },
   { id: "x3", short: "Club event organizer", kind: "leadership", title: "Club event organizer", detail: "", skills: ["projectManagement", "storytelling", "stakeholders"], interests: ["media", "strategy"] },
 ];
