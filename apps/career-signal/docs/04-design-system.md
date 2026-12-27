@@ -59,7 +59,7 @@ With reduced motion requested, all of these are effectively off. Motion never ca
 | Evidence line and legend | `components/evidence.tsx` | The signature device |
 | Empty, loading, error, notice | `components/states.tsx` | Each says what happened and what to do next |
 
-Components follow the shadcn/ui approach of owned source built on Radix and class-variance-authority. They were written by hand for this project because the shadcn registry was not reachable during the build.
+Components follow the shadcn/ui approach of owned source built on Radix and class-variance-authority. The button, dialog, slider and tabs were written for this project and then compared with the official registry versions. Both use the same Radix primitives. The project versions were kept because they use these tokens and larger touch targets. `components.json` is set up for adding official components later.
 
 ## Voice
 
