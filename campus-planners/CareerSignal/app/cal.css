@@ -1,0 +1,56 @@
+.cal {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.cal .wrap {
+  margin: 12px 0;
+}
+.cal a {
+  color: var(--college);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+.calrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+}
+.calrow a {
+  white-space: nowrap;
+}
+.calrow small,
+.cal small {
+  display: block;
+  line-height: 1.55;
+  margin: 5px 0;
+}
+.calrow div button {
+  border: 0;
+  background: transparent;
+  color: var(--college);
+  padding: 0;
+  text-align: left;
+  font-size: 16px;
+}
+.calrow div button:hover {
+  text-decoration: underline;
+}
+.cal button[aria-pressed="true"] {
+  background: var(--college);
+  color: white;
+}
+.cal.advice {
+  background: color-mix(in srgb, var(--college) 5%, white);
+  padding: 18px;
+  border-radius: 12px;
+}
+.cal.advice h3 {
+  margin-top: 22px;
+}
+.cal.advice summary {
+  cursor: pointer;
+}

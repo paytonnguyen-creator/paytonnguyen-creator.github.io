@@ -1,0 +1,2541 @@
+[
+ {
+  "name": "Aerospace Engineering",
+  "id": "16279U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Aerospace Engineering",
+  "id": "16I159U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Aerospace Engineering and Business Administration",
+  "id": "yKx5e1eCFAIJMGT5mAzC",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "African American Studies",
+  "id": "25014U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "African American Studies",
+  "id": "25I074U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "American Studies",
+  "id": "25045U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "american-studies",
+  "jobs": [
+   "Attorney",
+   "Business Development Coordinator",
+   "Case Worker",
+   "Data Analyst",
+   "Design Researcher",
+   "Emergency Physician",
+   "Grant Writer",
+   "Graphic Designer",
+   "Marketing Coordinator",
+   "Mitigation Investigator",
+   "Personal Financial Planner",
+   "Professor",
+   "Real Estate Broker",
+   "Software Consultant",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "American Studies",
+  "id": "25I160U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Analytics",
+  "id": "253D2U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Ancient Greek and Roman Studies",
+  "id": "252G3U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "ancient-greek-roman-studies",
+  "jobs": [
+   "Actor",
+   "Archaeologist",
+   "Assistant Curator",
+   "Attorney",
+   "CEO",
+   "Co-Founder AI Tech Company",
+   "Conservator",
+   "Content Strategist",
+   "Director of Development",
+   "Director of Translation",
+   "Editor",
+   "Manager, Hockey Administration",
+   "Nurse Practitioner",
+   "Principal",
+   "Systems Analyst",
+   "Tax Consultant"
+  ]
+ },
+ {
+  "name": "Ancient Greek and Roman Studies",
+  "id": "25I162U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Anthropology",
+  "id": "25063U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "anthropology",
+  "jobs": [
+   "Advocacy / Program Manager",
+   "Archaeologist",
+   "Author / Editor",
+   "Business Consultant",
+   "Clinician / Medical Assistant",
+   "College Advisor",
+   "Community Programs Coordinator",
+   "Community Health Worker",
+   "Cultural Resource Manager",
+   "Data Analyst",
+   "Human Resources Specialist",
+   "Park Ranger",
+   "Pharmaceutical / Biomedical Services",
+   "Product Manager",
+   "Teacher",
+   "UI / UX Designer",
+   "Veterinary Technology Instructor"
+  ]
+ },
+ {
+  "name": "Anthropology",
+  "id": "25I075U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Applied Language Studies",
+  "id": "25I087U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Applied Mathematics",
+  "id": "25072U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "applied-mathematics",
+  "jobs": [
+   "Actuarial Analyst",
+   "AI Research Director",
+   "Application Programmer",
+   "Applications Engineer",
+   "Business Analyst",
+   "Data Scientist",
+   "Energy Analyst",
+   "Equity Trader",
+   "Financial Consultant",
+   "Investment Banking Analyst",
+   "Quantitative Trader",
+   "Research and Development Engineer",
+   "Solutions Engineer",
+   "Teacher",
+   "Technical Consultant"
+  ]
+ },
+ {
+  "name": "Arabic",
+  "id": "25I029U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Architecture",
+  "id": "19084U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Architecture",
+  "id": "19I021U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Armenian Studies",
+  "id": "25I154U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Art",
+  "id": "25090U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Asian American and Asian Diaspora Studies",
+  "id": "25I076U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Asian American and Asian Diaspora Studies",
+  "id": "252C2U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Astrophysics",
+  "id": "25101U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "astrophysics",
+  "jobs": [
+   "Analyst",
+   "Chemist",
+   "Data Scientist",
+   "Mission Integration Engineer",
+   "Policy Fellow",
+   "Project Engineer",
+   "Process Engineer",
+   "Production Control Scheduler",
+   "Quantitative Analyst",
+   "Researcher",
+   "Scientist",
+   "Software Engineer",
+   "Systems Engineer",
+   "Tutor"
+  ]
+ },
+ {
+  "name": "Astrophysics",
+  "id": "25I069U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Atmospheric Science",
+  "id": "25I131U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Bioengineering",
+  "id": "16288U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Bioengineering",
+  "id": "16I010U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Bioengineering and Business Administration",
+  "id": "VzaVU2tVa3uyAmZWh9XJ",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Bioengineering/Materials Science and Engineering Joint Major",
+  "id": "162B3U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Buddhist Studies",
+  "id": "25I150U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Business Administration",
+  "id": "70141U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "business-administration",
+  "jobs": [
+   "Accountant Auditor",
+   "Analyst Consultant",
+   "Business Analyst",
+   "Business Development Associate",
+   "Credit Analyst",
+   "Data Finance Advisor",
+   "Financial Analyst",
+   "Investment Banking Associate",
+   "Marketing Analyst",
+   "Program Analyst",
+   "Product Manager",
+   "Sales and Trading Analyst",
+   "Sales Associate",
+   "Software Engineer",
+   "Tax Consultant"
+  ]
+ },
+ {
+  "name": "Celtic Studies",
+  "id": "25147U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "celtic-studies",
+  "jobs": [
+   "Banker",
+   "Environmental Educator",
+   "Independent Filmmaker",
+   "Professor",
+   "Software Engineer",
+   "Teacher",
+   "Technical Editor"
+  ]
+ },
+ {
+  "name": "Celtic Studies",
+  "id": "25I033U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Chemical Biology",
+  "id": "101A1U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "chemical-biology",
+  "jobs": [
+   "Business Consultant",
+   "Clinical Research Coordinator",
+   "Embryologist",
+   "Medical Clinic Technician",
+   "Quantum Engineer",
+   "Research Assistant",
+   "Scientist",
+   "Software Engineer"
+  ]
+ },
+ {
+  "name": "Chemical Engineering",
+  "id": "10294U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "chemical-engineering",
+  "jobs": [
+   "Analyst",
+   "Applications Engineer",
+   "Battery Engineer",
+   "Brewer",
+   "Consultant",
+   "Cosmetics Engineer",
+   "Distiller",
+   "Energy and Utilities Consultant",
+   "Laboratory Technician",
+   "Material Engineer",
+   "Personal Care Products Engineer",
+   "Process Engineer",
+   "R&D Process Engineer",
+   "Reagent Chemist",
+   "Research Scientist",
+   "Systems Engineer",
+   "Test Engineer"
+  ]
+ },
+ {
+  "name": "Chemical Engineering",
+  "id": "10I008U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Chemical Engineering/ Materials Science and Engineering Joint Major",
+  "id": "102B5U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Chemical Engineering/ Nuclear Engineering Joint Major",
+  "id": "102B4U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Chemistry",
+  "id": "10153U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Chemistry",
+  "id": "10I009U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Chemistry",
+  "id": "25153U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "chemistry",
+  "jobs": [
+   "Associate Scientist",
+   "Chemical Laboratory Technician",
+   "Chemistry Researcher",
+   "Lab Analyst",
+   "Lab Manager",
+   "Software Engineer",
+   "Systems Administrator"
+  ]
+ },
+ {
+  "name": "Chicanx Latinx Studies",
+  "id": "252G5U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Chicanx Latinx Studies",
+  "id": "25I170U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Chinese Language",
+  "id": "25I034U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Chinese Language and Culture",
+  "id": "25469U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "chinese-language-culture",
+  "jobs": [
+   "Chinese Language Teacher",
+   "Diplomat",
+   "Foreign Business Consultant",
+   "Foreign Service Officer",
+   "Intelligence Analyst",
+   "International Media Researcher",
+   "International Policy Analyst",
+   "International Tour Guide",
+   "Interpreter",
+   "Journalist",
+   "NGO Worker",
+   "Study Abroad Program Coordinator",
+   "Trade Specialist",
+   "Translator",
+   "Travel Consultant"
+  ]
+ },
+ {
+  "name": "City and Regional Planning",
+  "id": "19I022U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Civil Engineering",
+  "id": "16300U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Civil Engineering and Business Administration",
+  "id": "T47e1lSWqoKkDYD3zeRm",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Climate Science",
+  "id": "25I158U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Clinical & Counseling Psychology",
+  "id": "25I169U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Cognitive Science",
+  "id": "25179U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "cognitive-science",
+  "jobs": [
+   "Application Programmer",
+   "Computational Linguist",
+   "Data Analyst",
+   "Designer",
+   "Front End Developer",
+   "Linguistic Analyst",
+   "Logistics Manager",
+   "Product Manager",
+   "QA Engineer",
+   "Research Analyst",
+   "Software Engineer",
+   "Startup Founder",
+   "Teacher",
+   "Therapist",
+   "UI/UX Designer",
+   "Web Developer"
+  ]
+ },
+ {
+  "name": "Cognitive Science and the Future of Tech",
+  "id": "25I175U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Comparative Literature",
+  "id": "25192U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "comparative-literature",
+  "jobs": [
+   "Consultant",
+   "Grant Writer",
+   "High School Teacher",
+   "Human Resources Manager",
+   "Journalist",
+   "Musician",
+   "Product Manager",
+   "Publisher",
+   "Sales and Trading Analyst"
+  ]
+ },
+ {
+  "name": "Comparative Literature",
+  "id": "25I124U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Computer Science",
+  "id": "16I011U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Computer Science",
+  "id": "A5201U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "computer-science",
+  "jobs": [
+   "Data Analyst",
+   "Data Scientist",
+   "Educator",
+   "Engineer",
+   "Full Stack Engineer",
+   "Product Manager",
+   "Quantitative Trader",
+   "Software Developer",
+   "Software Engineer",
+   "Solutions Engineer",
+   "Technology Analyst",
+   "Teaching Assistant",
+   "UX Designer",
+   "Wireless Systems Engineer",
+   "Web Applications Developer"
+  ]
+ },
+ {
+  "name": "Conservation and Resource Studies",
+  "id": "04206U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "conservation-resource-studies",
+  "jobs": [
+   "Agricultural Pest Surveyor",
+   "AmeriCorps Teacher",
+   "Biology Technician",
+   "City Planner",
+   "Community Ambassador",
+   "Environmental Consultant",
+   "Environmental Protection Specialist",
+   "Environmental Technology Specialist",
+   "Health and Garden Instructor",
+   "Marketing/Project Analyst",
+   "Public Service Fellow",
+   "Renewable Energy Analyst",
+   "Restoration Technician",
+   "Sustainability Analyst"
+  ]
+ },
+ {
+  "name": "Conservation and Resource Studies",
+  "id": "04I001U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Creative Writing",
+  "id": "25I089U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Dance and Performance Studies",
+  "id": "252A1U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "dance-performance-studies",
+  "jobs": [
+   "3D Film Production Assistant",
+   "Adjunct Faculty",
+   "Art Manager",
+   "Ballet Member",
+   "Choreographer",
+   "Dancer",
+   "EMT",
+   "Filmmaker",
+   "Marketing Assistant",
+   "Music Instructor"
+  ]
+ },
+ {
+  "name": "Dance and Performance Studies",
+  "id": "25I037U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Data Science",
+  "id": "A5I172U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Data Science",
+  "id": "A50AMU",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "data-science",
+  "jobs": [
+   "Actuary",
+   "Analyst",
+   "Applications Engineer",
+   "Business Analyst",
+   "Consultant",
+   "Data Analyst",
+   "Data Engineer",
+   "Data Scientist",
+   "Full Stack Engineer",
+   "Investment Banking Analyst",
+   "Machine Learning Engineer",
+   "Product Manager",
+   "Quantitative Trader",
+   "Site Reliability Engineer",
+   "Software Engineer",
+   "Technical Staff",
+   "UI/UX Designer"
+  ]
+ },
+ {
+  "name": "Demography",
+  "id": "25I078U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Digital Humanities",
+  "id": "25I153U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Disability Studies",
+  "id": "25I090U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Dutch Studies",
+  "id": "25I038U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Dutch Studies",
+  "id": "25236U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "dutch-studies",
+  "jobs": [
+   "Diplomat",
+   "International Relations Officer",
+   "Interpreter",
+   "Journalist",
+   "Museum Curator",
+   "Translator",
+   "Tutor"
+  ]
+ },
+ {
+  "name": "Earth & Planetary Science",
+  "id": "252A4U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "earth-planetary-science",
+  "jobs": [
+   "Computer Scientist",
+   "Data Engineer",
+   "Data Scientist",
+   "Environmental Law",
+   "Geology Researcher",
+   "GIS Analyst",
+   "GSE Engineer",
+   "Hydrogeologist",
+   "Mechanical Design Engineer",
+   "Remote Sensing Researcher",
+   "Science Technician",
+   "Seismologist",
+   "Structural Geologist",
+   "Training Petrographer",
+   "Wildland Firefighter"
+  ]
+ },
+ {
+  "name": "Earth and Planetary Science",
+  "id": "25I070U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "East Asian Humanities",
+  "id": "252G8U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "east-asian-humanities",
+  "jobs": [
+   "Advertising and Marketing",
+   "Behavioral Therapy",
+   "Broadcasting & Media",
+   "Consulting",
+   "International Trade",
+   "Law",
+   "Non-Governmental Organizations",
+   "Teaching"
+  ]
+ },
+ {
+  "name": "East Asian Religion, Thought, and Culture",
+  "id": "252E1U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "east-asian-religion-thought-culture",
+  "jobs": [
+   "Digital Marketing",
+   "English Teacher",
+   "Global Retail",
+   "Legal Assistant",
+   "Outreach and Education Associate",
+   "Program Manager",
+   "Strategy Consulting Analyst"
+  ]
+ },
+ {
+  "name": "Eastern European and Eurasian Languages and Cultures",
+  "id": "25I036U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Economics",
+  "id": "25246U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "economics",
+  "jobs": [
+   "Attorney",
+   "Auditor",
+   "Business Analyst",
+   "Consultant",
+   "Data Analyst",
+   "Economic Analyst",
+   "Financial Analyst",
+   "Investment Banking Analyst",
+   "Photo Artist",
+   "Product Manager",
+   "Professor",
+   "Public Relations Director",
+   "Research Director",
+   "Software Engineer",
+   "Stock Analyst"
+  ]
+ },
+ {
+  "name": "Ecosystem Management and Forestry",
+  "id": "z5SVnW3RWZv5syG4KuEY",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "ecosystem-management-forestry",
+  "jobs": [
+   "Assistant Silviculturist",
+   "Carbon Analyst",
+   "Conservation Planner",
+   "Environmental Planner",
+   "Field Technician",
+   "Fire Science Modeler",
+   "Forest Advisor",
+   "Forestry Aide",
+   "Forestry Technician",
+   "Geographic Information System Specialist",
+   "Lab Manager",
+   "Research Associate",
+   "Research Technician",
+   "Travel Guide",
+   "Vegetation Ecologist",
+   "Wildland Firefighter"
+  ]
+ },
+ {
+  "name": "Education",
+  "id": "79I098U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Educational Sciences",
+  "id": "79249U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Electrical Engineering and Computer Science",
+  "id": "16I012U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Electrical Engineering and Computer Science/Materials Science and Engineering",
+  "id": "162B6U",
+  "kind": "Joint Major",
+  "verified": true
+ },
+ {
+  "name": "Electrical Engineering and Computer Science/Nuclear Engineering",
+  "id": "162B9U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Electrical Engineering and Computer Sciences",
+  "id": "16306U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "electrical-engineering-computer-sciences",
+  "jobs": [
+   "Audio Test Engineer",
+   "Computing Technician",
+   "Data Scientist",
+   "Design Engineer",
+   "Electrical Engineer",
+   "Firmware Engineer",
+   "Graphics Software Engineer",
+   "Hardware Engineer",
+   "Product Designer",
+   "Programmer",
+   "Researcher",
+   "Software Developer",
+   "Software Engineer",
+   "Solutions Engineer",
+   "Technology Associate"
+  ]
+ },
+ {
+  "name": "Electrical Engineering and Computer Sciences and Business Administration",
+  "id": "R7GK397hLDIKdTjHeVoj",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Electrical and Computer Engineering",
+  "id": "16333U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "electrical-computer-engineering",
+  "jobs": [
+   "Analog Design Engineer",
+   "Audio Test Engineer",
+   "Computing Technician",
+   "Controls Engineer",
+   "Design Engineer",
+   "Electrical Engineer",
+   "Embedded Systems Engineer",
+   "Firmware Engineer",
+   "Hardware Engineer",
+   "Power Systems Engineer",
+   "Product Designer",
+   "Researcher",
+   "Signal Processing Engineer",
+   "Solutions Engineer",
+   "Technology Associate"
+  ]
+ },
+ {
+  "name": "Electrochemistry",
+  "id": "10I178U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Energy Engineering",
+  "id": "16I013U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Energy Engineering",
+  "id": "162C6U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Energy and Resources",
+  "id": "04I002U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Engineering Math and Statistics",
+  "id": "16312U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Engineering Physics",
+  "id": "16315U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "English",
+  "id": "25345U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "english",
+  "jobs": [
+   "Actor",
+   "Attorney",
+   "Business Developer",
+   "Content Writer",
+   "Copy Editor",
+   "Detective",
+   "Fundraising Manager",
+   "Marketing Manager",
+   "Professor",
+   "Project Coordinator",
+   "Reporter",
+   "Research Analyst",
+   "Social Worker",
+   "Teacher",
+   "Technical Writer"
+  ]
+ },
+ {
+  "name": "English",
+  "id": "25I039U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Environmental Design and Urban Developing Countries",
+  "id": "19I023U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Environmental Earth Science",
+  "id": "25I132U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Environmental Economics and Policy",
+  "id": "04779U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "environmental-economics-policy",
+  "jobs": [
+   "Accountant",
+   "Auditor",
+   "Business Management Specialist",
+   "Consultant",
+   "Environmental Broker",
+   "Environmental Specialist",
+   "Environmental Technician",
+   "Financial Analyst",
+   "Marketing Associate",
+   "Policy Coordinator",
+   "Postgraduate Researcher",
+   "Research Analyst",
+   "Science Assistant",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Environmental Economics and Policy",
+  "id": "04I003U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Environmental Engineering",
+  "id": "16384U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "environmental-engineering",
+  "jobs": [
+   "Air Quality Engineer",
+   "Consultant",
+   "Design Engineer",
+   "Planning Officer",
+   "Policy Director",
+   "Project Manager",
+   "Remediation Engineer",
+   "Stormwater Project Manager",
+   "Wastewater Engineer",
+   "Water Infrastructure Engineer",
+   "Water Reuse Engineer"
+  ]
+ },
+ {
+  "name": "Environmental Engineering",
+  "id": "16I014U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Environmental Engineering Science",
+  "id": "160M0U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Environmental Sciences",
+  "id": "04351U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "environmental-sciences",
+  "jobs": [
+   "Analyst Consultant",
+   "Biological Technician",
+   "Business Associate",
+   "Consultant",
+   "Data Analyst",
+   "Environmental Scientist",
+   "Forestry Technician",
+   "GIS Data Specialist",
+   "Naturalist",
+   "Research Associate",
+   "Software Operations Specialist"
+  ]
+ },
+ {
+  "name": "Ethnic Studies",
+  "id": "25I079U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Ethnic Studies",
+  "id": "25360U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Film and Media",
+  "id": "25379U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "film-media",
+  "jobs": [
+   "Administrative Assistant",
+   "Content Creator",
+   "Creative Developer",
+   "Product Manager",
+   "Production Assistant",
+   "Production Coordinator",
+   "Research Assistant",
+   "Set Production Assistant",
+   "Teacher",
+   "UIUX Designer",
+   "Video Editor",
+   "Video Production Assistant",
+   "Videographer",
+   "Writer"
+  ]
+ },
+ {
+  "name": "Food Systems",
+  "id": "04I122U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Forestry and Natural Resources",
+  "id": "04I004U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "French",
+  "id": "25I040U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "French",
+  "id": "25387U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "french",
+  "jobs": [
+   "Business",
+   "Department of State/Foreign Service/Diplomacy",
+   "French or English Teaching at Secondary Level and in Higher Education",
+   "International and Immigration Law",
+   "Journalism (Associated Press, NBC, etc.)",
+   "Research Analysis",
+   "Translation and Interpretation"
+  ]
+ },
+ {
+  "name": "Gender and Women's Studies",
+  "id": "259A1U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Gender and Women's Studies",
+  "id": "25I080U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Genetics and Plant Biology",
+  "id": "04746U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "genetics-plant-biology",
+  "jobs": [
+   "Analyst",
+   "Biology Teacher",
+   "Computer Scientist",
+   "Laboratory Technician",
+   "Project Manager",
+   "Research Assistant",
+   "Research Associate",
+   "Technical Support Engineer",
+   "Web Engineer"
+  ]
+ },
+ {
+  "name": "Geography",
+  "id": "25396U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "geography",
+  "jobs": [
+   "City Planner",
+   "Climate Scientist",
+   "Community Economic Development Coordinator",
+   "Energy Management Consultant",
+   "Environmental Educator",
+   "Environmental Justice Organizer",
+   "Field Research Analyst",
+   "Forester",
+   "Geospatial Data Scientist",
+   "Housing Policy Director",
+   "Journalist",
+   "Non-profit Executive Director",
+   "Public Health Project Manager",
+   "Transportation Policy Analyst",
+   "Visual Designer"
+  ]
+ },
+ {
+  "name": "Geography",
+  "id": "25I081U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Geology",
+  "id": "25I133U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Geophysics",
+  "id": "25I134U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Geospatial Information Science and Technology",
+  "id": "25I176U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Geosystems",
+  "id": "16I015U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "German",
+  "id": "25408U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "German",
+  "id": "25I044U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Global Digital Infrastructure",
+  "id": "16I180U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Global Poverty & Practice",
+  "id": "25I092U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Global Public Health",
+  "id": "96I137U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Global Studies",
+  "id": "25492U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "global-studies",
+  "jobs": [
+   "Digital Communications Coordinator",
+   "Financial Analyst",
+   "Language and Cultural Assistant",
+   "Leadership and Empowerment Director",
+   "Market Research Analyst",
+   "Marketing Coordinator",
+   "Operations Associate",
+   "Paralegal",
+   "Policy and Advocacy Coordinator",
+   "Program Officer",
+   "Project Manager",
+   "Regional Sales Manager",
+   "Researcher",
+   "Scientist"
+  ]
+ },
+ {
+  "name": "Global Studies: Africa, North and Sub-Saharan",
+  "id": "25I126U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Global Studies: Asia",
+  "id": "25I127U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Global Studies: Europe and Russia",
+  "id": "25I130U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Global Studies: The Americas",
+  "id": "25I128U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Global Studies: The Middle East and North Africa",
+  "id": "25I129U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Greek",
+  "id": "25414U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "greek",
+  "jobs": [
+   "Administrator",
+   "Archaeologist",
+   "Curator",
+   "Director of Library Services",
+   "Editor",
+   "Foreign Service Officer",
+   "Head of Marketing",
+   "Lawyer",
+   "Manuscript Editor",
+   "Professor",
+   "Programmer",
+   "Senior Manager",
+   "Software Engineer",
+   "Traffic Engineering Assistant",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Greek",
+  "id": "25I045U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Greek and Latin",
+  "id": "25625U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "greek-latin",
+  "jobs": [
+   "Administrator",
+   "Archaeologist",
+   "Curator",
+   "Director of Library Services",
+   "Editor",
+   "Foreign Service Officer",
+   "Head of Marketing",
+   "Lawyer",
+   "Manuscript Editor",
+   "Professor",
+   "Programmer",
+   "Senior Manager",
+   "Software Engineer",
+   "Traffic Engineering Assistant",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Health and Wellness",
+  "id": "25I165U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Hebrew",
+  "id": "25I046U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Hispanic Language and Linguistics",
+  "id": "25I066U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "History",
+  "id": "25429U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "history",
+  "jobs": [
+   "Admissions Specialist",
+   "Archivist",
+   "Communications Manager",
+   "Educator",
+   "Law Clerk",
+   "Librarian",
+   "Marketing Director",
+   "Military Officer",
+   "Multilingual Interpreter",
+   "Operations Research Analyst",
+   "Paralegal",
+   "Patent Agent",
+   "Public Office/Government",
+   "Research Associate",
+   "Software Engineer",
+   "Writer and Editor"
+  ]
+ },
+ {
+  "name": "History",
+  "id": "25I082U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "History of Art",
+  "id": "25430U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "history-art",
+  "jobs": [
+   "Archivist",
+   "Art Consultant",
+   "Art Department Manager",
+   "Art and Research Assistant",
+   "Gallery Assistant",
+   "Human Resources Assistant",
+   "Legal Case Assistant",
+   "Product Researcher",
+   "Substitute Teacher",
+   "Teaching Assistant",
+   "UI/UX Designer"
+  ]
+ },
+ {
+  "name": "History of Art",
+  "id": "25I047U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "History of the Built Environment",
+  "id": "19I025U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Human Rights Interdisciplinary",
+  "id": "25I083U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Industrial Engineering and Operations Research",
+  "id": "16324U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Industrial Engineering and Operations Research",
+  "id": "16I016U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Industrial Engineering and Operations Research and Business",
+  "id": "W6MfSZuhUsGbItNWH6T8",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Integrative Biology",
+  "id": "25975U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "integrative-biology",
+  "jobs": [
+   "Behavioral Therapist",
+   "Biology Professor",
+   "Clinical Research Coordinator",
+   "Data Analyst",
+   "Emergency Medical Technician",
+   "Environmental Biologist and Consultant",
+   "Journalist",
+   "Medical Doctor",
+   "Museum Scientist and Curator",
+   "Naturalist",
+   "Optometrist",
+   "Physician Assistant",
+   "Research Associate",
+   "Teacher",
+   "Veterinarian"
+  ]
+ },
+ {
+  "name": "Interdisciplinary Studies",
+  "id": "25628U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "interdisciplinary-studies",
+  "jobs": [
+   "Account Associate",
+   "Americorps Fellow",
+   "Analyst",
+   "Business Development Associate",
+   "Communications Coordinator",
+   "Data Analyst",
+   "Engineer",
+   "Financial Analyst",
+   "Interaction Designer",
+   "Marketing Manager",
+   "Media Planner",
+   "Operations Research Analyst",
+   "Peace Corps Volunteer",
+   "Technical Trainer"
+  ]
+ },
+ {
+  "name": "Israel Studies",
+  "id": "25I174U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Italian Studies",
+  "id": "25479U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "italian-studies",
+  "jobs": [
+   "Business Platform Agent",
+   "Clinical Services Coordinator",
+   "Consultant",
+   "Culinary Producer",
+   "Diplomat",
+   "English Teaching Assistant",
+   "Foreign Services Officer",
+   "Lawyer",
+   "Restaurant Partner",
+   "Victims’ Rights Advocate"
+  ]
+ },
+ {
+  "name": "Italian Studies",
+  "id": "25I048U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Japanese",
+  "id": "25I049U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Japanese Language and Culture",
+  "id": "25470U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "japanese-language-culture",
+  "jobs": [
+   "AI Language Model Trainer",
+   "Arts Program Coordinator",
+   "Cultural Liaison",
+   "Digital Content Coordinator",
+   "Diplomatic Corps Member",
+   "Documentary Filmmaker",
+   "Global Product Manager",
+   "International Business Consultant",
+   "International Education Coordinator",
+   "Japanese Language Teacher",
+   "Media Analyst",
+   "Social Media Strategist",
+   "Subtitler",
+   "Trade Specialist",
+   "Translator/Interpreter"
+  ]
+ },
+ {
+  "name": "Jewish Studies",
+  "id": "25I050U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Journalism",
+  "id": "71I121U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Korean",
+  "id": "25I051U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Korean Language and Culture",
+  "id": "250M1U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "korean-language-culture",
+  "jobs": [
+   "Foreign Service Officer",
+   "Global Marketing Strategist",
+   "Intelligence Analyst",
+   "International Policy Advisor",
+   "International Trade Specialist",
+   "Korean Language Educator",
+   "Localization Specialist",
+   "Museum/Archive Curator",
+   "Study Abroad Coordinator"
+  ]
+ },
+ {
+  "name": "Landscape Architecture",
+  "id": "19489U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Latin",
+  "id": "25495U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "latin",
+  "jobs": [
+   "Administrator",
+   "Archaeologist",
+   "Curator",
+   "Director of Library Services",
+   "Editor",
+   "Foreign Service Officer",
+   "Head of Marketing",
+   "Lawyer",
+   "Manuscript Editor",
+   "Professor",
+   "Programmer",
+   "Senior Manager",
+   "Software Engineer",
+   "Traffic Engineering Assistant",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Latin",
+  "id": "25I052U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Legal Studies",
+  "id": "25497U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "legal-studies",
+  "jobs": [
+   "Admissions Representative",
+   "Attorney",
+   "Business Analyst",
+   "City Planner",
+   "Claims Processor",
+   "Consultant",
+   "Content Review Analyst",
+   "Criminal Justice Policy Researcher",
+   "Legal Assistant",
+   "Marketing Associate",
+   "Paralegal",
+   "Policy and Advocacy Manager",
+   "Political Officer",
+   "Program Manager",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Life Science, Business, and Entrepreneurship",
+  "id": "dacFCYznXfFet1QCRxAU",
+  "kind": "BA/BS",
+  "verified": true
+ },
+ {
+  "name": "Linguistics",
+  "id": "25510U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "linguistics",
+  "jobs": [
+   "Analytical Linguist",
+   "Assistant Language Teacher",
+   "Behavioral Interventionist",
+   "Biological Research Assistant",
+   "Content Manager",
+   "Educational Technology Editor",
+   "Forensic Linguist",
+   "Linguistic Localization Consultant",
+   "Litigation Paralegal Trainee",
+   "Research scientist",
+   "Site Reliability Engineer",
+   "Software Engineer",
+   "Technical Writer",
+   "UI/UX/Web Developer",
+   "User Experience Strategist",
+   "Video Editor"
+  ]
+ },
+ {
+  "name": "Linguistics",
+  "id": "25I085U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Logic",
+  "id": "25I138U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Marine Science",
+  "id": "25I135U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Materials Science and Engineering",
+  "id": "16328U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Materials Science and Engineering",
+  "id": "16I017U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Materials Science and Engineering and Business Administration",
+  "id": "JHbdnKFVpcEq13grTsic",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Materials Science and Engineering/Mechanical Engineering",
+  "id": "162B7U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Materials Science and Engineering/Nuclear Engineering",
+  "id": "162B8U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Mathematics",
+  "id": "25540U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Mathematics",
+  "id": "25I071U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Mechanical Engineering",
+  "id": "16330U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "mechanical-engineering",
+  "jobs": [
+   "Business Analyst",
+   "Engineer",
+   "GIS Technician",
+   "Management Consulting Analyst",
+   "Mechanical Engineer",
+   "Product Engineer",
+   "Program Manager",
+   "Manufacturing Engineer",
+   "Software Engineer",
+   "Technical Product Support Engineer",
+   "Verification Engineer"
+  ]
+ },
+ {
+  "name": "Mechanical Engineering",
+  "id": "16I018U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Mechanical Engineering and Business Administration",
+  "id": "Tqx3rktbkoWOvjBatqi1",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Mechanical Engineering/Nuclear Engineering",
+  "id": "162C0U",
+  "kind": "Bachelor of Science",
+  "verified": true
+ },
+ {
+  "name": "Media Studies",
+  "id": "252A9U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Medieval Studies",
+  "id": "25I054U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Microbial Biology",
+  "id": "045A7U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "microbial-biology",
+  "jobs": [
+   "Academic Researcher",
+   "Biotech Industry Researcher",
+   "Dentist",
+   "Doctor",
+   "Medical Lab Technician",
+   "Medical Scribe",
+   "Pharmacist",
+   "Research Management"
+  ]
+ },
+ {
+  "name": "Middle Eastern Languages & Cultures",
+  "id": "25I163U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Middle Eastern Languages and Cultures",
+  "id": "tOjk97DmMV1K3NLmM6uC",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "middle-eastern-languages-cultures",
+  "jobs": [
+   "Author and Writer",
+   "Copy Editor",
+   "Entrepreneur",
+   "Film Editor",
+   "Global Supply Manager",
+   "International Policy Associate",
+   "Marketing Associate",
+   "Military Officer",
+   "Museum Curator",
+   "Operations Director",
+   "Professor",
+   "Project Manager",
+   "Public Defender",
+   "Research Analyst"
+  ]
+ },
+ {
+  "name": "Modern Greek",
+  "id": "25I179U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Molecular Environmental Biology",
+  "id": "04847U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "molecular-environmental-biology",
+  "jobs": [
+   "Analyst",
+   "Biological Lab Technician",
+   "Bioprocess Technician",
+   "Community Health Fellow",
+   "Conservation Policy Analyst",
+   "Curator Assistant",
+   "Environmental Consultant",
+   "Field Biologist",
+   "Health Educator",
+   "Lab Assistant",
+   "Ophthalmic Technician",
+   "Park Ranger",
+   "Research Associate",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Molecular and Cell Biology",
+  "id": "25974U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "molecular-cell-biology",
+  "jobs": [
+   "Clinical Laboratory Technician",
+   "Clinical Research Coordinator",
+   "Community Health Fellow",
+   "Consultant",
+   "Data Analyst",
+   "Histology Technologist",
+   "Lab Technician",
+   "Life Science Strategy Analyst",
+   "Medical Scribe",
+   "Project Associate",
+   "Recruiting Coordinator",
+   "Research Associate",
+   "Research Technician",
+   "Sales Representative",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Music",
+  "id": "25579U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "music",
+  "jobs": [
+   "Music Teacher",
+   "Musical Director",
+   "Musician",
+   "Primary Technician",
+   "Researcher",
+   "Social Worker",
+   "Software Developer",
+   "Staff Writer"
+  ]
+ },
+ {
+  "name": "Music",
+  "id": "25I055U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Native American Studies",
+  "id": "25587U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Native American Studies",
+  "id": "25I086U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Neuroscience",
+  "id": "25594U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "neuroscience",
+  "jobs": [
+   "Academic or Industry Research",
+   "Biotech",
+   "Data Science",
+   "Neurotech",
+   "Pharmaceutical",
+   "Science Communication",
+   "Teaching"
+  ]
+ },
+ {
+  "name": "Nuclear Engineering",
+  "id": "16342U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "nuclear-engineering",
+  "jobs": [
+   "Accelerator Systems Operator",
+   "Air Force Physicist",
+   "Hardware Reliability Engineer",
+   "Materials Engineer",
+   "Nuclear Engineer",
+   "Product Engineer",
+   "Research and Development Engineering",
+   "Software Engineer"
+  ]
+ },
+ {
+  "name": "Nuclear Engineering",
+  "id": "16I019U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Nutrition and Metabolic Biology",
+  "id": "040KGU",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "nutrition-metabolic-biology",
+  "jobs": [
+   "Dietitian",
+   "Food Safety Auditor",
+   "Food Scientist",
+   "Lab Technician",
+   "Life Science Consultant",
+   "Nutritionist",
+   "Pharmacy Technician",
+   "Research Associate",
+   "Technical Support Specialist"
+  ]
+ },
+ {
+  "name": "Nutritional Science",
+  "id": "04I006U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Persian",
+  "id": "25I056U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Philosophy",
+  "id": "25651U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "philosophy",
+  "jobs": [
+   "Human Rights Advocate",
+   "Journalist",
+   "Lawyer",
+   "Legal Researcher",
+   "Legislative Analyst",
+   "Management Consultant",
+   "Product Manager",
+   "Quantitative Analyst",
+   "Research Scientist",
+   "Speechwriter",
+   "Teacher",
+   "Tech Policy Analyst",
+   "Technical Recruiter",
+   "Think Tank Researcher",
+   "Volunteer Coordinator"
+  ]
+ },
+ {
+  "name": "Philosophy",
+  "id": "25I057U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Physics",
+  "id": "25666U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "physics",
+  "jobs": [
+   "Data Scientist",
+   "Process Engineer",
+   "Quantum Architect",
+   "Research Assistant",
+   "Software Engineer",
+   "Software Quality Operations Associate",
+   "STEM Teacher",
+   "Technical Consultant"
+  ]
+ },
+ {
+  "name": "Physics",
+  "id": "25I072U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Place, Community and Culture",
+  "id": "25I177U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Planetary Science",
+  "id": "25I136U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Political Economy",
+  "id": "252B2U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "political-economy",
+  "jobs": [
+   "Blockchain Ecosystem Manager",
+   "California State Assembly Fellow",
+   "Consultant",
+   "Data Scientist",
+   "Digital Strategy Analyst",
+   "Director of Marketing and Communication",
+   "Financial Advisor",
+   "Investment Banking Analyst",
+   "Paralegal",
+   "Policy Specialist",
+   "Project Manager",
+   "Public Sector Strategy Analyst",
+   "Researcher",
+   "Tax Associate",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Political Economy",
+  "id": "25I123U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Political Science",
+  "id": "25699U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "political-science",
+  "jobs": [
+   "Associate",
+   "Attorney",
+   "Case Manager",
+   "Consultant",
+   "Data Analyst",
+   "Financial Analyst",
+   "Journalist",
+   "Legislative Aide",
+   "Paralegal",
+   "Project Manager",
+   "Research Analyst",
+   "Staff Analyst",
+   "Teacher"
+  ]
+ },
+ {
+  "name": "Politics, Philosophy, & Law",
+  "id": "25I161U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Portuguese Languages, Literatures & Cultures",
+  "id": "25I053U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Psychology",
+  "id": "25780U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "psychology",
+  "jobs": [
+   "Behavioral Technician",
+   "Case Manager",
+   "Clinical Psychologist",
+   "Consultant",
+   "Data Analyst",
+   "Health Educator",
+   "HR Generalist",
+   "Paralegal",
+   "Project Manager",
+   "Recruiter",
+   "Research Scientist",
+   "School Counselor",
+   "Teacher",
+   "Therapist",
+   "UI/UX Designer"
+  ]
+ },
+ {
+  "name": "Public Health",
+  "id": "25789U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "public-health",
+  "jobs": [
+   "Community Worker",
+   "Data Scientist",
+   "Disaster Preparedness Manager",
+   "Emergency Planning Aide",
+   "Family Advocate",
+   "Health Educator",
+   "Healthcare Consultant",
+   "HIV Counselor",
+   "Language Teacher",
+   "Member Advocate",
+   "Policy Analyst",
+   "Program Coordinator",
+   "Public Health Advisor",
+   "Research Analyst",
+   "Strategy Consultant"
+  ]
+ },
+ {
+  "name": "Public Policy",
+  "id": "82I100U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Queer and Trans Praxis",
+  "id": "25I084U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Race and the Law",
+  "id": "25I151U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Rhetoric",
+  "id": "25807U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "rhetoric",
+  "jobs": [
+   "Business Analyst",
+   "Community Manager",
+   "Digital Marketer",
+   "Grants Coordinator",
+   "HR Associate",
+   "Junior Venture Partner",
+   "Language Teacher",
+   "Management Consultant",
+   "Producer",
+   "Program Analyst",
+   "Project Manager",
+   "Researcher",
+   "Teacher",
+   "Tech Blogger"
+  ]
+ },
+ {
+  "name": "Rhetoric",
+  "id": "25I059U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Russian Culture",
+  "id": "25I061U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Russian Language",
+  "id": "25I060U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Russian Literature",
+  "id": "25I062U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Scandinavian",
+  "id": "25834U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "scandinavian",
+  "jobs": [
+   "Attorney",
+   "Business Analyst",
+   "Data Control Operator",
+   "Environmental Educator",
+   "Photographer",
+   "Professor",
+   "Teacher",
+   "Technical Writer",
+   "Translator"
+  ]
+ },
+ {
+  "name": "Scandinavian",
+  "id": "25I063U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Science and Math Education",
+  "id": "79I099U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Science, Technology, and Society",
+  "id": "25I166U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Sciences Po/UC Berkeley (Dual Degree Program)",
+  "id": "lGbzq1dRlrsI9hRKhf4v",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Slavic Languages and Literatures",
+  "id": "25849U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "slavic-languages-literatures",
+  "jobs": [
+   "Attorney",
+   "Aviator",
+   "Computational Linguist",
+   "Cybersecurity",
+   "Digital News Producer",
+   "English Teaching Assistant",
+   "Journalist",
+   "Legislative Staffer",
+   "Literacy Specialist",
+   "Software Engineer",
+   "Trade Analyst",
+   "Taxonomist",
+   "Writer"
+  ]
+ },
+ {
+  "name": "Social & Cultural Factors in Environmental Design",
+  "id": "19I026U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Social Welfare",
+  "id": "25864U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "social-welfare",
+  "jobs": [
+   "ADA Compliance Officer",
+   "Business Development Coordinator",
+   "College Advisor",
+   "Community Health Worker",
+   "Community Organizer",
+   "Director of Social Services",
+   "Family Advocate",
+   "Home Health Aide",
+   "Program Manager",
+   "Residential Counselor",
+   "Substance Abuse Counselor",
+   "Youth Specialist"
+  ]
+ },
+ {
+  "name": "Society and Environment",
+  "id": "043A2U",
+  "kind": "Bachelor of Science",
+  "verified": true,
+  "slug": "society-environment",
+  "jobs": [
+   "Development Associate",
+   "Energy Program Specialist",
+   "Environmental Consultatant",
+   "Food Access Coordinator",
+   "Foreign Policy Researcher",
+   "GIS Technician",
+   "JusticeCorp Member",
+   "Legislative Analyst",
+   "Marketing Lead",
+   "Paralegal Specialist",
+   "Research Associate",
+   "Senior Editor",
+   "Special Education Teacher",
+   "Sustainable Business Manager",
+   "Transportation Associate"
+  ]
+ },
+ {
+  "name": "Sociology",
+  "id": "25867U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "sociology",
+  "jobs": [
+   "Business Analyst",
+   "College Advisor",
+   "Data Scientist",
+   "Digital Marketer",
+   "Journalist",
+   "Lawyer",
+   "Leadership Coach",
+   "Music Producer",
+   "Park Ranger",
+   "Philanthropy Manager",
+   "Policy Analyst",
+   "Product Designer",
+   "Program Coordinator",
+   "Researcher",
+   "Teacher",
+   "Technical Writer",
+   "UIUX Designer"
+  ]
+ },
+ {
+  "name": "South & Southeast Asian Studies",
+  "id": "25I064U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "South and Southeast Asian Studies",
+  "id": "25877U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "south-southeast-asian-studies",
+  "jobs": [
+   "Business Development Associate",
+   "Category Specialist",
+   "External Relations Specialist",
+   "Foreign Service Officer",
+   "Musician",
+   "Paralegal",
+   "Professor",
+   "Researcher",
+   "Student Services Assistant"
+  ]
+ },
+ {
+  "name": "Spanish Languages, Literatures and Cultures",
+  "id": "25I065U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Spanish and Portuguese",
+  "id": "25881U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Statistics",
+  "id": "A5891U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "statistics",
+  "jobs": [
+   "Actuarial Analyst",
+   "AI Research Assistant",
+   "Bioinformatics Programmer",
+   "Business Analyst",
+   "Consultant",
+   "Credit Analyst",
+   "Data Analyst",
+   "Data Scientist",
+   "Financial Analyst",
+   "High School Math Teacher",
+   "Marketing Analyst",
+   "Machine Learning Engineer",
+   "Product Manager",
+   "Quantitative Trader",
+   "Software Engineer"
+  ]
+ },
+ {
+  "name": "Statistics",
+  "id": "A5I173U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Structural Engineering",
+  "id": "16I020U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Sustainability",
+  "id": "04I155U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Sustainable Business and Policy",
+  "id": "07I171U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Sustainable Design",
+  "id": "19I027U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Sustainable Environmental Design",
+  "id": "192D9U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "The Developing Child: Early Development & Learning Science",
+  "id": "25I152U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Theater & Performance Studies",
+  "id": "259A2U",
+  "kind": "Bachelor of Arts",
+  "verified": true,
+  "slug": "theater-performance-studies",
+  "jobs": [
+   "Actor",
+   "Costume Construction",
+   "Director",
+   "Filmmaker",
+   "Lighting Designer",
+   "Music & Entertainment Lawyer",
+   "Opera Coordinator",
+   "Playwright",
+   "Producer",
+   "Production Manager",
+   "Public Speaking Coach",
+   "Publicist",
+   "Sound Designer",
+   "Stage Manager",
+   "Technician"
+  ]
+ },
+ {
+  "name": "Theater & Performance Studies",
+  "id": "25I067U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Tibetan",
+  "id": "25I125U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Transnational Italian Studies",
+  "id": "25I167U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "Turkish",
+  "id": "25I068U",
+  "kind": "Minor",
+  "verified": true
+ },
+ {
+  "name": "University of Hong Kong/UC Berkeley (Dual Degree Program)",
+  "id": "WcOMqISTJjhA3geDPyHD",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ },
+ {
+  "name": "Urban Studies",
+  "id": "19912U",
+  "kind": "Bachelor of Arts",
+  "verified": true
+ }
+]

@@ -1,4 +1,5 @@
 "use client";
+import { majors, minors, Directory, CalAdvice, calText } from "./Cal";
 import Landmark from "./Landmark";
 import { identity, matches, approach } from "../catalog";
 import { Proof } from "./Proof";
@@ -142,7 +143,15 @@ export default function Campus({
     set(next);
     mark(false);
   }
-  const school = schools.find((s) => s.id === plan.id)!;
+  const rawSchool = schools.find((s) => s.id === plan.id)!;
+  const cal = rawSchool.name === "UC Berkeley";
+  const school = cal
+    ? {
+        ...rawSchool,
+        minor: minors,
+        link: "https://undergraduate.catalog.berkeley.edu/programs?page=1&pq=",
+      }
+    : rawSchool;
   const sorted = [...schools].sort((a, b) => (b[order] || 0) - (a[order] || 0));
   const gradOnly = !school.programs.length;
   const mode = plan.mode || modes[0];
@@ -168,13 +177,15 @@ export default function Campus({
     name: title(school, x.name),
   }));
   const campus = identity[school.name];
-  const names = [
-    ...new Set([
-      ...campus.picks,
-      ...campus.secondary,
-      ...data.map((x) => x.name),
-    ]),
-  ];
+  const names = cal
+    ? majors
+    : [
+        ...new Set([
+          ...campus.picks,
+          ...campus.secondary,
+          ...data.map((x) => x.name),
+        ]),
+      ];
   const featured = campus.picks.filter((n) => matches(n, q));
   const extra = campus.secondary.filter((n) => matches(n, q));
   function selectMajor(major: string) {
@@ -321,6 +332,7 @@ export default function Campus({
       ...(rules[school.name] || []).map((x) => x.label + " — " + x.url),
       role.name,
       positioning(plan.major, partner, role, plan.academic?.evidence),
+      ...(cal ? calText(plan.major, partner, role) : []),
       campuses[school.name].resource.join(" · "),
       school.link,
       "Weekly budget: " + plan.budget,
@@ -568,7 +580,10 @@ export default function Campus({
               <div className="majors">
                 <small>Explore at {school.name}</small>
                 <div className="wrap">
-                  {campus.picks
+                  {(cal
+                    ? campus.picks.filter((n) => majors.includes(n))
+                    : campus.picks
+                  )
                     .filter((n) => !plan.major || matches(n, plan.major))
                     .slice(0, 5)
                     .map((n) => (
@@ -650,6 +665,15 @@ export default function Campus({
             <p>
               {role.score}% profile fit · {p.goal}
             </p>
+            {cal && (
+              <CalAdvice
+                major={plan.major}
+                minor={plan.minor}
+                second={plan.second}
+                r={role}
+                target={(role) => update({ role })}
+              />
+            )}
             <Proof
               r={role}
               major={plan.major}
@@ -721,145 +745,169 @@ export default function Campus({
       {tab === "Majors & minors" && (
         <section className="card">
           <h2>Research {school.name}</h2>
-          <p>Search for an exact catalog title, a minor or a course.</p>
+          <p>
+            {cal
+              ? "Search a program or alumni job title, then select a name to update your profile."
+              : "Search for an exact catalog title, a minor or a course."}
+          </p>
           <input
-            placeholder="Try economics or statistics"
+            placeholder={
+              cal
+                ? "Try EnvEcon or financial analyst"
+                : "Try economics or statistics"
+            }
             aria-label="Program search"
             value={q}
             onChange={(e) => filter(e.target.value)}
           />
-          <div className="wrap bottom">
-            {[
-              "major requirements",
-              "minor or certificate",
-              "courses syllabus workload",
-            ].map((t) => (
-              <a
-                key={t}
-                target="_blank"
-                href={search(school, (q || plan.major) + " " + t)}
-              >
-                {t} ↗
-              </a>
-            ))}
-          </div>
-          {!gradOnly && (
+          {cal ? (
+            <Directory
+              q={q}
+              select={selectMajor}
+              add={(minor) => {
+                update({ minor });
+                view("Profile");
+              }}
+            />
+          ) : (
             <>
-              <h3>Programs and concentrations at {school.name}</h3>
-              <p>
-                Explore familiar names, including tracks within larger degrees.
-                Confirm current titles and admission rules in the catalog.
-              </p>
-              <div className="wrap majors">
-                {featured.map((n) => (
-                  <button
-                    key={n}
-                    aria-pressed={plan.major === n}
-                    onClick={() => selectMajor(n)}
+              <div className="wrap bottom">
+                {[
+                  "major requirements",
+                  "minor or certificate",
+                  "courses syllabus workload",
+                ].map((t) => (
+                  <a
+                    key={t}
+                    target="_blank"
+                    href={search(school, (q || plan.major) + " " + t)}
                   >
-                    {n}
-                  </button>
+                    {t} ↗
+                  </a>
                 ))}
               </div>
-              {extra.length > 0 && (
-                <details>
-                  <summary>
-                    Also reported as second majors · {extra.length}
-                  </summary>
+              {!gradOnly && (
+                <>
+                  <h3>Programs and concentrations at {school.name}</h3>
                   <p>
-                    IPEDS 2023–24 secondary fields. Verify availability before
-                    declaring.
+                    Explore familiar names, including tracks within larger
+                    degrees. Confirm current titles and admission rules in the
+                    catalog.
                   </p>
                   <div className="wrap majors">
-                    {extra.map((n) => (
-                      <button key={n} onClick={() => selectMajor(n)}>
+                    {featured.map((n) => (
+                      <button
+                        key={n}
+                        aria-pressed={plan.major === n}
+                        onClick={() => selectMajor(n)}
+                      >
                         {n}
                       </button>
                     ))}
                   </div>
-                </details>
-              )}
-              <h3>Secondary fields to investigate</h3>
-              <p>
-                Research leads only. Names, eligibility and availability vary by
-                college. Some schools offer certificates instead of minors.
-              </p>
-              <div className="wrap">
-                {school.minor.map((m) => (
-                  <button
-                    key={m}
-                    aria-pressed={plan.minor === m}
-                    onClick={() => {
-                      update({ minor: m });
-                      filter(m);
-                    }}
-                  >
-                    {m}
-                  </button>
-                ))}
-              </div>
-              <h3>Undergraduate fields · {results.length} results</h3>
-              <p>
-                2023–24 primary bachelor's completions grouped by federal field.
-                Official titles can differ. Five-year pay is the broader field
-                median after graduation, where published. Fit uses a suggested
-                academic field only. Ties use degree counts.
-              </p>
-              <div className="wrap">
-                {["Career fit", "5-year earnings", "Degrees"].map((m) => (
-                  <button
-                    aria-pressed={metric === m}
-                    key={m}
-                    onClick={() => metricSet(m)}
-                  >
-                    {m}
-                  </button>
-                ))}
-                <button onClick={() => filter("")}>Clear search</button>
-              </div>
-              {!results.length && !extra.length && !featured.length && (
-                <p>
-                  Try the official catalog above. You can also type a program
-                  directly in Profile.
-                </p>
-              )}
-              {results.map((r, i) => (
-                <div className="program" key={r.name}>
-                  <div>
-                    <b>
-                      {i + 1}. {r.name}
-                    </b>
-                    <p>
-                      {role.fields.includes(fieldFor(r.name))
-                        ? "Related to target · "
-                        : ""}
-                      {r.count} degrees ·{" "}
-                      {r.money
-                        ? usd(r.money) + " in " + r.family
-                        : "Pay unavailable"}
-                    </p>
-                    <a
-                      href={search(school, r.name + " major requirements")}
-                      target="_blank"
-                    >
-                      Find requirements ↗
-                    </a>
+                  {extra.length > 0 && (
+                    <details>
+                      <summary>
+                        Also reported as second majors · {extra.length}
+                      </summary>
+                      <p>
+                        IPEDS 2023–24 secondary fields. Verify availability
+                        before declaring.
+                      </p>
+                      <div className="wrap majors">
+                        {extra.map((n) => (
+                          <button key={n} onClick={() => selectMajor(n)}>
+                            {n}
+                          </button>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                  <h3>Secondary fields to investigate</h3>
+                  <p>
+                    Research leads only. Names, eligibility and availability
+                    vary by college. Some schools offer certificates instead of
+                    minors.
+                  </p>
+                  <div className="wrap">
+                    {school.minor.map((m) => (
+                      <button
+                        key={m}
+                        aria-pressed={plan.minor === m}
+                        onClick={() => {
+                          update({ minor: m });
+                          filter(m);
+                        }}
+                      >
+                        {m}
+                      </button>
+                    ))}
                   </div>
-                  <button
-                    onClick={() => {
-                      update({
-                        major: r.name,
-                        field: fieldFor(r.name),
-                        mode: modes[0],
-                        second: "",
-                      });
-                      view("Profile");
-                    }}
-                  >
-                    Use major
-                  </button>
-                </div>
-              ))}
+                  <h3>Undergraduate fields · {results.length} results</h3>
+                  <p>
+                    2023–24 primary bachelor's completions grouped by federal
+                    field. Official titles can differ. Five-year pay is the
+                    broader field median after graduation, where published. Fit
+                    uses a suggested academic field only. Ties use degree
+                    counts.
+                  </p>
+                  <div className="wrap">
+                    {["Career fit", "5-year earnings", "Degrees"].map((m) => (
+                      <button
+                        aria-pressed={metric === m}
+                        key={m}
+                        onClick={() => metricSet(m)}
+                      >
+                        {m}
+                      </button>
+                    ))}
+                    <button onClick={() => filter("")}>Clear search</button>
+                  </div>
+                  {!results.length && !extra.length && !featured.length && (
+                    <p>
+                      Try the official catalog above. You can also type a
+                      program directly in Profile.
+                    </p>
+                  )}
+                  {results.map((r, i) => (
+                    <div className="program" key={r.name}>
+                      <div>
+                        <b>
+                          {i + 1}. {r.name}
+                        </b>
+                        <p>
+                          {role.fields.includes(fieldFor(r.name))
+                            ? "Related to target · "
+                            : ""}
+                          {r.count} degrees ·{" "}
+                          {r.money
+                            ? usd(r.money) + " in " + r.family
+                            : "Pay unavailable"}
+                        </p>
+                        <a
+                          href={search(school, r.name + " major requirements")}
+                          target="_blank"
+                        >
+                          Find requirements ↗
+                        </a>
+                      </div>
+                      <button
+                        onClick={() => {
+                          update({
+                            major: r.name,
+                            field: fieldFor(r.name),
+                            mode: modes[0],
+                            second: "",
+                          });
+                          view("Profile");
+                        }}
+                      >
+                        Use major
+                      </button>
+                    </div>
+                  ))}
+                </>
+              )}
             </>
           )}
         </section>
@@ -984,6 +1032,15 @@ export default function Campus({
             <h2>{role.name}</h2>
             <h3>{routeType}</h3>
             <p>{route}</p>
+            {cal && (
+              <CalAdvice
+                major={plan.major}
+                minor={plan.minor}
+                second={plan.second}
+                r={role}
+                target={(role) => update({ role })}
+              />
+            )}
             {!gradOnly && (
               <button onClick={() => view("Combinations")}>
                 Edit combination
