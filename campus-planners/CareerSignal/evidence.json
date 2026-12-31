@@ -1,0 +1,222 @@
+{
+  "Strategy Consulting": {
+    "code": "13-1111.00",
+    "title": "Management Analysts",
+    "task": "Gather and organize information on problems or procedures."
+  },
+  "Corporate Strategy": {
+    "code": "13-1111.00",
+    "title": "Management Analysts",
+    "task": "Gather and organize information on problems or procedures."
+  },
+  "Operations Consulting": {
+    "code": "13-1111.00",
+    "title": "Management Analysts",
+    "task": "Gather and organize information on problems or procedures."
+  },
+  "Technology Consulting": {
+    "code": "15-1211.00",
+    "title": "Computer Systems Analysts",
+    "task": "Troubleshoot program and system malfunctions to restore normal functioning."
+  },
+  "Business Intelligence": {
+    "code": "15-2051.01",
+    "title": "Business Intelligence Analysts",
+    "task": "Generate standard or custom reports summarizing business, financial, or economic data for review by executives, managers, clients, and other stakeholders."
+  },
+  "Data Science": {
+    "code": "15-2051.00",
+    "title": "Data Scientists",
+    "task": "Analyze, manipulate, or process large sets of data using statistical software."
+  },
+  "Product Analytics": {
+    "code": "13-1161.00",
+    "title": "Market Research Analysts and Marketing Specialists",
+    "task": "Prepare reports of findings, illustrating data graphically and translating complex findings into written text."
+  },
+  "Data Engineering": {
+    "code": "15-1243.01",
+    "title": "Data Warehousing Specialists",
+    "task": "Develop data warehouse process models, including sourcing, loading, transformation, and extraction."
+  },
+  "Machine Learning Engineering": {
+    "code": "15-1252.00",
+    "title": "Software Developers",
+    "task": "Analyze user needs and software requirements to determine feasibility of design within time and cost constraints."
+  },
+  "Risk Analytics": {
+    "code": "13-2054.00",
+    "title": "Financial Risk Specialists",
+    "task": "Analyze areas of potential risk to the assets, earning capacity, or success of organizations."
+  },
+  "Business Analytics": {
+    "code": "15-2051.01",
+    "title": "Business Intelligence Analysts",
+    "task": "Generate standard or custom reports summarizing business, financial, or economic data for review by executives, managers, clients, and other stakeholders."
+  },
+  "Investment Banking": {
+    "code": "13-2051.00",
+    "title": "Financial and Investment Analysts",
+    "task": "Advise clients on aspects of capitalization, such as amounts, sources, or timing."
+  },
+  "Equity Research": {
+    "code": "13-2051.00",
+    "title": "Financial and Investment Analysts",
+    "task": "Advise clients on aspects of capitalization, such as amounts, sources, or timing."
+  },
+  "Corporate Finance": {
+    "code": "13-2051.00",
+    "title": "Financial and Investment Analysts",
+    "task": "Advise clients on aspects of capitalization, such as amounts, sources, or timing."
+  },
+  "Private Equity": {
+    "code": "13-2051.00",
+    "title": "Financial and Investment Analysts",
+    "task": "Advise clients on aspects of capitalization, such as amounts, sources, or timing."
+  },
+  "Venture Capital": {
+    "code": "13-2051.00",
+    "title": "Financial and Investment Analysts",
+    "task": "Advise clients on aspects of capitalization, such as amounts, sources, or timing."
+  },
+  "Asset Management": {
+    "code": "13-2051.00",
+    "title": "Financial and Investment Analysts",
+    "task": "Advise clients on aspects of capitalization, such as amounts, sources, or timing."
+  },
+  "Commercial Banking": {
+    "code": "13-2041.00",
+    "title": "Credit Analysts",
+    "task": "Analyze credit data and financial statements to determine the degree of risk involved in extending credit or lending money."
+  },
+  "Product Management": {
+    "code": "11-2021.00",
+    "title": "Marketing Managers",
+    "task": "Identify, develop, or evaluate marketing strategy, based on knowledge of establishment objectives, market characteristics, and cost and markup factors."
+  },
+  "Technical Product Management": {
+    "code": "13-1082.00",
+    "title": "Project Management Specialists",
+    "task": "Assign duties or responsibilities to project personnel."
+  },
+  "Product Design": {
+    "code": "15-1255.00",
+    "title": "Web and Digital Interface Designers",
+    "task": "Collaborate with management or users to develop e-commerce strategies and to integrate these strategies with Web sites."
+  },
+  "UX Research": {
+    "code": "13-1161.00",
+    "title": "Market Research Analysts and Marketing Specialists",
+    "task": "Prepare reports of findings, illustrating data graphically and translating complex findings into written text."
+  },
+  "Product Operations": {
+    "code": "13-1082.00",
+    "title": "Project Management Specialists",
+    "task": "Assign duties or responsibilities to project personnel."
+  },
+  "Software Engineering": {
+    "code": "15-1252.00",
+    "title": "Software Developers",
+    "task": "Analyze user needs and software requirements to determine feasibility of design within time and cost constraints."
+  },
+  "Solutions Engineering": {
+    "code": "41-9031.00",
+    "title": "Sales Engineers",
+    "task": "Develop, present, or respond to proposals for specific customer requirements, including request for proposal responses and industry-specific solutions."
+  },
+  "Cybersecurity Analyst": {
+    "code": "15-1212.00",
+    "title": "Information Security Analysts",
+    "task": "Develop plans to safeguard computer files against accidental or unauthorized modification, destruction, or disclosure and to meet emergency data processing needs."
+  },
+  "Cloud Operations": {
+    "code": "15-1244.00",
+    "title": "Network and Computer Systems Administrators",
+    "task": "Maintain and administer computer networks and related computing environments, including computer hardware, systems software, applications software, and all configurations."
+  },
+  "Brand Management": {
+    "code": "11-2021.00",
+    "title": "Marketing Managers",
+    "task": "Identify, develop, or evaluate marketing strategy, based on knowledge of establishment objectives, market characteristics, and cost and markup factors."
+  },
+  "Growth Marketing": {
+    "code": "13-1161.00",
+    "title": "Market Research Analysts and Marketing Specialists",
+    "task": "Prepare reports of findings, illustrating data graphically and translating complex findings into written text."
+  },
+  "Product Marketing": {
+    "code": "11-2021.00",
+    "title": "Marketing Managers",
+    "task": "Identify, develop, or evaluate marketing strategy, based on knowledge of establishment objectives, market characteristics, and cost and markup factors."
+  },
+  "Market Research": {
+    "code": "13-1161.00",
+    "title": "Market Research Analysts and Marketing Specialists",
+    "task": "Prepare reports of findings, illustrating data graphically and translating complex findings into written text."
+  },
+  "Corporate Communications": {
+    "code": "27-3031.00",
+    "title": "Public Relations Specialists",
+    "task": "Respond to requests for information from the media or designate an appropriate spokesperson or information source."
+  },
+  "Enterprise Sales": {
+    "code": "41-3091.00",
+    "title": "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+    "task": "Answer customers' questions about services, prices, availability, or credit terms."
+  },
+  "Customer Success": {
+    "code": "13-1161.00",
+    "title": "Market Research Analysts and Marketing Specialists",
+    "task": "Prepare reports of findings, illustrating data graphically and translating complex findings into written text."
+  },
+  "Business Development": {
+    "code": "41-3091.00",
+    "title": "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+    "task": "Answer customers' questions about services, prices, availability, or credit terms."
+  },
+  "Strategic Partnerships": {
+    "code": "11-2022.00",
+    "title": "Sales Managers",
+    "task": "Oversee regional and local sales managers and their staffs."
+  },
+  "Revenue Operations": {
+    "code": "13-1111.00",
+    "title": "Management Analysts",
+    "task": "Gather and organize information on problems or procedures."
+  },
+  "Supply Chain Planning": {
+    "code": "13-1081.00",
+    "title": "Logisticians",
+    "task": "Maintain and develop positive business relationships with a customer's key personnel involved in, or directly relevant to, a logistics activity."
+  },
+  "Procurement": {
+    "code": "13-1023.00",
+    "title": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+    "task": "Monitor and follow applicable laws and regulations."
+  },
+  "Program Management": {
+    "code": "13-1082.00",
+    "title": "Project Management Specialists",
+    "task": "Assign duties or responsibilities to project personnel."
+  },
+  "Business Operations": {
+    "code": "13-1111.00",
+    "title": "Management Analysts",
+    "task": "Gather and organize information on problems or procedures."
+  },
+  "People Analytics": {
+    "code": "13-1071.00",
+    "title": "Human Resources Specialists",
+    "task": "Interpret and explain human resources policies, procedures, laws, standards, or regulations."
+  },
+  "Talent Acquisition": {
+    "code": "13-1071.00",
+    "title": "Human Resources Specialists",
+    "task": "Interpret and explain human resources policies, procedures, laws, standards, or regulations."
+  },
+  "Learning and Development": {
+    "code": "13-1151.00",
+    "title": "Training and Development Specialists",
+    "task": "Present information with a variety of instructional techniques or formats, such as role playing, simulations, team exercises, group discussions, videos, or lectures."
+  }
+}

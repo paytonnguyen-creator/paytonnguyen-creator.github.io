@@ -110,3 +110,55 @@ test("campus comparisons have a source and research access", () => {
     ).includes("I analyzed prices."),
   );
 });
+import { identity, matches, evidence, approach } from "./catalog";
+test("program shortcuts, secondary fields and colors cover all campuses", () => {
+  assert.equal(Object.keys(identity).length, 35);
+  assert.equal(
+    Object.values(identity).reduce((a, c) => a + c.secondary.length, 0),
+    121,
+  );
+  for (const s of schools) {
+    const c = identity[s.name];
+    assert.ok(c.city && /^#[a-f0-9]{6}$/i.test(c.color) && c.trim !== c.color);
+    assert.equal(c.picks.length === 0, s.name === "UCSF");
+    assert.equal(new Set(c.picks).size, c.picks.length);
+  }
+  assert.ok(matches("Environmental Economics and Policy", "envecon"));
+  assert.ok(matches("Computer Science", "cs"));
+});
+test("every career has a sourced task and four steps", () => {
+  for (const r of rank(sample)) {
+    const item = evidence[r.name];
+    assert.ok(item.task && item.title && item.code);
+    assert.equal(approach(r).length, 4);
+  }
+});
+import { weighted, readiness, valid } from "./scoring";
+test("default ranking matches baseline for all 44 roles", () => {
+  const rows = weighted(sample);
+  assert.deepEqual(
+    rows.map((x) => [x.name, x.score]),
+    rank(sample).map((x) => [x.name, x.score]),
+  );
+  assert.ok(rows.every((x) => x.delta === 0));
+});
+test("sensitivity, normalization and invalid weights", () => {
+  assert.equal(valid([0, 0, 0, 0]), false);
+  assert.equal(valid([0, 0, 0, NaN]), false);
+  assert.deepEqual(weighted(sample, [0, 0, 0, 0]), weighted(sample));
+  assert.deepEqual(
+    weighted(sample, [0, 0, 0, 50]),
+    weighted(sample, [0, 0, 0, 100]),
+  );
+  const changed = weighted(sample, [0, 0, 0, 100]);
+  assert.ok(changed.some((x) => x.delta !== 0));
+  assert.ok(
+    changed.every((x) => x.score === (x.goals.includes(sample.goal) ? 100 : 0)),
+  );
+});
+test("readiness ignores preference movement and repeated milestones", () => {
+  const a = weighted(sample)[0];
+  const b = weighted(sample, [0, 1, 1, 0]).find((x) => x.name === a.name)!;
+  assert.equal(readiness(a, [1, 1, 1, 2]), readiness(b, [1, 2]));
+  assert.equal(readiness(a, [0, 1, 2, 3]), 100);
+});

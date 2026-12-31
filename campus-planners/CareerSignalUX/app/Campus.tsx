@@ -1,4 +1,6 @@
 "use client";
+import { identity, matches, approach } from "../catalog";
+import { Proof } from "./Proof";
 import { useState } from "react";
 import schools from "../schools.json";
 import { Profile, rank, fields } from "../engine";
@@ -77,11 +79,11 @@ const search = (s: School, q: string) =>
   );
 function fieldFor(name: string) {
   const keys = [
-    /statistic|data sci|applied math|analytics|informatics/i,
-    /business|marketing|finance|accounting|management/i,
+    /statistic|data sci|applied math|analytics|informatics|computational math|operations research/i,
+    /business|marketing|finance|accounting|management|accountancy|hotel administration/i,
     /econom/i,
-    /engineer|computer|software/i,
-    /psych|cognitive/i,
+    /engineer|computer|software|artificial intelligence|robotics/i,
+    /psych|cognitive|neuroscience|behavioral|symbolic systems/i,
     /communication|journalism|media/i,
     /design|visual art/i,
   ];
@@ -164,16 +166,23 @@ export default function Campus({
     ...x,
     name: title(school, x.name),
   }));
-  const options =
-    school.name === "UC Berkeley"
-      ? ["Environmental Economics and Policy", "Economics", "Data Science"]
-      : school.name === "Stanford"
-        ? ["Symbolic Systems"]
-        : [];
-  const names = [...new Set([...options, ...data.map((x) => x.name)])].sort();
+  const campus = identity[school.name];
+  const names = [
+    ...new Set([
+      ...campus.picks,
+      ...campus.secondary,
+      ...data.map((x) => x.name),
+    ]),
+  ];
+  const featured = campus.picks.filter((n) => matches(n, q));
+  const extra = campus.secondary.filter((n) => matches(n, q));
+  function selectMajor(major: string) {
+    update({ major, field: fieldFor(major), mode: modes[0], second: "" });
+    view("Profile");
+  }
   const program = data.find((x) => x.name === plan.major);
   const results = data
-    .filter((x) => x.name.toLowerCase().includes(q.toLowerCase()))
+    .filter((x) => matches(x.name, q))
     .sort((a, b) =>
       metric === "Career fit"
         ? Number(role.fields.includes(fieldFor(b.name))) -
@@ -315,6 +324,7 @@ export default function Campus({
       school.link,
       "Weekly budget: " + plan.budget,
       ...steps,
+      ...approach(role).map(([title, detail]) => title + " — " + detail),
       ...plan.courses.map(
         (c) =>
           "Term " +
@@ -339,7 +349,15 @@ export default function Campus({
     "https://www.linkedin.com/search/results/people/?keywords=" +
     encodeURIComponent([school.full, plan.major, partner, role.name].join(" "));
   return (
-    <div className="campus">
+    <div
+      className="campus"
+      style={
+        {
+          "--college": campus.color,
+          "--trim": campus.trim,
+        } as React.CSSProperties
+      }
+    >
       <div className="line">
         <button onClick={exit}>← Back</button>
         <small>Campus planner · 35 schools</small>
@@ -347,6 +365,10 @@ export default function Campus({
       <section className="chero">
         <div>
           <GraduationCap /> {plan.name || "My profile"}
+          <span className="city">
+            {campus.city} ·{" "}
+            {campuses[school.name].public ? "Public" : "Private nonprofit"}
+          </span>
         </div>
         <h1>{school.name}</h1>
         <div className="wrap">
@@ -521,6 +543,33 @@ export default function Campus({
                 <option key={n}>{n}</option>
               ))}
             </datalist>
+            {!gradOnly && (
+              <div className="majors">
+                <small>Explore at {school.name}</small>
+                <div className="wrap">
+                  {campus.picks
+                    .filter((n) => !plan.major || matches(n, plan.major))
+                    .slice(0, 5)
+                    .map((n) => (
+                      <button
+                        key={n}
+                        aria-pressed={plan.major === n}
+                        onClick={() => update({ major: n, field: fieldFor(n) })}
+                      >
+                        {n}
+                      </button>
+                    ))}
+                  <button
+                    onClick={() => {
+                      filter("");
+                      view("Majors & minors");
+                    }}
+                  >
+                    Browse all {names.length} fields →
+                  </button>
+                </div>
+              </div>
+            )}
             {plan.major && (
               <label>
                 Closest field for matching
@@ -580,6 +629,12 @@ export default function Campus({
             <p>
               {role.score}% profile fit · {p.goal}
             </p>
+            <Proof
+              r={role}
+              major={plan.major}
+              partner={partner}
+              school={school.name}
+            />
             <h3>Skills on file</h3>
             {p.skills.join(" · ") || "None yet"}
             <h3>Experience</h3>
@@ -669,6 +724,40 @@ export default function Campus({
           </div>
           {!gradOnly && (
             <>
+              <h3>Programs and concentrations at {school.name}</h3>
+              <p>
+                Explore familiar names, including tracks within larger degrees.
+                Confirm current titles and admission rules in the catalog.
+              </p>
+              <div className="wrap majors">
+                {featured.map((n) => (
+                  <button
+                    key={n}
+                    aria-pressed={plan.major === n}
+                    onClick={() => selectMajor(n)}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+              {extra.length > 0 && (
+                <details>
+                  <summary>
+                    Also reported as second majors · {extra.length}
+                  </summary>
+                  <p>
+                    IPEDS 2023–24 secondary fields. Verify availability before
+                    declaring.
+                  </p>
+                  <div className="wrap majors">
+                    {extra.map((n) => (
+                      <button key={n} onClick={() => selectMajor(n)}>
+                        {n}
+                      </button>
+                    ))}
+                  </div>
+                </details>
+              )}
               <h3>Secondary fields to investigate</h3>
               <p>
                 Research leads only. Names, eligibility and availability vary by
@@ -707,7 +796,7 @@ export default function Campus({
                 ))}
                 <button onClick={() => filter("")}>Clear search</button>
               </div>
-              {!results.length && (
+              {!results.length && !extra.length && !featured.length && (
                 <p>
                   Try the official catalog above. You can also type a program
                   directly in Profile.

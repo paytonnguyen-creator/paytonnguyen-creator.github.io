@@ -1,0 +1,924 @@
+{
+  "Princeton": {
+    "city": "Princeton, NJ",
+    "color": "#191919",
+    "trim": "#FF8F00",
+    "picks": [
+      "Public and International Affairs",
+      "Operations Research and Financial Engineering",
+      "Computer Science",
+      "Economics",
+      "Politics",
+      "Architecture",
+      "Psychology",
+      "Neuroscience",
+      "Mathematics",
+      "Molecular Biology",
+      "History",
+      "English",
+      "Sociology",
+      "Mechanical and Aerospace Engineering"
+    ],
+    "secondary": []
+  },
+  "MIT": {
+    "city": "Cambridge, MA",
+    "color": "#A31F34",
+    "trim": "#C2C0BF",
+    "picks": [
+      "Computer Science and Engineering",
+      "Artificial Intelligence and Decision Making",
+      "Computer Science, Economics, and Data Science",
+      "Electrical Engineering with Computing",
+      "Mechanical Engineering",
+      "Mathematics",
+      "Finance",
+      "Business Analytics",
+      "Management",
+      "Economics",
+      "Physics",
+      "Biology",
+      "Aerospace Engineering",
+      "Chemical Engineering"
+    ],
+    "secondary": [
+      "Mass Communication/Media Studies",
+      "Foreign Languages and Literatures, General",
+      "Linguistics",
+      "English Language and Literature, General",
+      "Science, Technology and Society",
+      "Drama and Dramatics/Theatre Arts, General",
+      "Music, General",
+      "History, General"
+    ]
+  },
+  "Harvard": {
+    "city": "Cambridge, MA",
+    "color": "#A51C30",
+    "trim": "#F2E1BD",
+    "picks": [
+      "Economics",
+      "Computer Science",
+      "Government",
+      "Applied Mathematics",
+      "Statistics",
+      "Social Studies",
+      "Human Evolutionary Biology",
+      "Psychology",
+      "Neuroscience",
+      "History",
+      "English",
+      "Sociology",
+      "Biomedical Engineering",
+      "Environmental Science and Public Policy"
+    ],
+    "secondary": [
+      "Slavic Languages, Literatures, and Linguistics, General",
+      "German Language and Literature"
+    ]
+  },
+  "Stanford": {
+    "city": "Stanford, CA",
+    "color": "#8C1515",
+    "trim": "#F4EDE4",
+    "picks": [
+      "Computer Science",
+      "Symbolic Systems",
+      "Management Science and Engineering",
+      "Human Biology",
+      "Economics",
+      "Data Science",
+      "Psychology",
+      "Biology",
+      "International Relations",
+      "Political Science",
+      "Mechanical Engineering",
+      "Design",
+      "Electrical Engineering",
+      "Mathematics"
+    ],
+    "secondary": [
+      "Russian Language and Literature",
+      "German Language and Literature"
+    ]
+  },
+  "Yale": {
+    "city": "New Haven, CT",
+    "color": "#00356B",
+    "trim": "#87C6F2",
+    "picks": [
+      "Economics",
+      "Computer Science",
+      "Political Science",
+      "Ethics, Politics, and Economics",
+      "Statistics and Data Science",
+      "Global Affairs",
+      "History",
+      "Psychology",
+      "Neuroscience",
+      "English",
+      "Molecular, Cellular, and Developmental Biology",
+      "Applied Mathematics",
+      "Architecture",
+      "Sociology"
+    ],
+    "secondary": [
+      "Near and Middle Eastern Studies",
+      "German Studies",
+      "Foreign Languages and Literatures, General",
+      "French Language and Literature"
+    ]
+  },
+  "UChicago": {
+    "city": "Chicago, IL",
+    "color": "#800000",
+    "trim": "#D6D6CE",
+    "picks": [
+      "Economics",
+      "Business Economics",
+      "Computer Science",
+      "Data Science",
+      "Mathematics",
+      "Biological Sciences",
+      "Public Policy Studies",
+      "Statistics",
+      "Psychology",
+      "Political Science",
+      "Global Studies",
+      "Physics",
+      "History",
+      "Comparative Human Development"
+    ],
+    "secondary": [
+      "Latin American Studies",
+      "German Language and Literature",
+      "South Asian Languages, Literatures, and Linguistics, General",
+      "Jewish/Judaic Studies"
+    ]
+  },
+  "Duke": {
+    "city": "Durham, NC",
+    "color": "#012169",
+    "trim": "#86B8F2",
+    "picks": [
+      "Public Policy Studies",
+      "Computer Science",
+      "Economics",
+      "Biomedical Engineering",
+      "Statistical Science",
+      "Psychology",
+      "Biology",
+      "Neuroscience",
+      "Political Science",
+      "Mechanical Engineering",
+      "Environmental Sciences",
+      "Mathematics",
+      "History",
+      "English"
+    ],
+    "secondary": [
+      "German Language and Literature",
+      "Romance Languages, Literatures, and Linguistics, General",
+      "French Language and Literature",
+      "Spanish Language and Literature",
+      "Biostatistics",
+      "Music, General"
+    ]
+  },
+  "Johns Hopkins": {
+    "city": "Baltimore, MD",
+    "color": "#002D72",
+    "trim": "#8BB8E8",
+    "picks": [
+      "Biomedical Engineering",
+      "Public Health Studies",
+      "Neuroscience",
+      "Computer Science",
+      "International Studies",
+      "Applied Mathematics and Statistics",
+      "Economics",
+      "Molecular and Cellular Biology",
+      "Psychology",
+      "Mechanical Engineering",
+      "Biology",
+      "Cognitive Science",
+      "Chemical and Biomolecular Engineering",
+      "Sociology"
+    ],
+    "secondary": [
+      "African-American/Black Studies",
+      "German Language and Literature",
+      "Latin Language and Literature"
+    ]
+  },
+  "Northwestern": {
+    "city": "Evanston, IL",
+    "color": "#4E2A84",
+    "trim": "#D8C8F2",
+    "picks": [
+      "Economics",
+      "Journalism",
+      "Communication Studies",
+      "Industrial Engineering",
+      "Computer Science",
+      "Psychology",
+      "Learning and Organizational Change",
+      "Radio/Television/Film",
+      "Data Science",
+      "Political Science",
+      "Biomedical Engineering",
+      "Neuroscience",
+      "Theatre",
+      "Statistics"
+    ],
+    "secondary": [
+      "East Asian Languages, Literatures, and Linguistics, General",
+      "Computational and Applied Mathematics",
+      "Science, Technology and Society",
+      "Multi-/Interdisciplinary Studies, Other",
+      "Geography",
+      "International Relations and Affairs",
+      "International Public Health/International Health"
+    ]
+  },
+  "Penn": {
+    "city": "Philadelphia, PA",
+    "color": "#011F5B",
+    "trim": "#990000",
+    "picks": [
+      "Economics",
+      "Finance",
+      "Business Analytics",
+      "Nursing",
+      "Computer Science",
+      "Bioengineering",
+      "Philosophy, Politics and Economics",
+      "International Relations",
+      "Marketing",
+      "Political Science",
+      "Psychology",
+      "Cognitive Science",
+      "Neuroscience",
+      "Operations, Information and Decisions"
+    ],
+    "secondary": [
+      "Middle/Near Eastern and Semitic Languages, Literatures, and Linguistics, General",
+      "Creative Writing",
+      "Psychology, General",
+      "Music, General",
+      "Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing, Other",
+      "Retailing and Retail Operations",
+      "History, Other"
+    ]
+  },
+  "Caltech": {
+    "city": "Pasadena, CA",
+    "color": "#242424",
+    "trim": "#FF6C0C",
+    "picks": [
+      "Computer Science",
+      "Mechanical Engineering",
+      "Physics",
+      "Applied and Computational Mathematics",
+      "Electrical Engineering",
+      "Computation and Neural Systems",
+      "Business, Economics, and Management",
+      "Mathematics",
+      "Bioengineering",
+      "Biology",
+      "Chemical Engineering",
+      "Chemistry",
+      "Astrophysics",
+      "Applied Physics"
+    ],
+    "secondary": []
+  },
+  "Cornell": {
+    "city": "Ithaca, NY",
+    "color": "#B31B1B",
+    "trim": "#F7F7F7",
+    "picks": [
+      "Applied Economics and Management",
+      "Hotel Administration",
+      "Industrial and Labor Relations",
+      "Computer Science",
+      "Information Science",
+      "Economics",
+      "Biological Sciences",
+      "Government",
+      "Statistical Science",
+      "Operations Research and Engineering",
+      "Mechanical Engineering",
+      "Architecture",
+      "Human Development",
+      "Environment and Sustainability"
+    ],
+    "secondary": [
+      "German Studies",
+      "French Language and Literature"
+    ]
+  },
+  "Brown": {
+    "city": "Providence, RI",
+    "color": "#4E3629",
+    "trim": "#ED1C24",
+    "picks": [
+      "Applied Mathematics\u2013Computer Science",
+      "Computer Science",
+      "Economics",
+      "Behavioral Decision Sciences",
+      "International and Public Affairs",
+      "Biology",
+      "Neuroscience",
+      "Applied Mathematics",
+      "Cognitive Science",
+      "Psychology",
+      "Public Health",
+      "History",
+      "Political Science",
+      "Engineering"
+    ],
+    "secondary": [
+      "Medieval and Renaissance Studies",
+      "Jewish/Judaic Studies"
+    ]
+  },
+  "Dartmouth": {
+    "city": "Hanover, NH",
+    "color": "#00693E",
+    "trim": "#B6E5CE",
+    "picks": [
+      "Economics",
+      "Government",
+      "Computer Science",
+      "Engineering Sciences",
+      "Quantitative Social Science",
+      "Biology",
+      "Psychological and Brain Sciences",
+      "Neuroscience",
+      "History",
+      "Mathematics",
+      "Environmental Studies",
+      "English",
+      "Sociology",
+      "Geography"
+    ],
+    "secondary": [
+      "French Studies",
+      "Area, Ethnic, Cultural, Gender, and Group Studies, Other",
+      "Ancient Studies/Civilization"
+    ]
+  },
+  "Columbia": {
+    "city": "New York, NY",
+    "color": "#003A63",
+    "trim": "#B9D9EB",
+    "picks": [
+      "Economics",
+      "Computer Science",
+      "Financial Economics",
+      "Political Science",
+      "Operations Research",
+      "Sustainable Development",
+      "Neuroscience and Behavior",
+      "Applied Mathematics",
+      "Statistics",
+      "History",
+      "Psychology",
+      "English",
+      "Industrial Engineering",
+      "Biology"
+    ],
+    "secondary": [
+      "Spanish Language and Literature"
+    ]
+  },
+  "UC Berkeley": {
+    "city": "Berkeley, CA",
+    "color": "#003262",
+    "trim": "#FDB515",
+    "picks": [
+      "Data Science",
+      "Computer Science",
+      "Business Administration",
+      "Economics",
+      "Environmental Economics and Policy",
+      "Applied Mathematics",
+      "Cognitive Science",
+      "Electrical Engineering and Computer Sciences",
+      "Statistics",
+      "Political Economy",
+      "Industrial Engineering and Operations Research",
+      "Psychology",
+      "Public Health",
+      "Media Studies",
+      "Political Science",
+      "Molecular and Cell Biology",
+      "Mechanical Engineering",
+      "Integrative Biology",
+      "Sociology",
+      "Legal Studies",
+      "Architecture",
+      "Environmental Sciences"
+    ],
+    "secondary": [
+      "Slavic Languages, Literatures, and Linguistics, General",
+      "German Language and Literature",
+      "Foreign Languages, Literatures, and Linguistics, Other"
+    ]
+  },
+  "Rice": {
+    "city": "Houston, TX",
+    "color": "#00205B",
+    "trim": "#C1C6C8",
+    "picks": [
+      "Computer Science",
+      "Business",
+      "Biosciences",
+      "Economics",
+      "Mathematical Economic Analysis",
+      "Bioengineering",
+      "Sport Management",
+      "Mechanical Engineering",
+      "Statistics",
+      "Psychology",
+      "Architecture",
+      "Political Science",
+      "Neuroscience",
+      "Social Policy Analysis"
+    ],
+    "secondary": [
+      "German Language and Literature",
+      "Medieval and Renaissance Studies",
+      "Business Administration and Management, General"
+    ]
+  },
+  "UCLA": {
+    "city": "Los Angeles, CA",
+    "color": "#005587",
+    "trim": "#FFD100",
+    "picks": [
+      "Business Economics",
+      "Economics",
+      "Statistics and Data Science",
+      "Psychology",
+      "Computer Science",
+      "Mathematics of Computation",
+      "Cognitive Science",
+      "Psychobiology",
+      "Political Science",
+      "Biology",
+      "Sociology",
+      "Communication",
+      "Public Affairs",
+      "Data Theory",
+      "Human Biology and Society",
+      "Applied Mathematics",
+      "Mechanical Engineering"
+    ],
+    "secondary": [
+      "Disability Studies",
+      "Arabic Language and Literature",
+      "Liberal Arts and Sciences, General Studies and Humanities, Other"
+    ]
+  },
+  "Vanderbilt": {
+    "city": "Nashville, TN",
+    "color": "#171717",
+    "trim": "#CFAE70",
+    "picks": [
+      "Human and Organizational Development",
+      "Economics",
+      "Computer Science",
+      "Medicine, Health, and Society",
+      "Neuroscience",
+      "Biomedical Engineering",
+      "Political Science",
+      "Psychology",
+      "Mathematics",
+      "Mechanical Engineering",
+      "Communication Studies",
+      "Child Development",
+      "History",
+      "Sociology"
+    ],
+    "secondary": [
+      "European Studies/Civilization",
+      "Foreign Language Teacher  Education",
+      "Romance Languages, Literatures, and Linguistics, General",
+      "Drama and Dramatics/Theatre Arts, General",
+      "Music, General"
+    ]
+  },
+  "Carnegie Mellon": {
+    "city": "Pittsburgh, PA",
+    "color": "#A6192E",
+    "trim": "#D9D9D9",
+    "picks": [
+      "Computer Science",
+      "Artificial Intelligence",
+      "Information Systems",
+      "Business Administration",
+      "Computational Finance",
+      "Statistics and Machine Learning",
+      "Electrical and Computer Engineering",
+      "Human-Computer Interaction",
+      "Mechanical Engineering",
+      "Design",
+      "Economics",
+      "Robotics",
+      "Mathematical Sciences",
+      "Drama"
+    ],
+    "secondary": [
+      "Environmental Studies",
+      "Engineering, General",
+      "Bioengineering and Biomedical Engineering",
+      "Mechatronics, Robotics, and Automation Engineering",
+      "Engineering, Other",
+      "Chinese Language and Literature",
+      "French Language and Literature",
+      "Spanish Language and Literature",
+      "English Language and Literature, General",
+      "Public Policy Analysis, General"
+    ]
+  },
+  "Michigan": {
+    "city": "Ann Arbor, MI",
+    "color": "#00274C",
+    "trim": "#FFCB05",
+    "picks": [
+      "Business Administration",
+      "Computer Science",
+      "Data Science",
+      "Information",
+      "Economics",
+      "Industrial and Operations Engineering",
+      "Psychology",
+      "Biopsychology, Cognition, and Neuroscience",
+      "Mechanical Engineering",
+      "Political Science",
+      "Nursing",
+      "Communication and Media",
+      "Statistics",
+      "Aerospace Engineering"
+    ],
+    "secondary": [
+      "Latin American and Caribbean Studies",
+      "Comparative Literature"
+    ]
+  },
+  "Notre Dame": {
+    "city": "Notre Dame, IN",
+    "color": "#0C2340",
+    "trim": "#C99700",
+    "picks": [
+      "Finance",
+      "Accountancy",
+      "Business Analytics",
+      "Computer Science",
+      "Economics",
+      "Political Science",
+      "Mechanical Engineering",
+      "Biological Sciences",
+      "Marketing",
+      "Psychology",
+      "Management Consulting",
+      "Architecture",
+      "Applied and Computational Mathematics and Statistics",
+      "Neuroscience and Behavior"
+    ],
+    "secondary": [
+      "African-American/Black Studies",
+      "Hispanic-American, Puerto Rican, and Mexican-American/Chicano Studies",
+      "Russian Language and Literature",
+      "Arabic Language and Literature",
+      "Celtic Languages, Literatures, and Linguistics",
+      "Peace Studies and Conflict Resolution",
+      "International/Globalization Studies",
+      "Education Policy Analysis"
+    ]
+  },
+  "WashU": {
+    "city": "St. Louis, MO",
+    "color": "#A51417",
+    "trim": "#86C8B0",
+    "picks": [
+      "Computer Science",
+      "Finance",
+      "Business and Computer Science",
+      "Psychological and Brain Sciences",
+      "Biology",
+      "Economics",
+      "Biomedical Engineering",
+      "Political Science",
+      "Marketing",
+      "Architecture",
+      "Mechanical Engineering",
+      "Data Science",
+      "Accounting",
+      "Anthropology"
+    ],
+    "secondary": [
+      "Near and Middle Eastern Studies",
+      "Engineering/Industrial Management",
+      "Korean Language and Literature",
+      "Arabic Language and Literature",
+      "Hebrew Language and Literature",
+      "Religion/Religious Studies",
+      "Dance, General",
+      "Knowledge Management"
+    ]
+  },
+  "Georgetown": {
+    "city": "Washington, DC",
+    "color": "#041E42",
+    "trim": "#B5B7BA",
+    "picks": [
+      "International Politics",
+      "International Economics",
+      "Finance",
+      "Government",
+      "Economics",
+      "International Political Economy",
+      "Global Business",
+      "Computer Science",
+      "Marketing",
+      "Biology",
+      "Psychology",
+      "International History",
+      "Accounting",
+      "Global Health"
+    ],
+    "secondary": [
+      "Korean Language and Literature",
+      "Arabic Language and Literature",
+      "Medieval and Renaissance Studies"
+    ]
+  },
+  "Emory": {
+    "city": "Atlanta, GA",
+    "color": "#012169",
+    "trim": "#F2A900",
+    "picks": [
+      "Business Administration",
+      "Neuroscience and Behavioral Biology",
+      "Biology",
+      "Quantitative Sciences",
+      "Economics",
+      "Psychology",
+      "Chemistry",
+      "Nursing",
+      "Computer Science",
+      "Political Science",
+      "Human Health",
+      "International Studies",
+      "Mathematics",
+      "Sociology"
+    ],
+    "secondary": [
+      "American/United States Studies/Civilization",
+      "French Studies",
+      "German Studies",
+      "Italian Studies",
+      "African-American/Black Studies",
+      "Arabic Language and Literature",
+      "Latin Language and Literature",
+      "Classical, Ancient Mediterranean, and Near Eastern Studies and Archaeology",
+      "Public Policy Analysis, General"
+    ]
+  },
+  "NYU": {
+    "city": "New York, NY",
+    "color": "#57068C",
+    "trim": "#D8B9FF",
+    "picks": [
+      "Business",
+      "Finance",
+      "Economics",
+      "Computer Science",
+      "Economics and Computer Science",
+      "Film and Television",
+      "Data Science",
+      "Media, Culture, and Communication",
+      "Psychology",
+      "Nursing",
+      "Drama",
+      "Business and Technology Management",
+      "International Relations",
+      "Mathematics",
+      "Politics",
+      "Real Estate"
+    ],
+    "secondary": [
+      "American/United States Studies/Civilization",
+      "Area Studies, Other",
+      "Linguistics",
+      "English Language and Literature, General"
+    ]
+  },
+  "USC": {
+    "city": "Los Angeles, CA",
+    "color": "#990000",
+    "trim": "#FFCC00",
+    "picks": [
+      "Business Administration",
+      "Computer Science and Business Administration",
+      "Computer Science",
+      "Artificial Intelligence for Business",
+      "Cinematic Arts, Film and Television Production",
+      "Communication",
+      "Economics",
+      "Human Biology",
+      "Applied and Computational Mathematics",
+      "Interactive Media and Game Design",
+      "Psychology",
+      "Public Relations and Advertising",
+      "International Relations",
+      "Accounting",
+      "Architecture"
+    ],
+    "secondary": [
+      "Russian Language and Literature",
+      "Italian Language and Literature",
+      "Religion/Religious Studies"
+    ]
+  },
+  "UC Davis": {
+    "city": "Davis, CA",
+    "color": "#022851",
+    "trim": "#FFBF00",
+    "picks": [
+      "Animal Science",
+      "Managerial Economics",
+      "Biological Sciences",
+      "Computer Science",
+      "Business",
+      "Psychology",
+      "Data Science",
+      "Statistics",
+      "Economics",
+      "Environmental Science and Management",
+      "Food Science",
+      "Neurobiology, Physiology and Behavior",
+      "Mechanical Engineering",
+      "Design",
+      "Viticulture and Enology"
+    ],
+    "secondary": [
+      "Near and Middle Eastern Studies",
+      "Italian Language and Literature",
+      "Chemical Physics"
+    ]
+  },
+  "UC Irvine": {
+    "city": "Irvine, CA",
+    "color": "#0064A4",
+    "trim": "#FFD200",
+    "picks": [
+      "Computer Science",
+      "Business Administration",
+      "Biological Sciences",
+      "Criminology, Law and Society",
+      "Business Economics",
+      "Informatics",
+      "Data Science",
+      "Public Health Sciences",
+      "Psychological Science",
+      "Economics",
+      "Software Engineering",
+      "Mechanical Engineering",
+      "Political Science",
+      "Computer Science and Engineering"
+    ],
+    "secondary": [
+      "European Studies/Civilization",
+      "Social Psychology"
+    ]
+  },
+  "UC Riverside": {
+    "city": "Riverside, CA",
+    "color": "#003DA5",
+    "trim": "#FFB81C",
+    "picks": [
+      "Business Administration",
+      "Psychology",
+      "Biology",
+      "Computer Science",
+      "Economics",
+      "Business Economics",
+      "Neuroscience",
+      "Data Science",
+      "Mechanical Engineering",
+      "Political Science",
+      "Sociology",
+      "Biochemistry",
+      "Public Policy",
+      "Cell, Molecular, and Developmental Biology"
+    ],
+    "secondary": [
+      "Chinese Language and Literature"
+    ]
+  },
+  "UC San Diego": {
+    "city": "La Jolla, CA",
+    "color": "#182B49",
+    "trim": "#FFCD00",
+    "picks": [
+      "Cognitive Science",
+      "Data Science",
+      "Computer Science",
+      "Business Economics",
+      "Neurobiology",
+      "Bioengineering",
+      "International Studies",
+      "Economics",
+      "Mathematics\u2013Computer Science",
+      "Psychology",
+      "Public Health",
+      "Political Science",
+      "Electrical Engineering",
+      "Human Biology",
+      "International Business"
+    ],
+    "secondary": [
+      "German Studies"
+    ]
+  },
+  "UCSF": {
+    "city": "San Francisco, CA",
+    "color": "#052049",
+    "trim": "#18A3AC",
+    "picks": [],
+    "secondary": []
+  },
+  "UC Santa Barbara": {
+    "city": "Santa Barbara, CA",
+    "color": "#003660",
+    "trim": "#FEBC11",
+    "picks": [
+      "Economics and Accounting",
+      "Economics",
+      "Communication",
+      "Statistics and Data Science",
+      "Psychological and Brain Sciences",
+      "Sociology",
+      "Computer Science",
+      "Biological Sciences",
+      "Environmental Studies",
+      "Financial Mathematics and Statistics",
+      "Political Science",
+      "Mechanical Engineering",
+      "Film and Media Studies",
+      "Global Studies"
+    ],
+    "secondary": [
+      "Russian Studies",
+      "Chinese Language and Literature"
+    ]
+  },
+  "UC Santa Cruz": {
+    "city": "Santa Cruz, CA",
+    "color": "#003C6C",
+    "trim": "#FDC700",
+    "picks": [
+      "Computer Science",
+      "Computer Science: Computer Game Design",
+      "Business Management Economics",
+      "Psychology",
+      "Biology",
+      "Technology and Information Management",
+      "Cognitive Science",
+      "Environmental Studies",
+      "Film and Digital Media",
+      "Computer Engineering",
+      "Sociology",
+      "Economics",
+      "Robotics Engineering",
+      "Marine Biology"
+    ],
+    "secondary": []
+  },
+  "UC Merced": {
+    "city": "Merced, CA",
+    "color": "#002856",
+    "trim": "#DAA900",
+    "picks": [
+      "Biological Sciences",
+      "Psychology",
+      "Computer Science and Engineering",
+      "Management and Business Economics",
+      "Public Health",
+      "Mechanical Engineering",
+      "Applied Mathematics",
+      "Cognitive Science",
+      "Political Science",
+      "Sociology",
+      "Bioengineering",
+      "Environmental Engineering",
+      "Economics",
+      "Data Science and Analytics"
+    ],
+    "secondary": []
+  }
+}

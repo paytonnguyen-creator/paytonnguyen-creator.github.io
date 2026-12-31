@@ -110,3 +110,26 @@ test("campus comparisons have a source and research access", () => {
     ).includes("I analyzed prices."),
   );
 });
+import { identity, matches, evidence, approach } from "./catalog";
+test("program shortcuts, secondary fields and colors cover all campuses", () => {
+  assert.equal(Object.keys(identity).length, 35);
+  assert.equal(
+    Object.values(identity).reduce((a, c) => a + c.secondary.length, 0),
+    121,
+  );
+  for (const s of schools) {
+    const c = identity[s.name];
+    assert.ok(c.city && /^#[a-f0-9]{6}$/i.test(c.color) && c.trim !== c.color);
+    assert.equal(c.picks.length === 0, s.name === "UCSF");
+    assert.equal(new Set(c.picks).size, c.picks.length);
+  }
+  assert.ok(matches("Environmental Economics and Policy", "envecon"));
+  assert.ok(matches("Computer Science", "cs"));
+});
+test("every career has a sourced task and four steps", () => {
+  for (const r of rank(sample)) {
+    const item = evidence[r.name];
+    assert.ok(item.task && item.title && item.code);
+    assert.equal(approach(r).length, 4);
+  }
+});

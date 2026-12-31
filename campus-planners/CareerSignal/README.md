@@ -1,4 +1,6 @@
 # Career Signal
+[Live demo](https://paytonnguyen-creator.github.io/career-signal-planner/) · [Architecture, interview walkthrough, roadmap and résumé bullets](WALKTHROUGH.md)
+
 Explore 44 career profiles, inspect the evidence for each match and save paths to a shortlist. Edit the example profile to try different goals. Search includes roles, academic fields, experience, skills and exposure labels.
 
 ## Run independently
@@ -35,3 +37,8 @@ Compare campuses from opposite sectors. Federal College Scorecard snapshot field
 Use a starting GPA and completed graded units separately in each view, then add hypothetical courses. Overall includes each row once. Assign each row to at most one subject area. All new classes default to editable 4 units and 3.0 points, independent of historic grades. This simplified weighted model does not implement school-specific rules for repeats, transfer credit or pass/fail. Use registrar calculations for official purposes. Saved scenarios remain in local browser storage. The career pitch uses the result the student supplies. GPA is excluded from matching, the exported text plan and online advisor requests.
 
 build_grades.py reconstructs public/grades using the linked archives. It caches inputs in the system temporary directory. Historical course conditions vary widely. Never compare these snapshots as a school ranking. Letter counts use A+/A = 4, then 3.7, 3.3, 3.0 and so on through D− = 0.7 and F = 0. UC Irvine uses reported section GPAs weighted by letter grades, deduplicating section codes within each quarter. UCSD uses the simple mean of sections with both reported GPA and study hours. Its enrollment is not a grade count. Rows below 30 total letter grades or enrollments are omitted. Course numbers below 200 are used as an undergraduate approximation except at UCSB, which provides a level field. Where only program requirements are available, they are labeled separately from course history. No major-wide grade distribution is inferred.
+
+## Program discovery and career evidence
+Campus themes draw on school colors. Search shortcuts group common fields and concentrations. Second-major records indicate historical reporting in IPEDS, with no assurance of eligibility for a specific pair today. Check the linked catalog for admission restrictions, overlap and residency requirements. UCSF is graduate-only.
+
+Task excerpts come from [O*NET 30.1](https://www.onetcenter.org/database.html), U.S. Department of Labor, Employment and Training Administration, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The role mappings and project suggestions are editorial. A related occupation may cover a broader set of duties. No placement probability is inferred.
