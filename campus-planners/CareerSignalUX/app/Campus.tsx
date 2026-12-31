@@ -6,7 +6,8 @@ import { Proof } from "./Proof";
 import { useState } from "react";
 import schools from "../schools.json";
 import { Profile, rank, fields } from "../engine";
-import { Advisor, Exposure } from "./shared";
+import Signal from "./Signal";
+import { Exposure } from "./shared";
 import {
   GraduationCap,
   ArrowRight,
@@ -449,7 +450,7 @@ export default function Campus({
             ...(!gradOnly ? ["Combinations"] : []),
             "Rankings",
             "Alumni",
-            "Advisor",
+            "Signal AI",
           ].map((t) => (
             <option key={t}>{t}</option>
           ))}
@@ -1072,7 +1073,7 @@ export default function Campus({
               <button onClick={download}>
                 <Download /> Export plan
               </button>
-              <button onClick={() => view("Advisor")}>Ask advisor</button>
+              <button onClick={() => view("Signal AI")}>Ask Signal AI</button>
             </div>
           </section>
         </div>
@@ -1128,18 +1129,17 @@ export default function Campus({
             ))}
         </section>
       )}
-      {tab === "Advisor" && (
-        <section className="card">
-          <h2>Ask about {school.name}</h2>
-          <p>
-            {route || "Undeclared"} · {plan.year} · {plan.budget} hours per week
-          </p>
-          <p>
-            For current requirements, use online research or the official
-            catalog. The offline guide uses matching rules.
-          </p>
-          <Advisor p={context} r={role} />
-        </section>
+      {tab === "Signal AI" && (
+        <Signal
+          embedded
+          p={context}
+          r={role}
+          apply={(role) => {
+            update({ role });
+            view("Profile");
+            window.scrollTo(0, 0);
+          }}
+        />
       )}
       <footer>
         <a

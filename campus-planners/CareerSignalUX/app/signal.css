@@ -1,0 +1,190 @@
+.signal {
+  margin: 18px auto 55px;
+  max-width: 820px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(16px, 4vw, 36px);
+  color: #163d34;
+  overflow-wrap: anywhere;
+}
+.signal .sgTitle,
+.signal .sgModes,
+.signal .sgPrompts,
+.signal .sgSources,
+.signal form,
+.signal details label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sgTitle strong {
+  font-size: 23px;
+  letter-spacing: -0.9px;
+}
+.sgTitle svg {
+  color: #ae520d;
+}
+.signal .sgTitle button {
+  margin-left: auto;
+  border: 0;
+  padding: 7px;
+}
+.sgControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.sgControls label {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.signal select {
+  width: 100%;
+  margin-top: 5px;
+  font-size: 15px;
+}
+.signal small {
+  display: block;
+  color: #54685f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.signal button {
+  padding: 9px 13px;
+  font-size: 13px;
+  border: 1px solid #cbdcd4;
+  border-radius: 12px;
+  background: white;
+  color: #174e40;
+  white-space: normal;
+  text-align: left;
+}
+.signal button:hover,
+.signal button[aria-pressed="true"] {
+  background: #e2f4ea;
+  border-color: #76aa95;
+}
+.signal button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.signal .sgModes,
+.sgPrompts,
+.sgSources {
+  flex-wrap: wrap;
+  margin: 15px 0 10px;
+}
+.signal .sgWelcome {
+  margin: 35px 0 25px;
+}
+.signal h2 {
+  font-size: clamp(24px, 4vw, 35px);
+  margin-bottom: 5px;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+.signal p {
+  color: #29453d;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  margin: 10px 0 16px;
+}
+.sgTurn {
+  padding: 18px 0;
+  border-bottom: 1px solid #dfece7;
+  scroll-margin-top: 155px;
+}
+.sgQuestion {
+  width: fit-content;
+  max-width: 92%;
+  background: #114f43;
+  color: white;
+  margin: 10px 0 22px auto;
+  padding: 12px 18px;
+  border-radius: 19px 19px 3px 19px;
+  white-space: pre-wrap;
+}
+.sgSources a {
+  color: #106551;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+.signal details,
+.sgDownload,
+.signal [role="status"] {
+  background: #f4f7f3;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.signal summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.signal details label {
+  align-items: flex-start;
+  font-weight: 400;
+  margin: 13px 0 2px;
+}
+.signal input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #116657;
+}
+.signal form {
+  border: 1px solid #b1c9bf;
+  border-radius: 16px;
+  padding: 10px;
+  margin: 16px 0 9px;
+}
+.signal form:focus-within {
+  outline: 2px solid #116657;
+}
+.signal textarea {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  border: 0;
+  outline: none;
+  padding: 6px;
+  resize: vertical;
+}
+.signal form button {
+  background: #116657;
+  color: white;
+  border: 0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.signal [role="alert"] {
+  color: #8e4211;
+}
+@media (max-width: 600px) {
+  .sgControls {
+    grid-template-columns: 1fr;
+  }
+  .signal .sgTitle button {
+    font-size: 12px;
+  }
+  .signal button {
+    padding: 9px;
+  }
+  .signal .sgPrompts {
+    display: grid;
+    justify-items: start;
+  }
+  .signal select {
+    font-size: 16px;
+  }
+}

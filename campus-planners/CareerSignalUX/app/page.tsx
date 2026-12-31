@@ -1,7 +1,8 @@
 "use client";
 import Sky from "./Sky";
 import { useEffect, useState } from "react";
-import { Advisor, Editor, Exposure, Modal, useProfile } from "./shared";
+import Signal from "./Signal";
+import { Editor, Exposure, Modal, useProfile } from "./shared";
 import { rank, Match } from "../engine";
 import { story, routes, berk, lenses } from "../lens";
 import { impact } from "../insight";
@@ -68,6 +69,13 @@ export default function Home() {
     [copied, copy] = useState(false);
   useEffect(() => {
     track("visit");
+    function route() {
+      go(location.hash === "#signal-ai" ? "Advisor" : "Studio");
+      visit(false);
+    }
+    if (location.hash === "#signal-ai") route();
+    window.addEventListener("hashchange", route);
+    return () => window.removeEventListener("hashchange", route);
   }, []);
   const list = rank(p),
     a = list.find((x) => x.name === focus) || list[0],
@@ -81,6 +89,13 @@ export default function Home() {
     if (saved) track("activated");
   }
   function navigate(t: string) {
+    history.replaceState(
+      null,
+      "",
+      location.pathname +
+        location.search +
+        (t === "Advisor" ? "#signal-ai" : ""),
+    );
     go(t);
     if (t === "Compare") action("compared");
     window.scrollTo(0, 0);
@@ -148,7 +163,10 @@ export default function Home() {
           }
           save={save}
           edit={() => open("edit")}
-          exit={() => {window.scrollTo(0,0); visit(false)}}
+          exit={() => {
+            window.scrollTo(0, 0);
+            visit(false);
+          }}
         />
         {dialog === "edit" && (
           <Editor
@@ -175,7 +193,13 @@ export default function Home() {
         <div className="logo">
           <Sun size={30} /> Career Signal <sup>UX</sup>
         </div>
-        <button className="schoolentry" onClick={() => {window.scrollTo(0,0); visit(true)}}>
+        <button
+          className="schoolentry"
+          onClick={() => {
+            window.scrollTo(0, 0);
+            visit(true);
+          }}
+        >
           My school
         </button>
         {["Studio", "Compare", "Major routes", "Advisor"].map((t) => (
@@ -184,7 +208,7 @@ export default function Home() {
             key={t}
             onClick={() => navigate(t)}
           >
-            {t}
+            {t === "Advisor" ? "Signal AI" : t}
           </button>
         ))}
         <button aria-label="Activity" onClick={() => open("Activity")}>
@@ -295,7 +319,7 @@ export default function Home() {
                 <p>{s.proof}. Only claim work you have completed.</p>
                 <Exposure r={a} />
                 <button className="primary" onClick={() => navigate("Advisor")}>
-                  Ask your advisor <ArrowRight />
+                  Ask Signal AI <ArrowRight />
                 </button>
               </div>
             </div>
@@ -366,16 +390,21 @@ export default function Home() {
           </>
         )}
         {tab === "Advisor" && (
-          <div className="card chat">
-            <h1>Career advisor</h1>
-            {select(a)}
-            <Advisor
-              key={a.name + JSON.stringify(p)}
-              p={p}
-              r={a}
-              track={() => action("asked")}
-            />
-          </div>
+          <Signal
+            key={JSON.stringify(p)}
+            p={p}
+            r={a}
+            track={() => action("asked")}
+            apply={(name) => {
+              choose(name);
+              search("");
+              copy(false);
+              navigate("Studio");
+              requestAnimationFrame(() =>
+                document.getElementById("workspace")?.scrollIntoView(),
+              );
+            }}
+          />
         )}
       </main>
       {dialog === "edit" && (

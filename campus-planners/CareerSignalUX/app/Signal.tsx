@@ -1,0 +1,418 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUp, Sparkles, RotateCcw, Square } from "lucide-react";
+import { Profile, Match, roles } from "../engine";
+import schools from "../schools.json";
+import { Turn, Thread, research } from "../signal";
+import "./signal.css";
+type Model = {
+  start: (progress: (n: number) => void, s: AbortSignal) => Promise<void>;
+  generate: (
+    context: string,
+    q: string,
+    emit: (s: string) => void,
+    s: AbortSignal,
+  ) => Promise<string>;
+};
+const runtime = "/agent/model.js";
+const cloud = true;
+let loaded: Model | undefined;
+export default function Signal({
+  p,
+  r,
+  track,
+  apply,
+  embedded = false,
+}: {
+  p: Profile;
+  r: Match;
+  track?: () => void;
+  apply: (name: string) => void;
+  embedded?: boolean;
+}) {
+  const initial: Thread = {
+    school: p.school || "UC Berkeley",
+    role: r.name,
+    subjects: [p.major || p.field, p.minor].filter(Boolean) as string[],
+  };
+  const key = "signal-assistant-v1" + (embedded ? "-campus" : "");
+  const [ctx, set] = useState(initial),
+    [turns, write] = useState<Turn[]>([]),
+    [input, type] = useState(""),
+    [mode, switchMode] = useState("Research tools"),
+    [busy, status] = useState(""),
+    [warning, warn] = useState(""),
+    [draft, stream] = useState(""),
+    [ready, start] = useState(false);
+  const ctrl = useRef<AbortController | null>(null),
+    last = useRef<HTMLDivElement>(null);
+  const fingerprint = JSON.stringify([
+    p.school,
+    p.major,
+    p.minor,
+    p.field,
+    p.skills,
+    p.experience,
+    p.goal,
+  ]);
+  useEffect(() => {
+    try {
+      const history = JSON.parse(localStorage.getItem(key) || "null");
+      if (
+        history?.fingerprint === fingerprint &&
+        Array.isArray(history.turns) &&
+        history.ctx?.role
+      ) {
+        set(history.ctx);
+        write(history.turns);
+      }
+    } catch {
+      warn("History is unavailable in this browser.");
+    }
+    if (loaded) switchMode("Device AI");
+    start(true);
+    return () => ctrl.current?.abort();
+  }, []);
+  useEffect(() => {
+    if (ready)
+      try {
+        localStorage.setItem(key, JSON.stringify({ turns, ctx, fingerprint }));
+      } catch {
+        warn("Could not save this conversation on your device.");
+      }
+  }, [turns, ctx, ready]);
+  async function enable() {
+    if (loaded) {
+      switchMode("Device AI");
+      return;
+    }
+    const controller = new AbortController();
+    ctrl.current = controller;
+    warn("");
+    status("Preparing model…");
+    try {
+      const engine: Model = await import(/* webpackIgnore: true */ runtime);
+      await engine.start((n) => {
+        if (!controller.signal.aborted)
+          status(n >= 100 ? "Starting model…" : "Downloading · " + n + "%");
+      }, controller.signal);
+      if (!controller.signal.aborted) {
+        loaded = engine;
+        switchMode("Device AI");
+      }
+    } catch {
+      if (!controller.signal.aborted)
+        warn(
+          "Model unavailable. Check your connection, browser storage and WebAssembly support. Research tools are still available.",
+        );
+    } finally {
+      status("");
+    }
+  }
+  async function ask(raw: string) {
+    const q = raw.trim().slice(0, 600);
+    if (!q || busy || (mode === "Device AI" && !loaded)) return;
+    const t = research(p, ctx, q);
+    const controller = new AbortController();
+    ctrl.current = controller;
+    const signal = controller.signal;
+    const recent = turns
+      .slice(-2)
+      .map((x) => x.question + " → " + (x.answer || x.notes).slice(0, 180))
+      .join("\n");
+    const notes = [
+      t.context.school,
+      t.context.role,
+      t.context.subjects.join(", "),
+      p.goal,
+      p.skills.join(", "),
+      p.year,
+      p.weeklyHours ? p.weeklyHours + " hours/week" : "",
+      recent,
+      t.notes,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    status("Researching…");
+    warn("");
+    type("");
+    stream("");
+    try {
+      if (mode === "Device AI" && loaded) {
+        status("Writing on this device…");
+        t.answer = (await loaded.generate(notes, q, stream, signal)).trim();
+        if (!t.answer) throw Error();
+        t.mode = "Device AI";
+      } else if (cloud && mode === "Web research") {
+        const result = await fetch("/api/advisor", {
+          method: "POST",
+          signal,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            profile: { ...p, school: t.context.school },
+            target: t.context.role,
+            question: q,
+            online: true,
+            history: recent,
+          }),
+        });
+        const data = await result.json();
+        if (!data.mode?.startsWith("AI advisor")) throw Error();
+        t.answer = data.answer;
+        t.mode = "Web research";
+        t.links = [
+          ...data.links.map((x: { title: string; url: string }) => ({
+            label: x.title,
+            url: x.url,
+          })),
+          ...t.links,
+        ];
+      }
+    } catch {
+      if (!signal.aborted)
+        warn(
+          "AI could not answer. Showing the research tools’ findings instead.",
+        );
+    } finally {
+      status("");
+      stream("");
+    }
+    if (signal.aborted) {
+      type(q);
+      return;
+    }
+    set(t.context);
+    write([...turns, t].slice(-10));
+    track?.();
+    requestAnimationFrame(() =>
+      last.current?.scrollIntoView({ block: "start" }),
+    );
+  }
+  const prompts = turns.length
+    ? [
+        "Draft my interview pitch",
+        "What will AI change?",
+        "Build a project plan",
+      ]
+    : [
+        ctx.school === "UC Berkeley"
+          ? "Compare EnvEcon and Economics for consulting"
+          : "Which majors should I explore?",
+        "Which skills should I build next?",
+        "How will AI change this role?",
+      ];
+  return (
+    <section className="signal" aria-label="Signal AI">
+      <div className="sgTitle">
+        <Sparkles />
+        <strong>Signal AI</strong>
+        <button
+          disabled={!!busy}
+          onClick={() => {
+            write([]);
+            set(initial);
+            type("");
+            warn("");
+          }}
+        >
+          <RotateCcw size={15} /> Clear chat
+        </button>
+      </div>
+      <div className="sgControls">
+        <label>
+          School
+          <select
+            disabled={!!busy}
+            value={ctx.school}
+            onChange={(e) =>
+              set({ ...ctx, school: e.target.value, subjects: [] })
+            }
+          >
+            {schools.map((x) => (
+              <option key={x.id}>{x.name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Career
+          <select
+            disabled={!!busy}
+            value={ctx.role}
+            onChange={(e) => set({ ...ctx, role: e.target.value })}
+          >
+            {roles.map((x) => (
+              <option key={x.name}>{x.name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="sgModes">
+        {[
+          "Research tools",
+          "Device AI",
+          ...(cloud ? ["Web research"] : []),
+        ].map((m) => (
+          <button
+            key={m}
+            disabled={!!busy}
+            aria-pressed={mode === m}
+            onClick={() => switchMode(m)}
+          >
+            {m}
+          </button>
+        ))}
+      </div>
+      {mode === "Device AI" ? (
+        loaded ? (
+          <small>
+            Qwen 2.5 · On this device. Verify generated advice against the
+            sources.
+          </small>
+        ) : (
+          <div className="sgDownload">
+            <b>Generate answers privately on this device</b>
+            <p>
+              Download Qwen 2.5 from Hugging Face once per browser cache. Allow
+              491 MB and use a recent desktop browser. Your questions stay here.
+            </p>
+            <button disabled={!!busy} onClick={enable}>
+              Load model · 491 MB
+            </button>
+          </div>
+        )
+      ) : (
+        <small>
+          {mode === "Research tools"
+            ? "Instant answers from saved campus and career data. Choose Device AI for generative chat."
+            : "Sends your profile, question and recent conversation to the configured OpenAI server for web research."}
+        </small>
+      )}
+      {!turns.length && (
+        <div className="sgWelcome">
+          <h2>What are you deciding?</h2>
+          <p>
+            {ctx.subjects.join(" + ") || ctx.school} · {p.skills.length} profile
+            skills
+          </p>
+        </div>
+      )}
+      {turns.map((t, i) => (
+        <div
+          className="sgTurn"
+          key={i + t.question}
+          ref={i === turns.length - 1 ? last : null}
+        >
+          <div className="sgQuestion">{t.question}</div>
+          <small>
+            {t.mode} · {t.context.school} · {t.context.role}
+          </small>
+          {t.answer ? (
+            <>
+              <p>{t.answer}</p>
+              <details>
+                <summary>Research notes</summary>
+                <p>{t.notes}</p>
+              </details>
+            </>
+          ) : (
+            <p>{t.notes}</p>
+          )}
+          <div className="sgSources">
+            {t.links.map((l, k) => (
+              <a key={k} href={l.url} target="_blank" rel="noreferrer">
+                {l.label} ↗
+              </a>
+            ))}
+          </div>
+          <details open={/plan|project|next step/i.test(t.question)}>
+            <summary>Action plan · {t.done.length}/3</summary>
+            {t.tasks.map((task, j) => (
+              <label key={j}>
+                <input
+                  type="checkbox"
+                  checked={t.done.includes(j)}
+                  onChange={() =>
+                    write((prev) =>
+                      prev.map((x, k) =>
+                        k !== i
+                          ? x
+                          : {
+                              ...x,
+                              done: x.done.includes(j)
+                                ? x.done.filter((v) => v !== j)
+                                : [...x.done, j],
+                            },
+                      ),
+                    )
+                  }
+                />
+                {task}
+              </label>
+            ))}
+          </details>
+          <button disabled={!!busy} onClick={() => apply(t.context.role)}>
+            {embedded ? "Use in campus plan" : "Open in Studio"} ·{" "}
+            {t.context.role}
+          </button>
+        </div>
+      ))}
+      {busy && (
+        <div role="status">
+          {busy}
+          <p>{draft}</p>
+          <button onClick={() => ctrl.current?.abort()}>
+            <Square size={13} /> Stop
+          </button>
+        </div>
+      )}
+      {warning && <p role="alert">{warning}</p>}
+      <div className="sgPrompts">
+        {prompts.map((q) => (
+          <button
+            key={q}
+            disabled={!!busy || (mode === "Device AI" && !loaded)}
+            onClick={() => ask(q)}
+          >
+            {q}
+          </button>
+        ))}
+      </div>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          ask(input);
+        }}
+      >
+        <textarea
+          aria-label="Ask Signal AI"
+          rows={2}
+          placeholder="Ask about your major, career or next step…"
+          value={input}
+          maxLength={600}
+          onChange={(e) => type(e.target.value)}
+          onKeyDown={(e) => {
+            if (
+              e.key === "Enter" &&
+              !e.shiftKey &&
+              !e.nativeEvent.isComposing
+            ) {
+              e.preventDefault();
+              e.currentTarget.form?.requestSubmit();
+            }
+          }}
+        />
+        <button
+          aria-label="Send question"
+          disabled={
+            !input.trim() || !!busy || (mode === "Device AI" && !loaded)
+          }
+        >
+          <ArrowUp />
+        </button>
+      </form>
+      <small>
+        Last 10 exchanges saved in this browser. Avoid sensitive details.
+      </small>
+    </section>
+  );
+}
