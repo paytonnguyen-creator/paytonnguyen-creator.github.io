@@ -1,0 +1,203 @@
+{
+  "UC Berkeley": [
+    {
+      "url": "https://lsadvising.berkeley.edu/majors-minors/double-majors-simultaneous-degrees",
+      "label": "L&S double major",
+      "note": "Two L&S majors can share at most two upper-division courses. An L&S major and minor normally share at most one. Check department limits as well."
+    },
+    {
+      "url": "https://lsadvising.berkeley.edu/majors-minors/simultaneous-degrees",
+      "label": "Simultaneous degrees",
+      "note": "For L&S plus another Berkeley college, check both sets of requirements. L&S allows at most two shared upper-division courses between majors. Review petition timing and submit a signed program plan."
+    },
+    {
+      "url": "https://cdss.berkeley.edu/dsus/academics/data-science-minor",
+      "label": "Data Science minor",
+      "note": "Seven courses. At most one upper-division overlap with each major. Only one upper-division course from or cross-listed with your major departments may count, including overlaps. Data Science majors cannot add this minor."
+    },
+    {
+      "url": "https://met.berkeley.edu/academic-tracks/",
+      "label": "M.E.T.",
+      "note": "Business plus an engineering track such as EECS or Industrial Engineering & Operations Research. This is a designated program with separate admissions."
+    },
+    {
+      "url": "https://nature.berkeley.edu/advising/majors/environmental-economics-and-policy",
+      "label": "Environmental Economics and Policy",
+      "note": "A Rausser College path for applying economics to environmental decisions. Check lower-division prerequisites before declaring."
+    },
+    {
+      "url": "https://math.berkeley.edu/undergraduate/major/applied",
+      "label": "Applied Mathematics",
+      "note": "Design a coherent cluster of at least three upper-division or graduate electives with faculty approval. Verify access to restricted courses."
+    }
+  ],
+  "NYU": [
+    {
+      "url": "https://bulletins.nyu.edu/undergraduate/arts-science/academic-policies/",
+      "label": "College of Arts & Science",
+      "note": "Up to two shared courses between two majors or a major and minor. Obtain written approval for shared major courses. Departments may allow fewer. No triple counting."
+    },
+    {
+      "url": "https://bulletins.nyu.edu/undergraduate/arts-science/programs/economics-computer-science-ba/",
+      "label": "Joint BA",
+      "note": "Economics and Computer Science is an interdisciplinary major. Compare its integrated requirements with two separate majors."
+    }
+  ],
+  "USC": [
+    {
+      "url": "https://www.cs.usc.edu/academic-programs/undergrad/computer-science-business-administration/",
+      "label": "Combined BS",
+      "note": "Computer Science and Business Administration is one combined degree. USC excludes adding Computer Science or Business Administration as an additional major to that degree."
+    }
+  ],
+  "UCLA": [
+    {
+      "url": "https://caac.ucla.edu/petitions-forms/double-major/",
+      "label": "College double major",
+      "note": "At most 20 overlapping upper-division units. Same-department pairs are generally unavailable. Check school-specific petitions."
+    }
+  ],
+  "UC San Diego": [
+    {
+      "url": "https://students.ucsd.edu/academics/advising/majors-minors/declare-double-major.html",
+      "label": "Double major",
+      "note": "Reserve at least ten unique upper-division courses (40 units) for each major. Compare the smaller of the two unique course counts below."
+    }
+  ],
+  "UC Santa Cruz": [
+    {
+      "url": "https://catalog.ucsc.edu/en/current/general-catalog/undergraduate-information/undergraduate-academic-program/major-and-minor-requirements/",
+      "label": "Multiple programs",
+      "note": "Reserve 40 unique upper-division credits per major and 25 per minor under the minimum-credit rule. Verify time limits and excluded pairings."
+    }
+  ],
+  "UC Riverside": [
+    {
+      "url": "https://business.ucr.edu/undergraduate/minor",
+      "label": "Business Administration minor",
+      "note": "Available to students outside Business Administration. Explore finance, analytics or operations coursework."
+    }
+  ],
+  "UC Davis": [
+    {
+      "url": "https://catalog.ucdavis.edu/departments-programs-degrees/statistics/statistics-minor/",
+      "label": "Statistics minor",
+      "note": "The minor includes five upper-division courses. Budget for prerequisites separately."
+    }
+  ],
+  "UC Irvine": [
+    {
+      "url": "https://catalogue.uci.edu/donaldbrenschoolofinformationandcomputersciences/departmentofstatistics/statistics_minor/",
+      "label": "Statistics minor",
+      "note": "The department describes an intensive quantitative minor. Check prerequisites beyond your major before estimating the extra workload."
+    }
+  ],
+  "Princeton": [
+    {
+      "url": "https://cs.princeton.edu/ugrad/minor",
+      "label": "Computer Science minor",
+      "note": "Five COS courses. COS majors cannot add this minor. Check the spring junior-year enrollment cutoff."
+    }
+  ],
+  "Northwestern": [
+    {
+      "url": "https://catalogs.northwestern.edu/undergraduate/arts-sciences/business-institutions/business-institutions-minor/",
+      "label": "Business Institutions minor",
+      "note": "Seven units. Weinberg normally prohibits sharing minor courses with another major or minor unless explicitly allowed."
+    }
+  ],
+  "Johns Hopkins": [
+    {
+      "url": "https://e-catalogue.jhu.edu/engineering/full-time-residential-programs/degree-programs/computer-science/computer-science-minor/",
+      "label": "Computer Science minor",
+      "note": "Seven courses and 23 credits. Check minimum grades and upper-level course restrictions."
+    }
+  ],
+  "Penn": [
+    {
+      "url": "https://www.college.upenn.edu/dual-degree",
+      "label": "College dual degree",
+      "note": "Two College majors lead to one BA. Dual degrees span two Penn schools and lead to two degrees."
+    },
+    {
+      "url": "https://fisher.wharton.upenn.edu/",
+      "label": "Jerome Fisher M&T",
+      "note": "An integrated dual-degree program in business and engineering with a separate admissions process."
+    }
+  ],
+  "Stanford": [
+    {
+      "url": "https://advising.stanford.edu/current-students/advising-student-handbook/double-secondary-dual",
+      "label": "Degree structures",
+      "note": "A double major normally requires non-overlapping major work and at least 180 total units. A secondary major appears on the transcript. Concurrent BA and BS degrees require 225 units."
+    }
+  ],
+  "Rice": [
+    {
+      "url": "https://ga.rice.edu/undergraduate-students/academic-policies-procedures/graduation-requirements/",
+      "label": "Dual degree",
+      "note": "A second degree must be a different degree type and discipline. Allow at least 30 additional semester hours at Rice beyond the first degree requirements."
+    }
+  ],
+  "Brown": [
+    {
+      "url": "https://college.brown.edu/design-your-education/choose-focus/choosing-concentration/double-concentrating",
+      "label": "Double concentration",
+      "note": "Plan both sets of requirements within eight semesters. A ninth semester requires a petition."
+    }
+  ],
+  "MIT": [
+    {
+      "url": "https://registrar.mit.edu/registration-academics/academic-requirements/majors-minors/double-majors",
+      "label": "Double major",
+      "note": "Complete Institute requirements and both majors. Sharing a CI-M subject requires approval."
+    },
+    {
+      "url": "https://catalog.mit.edu/degree-charts/computer-science-economics-data-science-course-6-14/",
+      "label": "Course 6-14",
+      "note": "Computer Science, Economics, and Data Science is one integrated degree path."
+    }
+  ],
+  "Michigan": [
+    {
+      "url": "https://lsa.umich.edu/lsa/academics/lsa-requirements/majors/multiple-majors.html",
+      "label": "LSA multiple majors",
+      "note": "LSA permits appropriate coursework, including cognates, toward both programs. Confirm departmental exceptions."
+    }
+  ],
+  "Duke": [
+    {
+      "url": "https://advising.duke.edu/major-declaration/",
+      "label": "Declaration plan",
+      "note": "List intended majors, minors and certificates on the academic plan. Include appropriate course placeholders."
+    }
+  ],
+  "Columbia": [
+    {
+      "url": "https://bulletin.columbia.edu/columbia-college/requirements-degree-bachelor-arts/",
+      "label": "Columbia College",
+      "note": "Compare a second major with a minor. Check the degree requirements for your entering cohort."
+    }
+  ],
+  "Harvard": [
+    {
+      "url": "https://advising.college.harvard.edu/academic-planning/concentrations/",
+      "label": "Secondary fields",
+      "note": "Harvard uses concentrations and secondary fields. Some secondary fields are stand-alone offerings."
+    }
+  ],
+  "WashU": [
+    {
+      "url": "https://bulletin.wustl.edu/undergrad/artsci/requirements/",
+      "label": "Arts & Sciences",
+      "note": "Review second majors and cross-school options with Arts & Sciences before counting credits."
+    }
+  ],
+  "Caltech": [
+    {
+      "url": "https://www.cms.caltech.edu/academics/ugrad_cs",
+      "label": "Computing options",
+      "note": "The department lists undergraduate minors in Computer Science, Control and Dynamical Systems, and Information and Data Sciences."
+    }
+  ]
+}

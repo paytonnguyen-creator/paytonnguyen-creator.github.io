@@ -12,7 +12,9 @@ import {
 } from "lucide-react";
 type School = (typeof schools)[number];
 type Course = { title: string; hours: number; level: number; term: number };
-type Plan = {
+import { Combinations, Strengths } from "./Explore";
+import { Pair, modes, verdict, rules } from "../pathways";
+type Plan = Pair & {
   name: string;
   year: string;
   id: string;
@@ -118,13 +120,31 @@ export default function Campus({
     [metric, metricSet] = useState("Career fit"),
     [done, mark] = useState(false);
   function update(edit: Partial<Plan>) {
-    set({ ...plan, ...edit });
+    const next = { ...plan, ...edit };
+    if (
+      "major" in edit ||
+      "minor" in edit ||
+      "second" in edit ||
+      "mode" in edit
+    )
+      next.measure = "";
+    if ("minor" in edit && !edit.mode) {
+      next.mode = modes[0];
+      next.second = "";
+    }
+    set(next);
     mark(false);
   }
   const school = schools.find((s) => s.id === plan.id)!;
   const sorted = [...schools].sort((a, b) => (b[order] || 0) - (a[order] || 0));
   const gradOnly = !school.programs.length;
+  const mode = plan.mode || modes[0];
+  const partner = plan.second || plan.minor;
+  const route = [plan.major, partner].filter(Boolean).join(" + ");
+  const routeType = partner || mode === modes[3] ? mode : "Single program";
   const context = {
+    degreePath: routeType,
+    secondProgram: plan.second,
     ...p,
     field: plan.major ? plan.field : p.field,
     major: plan.major || p.major || p.field,
@@ -178,12 +198,41 @@ export default function Campus({
     };
   });
   function switchSchool(id: string) {
-    update({ id, major: "", minor: "", courses: [], field: p.field });
+    update({
+      id,
+      mode: modes[0],
+      second: "",
+      major: "",
+      minor: "",
+      courses: [],
+      field: p.field,
+    });
     filter("");
     view("Profile");
   }
+  const warning =
+    !gradOnly &&
+    ((plan.second && plan.minor) ||
+      (partner &&
+        (!plan.major.trim() ||
+          partner
+            .toLowerCase()
+            .replace(/, general$/, "")
+            .trim() ===
+            plan.major
+              .toLowerCase()
+              .replace(/, general$/, "")
+              .trim())) ||
+      (mode !== modes[0] && mode !== modes[3] && !partner.trim()) ||
+      (mode === modes[3] && !plan.major.trim()));
   function apply() {
+    if (warning) {
+      view("Combinations");
+      return;
+    }
     const out = {
+      degreePath: routeType,
+      secondProgram: plan.second,
       ...p,
       field: context.field,
       major: context.major,
@@ -209,18 +258,28 @@ export default function Campus({
         ? "Confirm transfer credit and prerequisites before enrollment."
         : "Test the work before committing to a concentration.";
   const steps = [
+    ...(partner || mode === modes[3]
+      ? [
+          "Confirm the " +
+            routeType.toLowerCase() +
+            " pathway for " +
+            route +
+            " with the departments. Compare the remaining required courses against your available terms.",
+          verdict(school.name, plan),
+        ].filter(Boolean)
+      : []),
     objective +
       " Check " +
       (plan.major || "your major") +
       " requirements at " +
       school.name +
-      (plan.minor ? " and confirm overlap rules for " + plan.minor : "") +
+      (partner ? " and confirm overlap rules for " + partner : "") +
       ".",
     "Find a course or workshop in " +
       (role.gaps[0] || role.skills[0]) +
       ". " +
-      (plan.minor
-        ? "Check whether " + plan.minor + " teaches it before adding units."
+      (partner
+        ? "Check whether " + partner + " teaches it before adding units."
         : "Use an elective to test interest first."),
     role.task +
       ". " +
@@ -241,7 +300,10 @@ export default function Campus({
       school.name,
       plan.year,
       plan.major,
-      plan.minor,
+      routeType,
+      partner,
+      verdict(school.name, plan),
+      ...(rules[school.name] || []).map((x) => x.label + " — " + x.url),
       role.name,
       school.link,
       "Weekly budget: " + plan.budget,
@@ -268,7 +330,7 @@ export default function Campus({
   }
   const network =
     "https://www.linkedin.com/search/results/people/?keywords=" +
-    encodeURIComponent([school.full, plan.major, role.name].join(" "));
+    encodeURIComponent([school.full, plan.major, partner, role.name].join(" "));
   return (
     <div className="campus">
       <div className="line">
@@ -316,6 +378,8 @@ export default function Campus({
       <div className="wrap tabs">
         {[
           "Profile",
+          "Strengths",
+          ...(!gradOnly ? ["Combinations"] : []),
           "Majors & minors",
           "Rankings",
           "Plan",
@@ -333,6 +397,41 @@ export default function Campus({
           minors do not apply. Enter a graduate program manually and check the
           catalog.
         </div>
+      )}
+      {tab === "Strengths" && (
+        <Strengths
+          school={school}
+          select={(id) => {
+            switchSchool(id);
+            view("Strengths");
+          }}
+          useMajor={(major) => {
+            update({
+              major,
+              field: fieldFor(major),
+              minor: "",
+              second: "",
+              mode: modes[0],
+            });
+            view("Combinations");
+          }}
+        />
+      )}
+      {tab === "Combinations" && !gradOnly && (
+        <Combinations
+          school={school}
+          names={names}
+          fieldFor={fieldFor}
+          plan={plan}
+          role={role}
+          change={(e) =>
+            update({
+              ...e,
+              ...(e.major !== undefined ? { field: fieldFor(e.major) } : {}),
+            })
+          }
+          review={() => view("Plan")}
+        />
       )}
       {tab === "Profile" && (
         <div className="split">
@@ -402,6 +501,15 @@ export default function Campus({
               </label>
             )}
             {!gradOnly && (
+              <div className="tint">
+                <b>{routeType}</b>
+                <p>{route || "Compare programs and degree options."}</p>
+                <button onClick={() => view("Combinations")}>
+                  Explore combinations
+                </button>
+              </div>
+            )}
+            {!gradOnly && mode === modes[0] && (
               <label>
                 Minor, certificate or secondary field
                 <input
@@ -448,6 +556,10 @@ export default function Campus({
             <button
               className="primary"
               onClick={() => {
+                if (warning) {
+                  view("Combinations");
+                  return;
+                }
                 apply();
                 view("Plan");
               }}
@@ -591,7 +703,12 @@ export default function Campus({
                   </div>
                   <button
                     onClick={() => {
-                      update({ major: r.name, field: fieldFor(r.name) });
+                      update({
+                        major: r.name,
+                        field: fieldFor(r.name),
+                        mode: modes[0],
+                        second: "",
+                      });
                       view("Profile");
                     }}
                   >
@@ -716,7 +833,19 @@ export default function Campus({
               {plan.year} · {school.name}
             </small>
             <h2>{role.name}</h2>
-            <p>{[plan.major, plan.minor].filter(Boolean).join(" + ")}</p>
+            <h3>{routeType}</h3>
+            <p>{route}</p>
+            {!gradOnly && (
+              <button onClick={() => view("Combinations")}>
+                Edit combination
+              </button>
+            )}
+            {warning && (
+              <p>
+                Choose different subjects and complete the combination before
+                saving.
+              </p>
+            )}
             {program?.money && (
               <div className="tint">
                 <b>{usd(program.money)}</b> median five years after graduation
@@ -797,8 +926,7 @@ export default function Campus({
         <section className="card">
           <h2>Ask about {school.name}</h2>
           <p>
-            {plan.major || "Undeclared"} · {plan.year} · {plan.budget} hours per
-            week
+            {route || "Undeclared"} · {plan.year} · {plan.budget} hours per week
           </p>
           <p>
             For current requirements, use online research or the official

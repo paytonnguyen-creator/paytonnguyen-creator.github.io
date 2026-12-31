@@ -1,0 +1,5268 @@
+{
+ "186131": {
+  "total": 1324,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 258,
+    "share": 19.486404833836858,
+    "baseline": 6.141604889438965,
+    "ratio": 3.172852240518673
+   },
+   {
+    "field": "Engineering",
+    "sample": "Operations Research",
+    "count": 228,
+    "share": 17.220543806646525,
+    "baseline": 5.933369910555931,
+    "ratio": 2.9023209518775874
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 213,
+    "share": 16.08761329305136,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.583465528678621
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Molecular Biology",
+    "count": 133,
+    "share": 10.045317220543806,
+    "baseline": 6.575223610171871,
+    "ratio": 1.5277529428814711
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 130,
+    "share": 9.818731117824774,
+    "baseline": 1.5111326604825641,
+    "ratio": 6.49759705060525
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 63,
+    "share": 4.758308157099698,
+    "baseline": 1.2887091217638729,
+    "ratio": 3.692305794023511
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 56,
+    "share": 4.229607250755287,
+    "baseline": 1.0657752031949779,
+    "ratio": 3.968573521016235
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Comparative Literature",
+    "count": 55,
+    "share": 4.1540785498489425,
+    "baseline": 0.6216426575478801,
+    "ratio": 6.682421966077817
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 38,
+    "share": 2.8700906344410875,
+    "baseline": 6.951475635741901,
+    "ratio": 0.41287501889298867
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 30,
+    "share": 2.2658610271903323,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.4512628410642665
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "African-American/Black Studies",
+    "count": 29,
+    "share": 2.190332326283988,
+    "baseline": 0.2993888201293813,
+    "ratio": 7.316012419359656
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 29,
+    "share": 2.190332326283988,
+    "baseline": 1.189848544779452,
+    "ratio": 1.8408496912436727
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 28,
+    "share": 2.1148036253776437,
+    "baseline": 0.546259553672821,
+    "ratio": 3.871426341486547
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Art History, Criticism and Conservation",
+    "count": 19,
+    "share": 1.4350453172205437,
+    "baseline": 4.641802661630919,
+    "ratio": 0.30915689912512007
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 15,
+    "share": 1.1329305135951662,
+    "baseline": 0.5255891697395787,
+    "ratio": 2.1555438711884336
+   }
+  ]
+ },
+ "166683": {
+  "total": 1099,
+  "areas": [
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 355,
+    "share": 32.30209281164695,
+    "baseline": 5.933369910555931,
+    "ratio": 5.444139384294748
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 342,
+    "share": 31.119199272065515,
+    "baseline": 6.2271445523330735,
+    "ratio": 4.9973465382952025
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 117,
+    "share": 10.646041856232939,
+    "baseline": 1.189848544779452,
+    "ratio": 8.947392424811737
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 103,
+    "share": 9.372156505914468,
+    "baseline": 2.762788205121662,
+    "ratio": 3.392281930457191
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 79,
+    "share": 7.18835304822566,
+    "baseline": 1.2887091217638729,
+    "ratio": 5.577948449986036
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 52,
+    "share": 4.731574158325751,
+    "baseline": 6.575223610171871,
+    "ratio": 0.7196065774867345
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "City/Urban, Community, and Regional Planning",
+    "count": 16,
+    "share": 1.4558689717925386,
+    "baseline": 0.5255891697395787,
+    "ratio": 2.7699752118444514
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Sciences and Quantitative Methods, Other",
+    "count": 15,
+    "share": 1.364877161055505,
+    "baseline": 18.64218544651857,
+    "ratio": 0.0732144396359063
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 10,
+    "share": 0.9099181073703366,
+    "baseline": 6.141604889438965,
+    "ratio": 0.14815640598030358
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences/Liberal Studies",
+    "count": 6,
+    "share": 0.545950864422202,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.28612185776334215
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "Creative Writing",
+    "count": 2,
+    "share": 0.18198362147406733,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.11655881113552254
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 2,
+    "share": 0.18198362147406733,
+    "baseline": 0.546259553672821,
+    "ratio": 0.3331449679012211
+   }
+  ]
+ },
+ "166027": {
+  "total": 1912,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 598,
+    "share": 31.276150627615063,
+    "baseline": 6.141604889438965,
+    "ratio": 5.092504514804784
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Neuroscience",
+    "count": 244,
+    "share": 12.761506276150628,
+    "baseline": 6.575223610171871,
+    "ratio": 1.9408474954994046
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Applied Mathematics, General",
+    "count": 222,
+    "share": 11.610878661087867,
+    "baseline": 1.189848544779452,
+    "ratio": 9.758282860479554
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 184,
+    "share": 9.623430962343097,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.545400284426923
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 141,
+    "share": 7.374476987447698,
+    "baseline": 1.0657752031949779,
+    "ratio": 6.919355005952956
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 111,
+    "share": 5.805439330543933,
+    "baseline": 1.2887091217638729,
+    "ratio": 4.504848481710096
+   },
+   {
+    "field": "Engineering",
+    "sample": "Engineering Science",
+    "count": 96,
+    "share": 5.02092050209205,
+    "baseline": 5.933369910555931,
+    "ratio": 0.8462173398559625
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 69,
+    "share": 3.6087866108786613,
+    "baseline": 6.951475635741901,
+    "ratio": 0.5191396474618459
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Natural Sciences",
+    "count": 46,
+    "share": 2.405857740585774,
+    "baseline": 2.762788205121662,
+    "ratio": 0.8708078802876712
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Visual and Performing Arts, General",
+    "count": 42,
+    "share": 2.196652719665272,
+    "baseline": 4.641802661630919,
+    "ratio": 0.4732326813077978
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 40,
+    "share": 2.092050209205021,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.3399386342880677
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 35,
+    "share": 1.8305439330543933,
+    "baseline": 0.6216426575478801,
+    "ratio": 2.944688416774876
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Humanities/Humanistic Studies",
+    "count": 22,
+    "share": 1.1506276150627615,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.6030207703105026
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 22,
+    "share": 1.1506276150627615,
+    "baseline": 0.546259553672821,
+    "ratio": 2.106375270375451
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Women's Studies",
+    "count": 21,
+    "share": 1.098326359832636,
+    "baseline": 0.2993888201293813,
+    "ratio": 3.6685617029987716
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 19,
+    "share": 0.9937238493723849,
+    "baseline": 1.080321028925778,
+    "ratio": 0.9198412534471339
+   }
+  ]
+ },
+ "243744": {
+  "total": 1827,
+  "areas": [
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 341,
+    "share": 18.66447728516694,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.9972770229292447
+   },
+   {
+    "field": "Engineering",
+    "sample": "Engineering, Other",
+    "count": 305,
+    "share": 16.694033935413245,
+    "baseline": 5.933369910555931,
+    "ratio": 2.81358388016787
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Human Biology",
+    "count": 287,
+    "share": 15.708812260536398,
+    "baseline": 2.762788205121662,
+    "ratio": 5.685854685283285
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 287,
+    "share": 15.708812260536398,
+    "baseline": 6.141604889438965,
+    "ratio": 2.557769922247701
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 90,
+    "share": 4.926108374384237,
+    "baseline": 1.189848544779452,
+    "ratio": 4.140113795153088
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Geology/Earth Science, General",
+    "count": 79,
+    "share": 4.324028461959497,
+    "baseline": 1.2887091217638729,
+    "ratio": 3.3553176499916
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 76,
+    "share": 4.159824849480022,
+    "baseline": 6.575223610171871,
+    "ratio": 0.6326514649699172
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 74,
+    "share": 4.050355774493705,
+    "baseline": 6.951475635741901,
+    "ratio": 0.5826612918943833
+   },
+   {
+    "field": "Engineering/Engineering-Related Technologies/Technicians",
+    "sample": "Engineering/Industrial Management",
+    "count": 62,
+    "share": 3.3935413245758075,
+    "baseline": 0.8940323836014954,
+    "ratio": 3.795770026702342
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Ethnic, Cultural Minority, Gender, and Group Studies, Other",
+    "count": 47,
+    "share": 2.5725232621784344,
+    "baseline": 0.2993888201293813,
+    "ratio": 8.592582919651827
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Comparative Literature",
+    "count": 35,
+    "share": 1.9157088122605364,
+    "baseline": 0.6216426575478801,
+    "ratio": 3.0816881515454644
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Film/Cinema/Media Studies",
+    "count": 35,
+    "share": 1.9157088122605364,
+    "baseline": 4.641802661630919,
+    "ratio": 0.41270793954593565
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 34,
+    "share": 1.8609742747673783,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.1919366548686194
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 26,
+    "share": 1.4230979748221126,
+    "baseline": 0.546259553672821,
+    "ratio": 2.6051681206375186
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Communication and Media Studies, Other",
+    "count": 19,
+    "share": 1.0399562123700055,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.2677053112176289
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 17,
+    "share": 0.9304871373836892,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.8730613497051511
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 13,
+    "share": 0.7115489874110563,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.4708712914614861
+   }
+  ]
+ },
+ "130794": {
+  "total": 1665,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 382,
+    "share": 22.942942942942942,
+    "baseline": 6.141604889438965,
+    "ratio": 3.735659221972317
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Cell/Cellular and Molecular Biology",
+    "count": 193,
+    "share": 11.591591591591591,
+    "baseline": 6.575223610171871,
+    "ratio": 1.7629197543425597
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Multi-/Interdisciplinary Studies, Other",
+    "count": 164,
+    "share": 9.84984984984985,
+    "baseline": 2.762788205121662,
+    "ratio": 3.5651845594208704
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer and Information Sciences, General",
+    "count": 161,
+    "share": 9.66966966966967,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.5528256311388842
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 111,
+    "share": 6.666666666666667,
+    "baseline": 1.0657752031949779,
+    "ratio": 6.255227787887495
+   },
+   {
+    "field": "Engineering",
+    "sample": "Bioengineering and Biomedical Engineering",
+    "count": 109,
+    "share": 6.546546546546547,
+    "baseline": 5.933369910555931,
+    "ratio": 1.103343739769153
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 109,
+    "share": 6.546546546546547,
+    "baseline": 1.189848544779452,
+    "ratio": 5.501999876597741
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 68,
+    "share": 4.084084084084084,
+    "baseline": 1.2887091217638729,
+    "ratio": 3.169127939821009
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Drama and Dramatics/Theatre Arts, General",
+    "count": 65,
+    "share": 3.903903903903904,
+    "baseline": 4.641802661630919,
+    "ratio": 0.8410318551827985
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 62,
+    "share": 3.7237237237237237,
+    "baseline": 6.951475635741901,
+    "ratio": 0.535673850970249
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 56,
+    "share": 3.3633633633633635,
+    "baseline": 1.5613029997575696,
+    "ratio": 2.1542028446019814
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Ethnic, Cultural Minority, Gender, and Group Studies, Other",
+    "count": 55,
+    "share": 3.3033033033033035,
+    "baseline": 0.2993888201293813,
+    "ratio": 11.0334891659474
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 41,
+    "share": 2.4624624624624625,
+    "baseline": 1.080321028925778,
+    "ratio": 2.2793802920887534
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 26,
+    "share": 1.5615615615615615,
+    "baseline": 0.5255891697395787,
+    "ratio": 2.9710687576292547
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 22,
+    "share": 1.3213213213213213,
+    "baseline": 0.6216426575478801,
+    "ratio": 2.1255319358767637
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Humanities/Humanistic Studies",
+    "count": 21,
+    "share": 1.2612612612612613,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.6610016371691866
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 20,
+    "share": 1.2012012012012012,
+    "baseline": 0.546259553672821,
+    "ratio": 2.198956875215868
+   }
+  ]
+ },
+ "144050": {
+  "total": 1926,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 724,
+    "share": 37.59086188992731,
+    "baseline": 6.141604889438965,
+    "ratio": 6.120690367849638
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 189,
+    "share": 9.813084112149532,
+    "baseline": 6.575223610171871,
+    "ratio": 1.4924335192142657
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 178,
+    "share": 9.241952232606438,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.4841396654496852
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 161,
+    "share": 8.359293873312565,
+    "baseline": 1.189848544779452,
+    "ratio": 7.025510860175928
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 135,
+    "share": 7.009345794392523,
+    "baseline": 1.2887091217638729,
+    "ratio": 5.439044138058666
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 74,
+    "share": 3.842159916926272,
+    "baseline": 6.951475635741901,
+    "ratio": 0.5527114124044852
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 71,
+    "share": 3.6863966770508827,
+    "baseline": 1.5111326604825641,
+    "ratio": 2.4394924240957585
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 60,
+    "share": 3.115264797507788,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.9952980286283375
+   },
+   {
+    "field": "Engineering",
+    "sample": "Chemical and Biomolecular Engineering",
+    "count": 52,
+    "share": 2.699896157840083,
+    "baseline": 5.933369910555931,
+    "ratio": 0.45503587312780813
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 52,
+    "share": 2.699896157840083,
+    "baseline": 1.0657752031949779,
+    "ratio": 2.5332698206397954
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Art History, Criticism and Conservation",
+    "count": 41,
+    "share": 2.1287642782969884,
+    "baseline": 4.641802661630919,
+    "ratio": 0.45860723375711915
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 38,
+    "share": 1.9730010384215992,
+    "baseline": 0.6216426575478801,
+    "ratio": 3.1738507878533664
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Systems Science and Theory",
+    "count": 38,
+    "share": 1.9730010384215992,
+    "baseline": 2.762788205121662,
+    "ratio": 0.7141340167748097
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 35,
+    "share": 1.8172377985462098,
+    "baseline": 1.080321028925778,
+    "ratio": 1.6821275804963163
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 29,
+    "share": 1.505711318795431,
+    "baseline": 0.546259553672821,
+    "ratio": 2.7564027185825073
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Digital Communication and Media/Multimedia",
+    "count": 16,
+    "share": 0.8307372793354102,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.2138482171261335
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences/Liberal Studies",
+    "count": 16,
+    "share": 0.8307372793354102,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.43537268491784425
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "African Studies",
+    "count": 10,
+    "share": 0.5192107995846313,
+    "baseline": 0.2993888201293813,
+    "ratio": 1.7342357652508658
+   },
+   {
+    "field": "Theology And Religious Vocations",
+    "sample": "Theology/Theological Studies",
+    "count": 7,
+    "share": 0.363447559709242,
+    "baseline": 0.2982149464739132,
+    "ratio": 1.2187436076113478
+   }
+  ]
+ },
+ "198419": {
+  "total": 2128,
+  "areas": [
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Multi-/Interdisciplinary Studies, Other",
+    "count": 283,
+    "share": 13.298872180451127,
+    "baseline": 2.762788205121662,
+    "ratio": 4.8135691891972225
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 282,
+    "share": 13.25187969924812,
+    "baseline": 6.141604889438965,
+    "ratio": 2.1577226047276183
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 274,
+    "share": 12.87593984962406,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.067711732305931
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 274,
+    "share": 12.87593984962406,
+    "baseline": 6.575223610171871,
+    "ratio": 1.958251249387927
+   },
+   {
+    "field": "Engineering",
+    "sample": "Computer Engineering, General",
+    "count": 272,
+    "share": 12.781954887218046,
+    "baseline": 5.933369910555931,
+    "ratio": 2.1542487793450977
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Registered Nursing/Registered Nurse",
+    "count": 206,
+    "share": 9.680451127819548,
+    "baseline": 12.738978985109668,
+    "ratio": 0.7599079281891297
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 142,
+    "share": 6.672932330827067,
+    "baseline": 1.5111326604825641,
+    "ratio": 4.415848128579352
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 113,
+    "share": 5.31015037593985,
+    "baseline": 6.951475635741901,
+    "ratio": 0.7638882237660495
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 87,
+    "share": 4.088345864661654,
+    "baseline": 1.189848544779452,
+    "ratio": 3.4360220740694873
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Area Studies, Other",
+    "count": 38,
+    "share": 1.7857142857142858,
+    "baseline": 0.2993888201293813,
+    "ratio": 5.964532292630656
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 37,
+    "share": 1.7387218045112782,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.3491964750986378
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 32,
+    "share": 1.5037593984962405,
+    "baseline": 1.080321028925778,
+    "ratio": 1.391956055869347
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 25,
+    "share": 1.1748120300751879,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.7524561409653386
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Visual and Performing Arts, Other",
+    "count": 21,
+    "share": 0.9868421052631579,
+    "baseline": 4.641802661630919,
+    "ratio": 0.21259889254241293
+   },
+   {
+    "field": "Education",
+    "sample": "International and Comparative Education",
+    "count": 13,
+    "share": 0.6109022556390977,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.1358833950560327
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 12,
+    "share": 0.5639097744360902,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.5291076136371001
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 9,
+    "share": 0.42293233082706766,
+    "baseline": 0.6216426575478801,
+    "ratio": 0.6803463785695766
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 8,
+    "share": 0.37593984962406013,
+    "baseline": 0.546259553672821,
+    "ratio": 0.6882073679012068
+   }
+  ]
+ },
+ "162928": {
+  "total": 1344,
+  "areas": [
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Cell/Cellular and Molecular Biology",
+    "count": 347,
+    "share": 25.81845238095238,
+    "baseline": 6.575223610171871,
+    "ratio": 3.9266272771333948
+   },
+   {
+    "field": "Engineering",
+    "sample": "Bioengineering and Biomedical Engineering",
+    "count": 260,
+    "share": 19.345238095238095,
+    "baseline": 5.933369910555931,
+    "ratio": 3.260413287366661
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer and Information Sciences, General",
+    "count": 138,
+    "share": 10.267857142857142,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.6488869106162258
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "International Relations and Affairs",
+    "count": 127,
+    "share": 9.449404761904763,
+    "baseline": 6.141604889438965,
+    "ratio": 1.5385888431464962
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Public Health, General",
+    "count": 108,
+    "share": 8.035714285714286,
+    "baseline": 12.738978985109668,
+    "ratio": 0.6307973578657338
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Music Performance, General",
+    "count": 95,
+    "share": 7.068452380952381,
+    "baseline": 4.641802661630919,
+    "ratio": 1.5227817501549812
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 67,
+    "share": 4.9851190476190474,
+    "baseline": 2.762788205121662,
+    "ratio": 1.8043797343486645
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 47,
+    "share": 3.4970238095238093,
+    "baseline": 1.189848544779452,
+    "ratio": 2.9390495327050306
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 42,
+    "share": 3.125,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.424907178217822
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 39,
+    "share": 2.9017857142857144,
+    "baseline": 6.951475635741901,
+    "ratio": 0.4174344939606509
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "Creative Writing",
+    "count": 24,
+    "share": 1.7857142857142858,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.1437333342673148
+   },
+   {
+    "field": "Communications Technologies/Technicians And Support Services",
+    "sample": "Radio and Television Broadcasting Technology/Technician",
+    "count": 18,
+    "share": 1.3392857142857142,
+    "baseline": 0.2525359498806987,
+    "ratio": 5.303346770701005
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 11,
+    "share": 0.8184523809523809,
+    "baseline": 1.080321028925778,
+    "ratio": 0.7576010824913894
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 8,
+    "share": 0.5952380952380952,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.5585024810613834
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 7,
+    "share": 0.5208333333333334,
+    "baseline": 0.546259553672821,
+    "ratio": 0.9534539576131303
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Classics and Classical Languages, Literatures, and Linguistics, General",
+    "count": 4,
+    "share": 0.2976190476190476,
+    "baseline": 0.6216426575478801,
+    "ratio": 0.4787622664008132
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "East Asian Studies",
+    "count": 2,
+    "share": 0.1488095238095238,
+    "baseline": 0.2993888201293813,
+    "ratio": 0.49704435771922134
+   }
+  ]
+ },
+ "147767": {
+  "total": 2160,
+  "areas": [
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 347,
+    "share": 16.064814814814813,
+    "baseline": 5.933369910555931,
+    "ratio": 2.707536367526024
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 340,
+    "share": 15.74074074074074,
+    "baseline": 6.141604889438965,
+    "ratio": 2.5629686416018624
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Digital Communication and Media/Multimedia",
+    "count": 310,
+    "share": 14.351851851851851,
+    "baseline": 3.8847051918390263,
+    "ratio": 3.6944507094134624
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 247,
+    "share": 11.435185185185185,
+    "baseline": 6.575223610171871,
+    "ratio": 1.7391325167245955
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 231,
+    "share": 10.694444444444445,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.7173913909606682
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Drama and Dramatics/Theatre Arts, General",
+    "count": 177,
+    "share": 8.194444444444445,
+    "baseline": 4.641802661630919,
+    "ratio": 1.7653582114077397
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 125,
+    "share": 5.787037037037037,
+    "baseline": 6.951475635741901,
+    "ratio": 0.8324904437961699
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Community Organization and Advocacy",
+    "count": 101,
+    "share": 4.675925925925926,
+    "baseline": 1.5111326604825641,
+    "ratio": 3.0943186182162976
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 55,
+    "share": 2.5462962962962963,
+    "baseline": 1.189848544779452,
+    "ratio": 2.140017153837233
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 34,
+    "share": 1.5740740740740742,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.221434726806014
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Data Science, General",
+    "count": 26,
+    "share": 1.2037037037037037,
+    "baseline": 2.762788205121662,
+    "ratio": 0.4356843935674387
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 24,
+    "share": 1.1111111111111112,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.0425379646479158
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 22,
+    "share": 1.0185185185185186,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.652351605470987
+   },
+   {
+    "field": "Family And Consumer Sciences/Human Sciences",
+    "sample": "Human Development, Family Studies, and Related Services, Other",
+    "count": 19,
+    "share": 0.8796296296296297,
+    "baseline": 0.8741275694435584,
+    "ratio": 1.00629434464534
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 17,
+    "share": 0.7870370370370371,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.2660602155932614
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 16,
+    "share": 0.7407407407407407,
+    "baseline": 1.080321028925778,
+    "ratio": 0.6856672423356412
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Hispanic-American, Puerto Rican, and Mexican-American/Chicano Studies",
+    "count": 13,
+    "share": 0.6018518518518519,
+    "baseline": 0.2993888201293813,
+    "ratio": 2.010268291219962
+   },
+   {
+    "field": "Education",
+    "sample": "Music Teacher Education",
+    "count": 13,
+    "share": 0.6018518518518519,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.13387030772186923
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Organizational Behavior Studies",
+    "count": 13,
+    "share": 0.6018518518518519,
+    "baseline": 18.64218544651857,
+    "ratio": 0.03228440429253683
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Communication Sciences and Disorders, General",
+    "count": 12,
+    "share": 0.5555555555555556,
+    "baseline": 12.738978985109668,
+    "ratio": 0.04361068153145814
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 10,
+    "share": 0.46296296296296297,
+    "baseline": 0.546259553672821,
+    "ratio": 0.8475146289894492
+   },
+   {
+    "field": "Legal Professions And Studies",
+    "sample": "Legal Studies",
+    "count": 5,
+    "share": 0.23148148148148148,
+    "baseline": 0.2248223240146479,
+    "ratio": 1.0296196451843445
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences/Liberal Studies",
+    "count": 3,
+    "share": 0.1388888888888889,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.07278887075970208
+   }
+  ]
+ },
+ "215062": {
+  "total": 2827,
+  "areas": [
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Financial Analytics",
+    "count": 433,
+    "share": 15.316590024761231,
+    "baseline": 2.762788205121662,
+    "ratio": 5.54388859644301
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 375,
+    "share": 13.264945171559958,
+    "baseline": 6.575223610171871,
+    "ratio": 2.0174135448472184
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 358,
+    "share": 12.66360099044924,
+    "baseline": 6.141604889438965,
+    "ratio": 2.0619367768554153
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Registered Nursing/Registered Nurse",
+    "count": 299,
+    "share": 10.576582950123806,
+    "baseline": 12.738978985109668,
+    "ratio": 0.8302535833120188
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer and Information Sciences, General",
+    "count": 240,
+    "share": 8.489564909798373,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.3633158566421357
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 222,
+    "share": 7.852847541563495,
+    "baseline": 5.933369910555931,
+    "ratio": 1.3235054715858288
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Science",
+    "count": 213,
+    "share": 7.534488857446056,
+    "baseline": 18.64218544651857,
+    "ratio": 0.4041633894835609
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy, Other",
+    "count": 179,
+    "share": 6.33180049522462,
+    "baseline": 0.546259553672821,
+    "ratio": 11.591194062698289
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 84,
+    "share": 2.9713477184294304,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.3056775716482156
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 67,
+    "share": 2.3700035373187123,
+    "baseline": 6.951475635741901,
+    "ratio": 0.3409353152491877
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Communication and Media Studies, Other",
+    "count": 62,
+    "share": 2.193137601697913,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.5645570238650923
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Statistics, General",
+    "count": 61,
+    "share": 2.157764414573753,
+    "baseline": 1.189848544779452,
+    "ratio": 1.813478214551846
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Design and Visual Communications, General",
+    "count": 55,
+    "share": 1.9455252918287937,
+    "baseline": 4.641802661630919,
+    "ratio": 0.41913140942213695
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences, General Studies and Humanities, Other",
+    "count": 42,
+    "share": 1.4856738592147152,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.7786117622120238
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 37,
+    "share": 1.3088079235939158,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.8382792602058283
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "East Asian Languages, Literatures, and Linguistics, General",
+    "count": 35,
+    "share": 1.238061549345596,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.9915968351162232
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 30,
+    "share": 1.0611956137247966,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.9957030437033508
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 14,
+    "share": 0.4952246197382384,
+    "baseline": 1.080321028925778,
+    "ratio": 0.45840505412605664
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 9,
+    "share": 0.318358684117439,
+    "baseline": 0.5255891697395787,
+    "ratio": 0.6057177401033221
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 7,
+    "share": 0.2476123098691192,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.1638587506870819
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Women's Studies",
+    "count": 5,
+    "share": 0.17686593562079944,
+    "baseline": 0.2993888201293813,
+    "ratio": 0.590756647306892
+   }
+  ]
+ },
+ "110404": {
+  "total": 235,
+  "areas": [
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 96,
+    "share": 40.851063829787236,
+    "baseline": 6.2271445523330735,
+    "ratio": 6.56015987528054
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 73,
+    "share": 31.06382978723404,
+    "baseline": 5.933369910555931,
+    "ratio": 5.235444655484744
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 34,
+    "share": 14.46808510638298,
+    "baseline": 1.2887091217638729,
+    "ratio": 11.226804297451022
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Computational Mathematics",
+    "count": 18,
+    "share": 7.659574468085107,
+    "baseline": 1.189848544779452,
+    "ratio": 6.43743651382527
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 12,
+    "share": 5.1063829787234045,
+    "baseline": 6.575223610171871,
+    "ratio": 0.7766097826428032
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Business/Managerial Economics",
+    "count": 2,
+    "share": 0.851063829787234,
+    "baseline": 18.64218544651857,
+    "ratio": 0.045652578246729664
+   }
+  ]
+ },
+ "190415": {
+  "total": 3875,
+  "areas": [
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 693,
+    "share": 17.883870967741935,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.8719216034645494
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Labor and Industrial Relations",
+    "count": 557,
+    "share": 14.374193548387098,
+    "baseline": 18.64218544651857,
+    "ratio": 0.7710573199491199
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 511,
+    "share": 13.187096774193549,
+    "baseline": 5.933369910555931,
+    "ratio": 2.2225306989090075
+   },
+   {
+    "field": "Agricultural/Animal/Plant/Veterinary Science And Related Fields",
+    "sample": "Agricultural Economics",
+    "count": 423,
+    "share": 10.916129032258064,
+    "baseline": 1.0414811223252907,
+    "ratio": 10.48135083609185
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 382,
+    "share": 9.858064516129032,
+    "baseline": 6.575223610171871,
+    "ratio": 1.499274412641816
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 297,
+    "share": 7.664516129032258,
+    "baseline": 6.141604889438965,
+    "ratio": 1.2479663324177812
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 125,
+    "share": 3.225806451612903,
+    "baseline": 6.951475635741901,
+    "ratio": 0.4640462860902521
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Human Biology",
+    "count": 121,
+    "share": 3.1225806451612903,
+    "baseline": 2.762788205121662,
+    "ratio": 1.130228020871323
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architectural and Building Sciences/Technology",
+    "count": 110,
+    "share": 2.838709677419355,
+    "baseline": 0.5255891697395787,
+    "ratio": 5.401004892901221
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 100,
+    "share": 2.5806451612903225,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.0025039923347174
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 95,
+    "share": 2.4516129032258065,
+    "baseline": 1.080321028925778,
+    "ratio": 2.269337389149574
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 76,
+    "share": 1.961290322580645,
+    "baseline": 1.189848544779452,
+    "ratio": 1.648352919525725
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Communication, General",
+    "count": 75,
+    "share": 1.935483870967742,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.4982318542559675
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 74,
+    "share": 1.9096774193548387,
+    "baseline": 1.5111326604825641,
+    "ratio": 1.263739094054789
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Fine/Studio Arts, General",
+    "count": 44,
+    "share": 1.135483870967742,
+    "baseline": 4.641802661630919,
+    "ratio": 0.2446213149804142
+   },
+   {
+    "field": "Family And Consumer Sciences/Human Sciences",
+    "sample": "Apparel and Textiles, General",
+    "count": 28,
+    "share": 0.7225806451612903,
+    "baseline": 0.8741275694435584,
+    "ratio": 0.8266306548611229
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 28,
+    "share": 0.7225806451612903,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.46280615951771603
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "International Public Health/International Health",
+    "count": 28,
+    "share": 0.7225806451612903,
+    "baseline": 12.738978985109668,
+    "ratio": 0.056722021914464266
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 26,
+    "share": 0.6709677419354839,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.079346363684517
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "American/United States Studies/Civilization",
+    "count": 23,
+    "share": 0.5935483870967742,
+    "baseline": 0.2993888201293813,
+    "ratio": 1.9825335723634283
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 21,
+    "share": 0.5419354838709678,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.50848948469279
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 20,
+    "share": 0.5161290322580645,
+    "baseline": 0.546259553672821,
+    "ratio": 0.9448421154153342
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "General Studies",
+    "count": 18,
+    "share": 0.4645161290322581,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.24344355226986816
+   }
+  ]
+ },
+ "217156": {
+  "total": 1944,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 454,
+    "share": 23.353909465020575,
+    "baseline": 6.141604889438965,
+    "ratio": 3.8025743898276
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 282,
+    "share": 14.506172839506172,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.3295063600332293
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 226,
+    "share": 11.62551440329218,
+    "baseline": 6.575223610171871,
+    "ratio": 1.7680789418792557
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Applied Mathematics, General",
+    "count": 210,
+    "share": 10.802469135802468,
+    "baseline": 1.189848544779452,
+    "ratio": 9.078860652642806
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Human Biology",
+    "count": 112,
+    "share": 5.761316872427984,
+    "baseline": 2.762788205121662,
+    "ratio": 2.085327011946715
+   },
+   {
+    "field": "Engineering",
+    "sample": "Engineering, General",
+    "count": 104,
+    "share": 5.349794238683128,
+    "baseline": 5.933369910555931,
+    "ratio": 0.9016451560125087
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 87,
+    "share": 4.4753086419753085,
+    "baseline": 1.5613029997575696,
+    "ratio": 2.866393417978579
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 66,
+    "share": 3.3950617283950617,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.634467057816893
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 66,
+    "share": 3.3950617283950617,
+    "baseline": 6.951475635741901,
+    "ratio": 0.488394393693753
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Art/Art Studies, General",
+    "count": 63,
+    "share": 3.240740740740741,
+    "baseline": 4.641802661630919,
+    "ratio": 0.6981642643985412
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 55,
+    "share": 2.8292181069958846,
+    "baseline": 1.080321028925778,
+    "ratio": 2.6188679394764076
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Mass Communication/Media Studies",
+    "count": 41,
+    "share": 2.1090534979423867,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.5429121114191827
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Comparative Literature",
+    "count": 39,
+    "share": 2.006172839506173,
+    "baseline": 0.6216426575478801,
+    "ratio": 3.2272123142573332
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 38,
+    "share": 1.954732510288066,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.8340945674361482
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "East Asian Studies",
+    "count": 36,
+    "share": 1.8518518518518519,
+    "baseline": 0.2993888201293813,
+    "ratio": 6.185440896061421
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 29,
+    "share": 1.491769547325103,
+    "baseline": 0.546259553672821,
+    "ratio": 2.730880471188225
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 16,
+    "share": 0.823045267489712,
+    "baseline": 0.5255891697395787,
+    "ratio": 1.5659479206877838
+   },
+   {
+    "field": "Education",
+    "sample": "Education, General",
+    "count": 14,
+    "share": 0.720164609053498,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.1601866930005273
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Entrepreneurship/Entrepreneurial Studies",
+    "count": 5,
+    "share": 0.257201646090535,
+    "baseline": 18.64218544651857,
+    "ratio": 0.013796753971169588
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 1,
+    "share": 0.051440329218107,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.0340409088912684
+   }
+  ]
+ },
+ "182670": {
+  "total": 1257,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 348,
+    "share": 27.684964200477328,
+    "baseline": 6.141604889438965,
+    "ratio": 4.507773570404062
+   },
+   {
+    "field": "Engineering",
+    "sample": "Engineering, General",
+    "count": 214,
+    "share": 17.024661893396978,
+    "baseline": 5.933369910555931,
+    "ratio": 2.869307349792698
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 103,
+    "share": 8.194112967382656,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.3158700426044607
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Geography and Environmental Studies",
+    "count": 102,
+    "share": 8.1145584725537,
+    "baseline": 2.762788205121662,
+    "ratio": 2.93709031242819
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 73,
+    "share": 5.807478122513922,
+    "baseline": 1.189848544779452,
+    "ratio": 4.880854918884138
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 70,
+    "share": 5.568814638027049,
+    "baseline": 6.575223610171871,
+    "ratio": 0.8469392020998484
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 60,
+    "share": 4.77326968973747,
+    "baseline": 6.951475635741901,
+    "ratio": 0.6866556023292514
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 52,
+    "share": 4.136833731105807,
+    "baseline": 1.2887091217638729,
+    "ratio": 3.2100600990886674
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Film/Cinema/Media Studies",
+    "count": 51,
+    "share": 4.05727923627685,
+    "baseline": 4.641802661630919,
+    "ratio": 0.8740740466660222
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 49,
+    "share": 3.898170246618934,
+    "baseline": 0.6216426575478801,
+    "ratio": 6.270757322213993
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Asian Studies/Civilization",
+    "count": 46,
+    "share": 3.6595067621320605,
+    "baseline": 0.2993888201293813,
+    "ratio": 12.22325790438868
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 32,
+    "share": 2.5457438345266508,
+    "baseline": 1.0657752031949779,
+    "ratio": 2.3886311361861554
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 29,
+    "share": 2.307080350039777,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.4776634326572151
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 28,
+    "share": 2.2275258552108195,
+    "baseline": 0.546259553672821,
+    "ratio": 4.077779217285751
+   }
+  ]
+ },
+ "190150": {
+  "total": 2433,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 584,
+    "share": 24.0032881216605,
+    "baseline": 6.141604889438965,
+    "ratio": 3.90830874889661
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 419,
+    "share": 17.221537196876284,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.7655592466412284
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 302,
+    "share": 12.41265926839293,
+    "baseline": 5.933369910555931,
+    "ratio": 2.0920083284053863
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Neuroscience",
+    "count": 193,
+    "share": 7.93259350595972,
+    "baseline": 6.575223610171871,
+    "ratio": 1.2064370698645137
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 130,
+    "share": 5.343197698314838,
+    "baseline": 1.5613029997575696,
+    "ratio": 3.42226825872012
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Applied Mathematics, General",
+    "count": 123,
+    "share": 5.055487053020962,
+    "baseline": 1.189848544779452,
+    "ratio": 4.248849212954273
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 116,
+    "share": 4.767776407727086,
+    "baseline": 6.951475635741901,
+    "ratio": 0.6858653698234881
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Visual and Performing Arts, Other",
+    "count": 114,
+    "share": 4.68557336621455,
+    "baseline": 4.641802661630919,
+    "ratio": 1.0094296780312182
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 90,
+    "share": 3.6991368680641186,
+    "baseline": 1.0657752031949779,
+    "ratio": 3.4708415592470683
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Sustainability Studies",
+    "count": 86,
+    "share": 3.5347307850390464,
+    "baseline": 2.762788205121662,
+    "ratio": 1.2794070781416962
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 84,
+    "share": 3.4525277435265105,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.6790589786475567
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Comparative Literature",
+    "count": 68,
+    "share": 2.7949034114262226,
+    "baseline": 0.6216426575478801,
+    "ratio": 4.49599681986263
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 52,
+    "share": 2.137279079325935,
+    "baseline": 0.546259553672821,
+    "ratio": 3.9125706176775554
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "East Asian Studies",
+    "count": 45,
+    "share": 1.8495684340320593,
+    "baseline": 0.2993888201293813,
+    "ratio": 6.177813965240136
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 17,
+    "share": 0.6987258528565556,
+    "baseline": 0.5255891697395787,
+    "ratio": 1.329414480139999
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 8,
+    "share": 0.32881216605014385,
+    "baseline": 1.080321028925778,
+    "ratio": 0.304365237041715
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Humanities/Humanistic Studies",
+    "count": 2,
+    "share": 0.08220304151253596,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.043080959265914924
+   }
+  ]
+ },
+ "110635": {
+  "total": 9207,
+  "areas": [
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 1567,
+    "share": 17.019658955142827,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.733140175582757
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 1520,
+    "share": 16.50917779950038,
+    "baseline": 6.141604889438965,
+    "ratio": 2.6880885528617084
+   },
+   {
+    "field": "Engineering",
+    "sample": "Electrical and Electronics Engineering",
+    "count": 1180,
+    "share": 12.81633539698056,
+    "baseline": 5.933369910555931,
+    "ratio": 2.160043211561661
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Cell/Cellular and Molecular Biology",
+    "count": 935,
+    "share": 10.15531660692951,
+    "baseline": 6.575223610171871,
+    "ratio": 1.5444823186270404
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 450,
+    "share": 4.887585532746823,
+    "baseline": 2.762788205121662,
+    "ratio": 1.769077167654838
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 433,
+    "share": 4.702943412620832,
+    "baseline": 1.080321028925778,
+    "ratio": 4.3532832247996
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Business Administration and Management, General",
+    "count": 425,
+    "share": 4.616053003149777,
+    "baseline": 18.64218544651857,
+    "ratio": 0.2476132970778823
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Applied Mathematics, General",
+    "count": 328,
+    "share": 3.56250678831324,
+    "baseline": 1.189848544779452,
+    "ratio": 2.9940842504233
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 307,
+    "share": 3.3344194634517215,
+    "baseline": 6.951475635741901,
+    "ratio": 0.47967074016736494
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 295,
+    "share": 3.20408384924514,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.486273896206825
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Film/Cinema/Media Studies",
+    "count": 287,
+    "share": 3.117193439774085,
+    "baseline": 4.641802661630919,
+    "ratio": 0.671548031444931
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 238,
+    "share": 2.5849896817638753,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.6556617659514252
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Mass Communication/Media Studies",
+    "count": 226,
+    "share": 2.454654067557293,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.6318765379452786
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Public Health, General",
+    "count": 170,
+    "share": 1.8464212012599108,
+    "baseline": 12.738978985109668,
+    "ratio": 0.14494263656594106
+   },
+   {
+    "field": "Legal Professions And Studies",
+    "sample": "Legal Studies",
+    "count": 163,
+    "share": 1.7703920929727381,
+    "baseline": 0.2248223240146479,
+    "ratio": 7.874627667568242
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 159,
+    "share": 1.7269468882372108,
+    "baseline": 0.5255891697395787,
+    "ratio": 3.285735299859558
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "American/United States Studies/Civilization",
+    "count": 138,
+    "share": 1.4988595633756925,
+    "baseline": 0.2993888201293813,
+    "ratio": 5.0063979100086575
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 121,
+    "share": 1.3142174432497014,
+    "baseline": 0.6216426575478801,
+    "ratio": 2.1141043448236627
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 114,
+    "share": 1.2381883349625284,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.1617725119243636
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 87,
+    "share": 0.9449332029977191,
+    "baseline": 0.546259553672821,
+    "ratio": 1.7298245799901952
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Social Work",
+    "count": 64,
+    "share": 0.695123275768437,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.4600014902374334
+   }
+  ]
+ },
+ "227757": {
+  "total": 1069,
+  "areas": [
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 186,
+    "share": 17.399438727782975,
+    "baseline": 5.933369910555931,
+    "ratio": 2.9324715954129212
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 174,
+    "share": 16.27689429373246,
+    "baseline": 6.575223610171871,
+    "ratio": 2.475489087329609
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer and Information Sciences, General",
+    "count": 163,
+    "share": 15.247895229186156,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.4486175165908666
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Economics, General",
+    "count": 88,
+    "share": 8.23199251637044,
+    "baseline": 6.141604889438965,
+    "ratio": 1.3403650453851372
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Statistics, General",
+    "count": 64,
+    "share": 5.9869036482694105,
+    "baseline": 1.189848544779452,
+    "ratio": 5.031651864043866
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Sciences and Quantitative Methods, Other",
+    "count": 53,
+    "share": 4.9579045837231055,
+    "baseline": 18.64218544651857,
+    "ratio": 0.26595082416418053
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 45,
+    "share": 4.209541627689429,
+    "baseline": 1.2887091217638729,
+    "ratio": 3.2664792671970657
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Stringed Instruments",
+    "count": 43,
+    "share": 4.022450888681011,
+    "baseline": 4.641802661630919,
+    "ratio": 0.8665708522963584
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 38,
+    "share": 3.5547240411599628,
+    "baseline": 0.5255891697395787,
+    "ratio": 6.763312955861084
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 38,
+    "share": 3.5547240411599628,
+    "baseline": 6.951475635741901,
+    "ratio": 0.5113625117065641
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 34,
+    "share": 3.1805425631431246,
+    "baseline": 2.762788205121662,
+    "ratio": 1.1512075218965496
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Health and Wellness, General",
+    "count": 26,
+    "share": 2.432179607109448,
+    "baseline": 12.738978985109668,
+    "ratio": 0.19092421849132282
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 25,
+    "share": 2.3386342376052385,
+    "baseline": 1.5111326604825641,
+    "ratio": 1.5476035286395176
+   },
+   {
+    "field": "Parks, Recreation, Leisure, Fitness, And Kinesiology",
+    "sample": "Sport and Fitness Administration/Management",
+    "count": 24,
+    "share": 2.245088868101029,
+    "baseline": 2.621310910645248,
+    "ratio": 0.8564756126347447
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 14,
+    "share": 1.3096351730589335,
+    "baseline": 0.6216426575478801,
+    "ratio": 2.1067331161360383
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 14,
+    "share": 1.3096351730589335,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.8388091057676097
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 11,
+    "share": 1.028999064546305,
+    "baseline": 0.546259553672821,
+    "ratio": 1.883718202506016
+   },
+   {
+    "field": "Engineering/Engineering-Related Technologies/Technicians",
+    "sample": "Nanotechnology",
+    "count": 10,
+    "share": 0.9354536950420954,
+    "baseline": 0.8940323836014954,
+    "ratio": 1.0463308848766077
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 10,
+    "share": 0.9354536950420954,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.8777213921264024
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 5,
+    "share": 0.4677268475210477,
+    "baseline": 1.080321028925778,
+    "ratio": 0.43295171990323467
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Latin American Studies",
+    "count": 4,
+    "share": 0.37418147801683815,
+    "baseline": 0.2993888201293813,
+    "ratio": 1.2498178050039916
+   }
+  ]
+ },
+ "110662": {
+  "total": 9583,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 2336,
+    "share": 24.37650005217573,
+    "baseline": 6.141604889438965,
+    "ratio": 3.969076567281833
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 1564,
+    "share": 16.320567671919022,
+    "baseline": 6.575223610171871,
+    "ratio": 2.482131200324671
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 1107,
+    "share": 11.551706146300742,
+    "baseline": 6.951475635741901,
+    "ratio": 1.661763163911007
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 753,
+    "share": 7.857664614421371,
+    "baseline": 5.933369910555931,
+    "ratio": 1.3243173327929494
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Statistics, General",
+    "count": 724,
+    "share": 7.555045392883231,
+    "baseline": 1.189848544779452,
+    "ratio": 6.349585773778981
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 593,
+    "share": 6.188041323176458,
+    "baseline": 2.762788205121662,
+    "ratio": 2.2397812875069674
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Drama and Dramatics/Theatre Arts, General",
+    "count": 374,
+    "share": 3.902744443284984,
+    "baseline": 4.641802661630919,
+    "ratio": 0.8407820684720225
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 352,
+    "share": 3.6731712407388084,
+    "baseline": 6.2271445523330735,
+    "ratio": 0.5898644571150369
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 253,
+    "share": 2.6400918292810185,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.6909541771782655
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Communication, General",
+    "count": 228,
+    "share": 2.379213190024001,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.612456562990222
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 224,
+    "share": 2.337472607742878,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.8138093137290354
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 197,
+    "share": 2.055723677345299,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.9288529806122872
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Ethnic, Cultural Minority, Gender, and Group Studies, Other",
+    "count": 174,
+    "share": 1.8157153292288428,
+    "baseline": 0.2993888201293813,
+    "ratio": 6.064739920629565
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistic, Comparative, and Related Language Studies and Services, Other",
+    "count": 158,
+    "share": 1.6487530001043516,
+    "baseline": 0.6216426575478801,
+    "ratio": 2.6522520294987344
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 126,
+    "share": 1.3148283418553688,
+    "baseline": 1.080321028925778,
+    "ratio": 1.2170718764613648
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 112,
+    "share": 1.168736303871439,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.7734174069788258
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 104,
+    "share": 1.0852551393091934,
+    "baseline": 0.546259553672821,
+    "ratio": 1.9867023505811319
+   },
+   {
+    "field": "Education",
+    "sample": "Social and Philosophical Foundations of Education",
+    "count": 102,
+    "share": 1.064384848168632,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.23675182974082498
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing, Other",
+    "count": 50,
+    "share": 0.5217572785140353,
+    "baseline": 12.738978985109668,
+    "ratio": 0.04095754291799262
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Labor Studies",
+    "count": 35,
+    "share": 0.36523009495982467,
+    "baseline": 18.64218544651857,
+    "ratio": 0.019591592198651333
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 17,
+    "share": 0.177397474694772,
+    "baseline": 0.5255891697395787,
+    "ratio": 0.33752117605975346
+   }
+  ]
+ },
+ "221999": {
+  "total": 1855,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Social Sciences, General",
+    "count": 613,
+    "share": 33.04582210242587,
+    "baseline": 6.141604889438965,
+    "ratio": 5.3806493086605265
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Multi-/Interdisciplinary Studies, Other",
+    "count": 272,
+    "share": 14.663072776280323,
+    "baseline": 2.762788205121662,
+    "ratio": 5.307345944614173
+   },
+   {
+    "field": "Engineering",
+    "sample": "Bioengineering and Biomedical Engineering",
+    "count": 203,
+    "share": 10.943396226415095,
+    "baseline": 5.933369910555931,
+    "ratio": 1.8443812523715963
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 169,
+    "share": 9.110512129380053,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.4630320611341345
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Neuroscience",
+    "count": 133,
+    "share": 7.169811320754717,
+    "baseline": 6.575223610171871,
+    "ratio": 1.0904285155660742
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 83,
+    "share": 4.474393530997305,
+    "baseline": 6.951475635741901,
+    "ratio": 0.6436609671753201
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Stringed Instruments",
+    "count": 68,
+    "share": 3.665768194070081,
+    "baseline": 4.641802661630919,
+    "ratio": 0.7897294351548534
+   },
+   {
+    "field": "Education",
+    "sample": "Special Education and Teaching, General",
+    "count": 63,
+    "share": 3.3962264150943398,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.755424900468255
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 38,
+    "share": 2.0485175202156336,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.5895887486322755
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 37,
+    "share": 1.994609164420485,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.8715102006887114
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 30,
+    "share": 1.6172506738544474,
+    "baseline": 1.189848544779452,
+    "ratio": 1.3592071704842212
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "American/United States Studies/Civilization",
+    "count": 27,
+    "share": 1.4555256064690028,
+    "baseline": 0.2993888201293813,
+    "ratio": 4.861656510219705
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 27,
+    "share": 1.4555256064690028,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.932250566799019
+   },
+   {
+    "field": "Legal Professions And Studies",
+    "sample": "Legal Studies",
+    "count": 23,
+    "share": 1.2398921832884098,
+    "baseline": 0.2248223240146479,
+    "ratio": 5.51498695124078
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Speech Communication and Rhetoric",
+    "count": 20,
+    "share": 1.0781671159029649,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.2775415540329738
+   },
+   {
+    "field": "Family And Consumer Sciences/Human Sciences",
+    "sample": "Child Development",
+    "count": 11,
+    "share": 0.5929919137466307,
+    "baseline": 0.8741275694435584,
+    "ratio": 0.6783814336437305
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 11,
+    "share": 0.5929919137466307,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.3924155233050585
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "French Language and Literature",
+    "count": 10,
+    "share": 0.5390835579514824,
+    "baseline": 0.6216426575478801,
+    "ratio": 0.8671920297071334
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architectural History and Criticism, General",
+    "count": 9,
+    "share": 0.48517520215633425,
+    "baseline": 0.5255891697395787,
+    "ratio": 0.923107305267974
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 8,
+    "share": 0.431266846361186,
+    "baseline": 0.546259553672821,
+    "ratio": 0.7894907163847807
+   }
+  ]
+ },
+ "211440": {
+  "total": 1678,
+  "areas": [
+   {
+    "field": "Engineering",
+    "sample": "Electrical and Electronics Engineering",
+    "count": 389,
+    "share": 23.182359952324195,
+    "baseline": 5.933369910555931,
+    "ratio": 3.9071152316124698
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 279,
+    "share": 16.626936829559,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.670074010620087
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Statistics, General",
+    "count": 193,
+    "share": 11.501787842669845,
+    "baseline": 1.189848544779452,
+    "ratio": 9.666598234821384
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Business Administration and Management, General",
+    "count": 175,
+    "share": 10.429082240762813,
+    "baseline": 18.64218544651857,
+    "ratio": 0.5594345293196537
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Systems Science and Theory",
+    "count": 160,
+    "share": 9.535160905840286,
+    "baseline": 2.762788205121662,
+    "ratio": 3.451281892750225
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Drama and Dramatics/Theatre Arts, General",
+    "count": 137,
+    "share": 8.164481525625744,
+    "baseline": 4.641802661630919,
+    "ratio": 1.7589031936047699
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Materials Science",
+    "count": 89,
+    "share": 5.303933253873659,
+    "baseline": 1.2887091217638729,
+    "ratio": 4.115694662434062
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 63,
+    "share": 3.7544696066746126,
+    "baseline": 6.141604889438965,
+    "ratio": 0.6113173468926268
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 55,
+    "share": 3.2777115613825982,
+    "baseline": 6.575223610171871,
+    "ratio": 0.4984943107200155
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architectural and Building Sciences/Technology",
+    "count": 51,
+    "share": 3.0393325387365913,
+    "baseline": 0.5255891697395787,
+    "ratio": 5.782715310215645
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences/Liberal Studies",
+    "count": 36,
+    "share": 2.1454112038140645,
+    "baseline": 1.9081061079708572,
+    "ratio": 1.1243668236540394
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 18,
+    "share": 1.0727056019070322,
+    "baseline": 6.951475635741901,
+    "ratio": 0.15431336569628168
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Applied and Professional Ethics",
+    "count": 13,
+    "share": 0.7747318235995232,
+    "baseline": 0.546259553672821,
+    "ratio": 1.4182485567356218
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "Creative Writing",
+    "count": 8,
+    "share": 0.4767580452920143,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.3053590785171377
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 5,
+    "share": 0.29797377830750893,
+    "baseline": 0.6216426575478801,
+    "ratio": 0.4793329008065353
+   },
+   {
+    "field": "Engineering/Engineering-Related Technologies/Technicians",
+    "sample": "Applied Engineering Technologies/Technicians",
+    "count": 3,
+    "share": 0.17878426698450536,
+    "baseline": 0.8940323836014954,
+    "ratio": 0.19997515779495117
+   },
+   {
+    "field": "History",
+    "sample": "History, Other",
+    "count": 3,
+    "share": 0.17878426698450536,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.16775044723178623
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Digital Communication and Media/Multimedia",
+    "count": 1,
+    "share": 0.05959475566150179,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.0153408695688667
+   }
+  ]
+ },
+ "170976": {
+  "total": 8444,
+  "areas": [
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer and Information Sciences, General",
+    "count": 1354,
+    "share": 16.035054476551398,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.5750252530341013
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 1164,
+    "share": 13.78493604926575,
+    "baseline": 5.933369910555931,
+    "ratio": 2.3232895061441
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Economics, General",
+    "count": 1047,
+    "share": 12.39933680720038,
+    "baseline": 6.141604889438965,
+    "ratio": 2.0189082545056163
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 800,
+    "share": 9.474182851729038,
+    "baseline": 6.575223610171871,
+    "ratio": 1.4408913541848947
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Business Administration and Management, General",
+    "count": 655,
+    "share": 7.7569872098531505,
+    "baseline": 18.64218544651857,
+    "ratio": 0.41609859702912505
+   },
+   {
+    "field": "Psychology",
+    "sample": "Behavioral Neuroscience",
+    "count": 646,
+    "share": 7.650402652771199,
+    "baseline": 6.951475635741901,
+    "ratio": 1.1005436908151809
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Art/Art Studies, General",
+    "count": 399,
+    "share": 4.7252486972998575,
+    "baseline": 4.641802661630919,
+    "ratio": 1.0179770752338748
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 363,
+    "share": 4.298910468972051,
+    "baseline": 2.762788205121662,
+    "ratio": 1.5560043513298354
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Registered Nursing/Registered Nurse",
+    "count": 362,
+    "share": 4.28706774040739,
+    "baseline": 12.738978985109668,
+    "ratio": 0.33653150267525017
+   },
+   {
+    "field": "Parks, Recreation, Leisure, Fitness, And Kinesiology",
+    "sample": "Sport and Fitness Administration/Management",
+    "count": 318,
+    "share": 3.765987683562293,
+    "baseline": 2.621310910645248,
+    "ratio": 1.4366810393488492
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 245,
+    "share": 2.901468498342018,
+    "baseline": 1.189848544779452,
+    "ratio": 2.4385191805061446
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Communication and Media Studies, Other",
+    "count": 211,
+    "share": 2.498815727143534,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.6432446231423266
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Geology/Earth Science, General",
+    "count": 150,
+    "share": 1.7764092846991948,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.3784408402943564
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 109,
+    "share": 1.2908574135480815,
+    "baseline": 1.080321028925778,
+    "ratio": 1.1948831680446426
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Spanish Language and Literature",
+    "count": 89,
+    "share": 1.0540028422548555,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.6955124128908003
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 87,
+    "share": 1.030317385125533,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.6599086694161959
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 78,
+    "share": 0.9237328280435813,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.8667238881843164
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 77,
+    "share": 0.91189009947892,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.6034480779389133
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 72,
+    "share": 0.8526764566556134,
+    "baseline": 0.5255891697395787,
+    "ratio": 1.6223250130479316
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Asian Studies/Civilization",
+    "count": 67,
+    "share": 0.793462813832307,
+    "baseline": 0.2993888201293813,
+    "ratio": 2.6502753626184536
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "General Studies",
+    "count": 58,
+    "share": 0.6868782567503553,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.35997906713940775
+   },
+   {
+    "field": "Education",
+    "sample": "Secondary Education and Teaching",
+    "count": 51,
+    "share": 0.6039791567977262,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.13434348557593118
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 37,
+    "share": 0.438180956892468,
+    "baseline": 0.546259553672821,
+    "ratio": 0.8021479055996776
+   },
+   {
+    "field": "Engineering/Engineering-Related Technologies/Technicians",
+    "sample": "Audio Engineering Technology/Technician",
+    "count": 5,
+    "share": 0.05921364282330649,
+    "baseline": 0.8940323836014954,
+    "ratio": 0.06623210065923102
+   }
+  ]
+ },
+ "152080": {
+  "total": 2357,
+  "areas": [
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Finance, General",
+    "count": 585,
+    "share": 24.819686041578276,
+    "baseline": 18.64218544651857,
+    "ratio": 1.3313721244100891
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 331,
+    "share": 14.043275350021213,
+    "baseline": 5.933369910555931,
+    "ratio": 2.3668295693206525
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 330,
+    "share": 14.000848536274926,
+    "baseline": 6.141604889438965,
+    "ratio": 2.2796726243901864
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Neuroscience",
+    "count": 303,
+    "share": 12.855324565125159,
+    "baseline": 6.575223610171871,
+    "ratio": 1.9551159515302223
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer and Information Sciences, General",
+    "count": 179,
+    "share": 7.59439966058549,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.219563733708439
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics and Statistics, Other",
+    "count": 85,
+    "share": 3.6062791684344506,
+    "baseline": 1.189848544779452,
+    "ratio": 3.030872445284961
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Biological and Physical Sciences",
+    "count": 78,
+    "share": 3.309291472210437,
+    "baseline": 2.762788205121662,
+    "ratio": 1.1978086000496406
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 66,
+    "share": 2.800169707254985,
+    "baseline": 6.951475635741901,
+    "ratio": 0.40281658945297233
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Pre-Medicine/Pre-Medical Studies",
+    "count": 62,
+    "share": 2.6304624522698346,
+    "baseline": 12.738978985109668,
+    "ratio": 0.2064892685155167
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Drama and Dramatics/Theatre Arts, General",
+    "count": 55,
+    "share": 2.333474756045821,
+    "baseline": 4.641802661630919,
+    "ratio": 0.5027087375631656
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 44,
+    "share": 1.8667798048366568,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.4485656796481514
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architecture",
+    "count": 42,
+    "share": 1.7819261773440815,
+    "baseline": 0.5255891697395787,
+    "ratio": 3.3903403645607812
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 37,
+    "share": 1.5697921086126432,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.005437194994432
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences/Liberal Studies",
+    "count": 29,
+    "share": 1.230377598642342,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.6448161312951123
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 28,
+    "share": 1.1879507848960542,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.1146354140486838
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "American/United States Studies/Civilization",
+    "count": 23,
+    "share": 0.9758167161646161,
+    "baseline": 0.2993888201293813,
+    "ratio": 3.2593625765414873
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Chinese Language and Literature",
+    "count": 23,
+    "share": 0.9758167161646161,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.5697389880125092
+   },
+   {
+    "field": "Theology And Religious Vocations",
+    "sample": "Theology/Theological Studies",
+    "count": 20,
+    "share": 0.8485362749257531,
+    "baseline": 0.2982149464739132,
+    "ratio": 2.8453847969688537
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 19,
+    "share": 0.8061094611794655,
+    "baseline": 1.080321028925778,
+    "ratio": 0.7461758492112515
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 18,
+    "share": 0.7636826474331778,
+    "baseline": 0.546259553672821,
+    "ratio": 1.3980215857068214
+   }
+  ]
+ },
+ "179867": {
+  "total": 1994,
+  "areas": [
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 292,
+    "share": 14.643931795386159,
+    "baseline": 5.933369910555931,
+    "ratio": 2.4680631776106616
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 246,
+    "share": 12.337011033099298,
+    "baseline": 6.575223610171871,
+    "ratio": 1.8762876769717676
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 237,
+    "share": 11.885656970912738,
+    "baseline": 6.141604889438965,
+    "ratio": 1.9352689052581649
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 235,
+    "share": 11.785356068204614,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.8925778852827642
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Finance, General",
+    "count": 222,
+    "share": 11.133400200601805,
+    "baseline": 18.64218544651857,
+    "ratio": 0.5972153979769024
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "International/Globalization Studies",
+    "count": 182,
+    "share": 9.127382146439318,
+    "baseline": 2.762788205121662,
+    "ratio": 3.3036850705815812
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 167,
+    "share": 8.375125376128386,
+    "baseline": 6.951475635741901,
+    "ratio": 1.204798206163107
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Design and Visual Communications, General",
+    "count": 105,
+    "share": 5.2657973921765295,
+    "baseline": 4.641802661630919,
+    "ratio": 1.1344293965151822
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Architectural and Building Sciences/Technology",
+    "count": 52,
+    "share": 2.6078234704112337,
+    "baseline": 0.5255891697395787,
+    "ratio": 4.961714625328695
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, Other",
+    "count": 51,
+    "share": 2.5576730190571717,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.9846782923026505
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 37,
+    "share": 1.855566700100301,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.1884731537622248
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Ethnic, Cultural Minority, Gender, and Group Studies, Other",
+    "count": 34,
+    "share": 1.7051153460381143,
+    "baseline": 0.2993888201293813,
+    "ratio": 5.695320704698481
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 32,
+    "share": 1.60481444332999,
+    "baseline": 1.080321028925778,
+    "ratio": 1.48549773665495
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 28,
+    "share": 1.4042126379137412,
+    "baseline": 1.189848544779452,
+    "ratio": 1.1801608230516627
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 22,
+    "share": 1.103309929789368,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.0352182397205985
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Classics and Classical Languages, Literatures, and Linguistics, General",
+    "count": 18,
+    "share": 0.9027081243731193,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.452133494078294
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 12,
+    "share": 0.6018054162487463,
+    "baseline": 0.546259553672821,
+    "ratio": 1.1016840112039379
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Health/Health Care Administration/Management",
+    "count": 11,
+    "share": 0.551654964894684,
+    "baseline": 12.738978985109668,
+    "ratio": 0.043304488180685614
+   },
+   {
+    "field": "Education",
+    "sample": "Education, General",
+    "count": 9,
+    "share": 0.45135406218655966,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.1003949842648383
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Public Relations, Advertising, and Applied Communication",
+    "count": 1,
+    "share": 0.05015045135406219,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.012909718724452518
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Humanities/Humanistic Studies",
+    "count": 1,
+    "share": 0.05015045135406219,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.026282841999491224
+   }
+  ]
+ },
+ "131496": {
+  "total": 1835,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "International Relations and Affairs",
+    "count": 760,
+    "share": 41.416893732970024,
+    "baseline": 6.141604889438965,
+    "ratio": 6.743659756457152
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Finance, General",
+    "count": 360,
+    "share": 19.618528610354222,
+    "baseline": 18.64218544651857,
+    "ratio": 1.0523727846521334
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biomedical Sciences, General",
+    "count": 134,
+    "share": 7.302452316076295,
+    "baseline": 6.575223610171871,
+    "ratio": 1.110601364914708
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Biological and Physical Sciences",
+    "count": 96,
+    "share": 5.231607629427793,
+    "baseline": 2.762788205121662,
+    "ratio": 1.8935970624637202
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Health/Health Care Administration/Management",
+    "count": 84,
+    "share": 4.577656675749319,
+    "baseline": 12.738978985109668,
+    "ratio": 0.3593425094036224
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 81,
+    "share": 4.4141689373297,
+    "baseline": 6.951475635741901,
+    "ratio": 0.6349973974782687
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 66,
+    "share": 3.5967302452316074,
+    "baseline": 0.6216426575478801,
+    "ratio": 5.785848512100508
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 55,
+    "share": 2.997275204359673,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.9197267953914603
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 40,
+    "share": 2.1798365122615806,
+    "baseline": 6.2271445523330735,
+    "ratio": 0.3500539442985756
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 33,
+    "share": 1.7983651226158037,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.6873775231631114
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 32,
+    "share": 1.7438692098092643,
+    "baseline": 1.189848544779452,
+    "ratio": 1.4656228454122322
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 24,
+    "share": 1.3079019073569482,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.0148930315374862
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "American/United States Studies/Civilization",
+    "count": 22,
+    "share": 1.1989100817438691,
+    "baseline": 0.2993888201293813,
+    "ratio": 4.00452522317219
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences/Liberal Studies",
+    "count": 18,
+    "share": 0.9809264305177112,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.5140837956652529
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 15,
+    "share": 0.8174386920980926,
+    "baseline": 0.546259553672821,
+    "ratio": 1.4964290996870926
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Art History, Criticism and Conservation",
+    "count": 15,
+    "share": 0.8174386920980926,
+    "baseline": 4.641802661630919,
+    "ratio": 0.17610371480352457
+   }
+  ]
+ },
+ "139658": {
+  "total": 2034,
+  "areas": [
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Science",
+    "count": 500,
+    "share": 24.582104228121928,
+    "baseline": 18.64218544651857,
+    "ratio": 1.3186278131737303
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 376,
+    "share": 18.485742379547688,
+    "baseline": 6.575223610171871,
+    "ratio": 2.8114241393935635
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 228,
+    "share": 11.2094395280236,
+    "baseline": 6.141604889438965,
+    "ratio": 1.8251645506045537
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Registered Nursing/Registered Nurse",
+    "count": 160,
+    "share": 7.866273352999016,
+    "baseline": 12.738978985109668,
+    "ratio": 0.6174963756666639
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Statistics, General",
+    "count": 141,
+    "share": 6.932153392330384,
+    "baseline": 1.189848544779452,
+    "ratio": 5.826080489609972
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 121,
+    "share": 5.948869223205507,
+    "baseline": 1.2887091217638729,
+    "ratio": 4.616145818121635
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 115,
+    "share": 5.653883972468043,
+    "baseline": 6.951475635741901,
+    "ratio": 0.813335796416789
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 73,
+    "share": 3.5889872173058013,
+    "baseline": 6.2271445523330735,
+    "ratio": 0.576345576555011
+   },
+   {
+    "field": "Parks, Recreation, Leisure, Fitness, And Kinesiology",
+    "sample": "Sports, Kinesiology, and Physical Education/Fitness, General",
+    "count": 62,
+    "share": 3.048180924287119,
+    "baseline": 2.621310910645248,
+    "ratio": 1.1628460065184694
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Film/Cinema/Media Studies",
+    "count": 62,
+    "share": 3.048180924287119,
+    "baseline": 4.641802661630919,
+    "ratio": 0.656680420622648
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "Creative Writing",
+    "count": 44,
+    "share": 2.1632251720747298,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.3855255337436891
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 39,
+    "share": 1.9174041297935103,
+    "baseline": 0.546259553672821,
+    "ratio": 3.5100605873191344
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 32,
+    "share": 1.5732546705998034,
+    "baseline": 1.080321028925778,
+    "ratio": 1.4562844085004771
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Mathematics and Computer Science",
+    "count": 25,
+    "share": 1.2291052114060963,
+    "baseline": 2.762788205121662,
+    "ratio": 0.4448785502730824
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 23,
+    "share": 1.1307767944936087,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.8190141567086944
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 18,
+    "share": 0.8849557522123894,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.8303399718434727
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Women's Studies",
+    "count": 12,
+    "share": 0.5899705014749262,
+    "baseline": 0.2993888201293813,
+    "ratio": 1.9705829403381518
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Humanities/Humanistic Studies",
+    "count": 3,
+    "share": 0.14749262536873156,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.07729791585101106
+   }
+  ]
+ },
+ "193900": {
+  "total": 7932,
+  "areas": [
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Cinematography and Film/Video Production",
+    "count": 1319,
+    "share": 16.62884518406455,
+    "baseline": 4.641802661630919,
+    "ratio": 3.5824110579965773
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 1069,
+    "share": 13.477054967221381,
+    "baseline": 6.141604889438965,
+    "ratio": 2.194386517829627
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Science",
+    "count": 1016,
+    "share": 12.808875441250631,
+    "baseline": 18.64218544651857,
+    "ratio": 0.6870908712928123
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer and Information Sciences, General",
+    "count": 748,
+    "share": 9.430156328794755,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.5143628431207101
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences/Liberal Studies",
+    "count": 649,
+    "share": 8.18204740292486,
+    "baseline": 1.9081061079708572,
+    "ratio": 4.288046334921028
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Registered Nursing/Registered Nurse",
+    "count": 510,
+    "share": 6.42965204236006,
+    "baseline": 12.738978985109668,
+    "ratio": 0.5047227136394172
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 508,
+    "share": 6.404437720625316,
+    "baseline": 6.951475635741901,
+    "ratio": 0.9213062170132741
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Digital Communication and Media/Multimedia",
+    "count": 382,
+    "share": 4.815935451336359,
+    "baseline": 3.8847051918390263,
+    "ratio": 1.2397170991131212
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 333,
+    "share": 4.1981845688350985,
+    "baseline": 6.575223610171871,
+    "ratio": 0.6384854444099068
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics and Statistics, Other",
+    "count": 307,
+    "share": 3.870398386283409,
+    "baseline": 1.189848544779452,
+    "ratio": 3.252849619613409
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Data Science, General",
+    "count": 276,
+    "share": 3.479576399394856,
+    "baseline": 2.762788205121662,
+    "ratio": 1.2594437723979028
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 262,
+    "share": 3.303076147251639,
+    "baseline": 5.933369910555931,
+    "ratio": 0.5566947952082352
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Acoustics",
+    "count": 101,
+    "share": 1.2733232476046394,
+    "baseline": 1.2887091217638729,
+    "ratio": 0.9880610186585981
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Literature (British and Commonwealth)",
+    "count": 92,
+    "share": 1.1598587997982854,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.7428787365286442
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 67,
+    "share": 0.8446797781139688,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.7925496629887712
+   },
+   {
+    "field": "Engineering/Engineering-Related Technologies/Technicians",
+    "sample": "Engineering/Industrial Management",
+    "count": 66,
+    "share": 0.8320726172465961,
+    "baseline": 0.8940323836014954,
+    "ratio": 0.9306962840593063
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Social Work",
+    "count": 63,
+    "share": 0.794251134644478,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.5255998731381019
+   },
+   {
+    "field": "Education",
+    "sample": "Early Childhood Education and Teaching",
+    "count": 62,
+    "share": 0.7816439737771054,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.17386158898825332
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 52,
+    "share": 0.6555723651033787,
+    "baseline": 0.546259553672821,
+    "ratio": 1.2001114867384635
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Comparative Literature",
+    "count": 27,
+    "share": 0.340393343419062,
+    "baseline": 0.6216426575478801,
+    "ratio": 0.5475707615718831
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "East Asian Studies",
+    "count": 18,
+    "share": 0.22692889561270801,
+    "baseline": 0.2993888201293813,
+    "ratio": 0.7579738465672845
+   },
+   {
+    "field": "Communications Technologies/Technicians And Support Services",
+    "sample": "Animation, Interactive Technology, Video Graphics, and Special Effects",
+    "count": 5,
+    "share": 0.06303580433686334,
+    "baseline": 0.2525359498806987,
+    "ratio": 0.24961121126177194
+   }
+  ]
+ },
+ "123961": {
+  "total": 5760,
+  "areas": [
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Science",
+    "count": 1346,
+    "share": 23.368055555555557,
+    "baseline": 18.64218544651857,
+    "ratio": 1.2535040820506127
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Cinematography and Film/Video Production",
+    "count": 681,
+    "share": 11.822916666666666,
+    "baseline": 4.641802661630919,
+    "ratio": 2.5470528431539634
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 549,
+    "share": 9.53125,
+    "baseline": 6.141604889438965,
+    "ratio": 1.5519152032052455
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 446,
+    "share": 7.743055555555555,
+    "baseline": 5.933369910555931,
+    "ratio": 1.3050013183536815
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 415,
+    "share": 7.204861111111111,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.157008810468632
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Human Biology",
+    "count": 402,
+    "share": 6.979166666666667,
+    "baseline": 2.762788205121662,
+    "ratio": 2.52613162808813
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Speech Communication and Rhetoric",
+    "count": 396,
+    "share": 6.875,
+    "baseline": 3.8847051918390263,
+    "ratio": 1.7697610656383844
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Neuroscience",
+    "count": 278,
+    "share": 4.826388888888889,
+    "baseline": 6.575223610171871,
+    "ratio": 0.734026578415138
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 223,
+    "share": 3.8715277777777777,
+    "baseline": 6.951475635741901,
+    "ratio": 0.5569361068996376
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Real Estate Development",
+    "count": 183,
+    "share": 3.1770833333333335,
+    "baseline": 0.5255891697395787,
+    "ratio": 6.044803653217453
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Computational and Applied Mathematics",
+    "count": 162,
+    "share": 2.8125,
+    "baseline": 1.189848544779452,
+    "ratio": 2.363746219920216
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Behavioral Aspects of Health",
+    "count": 133,
+    "share": 2.3090277777777777,
+    "baseline": 12.738978985109668,
+    "ratio": 0.1812568951151229
+   },
+   {
+    "field": "History",
+    "sample": "History, Other",
+    "count": 78,
+    "share": 1.3541666666666667,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.2705931444146474
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy, Other",
+    "count": 77,
+    "share": 1.3368055555555556,
+    "baseline": 0.546259553672821,
+    "ratio": 2.4471984912070344
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "Creative Writing",
+    "count": 70,
+    "share": 1.2152777777777777,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.7783740747097004
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 64,
+    "share": 1.1111111111111112,
+    "baseline": 1.080321028925778,
+    "ratio": 1.0285008635034618
+   },
+   {
+    "field": "Homeland Security, Law Enforcement, Firefighting And Related Protective Services",
+    "sample": "Cyber/Computer Forensics and Counterterrorism",
+    "count": 49,
+    "share": 0.8506944444444444,
+    "baseline": 2.6589259056052468,
+    "ratio": 0.3199391313052788
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 45,
+    "share": 0.78125,
+    "baseline": 1.2887091217638729,
+    "ratio": 0.6062267945544555
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 45,
+    "share": 0.78125,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.5169963037861389
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Spanish Language and Literature",
+    "count": 42,
+    "share": 0.7291666666666666,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.1729675526819923
+   },
+   {
+    "field": "Engineering/Engineering-Related Technologies/Technicians",
+    "sample": "Engineering-Related Fields, Other",
+    "count": 33,
+    "share": 0.5729166666666666,
+    "baseline": 0.8940323836014954,
+    "ratio": 0.6408231705866682
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Ethnic, Cultural Minority, Gender, and Group Studies, Other",
+    "count": 24,
+    "share": 0.4166666666666667,
+    "baseline": 0.2993888201293813,
+    "ratio": 1.3917242016138198
+   },
+   {
+    "field": "Communications Technologies/Technicians And Support Services",
+    "sample": "Animation, Interactive Technology, Video Graphics, and Special Effects",
+    "count": 14,
+    "share": 0.24305555555555555,
+    "baseline": 0.2525359498806987,
+    "ratio": 0.962459228756849
+   },
+   {
+    "field": "Legal Professions And Studies",
+    "sample": "Advanced Legal Research/Studies, General",
+    "count": 4,
+    "share": 0.06944444444444445,
+    "baseline": 0.2248223240146479,
+    "ratio": 0.3088858935553033
+   },
+   {
+    "field": "Parks, Recreation, Leisure, Fitness, And Kinesiology",
+    "sample": "Exercise Science and Kinesiology",
+    "count": 1,
+    "share": 0.017361111111111112,
+    "baseline": 2.621310910645248,
+    "ratio": 0.006623064452448944
+   }
+  ]
+ },
+ "110644": {
+  "total": 8157,
+  "areas": [
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 1533,
+    "share": 18.793674144906216,
+    "baseline": 6.575223610171871,
+    "ratio": 2.8582562752439937
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 1055,
+    "share": 12.933676596788034,
+    "baseline": 6.141604889438965,
+    "ratio": 2.1059115377201554
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 875,
+    "share": 10.726982959421356,
+    "baseline": 6.951475635741901,
+    "ratio": 1.5431231470145994
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 700,
+    "share": 8.581586367537085,
+    "baseline": 5.933369910555931,
+    "ratio": 1.4463258648798836
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Sciences and Quantitative Methods, Other",
+    "count": 483,
+    "share": 5.921294593600589,
+    "baseline": 18.64218544651857,
+    "ratio": 0.3176287785886386
+   },
+   {
+    "field": "Agricultural/Animal/Plant/Veterinary Science And Related Fields",
+    "sample": "Animal Sciences, General",
+    "count": 468,
+    "share": 5.737403457153365,
+    "baseline": 1.0414811223252907,
+    "ratio": 5.50888857624572
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Design and Visual Communications, General",
+    "count": 407,
+    "share": 4.989579502267991,
+    "baseline": 4.641802661630919,
+    "ratio": 1.0749227974536253
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 401,
+    "share": 4.916023047689102,
+    "baseline": 6.2271445523330735,
+    "ratio": 0.7894506071562535
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 365,
+    "share": 4.474684320215766,
+    "baseline": 1.080321028925778,
+    "ratio": 4.141995018522585
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 329,
+    "share": 4.03334559274243,
+    "baseline": 2.762788205121662,
+    "ratio": 1.4598822976243369
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Statistics, General",
+    "count": 323,
+    "share": 3.9597891381635404,
+    "baseline": 1.189848544779452,
+    "ratio": 3.3279774602720713
+   },
+   {
+    "field": "Family And Consumer Sciences/Human Sciences",
+    "sample": "Human Development and Family Studies, General",
+    "count": 269,
+    "share": 3.2977810469535367,
+    "baseline": 0.8741275694435584,
+    "ratio": 3.7726542008654396
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Communication, General",
+    "count": 258,
+    "share": 3.1629275468922398,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.8142001492254562
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 135,
+    "share": 1.6550202280250093,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.0600250100601813
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 125,
+    "share": 1.5324261370601937,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.1891171647506789
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 107,
+    "share": 1.3117567733235258,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.2308006129164433
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Spanish Language and Literature",
+    "count": 96,
+    "share": 1.1769032732622287,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.8932151115636422
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Hispanic-American, Puerto Rican, and Mexican-American/Chicano Studies",
+    "count": 83,
+    "share": 1.0175309550079685,
+    "baseline": 0.2993888201293813,
+    "ratio": 3.3986938943419505
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Pharmaceutical Sciences",
+    "count": 61,
+    "share": 0.7478239548853746,
+    "baseline": 12.738978985109668,
+    "ratio": 0.05870360220858286
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 52,
+    "share": 0.6374892730170406,
+    "baseline": 0.546259553672821,
+    "ratio": 1.1670080069645081
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Administration and Social Service Professions, Other",
+    "count": 29,
+    "share": 0.35552286379796494,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.23526912831361377
+   },
+   {
+    "field": "Education",
+    "sample": "Agricultural Teacher Education",
+    "count": 3,
+    "share": 0.036778227289444645,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.008180605558583121
+   }
+  ]
+ },
+ "110653": {
+  "total": 8219,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Criminology",
+    "count": 1313,
+    "share": 15.975179462221682,
+    "baseline": 6.141604889438965,
+    "ratio": 2.601140866240422
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 1034,
+    "share": 12.580605913128117,
+    "baseline": 6.951475635741901,
+    "ratio": 1.809774869733172
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Business/Managerial Economics",
+    "count": 965,
+    "share": 11.741087723567343,
+    "baseline": 18.64218544651857,
+    "ratio": 0.6298128380522033
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 956,
+    "share": 11.63158535101594,
+    "baseline": 6.575223610171871,
+    "ratio": 1.769002248535225
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 842,
+    "share": 10.244555298698138,
+    "baseline": 5.933369910555931,
+    "ratio": 1.726599799630269
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 773,
+    "share": 9.405037109137364,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.5103290167904735
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Public Health, Other",
+    "count": 506,
+    "share": 6.156466723445675,
+    "baseline": 12.738978985109668,
+    "ratio": 0.48327787734337596
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Film/Cinema/Media Studies",
+    "count": 362,
+    "share": 4.404428762623191,
+    "baseline": 4.641802661630919,
+    "ratio": 0.9488616995785154
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Human Biology",
+    "count": 326,
+    "share": 3.966419272417569,
+    "baseline": 2.762788205121662,
+    "ratio": 1.4356581025880353
+   },
+   {
+    "field": "Education",
+    "sample": "Education, General",
+    "count": 259,
+    "share": 3.1512349434237743,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.7009312844714641
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 240,
+    "share": 2.9200632680374743,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.265882361444564
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 205,
+    "share": 2.4942207081153427,
+    "baseline": 1.189848544779452,
+    "ratio": 2.0962505850504414
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 146,
+    "share": 1.7763718213894635,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.1377495730587135
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 70,
+    "share": 0.8516851198442633,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.799122664227019
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 59,
+    "share": 0.7178488867258791,
+    "baseline": 1.080321028925778,
+    "ratio": 0.664477379876309
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Spanish Language and Literature",
+    "count": 48,
+    "share": 0.5840126536074949,
+    "baseline": 0.6216426575478801,
+    "ratio": 0.9394668247368676
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Hispanic-American, Puerto Rican, and Mexican-American/Chicano Studies",
+    "count": 43,
+    "share": 0.5231780021900474,
+    "baseline": 0.2993888201293813,
+    "ratio": 1.7474867697596568
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 39,
+    "share": 0.47451028105608956,
+    "baseline": 0.546259553672821,
+    "ratio": 0.8686535143700109
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Journalism, Other",
+    "count": 33,
+    "share": 0.4015086993551527,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.10335628561947008
+   }
+  ]
+ },
+ "110671": {
+  "total": 5399,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 922,
+    "share": 17.07723652528246,
+    "baseline": 6.141604889438965,
+    "ratio": 2.780582084439897
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 918,
+    "share": 17.003148731246526,
+    "baseline": 6.575223610171871,
+    "ratio": 2.5859422795815883
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Business Administration and Management, General",
+    "count": 815,
+    "share": 15.095388034821264,
+    "baseline": 18.64218544651857,
+    "ratio": 0.8097434755236987
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 586,
+    "share": 10.853861826264122,
+    "baseline": 6.951475635741901,
+    "ratio": 1.5613752237665346
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 390,
+    "share": 7.223559918503427,
+    "baseline": 5.933369910555931,
+    "ratio": 1.2174464136564527
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 386,
+    "share": 7.149472124467494,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.1481140455923509
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Cinematography and Film/Video Production",
+    "count": 270,
+    "share": 5.000926097425449,
+    "baseline": 4.641802661630919,
+    "ratio": 1.077367234665756
+   },
+   {
+    "field": "Education",
+    "sample": "Social and Philosophical Foundations of Education",
+    "count": 160,
+    "share": 2.963511761437303,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.6591758922404151
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 156,
+    "share": 2.8894239674013704,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.8506490846748032
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 151,
+    "share": 2.7968142248564547,
+    "baseline": 1.189848544779452,
+    "ratio": 2.350563218426146
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 117,
+    "share": 2.167067975551028,
+    "baseline": 1.2887091217638729,
+    "ratio": 1.681580380671888
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 106,
+    "share": 1.9633265419522135,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.8421582112874821
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Public Policy Analysis, General",
+    "count": 95,
+    "share": 1.7595851083533989,
+    "baseline": 1.5111326604825641,
+    "ratio": 1.164414716436275
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 84,
+    "share": 1.555843674754584,
+    "baseline": 0.6216426575478801,
+    "ratio": 2.502794259473338
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences/Liberal Studies",
+    "count": 83,
+    "share": 1.537321726245601,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.8056793696239668
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Science",
+    "count": 49,
+    "share": 0.9075754769401742,
+    "baseline": 1.080321028925778,
+    "ratio": 0.8400979455547819
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Sustainability Studies",
+    "count": 46,
+    "share": 0.8520096314132247,
+    "baseline": 2.762788205121662,
+    "ratio": 0.3083876027245837
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Ethnic, Cultural Minority, Gender, and Group Studies, Other",
+    "count": 35,
+    "share": 0.64826819781441,
+    "baseline": 0.2993888201293813,
+    "ratio": 2.165305296083735
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 30,
+    "share": 0.5556584552694943,
+    "baseline": 0.546259553672821,
+    "ratio": 1.0172059262551638
+   }
+  ]
+ },
+ "110680": {
+  "total": 8923,
+  "areas": [
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Anatomy",
+    "count": 1842,
+    "share": 20.64328140759834,
+    "baseline": 6.575223610171871,
+    "ratio": 3.1395557978687125
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 1483,
+    "share": 16.619970861817773,
+    "baseline": 2.762788205121662,
+    "ratio": 6.015651446248265
+   },
+   {
+    "field": "Engineering",
+    "sample": "Computer Engineering, General",
+    "count": 1033,
+    "share": 11.576823938137398,
+    "baseline": 5.933369910555931,
+    "ratio": 1.9511380737515318
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Political Science and Government, General",
+    "count": 842,
+    "share": 9.43628824386417,
+    "baseline": 6.141604889438965,
+    "ratio": 1.5364531606536114
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 810,
+    "share": 9.077664462624679,
+    "baseline": 6.951475635741901,
+    "ratio": 1.3058615088788783
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 649,
+    "share": 7.273338563263477,
+    "baseline": 6.2271445523330735,
+    "ratio": 1.1680054159877233
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Sciences and Quantitative Methods, Other",
+    "count": 429,
+    "share": 4.807800067241959,
+    "baseline": 18.64218544651857,
+    "ratio": 0.2578989507981649
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, Other",
+    "count": 352,
+    "share": 3.944861593634428,
+    "baseline": 1.189848544779452,
+    "ratio": 3.3154317084664244
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Public Health, Other",
+    "count": 317,
+    "share": 3.5526168329037318,
+    "baseline": 12.738978985109668,
+    "ratio": 0.2788776743455118
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, Other",
+    "count": 268,
+    "share": 3.0034741678807575,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.3306067421714713
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Drama and Dramatics/Theatre Arts, General",
+    "count": 228,
+    "share": 2.5551944413313907,
+    "baseline": 4.641802661630919,
+    "ratio": 0.5504745952370176
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Communication, General",
+    "count": 220,
+    "share": 2.4655384960215176,
+    "baseline": 3.8847051918390263,
+    "ratio": 0.6346784052496728
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 79,
+    "share": 0.8853524599349994,
+    "baseline": 1.080321028925778,
+    "ratio": 0.819527192593255
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature/Letters, Other",
+    "count": 69,
+    "share": 0.7732825282976578,
+    "baseline": 1.5613029997575696,
+    "ratio": 0.49528024247550206
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 65,
+    "share": 0.7284545556427211,
+    "baseline": 1.0657752031949779,
+    "ratio": 0.683497376800438
+   },
+   {
+    "field": "Architecture And Related Services",
+    "sample": "Real Estate Development",
+    "count": 64,
+    "share": 0.7172475624789869,
+    "baseline": 0.5255891697395787,
+    "ratio": 1.3646543798350563
+   },
+   {
+    "field": "Education",
+    "sample": "Education, General",
+    "count": 59,
+    "share": 0.6612125966603161,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.1470739576726956
+   },
+   {
+    "field": "Family And Consumer Sciences/Human Sciences",
+    "sample": "Human Development and Family Studies, General",
+    "count": 52,
+    "share": 0.5827636445141768,
+    "baseline": 0.8741275694435584,
+    "ratio": 0.6666803163354584
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Ethnic, Cultural Minority, Gender, and Group Studies, Other",
+    "count": 30,
+    "share": 0.33620979491202513,
+    "baseline": 0.2993888201293813,
+    "ratio": 1.122987140156842
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 19,
+    "share": 0.21293287011094925,
+    "baseline": 0.546259553672821,
+    "ratio": 0.3898016404093578
+   },
+   {
+    "field": "Liberal Arts And Sciences, General Studies And Humanities",
+    "sample": "Liberal Arts and Sciences, General Studies and Humanities, Other",
+    "count": 7,
+    "share": 0.07844895214613919,
+    "baseline": 1.9081061079708572,
+    "ratio": 0.04111351660079553
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Spanish Language and Literature",
+    "count": 6,
+    "share": 0.06724195898240502,
+    "baseline": 0.6216426575478801,
+    "ratio": 0.10816818660361308
+   }
+  ]
+ },
+ "110705": {
+  "total": 6429,
+  "areas": [
+   {
+    "field": "Social Sciences",
+    "sample": "Econometrics and Quantitative Economics",
+    "count": 1713,
+    "share": 26.644890340643958,
+    "baseline": 6.141604889438965,
+    "ratio": 4.338424698479417
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 715,
+    "share": 11.121480790169544,
+    "baseline": 6.575223610171871,
+    "ratio": 1.6914224442442711
+   },
+   {
+    "field": "Psychology",
+    "sample": "Experimental Psychology",
+    "count": 661,
+    "share": 10.28153678643646,
+    "baseline": 6.951475635741901,
+    "ratio": 1.4790437779243049
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Statistics, General",
+    "count": 608,
+    "share": 9.457147301291025,
+    "baseline": 1.189848544779452,
+    "ratio": 7.948194198988563
+   },
+   {
+    "field": "Communication, Journalism, And Related Programs",
+    "sample": "Communication, General",
+    "count": 597,
+    "share": 9.286047596826878,
+    "baseline": 3.8847051918390263,
+    "ratio": 2.3904124349860503
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Film/Cinema/Media Studies",
+    "count": 372,
+    "share": 5.786280914605693,
+    "baseline": 4.641802661630919,
+    "ratio": 1.2465590065762633
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 331,
+    "share": 5.1485456525120545,
+    "baseline": 1.080321028925778,
+    "ratio": 4.765755284456079
+   },
+   {
+    "field": "Engineering",
+    "sample": "Mechanical Engineering",
+    "count": 270,
+    "share": 4.199720018665422,
+    "baseline": 5.933369910555931,
+    "ratio": 0.7078136172150317
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physics, General",
+    "count": 261,
+    "share": 4.059729351376575,
+    "baseline": 1.2887091217638729,
+    "ratio": 3.150229390647884
+   },
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 168,
+    "share": 2.613159122725152,
+    "baseline": 6.2271445523330735,
+    "ratio": 0.4196400293527955
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 155,
+    "share": 2.4109503810857054,
+    "baseline": 1.0657752031949779,
+    "ratio": 2.2621565728477875
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Linguistics",
+    "count": 141,
+    "share": 2.1931871208586093,
+    "baseline": 0.6216426575478801,
+    "ratio": 3.528051195054429
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "International/Globalization Studies",
+    "count": 127,
+    "share": 1.9754238606315135,
+    "baseline": 2.762788205121662,
+    "ratio": 0.7150109649988621
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 123,
+    "share": 1.9132057862809146,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.2253904505262505
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 100,
+    "share": 1.5554518587649713,
+    "baseline": 0.546259553672821,
+    "ratio": 2.8474593227830303
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Hispanic-American, Puerto Rican, and Mexican-American/Chicano Studies",
+    "count": 47,
+    "share": 0.7310623736195365,
+    "baseline": 0.2993888201293813,
+    "ratio": 2.441849275813328
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Actuarial Science",
+    "count": 39,
+    "share": 0.6066262249183387,
+    "baseline": 18.64218544651857,
+    "ratio": 0.03254051015953316
+   },
+   {
+    "field": "Legal Professions And Studies",
+    "sample": "Legal Studies",
+    "count": 1,
+    "share": 0.015554518587649712,
+    "baseline": 0.2248223240146479,
+    "ratio": 0.06918582776787008
+   }
+  ]
+ },
+ "110714": {
+  "total": 4658,
+  "areas": [
+   {
+    "field": "Computer And Information Sciences And Support Services",
+    "sample": "Computer Science",
+    "count": 758,
+    "share": 16.273078574495493,
+    "baseline": 6.2271445523330735,
+    "ratio": 2.6132488876299798
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Cell/Cellular and Molecular Biology",
+    "count": 695,
+    "share": 14.920566766852726,
+    "baseline": 6.575223610171871,
+    "ratio": 2.269210547268782
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Political Science and Government, General",
+    "count": 475,
+    "share": 10.197509660798627,
+    "baseline": 6.141604889438965,
+    "ratio": 1.6603981930413905
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Film/Video and Photographic Arts, Other",
+    "count": 469,
+    "share": 10.068699012451695,
+    "baseline": 4.641802661630919,
+    "ratio": 2.1691355161819854
+   },
+   {
+    "field": "Psychology",
+    "sample": "Psychology, General",
+    "count": 448,
+    "share": 9.617861743237441,
+    "baseline": 6.951475635741901,
+    "ratio": 1.3835712368444442
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Business/Managerial Economics",
+    "count": 304,
+    "share": 6.526406182911121,
+    "baseline": 18.64218544651857,
+    "ratio": 0.350088040998966
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Physical Sciences, General",
+    "count": 226,
+    "share": 4.851867754401031,
+    "baseline": 1.2887091217638729,
+    "ratio": 3.7649052625314057
+   },
+   {
+    "field": "Engineering",
+    "sample": "Computer Engineering, General",
+    "count": 207,
+    "share": 4.443967367969085,
+    "baseline": 5.933369910555931,
+    "ratio": 0.7489786470354592
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Comparative Literature",
+    "count": 181,
+    "share": 3.8857878917990556,
+    "baseline": 0.6216426575478801,
+    "ratio": 6.25083855591066
+   },
+   {
+    "field": "Natural Resources And Conservation",
+    "sample": "Environmental Studies",
+    "count": 159,
+    "share": 3.4134821811936455,
+    "baseline": 1.080321028925778,
+    "ratio": 3.1596924338202106
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 142,
+    "share": 3.0485186775440103,
+    "baseline": 2.762788205121662,
+    "ratio": 1.103421055545503
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Hispanic-American, Puerto Rican, and Mexican-American/Chicano Studies",
+    "count": 105,
+    "share": 2.2541863460712754,
+    "baseline": 0.2993888201293813,
+    "ratio": 7.5292936626595655
+   },
+   {
+    "field": "Legal Professions And Studies",
+    "sample": "Legal Studies",
+    "count": 104,
+    "share": 2.23271790468012,
+    "baseline": 0.2248223240146479,
+    "ratio": 9.931032936634226
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Mathematics, General",
+    "count": 96,
+    "share": 2.06097037355088,
+    "baseline": 1.189848544779452,
+    "ratio": 1.732128330612782
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 93,
+    "share": 1.9965650493774152,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.8733453765785864
+   },
+   {
+    "field": "Education",
+    "sample": "Social and Philosophical Foundations of Education",
+    "count": 76,
+    "share": 1.6316015457277802,
+    "baseline": 4.4957829864876935,
+    "ratio": 0.36291821705621524
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 39,
+    "share": 0.8372692142550451,
+    "baseline": 0.546259553672821,
+    "ratio": 1.5327314801646885
+   },
+   {
+    "field": "Agricultural/Animal/Plant/Veterinary Science And Related Fields",
+    "sample": "Agroecology and Sustainable Agriculture",
+    "count": 36,
+    "share": 0.7728638900815801,
+    "baseline": 1.0414811223252907,
+    "ratio": 0.7420815159433951
+   },
+   {
+    "field": "Public Administration And Social Service Professions",
+    "sample": "Community Organization and Advocacy",
+    "count": 26,
+    "share": 0.55817947617003,
+    "baseline": 1.5111326604825641,
+    "ratio": 0.3693782093173616
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "International Public Health/International Health",
+    "count": 19,
+    "share": 0.40790038643194504,
+    "baseline": 12.738978985109668,
+    "ratio": 0.03201986492863608
+   }
+  ]
+ },
+ "445188": {
+  "total": 1632,
+  "areas": [
+   {
+    "field": "Engineering",
+    "sample": "Computer Engineering, General",
+    "count": 384,
+    "share": 23.529411764705884,
+    "baseline": 5.933369910555931,
+    "ratio": 3.965606749521079
+   },
+   {
+    "field": "Psychology",
+    "sample": "Research and Experimental Psychology, Other",
+    "count": 326,
+    "share": 19.975490196078432,
+    "baseline": 6.951475635741901,
+    "ratio": 2.873561131879956
+   },
+   {
+    "field": "Biological And Biomedical Sciences",
+    "sample": "Biology/Biological Sciences, General",
+    "count": 286,
+    "share": 17.524509803921568,
+    "baseline": 6.575223610171871,
+    "ratio": 2.6652340426584358
+   },
+   {
+    "field": "Business, Management, Marketing, And Related Support Services",
+    "sample": "Management Sciences and Quantitative Methods, Other",
+    "count": 177,
+    "share": 10.845588235294118,
+    "baseline": 18.64218544651857,
+    "ratio": 0.5817766520137011
+   },
+   {
+    "field": "Social Sciences",
+    "sample": "Sociology, General",
+    "count": 161,
+    "share": 9.865196078431373,
+    "baseline": 6.141604889438965,
+    "ratio": 1.6062896028032434
+   },
+   {
+    "field": "Health Professions And Related Programs",
+    "sample": "Public Health, General",
+    "count": 93,
+    "share": 5.698529411764706,
+    "baseline": 12.738978985109668,
+    "ratio": 0.44733015247341257
+   },
+   {
+    "field": "Physical Sciences",
+    "sample": "Chemistry, General",
+    "count": 48,
+    "share": 2.9411764705882355,
+    "baseline": 1.2887091217638729,
+    "ratio": 2.2822655794991267
+   },
+   {
+    "field": "Multi/Interdisciplinary Studies",
+    "sample": "Cognitive Science, General",
+    "count": 38,
+    "share": 2.3284313725490198,
+    "baseline": 2.762788205121662,
+    "ratio": 0.8427831595026246
+   },
+   {
+    "field": "English Language And Literature/Letters",
+    "sample": "English Language and Literature, General",
+    "count": 29,
+    "share": 1.7769607843137254,
+    "baseline": 1.5613029997575696,
+    "ratio": 1.138126798315024
+   },
+   {
+    "field": "Mathematics And Statistics",
+    "sample": "Applied Mathematics, General",
+    "count": 25,
+    "share": 1.5318627450980393,
+    "baseline": 1.189848544779452,
+    "ratio": 1.2874434749020787
+   },
+   {
+    "field": "History",
+    "sample": "History, General",
+    "count": 25,
+    "share": 1.5318627450980393,
+    "baseline": 1.0657752031949779,
+    "ratio": 1.437322561555031
+   },
+   {
+    "field": "Visual And Performing Arts",
+    "sample": "Visual and Performing Arts, General",
+    "count": 15,
+    "share": 0.9191176470588235,
+    "baseline": 4.641802661630919,
+    "ratio": 0.1980087724659728
+   },
+   {
+    "field": "Foreign Languages, Literatures, And Linguistics",
+    "sample": "Hispanic and Latin American Languages, Literatures, and Linguistics, General",
+    "count": 13,
+    "share": 0.7965686274509803,
+    "baseline": 0.6216426575478801,
+    "ratio": 1.281393124778647
+   },
+   {
+    "field": "Area, Ethnic, Cultural, Gender, And Group Studies",
+    "sample": "Ethnic Studies",
+    "count": 8,
+    "share": 0.49019607843137253,
+    "baseline": 0.2993888201293813,
+    "ratio": 1.6373225901339055
+   },
+   {
+    "field": "Philosophy And Religious Studies",
+    "sample": "Philosophy",
+    "count": 4,
+    "share": 0.24509803921568626,
+    "baseline": 0.546259553672821,
+    "ratio": 0.44868421534735536
+   }
+  ]
+ }
+}

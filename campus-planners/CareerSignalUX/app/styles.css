@@ -587,3 +587,44 @@ blockquote {
     padding: 12px 0;
   }
 }
+
+.campus .area {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.area progress {
+  display: block;
+  margin: 6px 0;
+  height: 10px;
+}
+.campus .peer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  margin: 7px 0;
+  font-size: 14px;
+}
+.peer span:last-child {
+  flex: none;
+}
+.campus details {
+  margin: 16px 0;
+}
+.campus .area button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.campus .area h3 {
+  margin-top: 6px;
+}
+.campus .wrap button {
+  text-align: left;
+}
+.campus .card select {
+  max-width: 100%;
+}
+.campus .area small {
+  display: block;
+}
