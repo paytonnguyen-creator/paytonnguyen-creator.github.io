@@ -188,3 +188,23 @@
     font-size: 16px;
   }
 }
+
+.signal .liveReport article {
+  border-left: 3px solid #90cdb4;
+  background: #f5faf7;
+  padding: 14px 18px;
+  margin: 12px 0;
+  border-radius: 0 10px 10px 0;
+}
+.signal .liveReport article p {
+  margin: 6px 0 0;
+}
+.signal .liveReport article a {
+  font-weight: 650;
+  color: #106551;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.signal .liveReport > small {
+  margin: 12px 0;
+}

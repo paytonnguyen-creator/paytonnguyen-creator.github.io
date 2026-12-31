@@ -9,6 +9,7 @@ import { impact, aiSource } from "./insight";
 export type Thread = { school: string; role: string; subjects: string[] };
 export type Link = { label: string; url: string };
 export type Turn = {
+  report?: import("./live").Report;
   question: string;
   answer: string;
   notes: string;
@@ -31,6 +32,9 @@ const roleAliases: Record<string, string> = {
   "product manager": "Product Management",
   consulting: "Strategy Consulting",
   cybersecurity: "Cybersecurity Analyst",
+  "data scientists": "Data Science",
+  "software engineers": "Software Engineering",
+  "product managers": "Product Management",
   "data scientist": "Data Science",
   "business analyst": "Business Analytics",
   "software engineer": "Software Engineering",
@@ -110,9 +114,11 @@ export function research(p: Profile, context: Thread, question: string): Turn {
   const pitch = /pitch|resume|interview|frame|position myself|story/.test(q);
   const ai = /\b(ai|automate|automation|replace|threat|evolving)\b/.test(q);
   const programs =
+    /cluster|course|requirement|prereq/.test(q) ||
     /which one|which should|which is|tradeoff|trade off|major|minor|degree|program|career opportun|outcome|alumni|compare|versus|\bvs\b/.test(
       q,
-    ) || found.length > 0;
+    ) ||
+    found.length > 0;
   if (programs) {
     const minor = /minor/.test(q);
     const options = subjects.length
@@ -185,7 +191,12 @@ export function research(p: Profile, context: Thread, question: string): Turn {
           clean(label).includes(clean(n).replace("mathematics", "math")),
         ) || has(q, label),
     );
-    for (const [label, body, url] of rows.slice(0, 3)) {
+    const relevant = rows.filter(
+      ([label]) =>
+        !(/minor/.test(q) && !/major/.test(q) && /major/i.test(label)) &&
+        !(/major/.test(q) && !/minor/.test(q) && /minor/i.test(label)),
+    );
+    for (const [label, body, url] of relevant.slice(0, 3)) {
       bits.push(label + " · " + body);
       cite(label, url);
     }
