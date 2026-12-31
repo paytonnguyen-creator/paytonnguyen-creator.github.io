@@ -1,4 +1,5 @@
 "use client";
+import Sky from "./Sky";
 import { useState, useEffect } from "react";
 import {
   ArrowRight,
@@ -322,7 +323,15 @@ export default function Home() {
           </button>
         </nav>
       </header>
-      <main>
+      {tab === "Rankings" && (
+        <Sky
+          roles={list}
+          select={(i) => details(list[i])}
+          saved={saved}
+          edit={() => open("edit")}
+        />
+      )}
+      <main key={tab} id="workspace">
         {writeError && (
           <p role="alert">
             Browser storage unavailable. Changes may not persist.

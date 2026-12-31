@@ -1,4 +1,5 @@
 "use client";
+import Landmark from "./Landmark";
 import { identity, matches, approach } from "../catalog";
 import { Proof } from "./Proof";
 import { useState } from "react";
@@ -371,6 +372,7 @@ export default function Campus({
           </span>
         </div>
         <h1>{school.name}</h1>
+        <Landmark school={school.name} />
         <div className="wrap">
           <select
             aria-label="Choose school"
@@ -404,23 +406,42 @@ export default function Campus({
           </div>
         )}
       </section>
-      <div className="wrap tabs">
+      <div className="wrap tabs" role="group" aria-label="Campus tools">
         {[
           "Profile",
-          "Strengths",
-          "Public vs private",
-          ...(!gradOnly ? ["Grades & careers"] : []),
-          ...(!gradOnly ? ["Combinations"] : []),
           "Majors & minors",
-          "Rankings",
+          ...(!gradOnly ? ["Grades & careers"] : []),
           "Plan",
-          "Alumni",
-          "Advisor",
         ].map((t) => (
           <button key={t} aria-pressed={tab === t} onClick={() => view(t)}>
             {t}
           </button>
         ))}
+        <select
+          aria-label="More campus tools"
+          value={
+            ["Profile", "Majors & minors", "Grades & careers", "Plan"].includes(
+              tab,
+            )
+              ? ""
+              : tab
+          }
+          onChange={(e) => view(e.target.value)}
+        >
+          <option value="" disabled>
+            More campus tools
+          </option>
+          {[
+            "Strengths",
+            "Public vs private",
+            ...(!gradOnly ? ["Combinations"] : []),
+            "Rankings",
+            "Alumni",
+            "Advisor",
+          ].map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
       </div>
       {gradOnly && (
         <div className="tint">

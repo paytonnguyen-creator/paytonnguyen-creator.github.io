@@ -1,4 +1,5 @@
 "use client";
+import Sky from "./Sky";
 import { useEffect, useState } from "react";
 import { Advisor, Editor, Exposure, Modal, useProfile } from "./shared";
 import { rank, Match } from "../engine";
@@ -52,30 +53,6 @@ function Metrics() {
         {days.some((d) => d.activated) ? "Activated" : "Awaiting activation"}
       </b>
     </>
-  );
-}
-function Scenery() {
-  return (
-    <svg
-      className="scene"
-      viewBox="0 0 500 300"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <circle cx="308" cy="131" r="105" fill="#ffab4a" />
-      <circle cx="308" cy="131" r="83" fill="#ffca66" />
-      <path fill="#ef8052" d="M0 265Q107 99 230 157T500 80V300H0" />
-      <path fill="#9ab5a0" d="M0 164Q80 96 218 192T500 115V300H0" />
-      <path fill="#30796c" d="M0 202Q83 130 220 218T500 142V300H0" />
-      <path fill="#114e47" d="M0 265Q123 163 250 239Q380 292 500 187V300H0" />
-      <path
-        fill="#fff1c8"
-        d="M100 300Q125 273 256 253C441 219 184 228 306 174C218 229 484 225 292 266Q200 282 196 300"
-      />
-      <g fill="none" stroke="#173f39" strokeWidth="3" strokeLinecap="round">
-        <path d="M82 93q12 -3 20 7q5 -14 18 -15M135 57q9 0 14 7q5 -10 13 -11M390 61q10 -2 18 6q4 -10 15 -12" />
-      </g>
-    </svg>
   );
 }
 import Campus from "./Campus";
@@ -171,7 +148,7 @@ export default function Home() {
           }
           save={save}
           edit={() => open("edit")}
-          exit={() => visit(false)}
+          exit={() => {window.scrollTo(0,0); visit(false)}}
         />
         {dialog === "edit" && (
           <Editor
@@ -198,7 +175,7 @@ export default function Home() {
         <div className="logo">
           <Sun size={30} /> Career Signal <sup>UX</sup>
         </div>
-        <button className="schoolentry" onClick={() => visit(true)}>
+        <button className="schoolentry" onClick={() => {window.scrollTo(0,0); visit(true)}}>
           My school
         </button>
         {["Studio", "Compare", "Major routes", "Advisor"].map((t) => (
@@ -214,7 +191,20 @@ export default function Home() {
           <ChartColumn />
         </button>
       </nav>
-      <main>
+      {tab === "Studio" && (
+        <Sky
+          studio
+          roles={list}
+          select={(i) => {
+            choose(list[i].name);
+            search("");
+            copy(false);
+          }}
+          saved={saved}
+          edit={() => open("edit")}
+        />
+      )}
+      <main key={tab} id="workspace">
         <div className="profile line">
           <div>
             <span className="dot" /> {saved ? "My profile" : "Sample profile"} ·{" "}
@@ -227,22 +217,6 @@ export default function Home() {
         </div>
         {tab === "Studio" && (
           <>
-            <section className="hero">
-              <Scenery />
-              <div>
-                <small>YOUR CAREER STUDIO</small>
-                <h1>
-                  Turn your major
-                  <br /> into a <i>story.</i>
-                </h1>
-                <button
-                  className="primary"
-                  onClick={() => navigate("Major routes")}
-                >
-                  Explore major routes <ArrowUpRight />
-                </button>
-              </div>
-            </section>
             <div className="columns">
               <div className="card">
                 <div className="cap">

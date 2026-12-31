@@ -1,4 +1,8 @@
 # Career Signal UX
+![Interactive career explorer](docs/opening.png)
+
+Use the arrows to browse matches. Select a match to open it. Under My school, pick a campus and use More campus tools for strengths, rankings and alumni. The illustrations are stylized landmarks and local features. Motion follows your reduced-motion setting.
+
 [Live demo](https://paytonnguyen-creator.github.io/career-signal-ux/)
 
 ![Career Signal UX](docs/dashboard.png)

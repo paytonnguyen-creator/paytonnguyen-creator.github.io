@@ -1,4 +1,8 @@
 # Career Signal
+![Interactive career explorer](docs/opening.png)
+
+Use the arrows to browse matches. Select a match to open it. Under My school, pick a campus and use More campus tools for strengths, rankings and alumni. The illustrations are stylized landmarks and local features. Motion follows your reduced-motion setting.
+
 [Live demo](https://paytonnguyen-creator.github.io/career-signal-planner/) · [Architecture, interview walkthrough, roadmap and résumé bullets](WALKTHROUGH.md)
 
 Explore 44 career profiles, inspect the evidence for each match and save paths to a shortlist. Edit the example profile to try different goals. Search includes roles, academic fields, experience, skills and exposure labels.
