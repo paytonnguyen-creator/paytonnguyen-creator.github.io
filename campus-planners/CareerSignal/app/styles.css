@@ -722,3 +722,64 @@ em {
 .campus .area small {
   display: block;
 }
+.campus .triplet {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 9px;
+}
+.campus .triplet label {
+  min-width: 0;
+  font-size: 13px;
+}
+.campus .triplet input,
+.campus .triplet select {
+  padding: 9px 5px;
+  font-size: 16px;
+}
+.campus textarea {
+  margin-top: 6px;
+  display: block;
+  width: 100%;
+  min-height: 94px;
+  padding: 13px;
+  color: inherit;
+  font: 400 15px/1.5 system-ui;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.figures .line {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.figures b {
+  white-space: nowrap;
+}
+.campus .split > div {
+  min-width: 0;
+}
+.campus .tag {
+  display: inline-block;
+}
+.campus .area .line .tag {
+  flex: none;
+}
+.campus .area button {
+  margin: 6px 0;
+}
+.campus .area .wrap {
+  margin-top: 5px;
+}
+.campus .card a {
+  max-width: 100%;
+}
+@media (max-width: 450px) {
+  .campus h2 {
+    font-size: 23px;
+  }
+  .campus .card > .line {
+    flex-wrap: wrap;
+  }
+  .campus .triplet {
+    gap: 4px;
+  }
+}

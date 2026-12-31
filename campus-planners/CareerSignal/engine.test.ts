@@ -81,3 +81,32 @@ test("policy checks distinguish caps, floors, and unknown rules", () => {
       .every((r) => r.url.startsWith("https://")),
   );
 });
+
+import { campuses, project, positioning } from "./strategy";
+test("credit-weighted scenarios and scale constraints", () => {
+  const courses = [{ title: "Model", units: 4, points: 3, scope: "Major" }];
+  const r = project({ units: "12", gpa: "3.5", target: "3.5" }, courses, 4)!;
+  assert.equal(r.average, 3.375);
+  assert.equal(r.needed, 3.5);
+  assert.equal(project({ units: "12" }, courses, 4), null);
+  assert.equal(project({}, [], 4)?.average, null);
+  assert.equal(project({ units: "2", gpa: "4.5" }, courses, 4), null);
+  assert.equal(project({ units: "2", gpa: "4.5" }, courses, 5)?.average, 3.5);
+});
+test("campus comparisons have a source and research access", () => {
+  assert.equal(Object.keys(campuses).length, 35);
+  assert.equal(Object.values(campuses).filter((x) => x.public).length, 11);
+  for (const s of schools) {
+    const a = campuses[s.name];
+    assert.ok(a.resource[2].startsWith("https://"));
+    if (s.name !== "UCSF") assert.ok(a.size && a.net && a.ratio);
+  }
+  assert.ok(
+    positioning(
+      "Economics",
+      "Data Science",
+      rank(sample)[0],
+      "I analyzed prices.",
+    ).includes("I analyzed prices."),
+  );
+});

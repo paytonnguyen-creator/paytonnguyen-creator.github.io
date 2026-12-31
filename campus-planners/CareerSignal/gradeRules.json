@@ -1,0 +1,111 @@
+{
+  "UC Berkeley": [
+    [
+      "Data Science major",
+      "For graduation, at least 2.0 in the major and separately in upper-division major courses. Courses must be letter graded C\u2212 or better. Admission is a separate question.",
+      "https://cdss.berkeley.edu/dsus/academics/declaring-major"
+    ],
+    [
+      "Data Science minor",
+      "Earn C\u2212 or better in each course and a minor GPA of at least 2.0. Check the separate upper-division overlap restrictions.",
+      "https://cdss.berkeley.edu/dsus/academics/data-science-minor"
+    ],
+    [
+      "Economics declaration \u00b7 first-year entrants",
+      "Berkeley prerequisites require C or higher in each course. Check the department\u2019s separate rules for transfer coursework.",
+      "https://www.econ.berkeley.edu/undergrad/prospective/freshmen"
+    ],
+    [
+      "Math and Applied Math declaration",
+      "Check the individual calculus prerequisites and minimum grades. Students who have taken upper-division math should have a 2.0 average in those courses when declaring.",
+      "https://math.berkeley.edu/undergraduate/major/declaring"
+    ],
+    [
+      "L&S simultaneous degrees",
+      "Check the 2.0 overall GPA condition, deadlines, overlap and both colleges\u2019 approvals.",
+      "https://lsadvising.berkeley.edu/majors-minors/simultaneous-degrees"
+    ]
+  ],
+  "NYU": [
+    [
+      "Arts & Science",
+      "At least 2.0 cumulative and 2.0 separately in the major and any second major or minor. Other NYU schools may differ.",
+      "https://bulletins.nyu.edu/undergraduate/arts-science/academic-policies/"
+    ],
+    [
+      "Economics and CS joint honors",
+      "Joint honors requires 3.65 overall and 3.65 in both subject areas. This honors rule is separate from regular degree requirements.",
+      "https://bulletins.nyu.edu/undergraduate/arts-science/programs/economics-computer-science-ba/"
+    ]
+  ],
+  "USC": [
+    [
+      "Computer Science and Business Administration",
+      "C or better in CSCI 102L, 103L, 170, 104L and 201L. Check the 2.0 cumulative and upper-division major GPA requirements.",
+      "https://www.cs.usc.edu/academic-programs/undergrad/computer-science-business-administration/"
+    ]
+  ],
+  "Michigan": [
+    [
+      "LSA major",
+      "At least 2.0 in major coursework. Check how departmental courses outside the minimum requirements are included.",
+      "https://lsa.umich.edu/lsa/academics/lsa-requirements/majors.html"
+    ]
+  ],
+  "Rice": [
+    [
+      "Major, minor and certificate coursework",
+      "Rice requires a 2.0 minimum in applicable program coursework. Verify the courses included with the department.",
+      "https://ga.rice.edu/undergraduate-students/academic-policies-procedures/graduation-requirements/"
+    ]
+  ],
+  "UC Santa Cruz": [
+    [
+      "Major and minor credit",
+      "The catalog lists Pass or C or better. Check program-specific letter grading and declaration rules.",
+      "https://catalog.ucsc.edu/en/current/general-catalog/undergraduate-information/undergraduate-academic-program/major-and-minor-requirements/"
+    ]
+  ],
+  "Northwestern": [
+    [
+      "Business Institutions minor",
+      "Complete the four prerequisites at C\u2212 or above, or use equivalent AP course credit posted to the academic record.",
+      "https://catalogs.northwestern.edu/undergraduate/arts-sciences/business-institutions/business-institutions-minor/"
+    ]
+  ],
+  "Johns Hopkins": [
+    [
+      "Computer Science minor",
+      "C\u2212 or better except Gateway Computing, which requires C+ or better. Satisfactory/Unsatisfactory grading is excluded.",
+      "https://e-catalogue.jhu.edu/engineering/full-time-residential-programs/degree-programs/computer-science/computer-science-minor/"
+    ]
+  ],
+  "Penn": [
+    [
+      "Wharton academic standing",
+      "A semester GPA below 2.0 or more than one F triggers probation. This policy does not set a recruiting cutoff.",
+      "https://undergrad-inside.wharton.upenn.edu/academic-standing/"
+    ]
+  ],
+  "Columbia": [
+    [
+      "Columbia College",
+      "Graduation requires a cumulative GPA of at least 2.0. Check the separate major requirements.",
+      "https://bulletin.columbia.edu/columbia-college/requirements-degree-bachelor-arts/"
+    ]
+  ],
+  "MIT": [
+    [
+      "Grade scale",
+      "MIT uses a 5.0 scale. Enter MIT grade points below. Use the registrar for official conversions.",
+      "https://registrar.mit.edu/classes-grades-evaluations/grades/calculating-gpa"
+    ]
+  ],
+  "UC Irvine": [
+    [
+      "Letter grade scale",
+      "A+ and A count as 4.0. A\u2212 counts as 3.7 and B+ as 3.3. Confirm which courses count toward your specific program.",
+      "https://www.reg.uci.edu/services/transcripts/notations.html"
+    ]
+  ]
+}

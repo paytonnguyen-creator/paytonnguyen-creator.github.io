@@ -14,7 +14,11 @@ type School = (typeof schools)[number];
 type Course = { title: string; hours: number; level: number; term: number };
 import { Combinations, Strengths } from "./Explore";
 import { Pair, modes, verdict, rules } from "../pathways";
+import { Access } from "./Access";
+import { Grades } from "./Grades";
+import { Academic, positioning, campuses } from "../strategy";
 type Plan = Pair & {
+  academic?: Academic;
   name: string;
   year: string;
   id: string;
@@ -200,6 +204,7 @@ export default function Campus({
   function switchSchool(id: string) {
     update({
       id,
+      academic: undefined,
       mode: modes[0],
       second: "",
       major: "",
@@ -305,6 +310,8 @@ export default function Campus({
       verdict(school.name, plan),
       ...(rules[school.name] || []).map((x) => x.label + " — " + x.url),
       role.name,
+      positioning(plan.major, partner, role, plan.academic?.evidence),
+      campuses[school.name].resource.join(" · "),
       school.link,
       "Weekly budget: " + plan.budget,
       ...steps,
@@ -379,6 +386,8 @@ export default function Campus({
         {[
           "Profile",
           "Strengths",
+          "Public vs private",
+          ...(!gradOnly ? ["Grades & careers"] : []),
           ...(!gradOnly ? ["Combinations"] : []),
           "Majors & minors",
           "Rankings",
@@ -397,6 +406,31 @@ export default function Campus({
           minors do not apply. Enter a graduate program manually and check the
           catalog.
         </div>
+      )}
+      {tab === "Public vs private" && (
+        <Access
+          key={school.id}
+          school={school}
+          major={plan.major}
+          role={role}
+        />
+      )}
+      {tab === "Grades & careers" && !gradOnly && (
+        <Grades
+          key={school.id}
+          name={school.name}
+          domain={school.link.split("/")[2].split(".").slice(-2).join(".")}
+          major={plan.major}
+          partner={partner}
+          role={role}
+          roles={roles}
+          academic={plan.academic || {}}
+          update={(academic) => update({ academic })}
+          save={apply}
+          saved={done}
+          choose={(role) => update({ role })}
+          classes={plan.courses.map((c) => c.title)}
+        />
       )}
       {tab === "Strengths" && (
         <Strengths
@@ -724,6 +758,11 @@ export default function Campus({
         <div className="split">
           <section className="card">
             <h2>Balance your classes</h2>
+            {!gradOnly && (
+              <button onClick={() => view("Grades & careers")}>
+                Explore grades and career alternatives
+              </button>
+            )}
             <p>
               Use syllabus estimates including time in class. Difficulty is your
               own judgment, from 1 (light) to 5 (demanding).

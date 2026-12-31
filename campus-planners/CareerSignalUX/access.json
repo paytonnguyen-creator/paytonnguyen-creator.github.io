@@ -1,0 +1,492 @@
+{
+  "Princeton": {
+    "public": false,
+    "size": 5709,
+    "resident": 65510,
+    "nonresident": 65510,
+    "net": 7815,
+    "ratio": 5,
+    "calculator": "https://admission.princeton.edu/cost-aid/financial-aid-estimator",
+    "resource": [
+      "Office of Undergraduate Research",
+      "Search independent work opportunities and ask which faculty supervise projects in your department.",
+      "https://undergraduateresearch.princeton.edu/"
+    ]
+  },
+  "MIT": {
+    "public": false,
+    "size": 4535,
+    "resident": 64730,
+    "nonresident": 64730,
+    "net": 14815,
+    "ratio": 3,
+    "calculator": "https://npc.collegeboard.org/app/mit",
+    "resource": [
+      "Undergraduate Research Opportunities Program",
+      "Look for faculty partnerships. Ask about prerequisites and whether your project is paid or for credit.",
+      "https://urop.mit.edu/"
+    ]
+  },
+  "Harvard": {
+    "public": false,
+    "size": 7601,
+    "resident": 64796,
+    "nonresident": 64796,
+    "net": 19148,
+    "ratio": 7,
+    "calculator": "https://college.harvard.edu/financial-aid/net-price-calculator",
+    "resource": [
+      "Undergraduate Research and Fellowships",
+      "Compare research funding deadlines with your planned summer internship search.",
+      "https://uraf.harvard.edu/"
+    ]
+  },
+  "Stanford": {
+    "public": false,
+    "size": 7554,
+    "resident": 68544,
+    "nonresident": 68544,
+    "net": 12307,
+    "ratio": 6,
+    "calculator": "https://financialaid.stanford.edu/undergrad/how/calculator/index.html?tab=net-price-calculator",
+    "resource": [
+      "Undergraduate Research and Independent Projects",
+      "Bring a one-page project question to an adviser and ask which grant cycle fits.",
+      "https://undergradresearch.stanford.edu/"
+    ]
+  },
+  "Yale": {
+    "public": false,
+    "size": 6758,
+    "resident": 69900,
+    "nonresident": 69900,
+    "net": 11340,
+    "ratio": 5,
+    "calculator": "https://admissions.yale.edu/estimate-your-cost",
+    "resource": [
+      "Science and Quantitative Reasoning",
+      "Explore quantitative and science research opportunities and check class-year eligibility.",
+      "https://science.yalecollege.yale.edu/"
+    ]
+  },
+  "UChicago": {
+    "public": false,
+    "size": 7569,
+    "resident": 73962,
+    "nonresident": 73962,
+    "net": 16776,
+    "ratio": 5,
+    "calculator": "https://financialaid.uchicago.edu/undergraduate/resources-and-tools/net-price-calculator/",
+    "resource": [
+      "Career Advancement",
+      "Use a career pathway adviser to identify internships that accept students from your major.",
+      "https://careeradvancement.uchicago.edu/"
+    ]
+  },
+  "Duke": {
+    "public": false,
+    "size": 6442,
+    "resident": 72795,
+    "nonresident": 72795,
+    "net": 23706,
+    "ratio": 5,
+    "calculator": "https://npc.collegeboard.org/student/app/duke",
+    "resource": [
+      "Bass Connections",
+      "Look for interdisciplinary project teams where your subject expertise complements another department.",
+      "https://bassconnections.duke.edu/"
+    ]
+  },
+  "Johns Hopkins": {
+    "public": false,
+    "size": 5693,
+    "resident": 67170,
+    "nonresident": 67170,
+    "net": 18431,
+    "ratio": 6,
+    "calculator": "https://npc.collegeboard.org/student/app/jhu",
+    "resource": [
+      "Hopkins Office for Undergraduate Research",
+      "Ask about research positions that accept first-time student researchers.",
+      "https://hour.jhu.edu/"
+    ]
+  },
+  "Northwestern": {
+    "public": false,
+    "size": 9201,
+    "resident": 70589,
+    "nonresident": 70589,
+    "net": 34420,
+    "ratio": 6,
+    "calculator": "https://npc.collegeboard.org/student/app/northwestern",
+    "resource": [
+      "Office of Undergraduate Research",
+      "Check advising and funding options for a student-designed project.",
+      "https://undergradresearch.northwestern.edu/"
+    ]
+  },
+  "Penn": {
+    "public": false,
+    "size": 10650,
+    "resident": 71236,
+    "nonresident": 71236,
+    "net": 29577,
+    "ratio": 8,
+    "calculator": "https://npc.collegeboard.org/student/app/upenn",
+    "resource": [
+      "Center for Undergraduate Research and Fellowships",
+      "Look for a faculty project and check funding eligibility for your home school.",
+      "https://curf.upenn.edu/"
+    ]
+  },
+  "Caltech": {
+    "public": false,
+    "size": 987,
+    "resident": 68208,
+    "nonresident": 68208,
+    "net": 8509,
+    "ratio": 3,
+    "calculator": "https://www.finaid.caltech.edu/npc",
+    "resource": [
+      "SURF",
+      "Identify a research mentor and check the proposal requirements before applying.",
+      "https://sfp.caltech.edu/undergraduate-research/programs/surf"
+    ]
+  },
+  "Cornell": {
+    "public": false,
+    "size": 15995,
+    "resident": 72270,
+    "nonresident": 72270,
+    "net": 33934,
+    "ratio": 9,
+    "calculator": "https://npc.collegeboard.org/app/cornell",
+    "resource": [
+      "Undergraduate Research",
+      "Check opportunities through your own college first. Confirm funding and eligibility for cross-college work.",
+      "https://undergraduateresearch.cornell.edu/"
+    ]
+  },
+  "Brown": {
+    "public": false,
+    "size": 7226,
+    "resident": 74650,
+    "nonresident": 74650,
+    "net": 26976,
+    "ratio": 6,
+    "calculator": "https://npc.collegeboard.org/app/brown",
+    "resource": [
+      "Undergraduate Teaching and Research Awards",
+      "Explore faculty collaborations through UTRA and check SPRINT fellowship deadlines.",
+      "https://utra.brown.edu/"
+    ]
+  },
+  "Dartmouth": {
+    "public": false,
+    "size": 4541,
+    "resident": 71525,
+    "nonresident": 71525,
+    "net": 26707,
+    "ratio": 7,
+    "calculator": "https://admissions.dartmouth.edu/afford/estimate-your-cost",
+    "resource": [
+      "Center for Career Design",
+      "Map recruiting dates to your on-campus terms and internship windows.",
+      "https://careerdesign.dartmouth.edu/"
+    ]
+  },
+  "Columbia": {
+    "public": false,
+    "size": 8973,
+    "resident": 74180,
+    "nonresident": 74180,
+    "net": 15370,
+    "ratio": 6,
+    "calculator": "https://cc-seas.financialaid.columbia.edu/estimate-cost",
+    "resource": [
+      "Center for Career Education",
+      "Check which coaching and recruiting resources serve your undergraduate school.",
+      "https://www.careereducation.columbia.edu/"
+    ]
+  },
+  "UC Berkeley": {
+    "public": true,
+    "size": 33068,
+    "resident": 17198,
+    "nonresident": 54800,
+    "net": 14538,
+    "ratio": 18,
+    "calculator": "https://financialaid.berkeley.edu/how-aid-works/estimate-your-financial-aid/",
+    "resource": [
+      "Undergraduate Research Apprentice Program",
+      "URAP is unpaid. Students earn one unit per three hours of research, up to four units per term. Plan for one project per semester.",
+      "https://research.berkeley.edu/urap/"
+    ]
+  },
+  "Rice": {
+    "public": false,
+    "size": 4776,
+    "resident": 67857,
+    "nonresident": 67857,
+    "net": 11164,
+    "ratio": 6,
+    "calculator": "https://financialaid.rice.edu/cost-attendance/estimate-your-cost",
+    "resource": [
+      "Office of Undergraduate Research and Inquiry",
+      "Look for research preparation and mentoring before committing to a full project.",
+      "https://ouri.rice.edu/"
+    ]
+  },
+  "UCLA": {
+    "public": true,
+    "size": 33475,
+    "resident": 15729,
+    "nonresident": 53331,
+    "net": 14659,
+    "ratio": 20,
+    "calculator": "https://admission.ucla.edu/tuition-aid/net-cost-calculator",
+    "resource": [
+      "Undergraduate Research Center \u2013 Sciences",
+      "For STEM projects, check research preparation and funding. Other disciplines should check the humanities, arts and social sciences center.",
+      "https://sciences.ugresearch.ucla.edu/"
+    ]
+  },
+  "Vanderbilt": {
+    "public": false,
+    "size": 7208,
+    "resident": 71226,
+    "nonresident": 71226,
+    "net": 15497,
+    "ratio": 8,
+    "calculator": "https://www.vanderbilt.edu/financialaid/net-price-calculator.php",
+    "resource": [
+      "Undergraduate Research",
+      "Look for summer projects and ask whether a faculty sponsor is needed before applying.",
+      "https://www.vanderbilt.edu/undergraduate-research/"
+    ]
+  },
+  "Carnegie Mellon": {
+    "public": false,
+    "size": 7304,
+    "resident": 68776,
+    "nonresident": 68776,
+    "net": 35780,
+    "ratio": 5,
+    "calculator": "https://www.cmu.edu/admission/costs-aid/net-price-calculator",
+    "resource": [
+      "Undergraduate Research Office",
+      "Check support for independent work and ask about project funding and presenting results.",
+      "https://www.cmu.edu/uro/"
+    ]
+  },
+  "Michigan": {
+    "public": true,
+    "size": 34177,
+    "resident": 18346,
+    "nonresident": 63962,
+    "net": 14362,
+    "ratio": 11,
+    "calculator": "https://npc.collegeboard.org/app/umich",
+    "resource": [
+      "Undergraduate Research Opportunity Program",
+      "Compare fall\u2013winter projects with summer opportunities. Check the cohort that fits your year and background.",
+      "https://lsa.umich.edu/urop"
+    ]
+  },
+  "Notre Dame": {
+    "public": false,
+    "size": 8818,
+    "resident": 67607,
+    "nonresident": 67607,
+    "net": 25339,
+    "ratio": 8,
+    "calculator": "https://financialaid.nd.edu/",
+    "resource": [
+      "Center for Undergraduate Scholarly Engagement",
+      "Look for faculty guidance and research funding to test an idea before adding coursework.",
+      "https://cuse.nd.edu/"
+    ]
+  },
+  "WashU": {
+    "public": false,
+    "size": 7857,
+    "resident": 69594,
+    "nonresident": 69594,
+    "net": 13360,
+    "ratio": 7,
+    "calculator": "https://financialaid.washu.edu/costs/cost-calculators/net-price-calculator",
+    "resource": [
+      "Office of Undergraduate Research",
+      "Ask which projects accept your level of preparation and how to present the work.",
+      "https://undergradresearch.wustl.edu/"
+    ]
+  },
+  "Georgetown": {
+    "public": false,
+    "size": 7569,
+    "resident": 71338,
+    "nonresident": 71338,
+    "net": 33661,
+    "ratio": 11,
+    "calculator": "https://finaid.georgetown.edu/consumer-info#Net Price",
+    "resource": [
+      "Center for Research and Fellowships",
+      "Explore research and fellowship opportunities that match your field and timeline.",
+      "https://crf.georgetown.edu/"
+    ]
+  },
+  "Emory": {
+    "public": false,
+    "size": 7298,
+    "resident": 68056,
+    "nonresident": 68056,
+    "net": 16754,
+    "ratio": 10,
+    "calculator": "https://npc.collegeboard.org/app/emory",
+    "resource": [
+      "Undergraduate Research Programs",
+      "Look for a faculty mentor and check which summer programs accept your academic year.",
+      "https://college.emory.edu/undergraduate-research/"
+    ]
+  },
+  "NYU": {
+    "public": false,
+    "size": 28663,
+    "resident": 65622,
+    "nonresident": 65622,
+    "net": 35737,
+    "ratio": 8,
+    "calculator": "https://www.nyu.edu/admissions/financial-aid-and-scholarships/applying-and-planning-for-undergraduate-aid/estimate-your-cost.html",
+    "resource": [
+      "Tandon Summer Research",
+      "Tandon recommends a 3.0 cumulative GPA. CAS students outside the Engineering Dual Degree Program are ineligible. Check year and project criteria.",
+      "https://engineering.nyu.edu/research-innovation/student-research/undergraduate-summer-research-program"
+    ]
+  },
+  "USC": {
+    "public": false,
+    "size": 20443,
+    "resident": 75162,
+    "nonresident": 75162,
+    "net": 33056,
+    "ratio": 9,
+    "calculator": "https://financialaid.usc.edu/npc",
+    "resource": [
+      "Career Center",
+      "Search internship and recruiting resources by function. Confirm access to school-specific events.",
+      "https://careers.usc.edu/"
+    ]
+  },
+  "UC Davis": {
+    "public": true,
+    "size": 32253,
+    "resident": 17346,
+    "nonresident": 54948,
+    "net": 14318,
+    "ratio": 22,
+    "calculator": "https://myawards.ucdavis.edu/AidEstimator",
+    "resource": [
+      "Undergraduate Research Center",
+      "Check research opportunities and how students present work at the campus conference.",
+      "https://urc.ucdavis.edu/"
+    ]
+  },
+  "UC Irvine": {
+    "public": true,
+    "size": 30197,
+    "resident": 16235,
+    "nonresident": 53837,
+    "net": 13866,
+    "ratio": 19,
+    "calculator": "https://www.ofas.uci.edu/content/Calculator.aspx",
+    "resource": [
+      "Undergraduate Research Opportunities Program",
+      "Identify a potential faculty mentor and check proposal deadlines for project support.",
+      "https://urop.uci.edu/"
+    ]
+  },
+  "UC Riverside": {
+    "public": true,
+    "size": 22593,
+    "resident": 16103,
+    "nonresident": 53705,
+    "net": 12672,
+    "ratio": 22,
+    "calculator": "https://admission.universityofcalifornia.edu/tuition-financial-aid/estimate-your-aid.html",
+    "resource": [
+      "Undergraduate Research and Engaged Learning",
+      "Look for a faculty project and ask how to build research experience before applying.",
+      "https://se.ucr.edu/research"
+    ]
+  },
+  "UC San Diego": {
+    "public": true,
+    "size": 34948,
+    "resident": 17337,
+    "nonresident": 54939,
+    "net": 14794,
+    "ratio": 19,
+    "calculator": "https://fas.ucsd.edu/forms-and-resources/financial-aid-estimator/index.html",
+    "resource": [
+      "Undergraduate Research Hub",
+      "Compare faculty projects, preparation programs and summer opportunities.",
+      "https://ugresearch.ucsd.edu/"
+    ]
+  },
+  "UCSF": {
+    "public": true,
+    "size": null,
+    "resident": null,
+    "nonresident": null,
+    "net": null,
+    "ratio": null,
+    "calculator": "https://catalog.ucsf.edu/",
+    "resource": [
+      "Graduate Education",
+      "Explore professional and graduate research programs. Undergraduate cost comparisons do not apply.",
+      "https://graduate.ucsf.edu/"
+    ]
+  },
+  "UC Santa Barbara": {
+    "public": true,
+    "size": 23113,
+    "resident": 16989,
+    "nonresident": 54591,
+    "net": 16807,
+    "ratio": 17,
+    "calculator": "https://finaid.ucsb.edu/net-price-calculator",
+    "resource": [
+      "Research Opportunities",
+      "Check your college and department for faculty projects and research grants.",
+      "https://www.duels.ucsb.edu/research"
+    ]
+  },
+  "UC Santa Cruz": {
+    "public": true,
+    "size": 17940,
+    "resident": 16585,
+    "nonresident": 54187,
+    "net": 18549,
+    "ratio": 22,
+    "calculator": "https://app.meadowfi.com/ucsc",
+    "resource": [
+      "Undergraduate Research",
+      "Use the research directory to shortlist labs, then ask which skills would help the team.",
+      "https://ugr.ue.ucsc.edu/"
+    ]
+  },
+  "UC Merced": {
+    "public": true,
+    "size": 8372,
+    "resident": 16271,
+    "nonresident": 53873,
+    "net": 11583,
+    "ratio": 20,
+    "calculator": "https://finaidcalc.ucmerced.edu/",
+    "resource": [
+      "Undergraduate Research Opportunities Center",
+      "Compare research programs by discipline and eligibility before contacting potential mentors.",
+      "https://uroc.ucmerced.edu/"
+    ]
+  }
+}
