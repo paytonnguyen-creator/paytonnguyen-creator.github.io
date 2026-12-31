@@ -1,0 +1,24 @@
+# Career Signal UX
+Start in Studio to create a positioning statement. Use Major routes to explore two curated examples or edit your profile to enter another major and business angle. The related field drives scoring. Compare evaluates two careers side by side. See PRODUCT.md for requirements, roadmap and local analytics.
+
+## Run independently
+Use Node.js 22 or 24. From this folder run `npm ci`, then `npm run dev -- -p 3200`. Open http://localhost:3200. Run `npm test` for engine checks and `npm run build` followed by `npm start -- -p 3200` for production.
+
+## Advisor
+The default guide uses local rules and the selected role. It handles majors, comparisons, positioning, AI exposure and project prompts. Questions are independent. For live research, set OPENAI_API_KEY in a local .env.local file and restart the server. Optionally set ADVISOR_MODEL to a Responses API model supporting web search. Check AI web search before asking. This sends profile, role context and question to OpenAI and may incur charges. Never put credentials in browser code. Protect the server endpoint with access controls and usage limits before public deployment. No keys included.
+
+## Interpretation
+engine.ts holds the curated role table. Four matching skills award 10 points each, experience awards 20 for the first relevant area and 5 for a second, field alignment awards 15 and matching the goal awards 20. Ties sort alphabetically. This simple heuristic uses no hiring records. It cannot predict offers or rank universities. Missing skills mean missing profile evidence. The editorial AI task notes in insight.ts distinguish routine work from judgment. They are not measured displacement forecasts. The ILO link gives general research context. BLS and O*NET provide occupation research. Profiles are stored locally in this browser and origin.
+
+## My school
+Open My school in the navigation bar. Choose a campus and stage, enter or search for a major and optional minor, check the inferred matching field, then choose a career. Use Edit skills, experience & goals to replace the initial defaults. Save the plan after changing classes. The campus draft is independent of other profile edits until saved. One plan persists per project and browser origin in local storage. No account or cross-device sync. Export downloads a plain-text copy. Clearing site data deletes local records.
+
+### Sources and boundaries
+
+- Campus coverage includes the 2026 U.S. News national universities top 20 group and extra peers, all ten UC campuses, NYU and USC. The ranking metric is selectable and computed within the 34 undergraduate institutions. UCSF is graduate-only. These are not U.S. News rank numbers.
+- [College Scorecard](https://collegescorecard.ed.gov/data/) school API fields latest.earnings.10_yrs_after_entry.median and latest.completion.rate_suppressed.overall supply school rankings. The first measures median earnings among working, non-enrolled federal aid recipients ten years after entry. Completion uses the Scorecard overall completion measure. Neither adjusts for admissions, location or program mix.
+- [IPEDS 2024 completions](https://nces.ed.gov/ipeds/datacenter/data/C2024_A.zip) primary bachelor's fields with positive counts, joined to [2020 CIP titles](https://nces.ed.gov/ipeds/cipcode/Files/CIPCode2020.csv). Historical degree categories may combine multiple programs and omit new or small offerings. Campus catalogs are authoritative. Typed fields and selected local labels supplement the historical data.
+- [Field of study data](https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip) uses bachelor's EARN_MDN_5YR by institution and four-digit CIP. Several six-digit majors can share one broader median. Pay is measured five years after completion, distinct from the school-wide figure. Missing or suppressed values stay unavailable.
+- Secondary field suggestions are curated search terms. Verify certificates, minors, prerequisites, overlap and enrollment restrictions with the institution. Program sorting prioritizes fields associated with the selected role, then degree counts. A name-based mapping is editable in Profile.
+- Class hours and difficulty are supplied by the student. The two-term planner flags more than one difficulty 4–5 course per term or hours above the student's budget. The plan reserves three weekly hours for a portfolio exercise when feasible. It is not an official degree audit.
+- LinkedIn people searches identified profile links. Public biographies supply the five career examples. They illustrate individual journeys and are heavily selected toward executives, not representative hiring data. The search link passes your school, major and role to LinkedIn when opened. The optional online advisor receives selected academic details and the question, excluding the local nickname and individual class list.
