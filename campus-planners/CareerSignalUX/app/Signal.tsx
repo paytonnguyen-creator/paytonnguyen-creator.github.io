@@ -5,6 +5,8 @@ import { Profile, Match, roles } from "../engine";
 import schools from "../schools.json";
 import { Turn, Thread, research } from "../signal";
 import "./signal.css";
+import { decide } from "../decision";
+import { native, onDevice, brief } from "../advisorModel";
 import { searchLive, summary } from "../live";
 type Model = {
   start: (progress: (n: number) => void, s: AbortSignal) => Promise<void>;
@@ -45,6 +47,7 @@ export default function Signal({
     [warning, warn] = useState(""),
     [draft, stream] = useState(""),
     [ready, start] = useState(false);
+  const [builtIn, available] = useState(false);
   const ctrl = useRef<AbortController | null>(null),
     last = useRef<HTMLDivElement>(null);
   const fingerprint = JSON.stringify([
@@ -70,6 +73,12 @@ export default function Signal({
     } catch {
       warn("History is unavailable in this browser.");
     }
+    const model = native();
+    if (model)
+      model
+        .availability()
+        .then((x) => available(x === "available"))
+        .catch(() => {});
     if (loaded) switchMode("Device AI");
     start(true);
     return () => ctrl.current?.abort();
@@ -114,12 +123,14 @@ export default function Signal({
     const q = raw.trim().slice(0, 600);
     if (!q || busy || (mode === "Device AI" && !loaded)) return;
     const t = research(p, ctx, q);
+    const decision = decide(p, ctx, t);
+    if (decision) t.replies = decision.replies;
     const controller = new AbortController();
     ctrl.current = controller;
     const signal = controller.signal;
     const recent = turns
-      .slice(-2)
-      .map((x) => x.question + " → " + (x.answer || x.notes).slice(0, 180))
+      .slice(-4)
+      .map((x) => x.question + " → " + (x.answer || x.notes).slice(0, 300))
       .join("\n");
     const notes = [
       t.context.school,
@@ -129,8 +140,9 @@ export default function Signal({
       p.skills.join(", "),
       p.year,
       p.weeklyHours ? p.weeklyHours + " hours/week" : "",
+      decision?.text,
+      t.notes.slice(0, 900),
       recent,
-      t.notes,
     ]
       .filter(Boolean)
       .join("\n");
@@ -139,13 +151,26 @@ export default function Signal({
     type("");
     stream("");
     try {
-      if (mode === "Live research") {
+      if (mode === "Research tools" && decision) {
+        t.answer = decision.text;
+        t.mode = "Decision guide · rules";
+      } else if (mode === "Browser AI") {
+        status("Comparing your options on this device…");
+        t.answer = await onDevice(p, turns, t, signal);
+        if (!t.answer) throw Error();
+        t.mode = "Browser AI";
+      } else if (mode === "Live research") {
         status("Checking online sources…");
         const report = await searchLive(t, signal);
         t.report = report;
         t.mode = "Live research";
         const hits = report.findings;
-        if (hits.length && loaded) {
+        if (decision) t.answer = decision.text;
+        else if (hits.length && builtIn) {
+          try {
+            t.answer = await onDevice(p, turns, t, signal);
+          } catch {}
+        } else if (hits.length && loaded) {
           status("Drafting a summary on this device…");
           const facts = hits
             .slice(0, 5)
@@ -180,7 +205,7 @@ export default function Signal({
             target: t.context.role,
             question: q,
             online: true,
-            history: recent,
+            history: brief(p, turns, t),
           }),
         });
         const data = await result.json();
@@ -196,6 +221,10 @@ export default function Signal({
         ];
       }
     } catch {
+      if (decision) {
+        t.answer = decision.text;
+        t.mode = "Decision guide · rules";
+      }
       if (!signal.aborted)
         warn(
           "AI could not answer. Showing the research tools’ findings instead.",
@@ -225,7 +254,7 @@ export default function Signal({
           "Find product manager job openings",
         ]
       : turns.length
-        ? [
+        ? turns[turns.length - 1].replies || [
             "Draft my interview pitch",
             "What will AI change?",
             "Build a project plan",
@@ -234,7 +263,7 @@ export default function Signal({
             ctx.school === "UC Berkeley"
               ? "Compare EnvEcon and Economics for consulting"
               : "Which majors should I explore?",
-            "Which skills should I build next?",
+            "Applied Math or CS for cybersecurity?",
             "How will AI change this role?",
           ];
   return (
@@ -261,7 +290,7 @@ export default function Signal({
             disabled={!!busy}
             value={ctx.school}
             onChange={(e) =>
-              set({ ...ctx, school: e.target.value, subjects: [] })
+              set({ school: e.target.value, role: ctx.role, subjects: [] })
             }
           >
             {schools.map((x) => (
@@ -286,6 +315,7 @@ export default function Signal({
         {[
           "Research tools",
           "Live research",
+          ...(builtIn ? ["Browser AI"] : []),
           "Device AI",
           ...(cloud ? ["Web research"] : []),
         ].map((m) => (
@@ -321,9 +351,11 @@ export default function Signal({
         <small>
           {mode === "Live research"
             ? "Checks public sources online. Jina Reader fetches official pages. Search terms may go to Crossref and Wikipedia. Keep personal details out. Load Device AI first for an optional local summary."
-            : mode === "Research tools"
-              ? "Instant answers from saved campus and career data. Choose Device AI for generative chat."
-              : "Sends your profile, question and recent conversation to the configured OpenAI server for web research."}
+            : mode === "Browser AI"
+              ? "Uses your browser’s built-in language model locally with your profile, notes and recent conversation. Verify important claims."
+              : mode === "Research tools"
+                ? "Rule-based guidance from saved data. Try a comparison, then tell me what would make a route impractical."
+                : "Sends your profile, question and recent conversation to the configured OpenAI server for web research."}
         </small>
       )}
       {!turns.length && (
@@ -361,7 +393,11 @@ export default function Signal({
                 <>
                   {t.answer && (
                     <>
-                      <b>Device AI draft · verify against sources</b>
+                      <b>
+                        {t.replies
+                          ? "Decision guide · based on saved information"
+                          : "Device AI draft · verify against sources"}
+                      </b>
                       <p>{t.answer}</p>
                     </>
                   )}

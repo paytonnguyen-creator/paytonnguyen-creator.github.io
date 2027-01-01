@@ -45,3 +45,87 @@ test("each school supports a grounded plan", () => {
     assert.ok(t.links.some((x) => x.url.includes("onetonline")));
   }
 });
+import { decide } from "./decision";
+import { brief } from "./advisorModel";
+import type { Thread, Turn } from "./signal";
+function conversation() {
+  let ctx: Thread = start;
+  return (q: string) => {
+    const turn = research(sample, ctx, q);
+    const answer = decide(sample, ctx, turn);
+    ctx = turn.context;
+    return { ...turn, answer: answer?.text || "" } as Turn;
+  };
+}
+test("career comparisons change with stated preferences and access", () => {
+  const ask = conversation();
+  assert.match(
+    ask("Applied Math or CS for cybersecurity?").answer,
+    /lean toward Computer Science/,
+  );
+  assert.match(
+    ask("I prefer quantitative risk analysis").answer,
+    /lean toward Applied Mathematics/,
+  );
+  assert.match(
+    ask("I prefer systems work").answer,
+    /lean toward Computer Science/,
+  );
+  assert.match(
+    ask("I can't get into CS").answer,
+    /lean toward Applied Mathematics/,
+  );
+  assert.match(ask("only 3 hours each week").answer, /3 hours a week/);
+  assert.match(
+    ask("I need to graduate on time").answer,
+    /remaining prerequisites/,
+  );
+});
+test("distinguishes evidence from judgment and keeps conversation history for model use", () => {
+  const ask = conversation();
+  const first = ask("Compare EnvEcon and Economics for consulting");
+  assert.match(first.answer, /lean toward Economics/);
+  assert.match(first.answer, /cannot tell us/);
+  const second = ask("I want climate consulting");
+  assert.match(second.answer, /lean toward Environmental Economics and Policy/);
+  const payload = JSON.parse(brief(sample, [first], second));
+  assert.equal(payload.conversation[0].question, first.question);
+  assert.equal(payload.context.decision.priority, "climate");
+});
+test("no recommendation if both degrees are inaccessible", () => {
+  const ask = conversation();
+  ask("Applied Math or CS for cybersecurity?");
+  ask("I can't get into CS");
+  assert.match(ask("I cannot declare Applied Math").answer, /Neither option/);
+});
+test("browser adapter carries follow-up context into the prompt and releases its session", async () => {
+  const { onDevice } = await import("./advisorModel");
+  const ask = conversation(),
+    first = ask("Compare EnvEcon and Economics for consulting"),
+    second = ask("I want climate consulting");
+  let released = false;
+  const host = globalThis as typeof globalThis & { LanguageModel?: unknown };
+  const previous = host.LanguageModel;
+  try {
+    host.LanguageModel = {
+      create: async () => ({
+        prompt: async (input: string) => {
+          assert.match(input, /climate consulting/);
+          assert.match(input, /Compare EnvEcon/);
+          return "Mock draft";
+        },
+        destroy: () => {
+          released = true;
+        },
+      }),
+    };
+    assert.equal(
+      await onDevice(sample, [first], second, new AbortController().signal),
+      "Mock draft",
+    );
+    assert.ok(released);
+  } finally {
+    if (previous) host.LanguageModel = previous;
+    else delete host.LanguageModel;
+  }
+});

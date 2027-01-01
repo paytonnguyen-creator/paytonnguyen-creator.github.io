@@ -6,9 +6,15 @@ import { aliases, evidence, identity } from "./catalog";
 import { campuses, angle } from "./strategy";
 import { impact, aiSource } from "./insight";
 
-export type Thread = { school: string; role: string; subjects: string[] };
+export type Thread = {
+  decision?: import("./decision").Decision;
+  school: string;
+  role: string;
+  subjects: string[];
+};
 export type Link = { label: string; url: string };
 export type Turn = {
+  replies?: string[];
   report?: import("./live").Report;
   question: string;
   answer: string;
@@ -31,6 +37,8 @@ const roleAliases: Record<string, string> = {
   pm: "Product Management",
   "product manager": "Product Management",
   consulting: "Strategy Consulting",
+  "cyber security": "Cybersecurity Analyst",
+  "security analyst": "Cybersecurity Analyst",
   cybersecurity: "Cybersecurity Analyst",
   "data scientists": "Data Science",
   "software engineers": "Software Engineering",

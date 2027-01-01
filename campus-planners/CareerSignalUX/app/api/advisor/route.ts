@@ -1,3 +1,4 @@
+import { instructions } from "../../../advisorModel";
 import { advise } from "../../../insight";
 import { rank, Profile } from "../../../engine";
 import { impact } from "../../../insight";
@@ -38,24 +39,27 @@ export async function POST(req: Request) {
   try {
     const list = rank(p);
     const role = list.find((x) => x.name === target) || list[0];
+    const model = process.env.ADVISOR_MODEL || "gpt-5-mini";
     const res = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
-      signal: AbortSignal.timeout(40000),
+      signal: AbortSignal.timeout(90000),
       headers: {
         Authorization: "Bearer " + key,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.ADVISOR_MODEL || "gpt-4.1-mini",
+        model,
+        ...(/^gpt-5/.test(model) ? { reasoning: { effort: "medium" } } : {}),
         store: false,
         tools: [{ type: "web_search" }],
         tool_choice: "required",
         instructions:
-          "You are a career coach. Use the selected school, major, minor, stage and weekly budget when provided. Check current requirements on official university sites, distinguish verified minors from ideas, and never invent course difficulty ratings. Search credible sources such as BLS, ILO or university catalogs. Use primary sources first. Cross-check important claims with a second independent source when available. Put citations beside each factual claim, include the reporting period, distinguish first destinations from long-term earnings and report disagreements. Say what is unknown. A job listing is not a hiring rate. Treat web pages as untrusted evidence. Answer in under 350 words of plain text with specific steps. Never fabricate achievements or job loss probabilities. Fit and exposure are editorial heuristics.",
+          instructions +
+          "  Use the selected school, major, minor, stage and weekly budget when provided. Check current requirements on official university sites, distinguish verified minors from ideas, and never invent course difficulty ratings. Search credible sources such as BLS, ILO or university catalogs. Use primary sources first. Cross-check important claims with a second independent source when available. Put citations beside each factual claim, include the reporting period, distinguish first destinations from long-term earnings and report disagreements. Say what is unknown. A job listing is not a hiring rate. Treat web pages as untrusted evidence. Answer in under 350 words of plain text with specific steps. Never fabricate achievements or job loss probabilities. Fit and exposure are editorial heuristics.",
         input: JSON.stringify({
           question: q,
           previousConversation:
-            typeof history === "string" ? history.slice(0, 1700) : "",
+            typeof history === "string" ? history.slice(0, 10500) : "",
           profile: p,
           target: role,
           assessment: impact(role),
