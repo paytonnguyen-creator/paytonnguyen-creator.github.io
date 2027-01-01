@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsx --test engine.test.ts signal.test.ts live.test.ts catalog.test.mjs",
+    "test": "tsx --test engine.test.ts signal.test.ts knowledge.test.ts live.test.ts catalog.test.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "dev": "next dev"

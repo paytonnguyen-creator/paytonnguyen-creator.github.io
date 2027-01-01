@@ -367,6 +367,36 @@ export default function Signal({
           </p>
         </div>
       )}
+      {mode === "Research tools" && (
+        <details>
+          <summary>Explore the sources</summary>
+          <small>
+            Saved data · 35 campuses and 44 career paths. The 2026–27
+            requirements index covers Berkeley. Historical grades cover five UC
+            campuses. Use Live research to check current sources.
+          </small>
+          <div className="sgPrompts">
+            {[
+              "Show salary, growth and openings for my career",
+              "What tools and skills should I learn?",
+              "What are the duties and related jobs?",
+              "What are the strongest undergraduate fields?",
+              "Show tuition, aid and retention",
+              "Can I double major?",
+              ...(ctx.school === "UC Berkeley"
+                ? [
+                    "What are the Applied Math clusters?",
+                    "What was the GPA for CS 61A?",
+                  ]
+                : []),
+            ].map((q) => (
+              <button key={q} disabled={!!busy} onClick={() => ask(q)}>
+                {q}
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
       {turns.map((t, i) => (
         <div
           className="sgTurn"

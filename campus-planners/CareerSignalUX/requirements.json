@@ -1,0 +1,3688 @@
+{
+ "16279U": {
+  "topics": [
+   "Prerequisites",
+   "Physics A",
+   "Physics B: Option 1 (Only for students who completed PHYSICS 7A)",
+   "Physics B Option 2 (Only for students who completed PHYSICS 5A)",
+   "Engineering",
+   "Science Elective",
+   "Aerospace Engineering",
+   "Mechanical Engineering",
+   "Statistics and Data Science",
+   "Dynamics",
+   "Controls",
+   "Electronics",
+   "Requirements",
+   "Communication Systems",
+   "Computational Tools",
+   "Control, Autonomy, and Artificial Intelligence",
+   "Design",
+   "Dynamical Systems",
+   "Fluid Mechanics",
+   "Humans and Automation",
+   "Manufacturing",
+   "Materials",
+   "Mechanics",
+   "Operations and Project Management"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all upper division technical courses taken in satisfaction of major requirements."
+  ]
+ },
+ "16I159U": {
+  "topics": [
+   "Prerequisites",
+   "Core"
+  ],
+  "lines": [
+   "A minimum technical grade point average of 3.0 (math, science & engineering courses) is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "A minimum GPA of 3.0 is required in all courses used towards the minor Prerequisites.",
+   "A minimum GPA of 2.0 is required in all courses used towards the minor Core."
+  ]
+ },
+ "yKx5e1eCFAIJMGT5mAzC": {
+  "topics": [
+   "M.E.T.",
+   "Preparatory Subject Matter",
+   "Physics",
+   "Science Elective",
+   "Engineering",
+   "Advanced Subject Matter",
+   "M.E.T. Special Topics",
+   "UGBA Elective",
+   "Aerospace Engineering",
+   "Mechanical Engineering",
+   "Statistics and Data Science",
+   "Dynamics",
+   "Controls",
+   "Electronics",
+   "Requirements",
+   "Communication Systems",
+   "Computational Tools",
+   "Control, Autonomy, and Artificial Intelligence",
+   "Design",
+   "Dynamical Systems",
+   "Fluid Mechanics",
+   "Humans and Automation",
+   "Manufacturing",
+   "Materials"
+  ],
+  "lines": [
+   "Some of these courses require prerequisites and would therefore be more appropriately taken in a later semester. Students who plan to take MEC ENG 40 for their Thermodynamics requirement in sophomore year will need to take CHEM 1A/CHEM 1AL to fulfill their Science Elective."
+  ]
+ },
+ "25014U": {
+  "topics": [
+   "Core",
+   "Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25I074U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Courses"
+  ],
+  "lines": []
+ },
+ "25045U": {
+  "topics": [
+   "Core",
+   "Prerequisites",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Time",
+   "Place",
+   "Historical",
+   "Areas of Concentration",
+   "Senior Thesis",
+   "Units in the Major"
+  ],
+  "lines": [
+   "Lower Division Prerequisites: Four courses total",
+   "Prior to declaring the major students must complete AMERSTD 10, AMERSTD 10AC, or AMERSTD C20 and one prerequisite course. Students must complete each course with a letter grade of C or higher. No more than two courses from one department can be used to fulfill this requirement.",
+   "Beginning Fall 2026, students who earn a C- or lower in AMERSTD 10 or AMERSTD 10AC may repeat the course once to declare the American Studies major. This policy applies only to students entering UC Berkeley in Fall 2026 or later.",
+   "Students must meet with major advisor to determine an area of concentration. Students must complete at least 20 upper division units for the field of study.",
+   "Students must complete 30–36 upper division units for the major, including 20 units from the area of concentration."
+  ]
+ },
+ "25I160U": {
+  "topics": [
+   "General Guidelines",
+   "Introduction",
+   "Time",
+   "Place",
+   "Capstone"
+  ],
+  "lines": []
+ },
+ "253D2U": {
+  "topics": [
+   "Mathematics",
+   "Computer Programming: Option 1",
+   "Computer Programming: Option 2",
+   "Economics",
+   "Stochastics",
+   "Data Analytics",
+   "Concepts of Probability",
+   "Linear and Nonlinear Programming",
+   "Concentrations",
+   "Concentration Electives",
+   "Economic Systems",
+   "Industrial and Business Systems",
+   "Societal Systems",
+   "Algorithmic and Decision Analytics",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills Requirements",
+   "Seven-Course Breadth",
+   "Units"
+  ],
+  "lines": [
+   "All courses taken to fulfill the major requirements below must be taken for a letter grade.",
+   "A minimum grade point average (GPA) of 2.0 must be maintained in both upper and lower division courses used to fulfill the major requirements.",
+   "Students must complete 3 courses, each with a letter grade, within one of the concentrations below."
+  ]
+ },
+ "252G3U": {
+  "topics": [
+   "Greek and Roman Introduction",
+   "Electives",
+   "Courses",
+   "AGRS 130",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills Requirements",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25I162U": {
+  "topics": [
+   "General Guidelines",
+   "Minor Coursework"
+  ],
+  "lines": []
+ },
+ "25063U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills Requirements",
+   "7 Course Breadth Requirements",
+   "Units",
+   "General Guidelines",
+   "Prerequisites",
+   "Core Course",
+   "Biological Anthropology",
+   "Archaeology",
+   "Social/Cultural Anthropology",
+   "Area Courses",
+   "Methods Courses"
+  ],
+  "lines": [
+   "Students should take prerequisite courses before attempting the corresponding upper division courses"
+  ]
+ },
+ "25I075U": {
+  "topics": [
+   "General Guidelines",
+   "Requirements"
+  ],
+  "lines": []
+ },
+ "25I087U": {
+  "topics": [
+   "General Guidelines",
+   "One Core Course",
+   "Four Additional Courses"
+  ],
+  "lines": []
+ },
+ "25072U": {
+  "topics": [
+   "Calculus I",
+   "Calculus II",
+   "Multivariable Calculus",
+   "Linear Algebra and Differential Equations",
+   "Discrete Math",
+   "Core Requirements",
+   "Actuarial Science",
+   "Classical Mechanics",
+   "Computer Science",
+   "Data Science",
+   "Economics",
+   "Fluid Mechanics",
+   "Geophysics",
+   "Life & Physical Science",
+   "Logic",
+   "Mathematical Biology Cluster",
+   "Numerical Analysis",
+   "Operations Research",
+   "Probability Theory",
+   "Quantum Mechanics",
+   "Relativity",
+   "Social Sciences",
+   "Statistics",
+   "Systems Theory"
+  ],
+  "lines": [
+   "Students double majoring in Computer Science or Electrical Engineering and Computer Science may take COMPSCI 70 in lieu of MATH 55.",
+   "All students must complete the core requirement and a cluster of 3 courses. Students will choose a cluster upon declaration of the major."
+  ]
+ },
+ "25I029U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Literature",
+   "Culture & History"
+  ],
+  "lines": []
+ },
+ "19084U": {
+  "topics": [
+   "Mathematics",
+   "Physics",
+   "Architecture",
+   "Architectural Design & Representation",
+   "Architectural History, Culture, & Society",
+   "Architectural History, Culture, and Society: Additional Course",
+   "Architectural Technologies & Building Performance",
+   "Course Requirements",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Studio Track: ARCH 140/160",
+   "Research Track: Core",
+   "Research Track Electives"
+  ],
+  "lines": [
+   "All lower division courses taken in fulfillment of major requirements must be completed with a letter grade of C- or better.",
+   "Upper division major courses used to fulfill the major requirements must be completed with a letter grade.",
+   "A minimum grade point average (GPA) of 2.0 must be maintained in upper division major courses used to fulfill the major requirements.",
+   "Track electives cannot double-count for CED Upper Division Outside of Architecture or Seven-Course Breadth."
+  ]
+ },
+ "19I021U": {
+  "topics": [
+   "Introduction to Design",
+   "Fundamentals of Architectural Design",
+   "Urbanism",
+   "Design",
+   "Environments, Structure, Construction"
+  ],
+  "lines": [
+   "All minors must be declared no later than one semester before a student's Expected Graduation Term (EGT).",
+   "A letter grade of C- or higher is required in ENV DES 1 to declare the minor. To declare, submit the CED Minor Declaration Form",
+   "All courses used to fulfill minor requirements must be completed with a letter grade of C- or above.",
+   "Students must earn a 2.0 GPA in the upper division requirements for the minor."
+  ]
+ },
+ "25I154U": {
+  "topics": [
+   "General Guidelines",
+   "Intermediate Language",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25090U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills Requirements",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Introduction to Visual Thinking",
+   "Studio Elective",
+   "Art History Elective",
+   "Contemporary Art",
+   "Senior Project",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I076U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "252C2U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Core",
+   "Asian American Studies",
+   "Elective",
+   "Methods",
+   "Program Course",
+   "History Elective",
+   "Community Studies Elective",
+   "Cultural Studies",
+   "Outside Electives",
+   "Field Study"
+  ],
+  "lines": []
+ },
+ "25101U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirement",
+   "Essential Skills Requirements",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Calculus I",
+   "Calculus II",
+   "Multivariable Calculus",
+   "Linear Algebra",
+   "Physics: A Series",
+   "Physics: B Series",
+   "Physics: C Series",
+   "Informal Preparation for Upper Division",
+   "Core",
+   "Laboratory",
+   "Electives and Unit Requirement"
+  ],
+  "lines": [
+   "If you are planning to double major in Physics, it is recommended that you complete PHYSICS 89.",
+   "30 units of upper division coursework is required by the major. This total includes units used towards the Core and Laboratory requirements. Additional Elective courses are to be completed as needed to reach this total.",
+   "At least 12 units of electives for double majors to get to the 24 upper-division unit requirement."
+  ]
+ },
+ "25I069U": {
+  "topics": [
+   "General Guidelines",
+   "Calculus I",
+   "Calculus II",
+   "Multivariable Calculus",
+   "Linear Algebra",
+   "Physics: A Series",
+   "Physics: B Series",
+   "Physics: C Series",
+   "Informal Preparation for Upper Division",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "Students must complete each course with a letter grade."
+  ]
+ },
+ "25I131U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "16288U": {
+  "topics": [
+   "Mathematics",
+   "Physics",
+   "Chemistry",
+   "Engineering",
+   "Computer Programming",
+   "Bioengineering Lab",
+   "Bioengineering Fundamentals",
+   "Bioengineering Design or Research",
+   "Electives",
+   "Technical Topics",
+   "Ethics",
+   "Engineering Units",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "COE Requirements"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements."
+  ]
+ },
+ "16I010U": {
+  "topics": [
+   "Fundamentals",
+   "Technical Topics",
+   "Bioengineering Upper Division"
+  ],
+  "lines": [
+   "A minimum technical grade point average of 3.0 (math, science & engineering courses) is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "Students must attain a minimum 2.00 GPA in the minor."
+  ]
+ },
+ "VzaVU2tVa3uyAmZWh9XJ": {
+  "topics": [
+   "M.E.T.",
+   "Preparatory Subject Matter",
+   "Physics",
+   "Chemistry",
+   "Organic Chemistry",
+   "Engineering",
+   "Computer Programming",
+   "Advanced Subject Matter",
+   "M.E.T. Special Topics",
+   "UGBA Elective",
+   "Bioengineering Lab",
+   "Bioengineering Fundamentals",
+   "Bioengineering Design or Research",
+   "Electives",
+   "Ethics",
+   "Engineering Unit Requirements",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": []
+ },
+ "162B3U": {
+  "topics": [
+   "UC and Campus Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Requirements",
+   "Chemistry",
+   "Core",
+   "Physiology/Stem Cells",
+   "Physical Chemistry",
+   "Materials Science",
+   "Bioengineering",
+   "Design Project or Research",
+   "Ethics"
+  ],
+  "lines": [
+   "All courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements",
+   "Students cannot overlap technical courses for multiple requirements.",
+   "Students must complete each course with a letter grade.",
+   "Students must complete one course, which may be taken for a letter grade or pass/no pass."
+  ]
+ },
+ "25I150U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "Students should review the requirements and complete the prerequisite. Upon completing the prerequisite, students may apply to declare the minor online . Please see the department's Minor website for advice and the latest information related to the minor."
+  ]
+ },
+ "70141U": {
+  "topics": [
+   "Mathematics",
+   "Economics",
+   "Statistics: Option 1",
+   "Statistics: Option 2",
+   "Business Principles",
+   "Requirements",
+   "International Business Courses",
+   "International Area Studies",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "All Haas business courses must be taken for a letter grade, including core substitutions, with the exception of UGBA 194, UGBA 198, AND UGBA 199 (only offered Pass/No Pass )."
+  ]
+ },
+ "25147U": {
+  "topics": [
+   "Celtic Studies",
+   "Irish or Welsh",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Celtic Culture",
+   "Irish Literature",
+   "Celtic Mythology",
+   "Celtic Languages",
+   "Celtic Literature",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I033U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "101A1U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Core",
+   "Chemistry Core",
+   "Additional Chemistry",
+   "Laboratory Requirement",
+   "Molecular Biology",
+   "Allied Subjects",
+   "Computational Chemistry",
+   "Programming",
+   "Mathematical, Computational, and Statistical Methods",
+   "Advanced Methods and Applications"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in all upper division courses taken at the University is required to satisfy major requirements."
+  ]
+ },
+ "10294U": {
+  "topics": [
+   "Chemistry A Series",
+   "Chemistry B Series",
+   "Organic Chemistry",
+   "Programming Requirement",
+   "Mathematics",
+   "Physics",
+   "Bioengineering/Biology",
+   "Requirements",
+   "Physical & Biological Sciences Elective",
+   "Chemical Engineering Elective",
+   "Engineering Elective",
+   "Physical & Biological Science Electives",
+   "Electives",
+   "Physical & Biological Science Elective",
+   "Industrial Engineering",
+   "Business Elective",
+   "Science Course",
+   "Engineering Course",
+   "Requirement",
+   "Concentration",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in all upper division courses taken at the University is required to satisfy major requirements."
+  ]
+ },
+ "10I008U": {
+  "topics": [
+   "Requirement"
+  ],
+  "lines": [
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "Students must consult with their college/school for information regarding an overlap of courses between their majors and minors."
+  ]
+ },
+ "102B5U": {
+  "topics": [
+   "Requirements",
+   "Core",
+   "Materials Science Electives: List 1",
+   "Materials Science Electives: List 2",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in all upper division courses taken at the University is required to satisfy major requirements."
+  ]
+ },
+ "102B4U": {
+  "topics": [
+   "Requirements",
+   "Mathematics",
+   "Chemistry",
+   "Physics",
+   "Engineering",
+   "Core",
+   "Engineering Elective",
+   "Nuclear Engineering Elective",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in all upper division courses taken at the University is required to satisfy major requirements."
+  ]
+ },
+ "10153U": {
+  "topics": [
+   "Core",
+   "Chemistry Core",
+   "Physical Chemistry Laboratory Requirement",
+   "Synthetic Chemistry Laboratory Requirement",
+   "Chemistry & Allied Subjects (or one chosen concentration)",
+   "Computational Chemistry",
+   "Programming",
+   "Mathematical, Computational, and Statistical Methods",
+   "Advanced Methods and Applications",
+   "Chemistry",
+   "Laboratory Course",
+   "Organic or Inorganic Chemistry",
+   "Upper Division Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in all upper division courses taken at the University is required to satisfy major requirements."
+  ]
+ },
+ "10I009U": {
+  "topics": [
+   "Organic Chemistry",
+   "Physical or Biophysical Chemistry",
+   "Inorganic Chemistry",
+   "Chemistry Electives"
+  ],
+  "lines": [
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "Students must consult with their college/school for information regarding overlap of courses between their majors and minors."
+  ]
+ },
+ "25153U": {
+  "topics": [
+   "Requirements",
+   "Elective",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": [
+   "Students who declare the major after completing a general chemistry sequence that does not include quantitative analysis are required to take CHEM 4B or CHEM 105."
+  ]
+ },
+ "252G5U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirement",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Requirement",
+   "Core",
+   "Seminar",
+   "Program Course",
+   "Electives",
+   "Field Study"
+  ],
+  "lines": []
+ },
+ "25I170U": {
+  "topics": [
+   "Requirement"
+  ],
+  "lines": []
+ },
+ "25I034U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25469U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills Requirements",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Language Requirements: Placement and Proficiency Exams",
+   "Elementary Chinese",
+   "Intermediate Chinese",
+   "Survey of Chinese Literature in Translation",
+   "Advanced Chinese",
+   "Literary Chinese",
+   "Modern Literature",
+   "EALC Electives"
+  ],
+  "lines": [
+   "Students who place out of both the Elementary and Intermediate levels must still complete 8 units of East Asian-related coursework (upper or lower division) within the EALC Department to fulfill major requirements. Courses outside the department may be used in consultation with the undergraduate major advisor."
+  ]
+ },
+ "19I022U": {
+  "topics": [
+   "Economics",
+   "Statistics",
+   "Environmental Design",
+   "Core",
+   "List 1",
+   "List 2"
+  ],
+  "lines": [
+   "All minors must be declared no later than one semester before a student's Expected Graduation Term (EGT).",
+   "A letter grade of C- or higher is required in two of the lower division requirements listed below to declare the minor. To declare, students must submit the CED Minor Declaration Form , available on the CED website.",
+   "Each course used to fulfill minor requirements must be completed with a letter grade of C- or above.",
+   "Students must earn a 2.0 GPA in the upper division requirements for the minor."
+  ]
+ },
+ "16300U": {
+  "topics": [
+   "Requirements",
+   "Basic Science Breadth",
+   "Data, Stats, and Computation",
+   "CEE Fundamentals",
+   "Electives: Engineering Fundamentals",
+   "CEE Practice",
+   "CEE Practice: Design",
+   "CEE Applications",
+   "CEE Extensions",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Students must complete each course with a letter grade."
+  ]
+ },
+ "T47e1lSWqoKkDYD3zeRm": {
+  "topics": [
+   "M.E.T.",
+   "Preparatory Subject Matter",
+   "Physics",
+   "Chemistry",
+   "Basic Science Elective",
+   "Data, Stats, and Computation",
+   "Advanced Subject Matter",
+   "M.E.T. Special Topics",
+   "UGBA Elective",
+   "CEE Fundamentals",
+   "Electives: Engineering Fundamentals",
+   "CEE Practice",
+   "CEE Practice: Capstone Design",
+   "CEE Applications",
+   "CIV ENG Extensions",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": []
+ },
+ "25I158U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "25I169U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "A maximum of one course may overlap with the Psychology BA."
+  ]
+ },
+ "25179U": {
+  "topics": [
+   "Computer Science",
+   "Mathematics",
+   "Statistical Thinking",
+   "Quantitative",
+   "Biology",
+   "Cognitive Science",
+   "Cognitive Neuroscience",
+   "Cognitive Psychology",
+   "Computational Modeling",
+   "Linguistics",
+   "Philosophy",
+   "Society, Culture, and Cognition",
+   "Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25I175U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25192U": {
+  "topics": [
+   "Core",
+   "Historical Period",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Primary Literature",
+   "Secondary Literature"
+  ],
+  "lines": []
+ },
+ "25I124U": {
+  "topics": [
+   "General Guidelines",
+   "Introduction to Comparative Literature",
+   "Historical Period",
+   "Senior Seminar",
+   "Secondary Literature"
+  ],
+  "lines": []
+ },
+ "16I011U": {
+  "topics": [
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "All minors must be declared before the first day of classes in your Expected Graduation Term (EGT). For summer graduates, minors must be declared prior to the first day of Summer Session A.",
+   "All upper-division courses must be taken for a letter grade.",
+   "A minimum grade point average (GPA) of 2.0 is required in the upper-division courses to fulfill the minor requirements.",
+   "All minor requirements must be completed within the unit ceiling. (For further information regarding the unit ceiling, please see the College Requirements tab.)",
+   "Students must attain a minimum 2.00 GPA in the minor."
+  ]
+ },
+ "A5201U": {
+  "topics": [
+   "Mathematics",
+   "Computer Science",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "Design",
+   "Computer Science/Electrical Engineering",
+   "Technical Electives"
+  ],
+  "lines": [
+   "All courses taken to fulfill the major requirements below must be 3 or more units and taken for a letter grade.",
+   "Only one upper division course may be used to simultaneously fulfill requirements for a student's major and minor programs. No more than two upper division courses can overlap between two majors.",
+   "A minimum grade point average (GPA) of 2.0 must be maintained in both upper and lower division courses used to fulfill the major requirements."
+  ]
+ },
+ "04206U": {
+  "topics": [
+   "Introduction to Conservation & Resources Studies Major",
+   "Environmental Science",
+   "ESPM Social Science Core",
+   "Biology",
+   "Mathematics",
+   "Breadth",
+   "Core",
+   "Senior Seminar/Thesis",
+   "Area of Interest",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in upper division major requirements is required.",
+   "At least 15 of the 36 required upper division units must be taken in the Rausser College of Natural Resources (except for students majoring in environmental economics and policy; please see the EEP major adviser for further information).",
+   "Each course must be upper division and taken for a letter grade. Each must be 2 units or above."
+  ]
+ },
+ "04I001U": {
+  "topics": [
+   "Minor Core Course",
+   "Requirements"
+  ],
+  "lines": [
+   "All minors must be declared by the RRR week of the student's Expected Graduation Term (EGT). To declare a minor, complete the Rausser College of Natural Resources Minor Declaration Form , have it signed by your major advisor, and email it to crs.ugrad@berkeley.edu .",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "25I089U": {
+  "topics": [
+   "General Guidelines",
+   "Creative Writing Courses",
+   "Literature Courses"
+  ],
+  "lines": []
+ },
+ "252A1U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Performance Practice",
+   "Performance Studies",
+   "Choreography",
+   "Performance History",
+   "Technical Theater",
+   "Production and Design",
+   "Dance Technique - Term"
+  ],
+  "lines": []
+ },
+ "25I037U": {
+  "topics": [
+   "General Guidelines",
+   "Lower Division Practice Courses",
+   "Lower Division Performance Studies",
+   "Upper Division Dance Technique",
+   "Choreography"
+  ],
+  "lines": [
+   "THEATER 146A and THEATER 146B have two types of enrollment: Dancers enroll for one unit in the course and must be enrolled concurrently in a technique class, or choreographers enroll for three units in the course and must complete the prerequisite of THEATER 144 or THEATER 148 in advance."
+  ]
+ },
+ "A5I172U": {
+  "topics": [
+   "Foundations",
+   "Programming",
+   "Probability",
+   "Gateway",
+   "Human Contexts & Ethics",
+   "Electives"
+  ],
+  "lines": [
+   "All courses for the minor must be taken for a letter grade.",
+   "Students must earn a C- or better in each course, and have a minimum 2.0 GPA in all courses towards the minor.",
+   "Students may overlap up to 1 course in the upper division requirements for the Data Science minor with each of their majors (for example, a Computer Science major may count COMPSCI/DATA/STAT C100 toward both their major and the Data Science minor).",
+   "An upper-division course used to fulfill a lower-division requirement (for example, Stat 134 to fulfill the probability requirement) will not be counted toward the maximum 1 course allowed to overlap with the major, nor will it fulfill one of the four upper division course requirements.",
+   "There is no restriction on overlap with another minor.",
+   "Students may overlap up to 1 course in the upper division requirements for the Data Science minor with each of their majors (for example, a Computer Science major may count COMPSCI/STAT C100 toward both their major and the Data Science minor)."
+  ]
+ },
+ "A50AMU": {
+  "topics": [
+   "Data Science",
+   "Calculus: Part 1",
+   "Calculus: Part 2",
+   "Linear Algebra: Option 1",
+   "Linear Algebra: Option 2",
+   "Program Structures",
+   "Data Structures",
+   "Principles of Data Science",
+   "Computational & Inferential Depth",
+   "Probability",
+   "Modeling, Learning, and Decision-Making",
+   "Human Contexts and Ethics",
+   "Lower Division",
+   "Upper Division",
+   "Upper Division Course 1",
+   "Upper Division Course 2 - Option 1",
+   "Upper Division Course 2 - Option 2",
+   "Upper Division - Course 1",
+   "Upper Division - Course 2",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units"
+  ],
+  "lines": []
+ },
+ "25I078U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Statistical Methods or Vital Statistics",
+   "Social Science with Demographic Factors"
+  ],
+  "lines": []
+ },
+ "25I153U": {
+  "topics": [
+   "General Guidelines",
+   "Theory",
+   "Practice",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I090U": {
+  "topics": [
+   "General Guidelines",
+   "Core A: Intro to Disability",
+   "Core B: Additional Disability Studies Coursework",
+   "Electives"
+  ],
+  "lines": [
+   "PBHLTH 116, mandatory PNP, is allowed while all other courses must be for a letter grade"
+  ]
+ },
+ "25I038U": {
+  "topics": [
+   "General Guidelines",
+   "Elementary Dutch",
+   "Core"
+  ],
+  "lines": []
+ },
+ "25236U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirement",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Core",
+   "Core Electives",
+   "Additional Electives"
+  ],
+  "lines": []
+ },
+ "252A4U": {
+  "topics": [
+   "Planet Earth",
+   "Chemistry",
+   "Calculus",
+   "Linear Algebra",
+   "Physics: Option 1",
+   "Physics: Option 2",
+   "Core",
+   "Electives",
+   "Biology",
+   "Mathematics: Part 1",
+   "Mathematics: Part 2",
+   "Physics A Series",
+   "Physics B Series: Option 1",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Mathematics",
+   "Physics B Series: Option 2",
+   "Physics B Series - Option 1",
+   "Physics B Series - Option 2",
+   "Physics C Series - Option 1"
+  ],
+  "lines": [
+   "Students must complete each course with a letter grade. Students must earn a 2.0 GPA average in the lower division courses. No more than one grade below C- will be accepted."
+  ]
+ },
+ "25I070U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "252G8U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Option 1: Buddhist Studies",
+   "Option 2: China",
+   "Option 3: Japan",
+   "Option 4: Korea",
+   "Comparative East Asian Culture",
+   "Areas",
+   "Pre-Modern Electives",
+   "Modern Electives"
+  ],
+  "lines": []
+ },
+ "252E1U": {
+  "topics": [
+   "Prerequisites: Elementary Language",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Language Series",
+   "Chinese Language Series",
+   "Chinese Heritage Language Series",
+   "Japanese Language Series",
+   "Tibetan",
+   "List A",
+   "List A: Core Courses",
+   "List B: Supplementary Disciplinary Breadth Courses",
+   "Methods"
+  ],
+  "lines": []
+ },
+ "25I036U": {
+  "topics": [
+   "General Guidelines",
+   "Minor Requirements",
+   "Languages",
+   "Polish",
+   "Czech",
+   "Armenian",
+   "Hungarian",
+   "Bosnian, Croatian and Serbian",
+   "Ukrainian",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25246U": {
+  "topics": [
+   "Mathematics A",
+   "Mathematics B",
+   "Statistics",
+   "Economics",
+   "Course Requirements",
+   "Microeconomics",
+   "Macroeconomics",
+   "Econometrics",
+   "Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": [
+   "Students must complete each course with a letter grade.",
+   "ECON H195B may be used only if taken for a letter grade and for 3 or more units."
+  ]
+ },
+ "z5SVnW3RWZv5syG4KuEY": {
+  "topics": [
+   "Requirements for both specializations",
+   "University of California Requirement",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Unit and Academic Requirements",
+   "Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in upper division major requirements is required.",
+   "At least 15 of the 36 required upper division units must be taken in the Rausser College of Natural Resources (except for students majoring in Environmental Economics and Policy; please see the EEP major adviser for further information)."
+  ]
+ },
+ "79I098U": {
+  "topics": [
+   "Core",
+   "Fieldwork",
+   "Electives"
+  ],
+  "lines": [
+   "All courses used to fulfill the minor requirements must be taken for a letter grade, with the exception of the field work course(s).",
+   "A minimum overall grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "One Education Minor course may overlap with a student's major or other minor."
+  ]
+ },
+ "79249U": {
+  "topics": [
+   "Teaching and Learning",
+   "Teaching and Learning: Additional Course",
+   "Educational Context in a Global World",
+   "Education and Social Transformation",
+   "Project Capstone",
+   "Educational Research",
+   "Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "BSE",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units"
+  ],
+  "lines": [
+   "All courses taken to fulfill the major must have a minimum grade of a C-.",
+   "No more than two upper-division courses can overlap between two majors.",
+   "A minimum grade point average (GPA) of 2.0 must be maintained in all courses toward the major, and in all upper-division courses toward the major."
+  ]
+ },
+ "16I012U": {
+  "topics": [
+   "Requirements",
+   "Electives"
+  ],
+  "lines": [
+   "All courses taken to fulfill the minor requirements must be completed with a letter grade.",
+   "A minimum grade point average (GPA) of 2.0 is required to apply for the minor.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "Student must submit the Minor Declaration Form once they have four or more of the minor requirements completed.",
+   "For Fall 25 first-year admits and onward, Math 54 is a prerequisite for both EECS 16A & EECS 16B"
+  ]
+ },
+ "162B6U": {
+  "topics": [
+   "Mathematics",
+   "Physics: Option 1",
+   "Physics: Option 2",
+   "Chemistry",
+   "Engineering",
+   "Computer Science",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Core",
+   "Thermodynamics",
+   "Semiconductors",
+   "Circuits",
+   "Statistics",
+   "Materials Science Elective",
+   "Technical Elective"
+  ],
+  "lines": [
+   "All courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Students cannot double-count major requirements."
+  ]
+ },
+ "162B9U": {
+  "topics": [
+   "Mathematics",
+   "Physics: Option 1",
+   "Physics: Option 2",
+   "Chemistry",
+   "Engineering",
+   "Computer Science",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Electrical Engineering Core",
+   "Nuclear Engineering Core",
+   "Statistics",
+   "Nuclear Engineering Technical Electives",
+   "Electrical Engineering Technical Electives",
+   "Ethics"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Students cannot double-count any courses fulfilling a major requirement."
+  ]
+ },
+ "16306U": {
+  "topics": [
+   "Math",
+   "Physics",
+   "Computer Science",
+   "EECS",
+   "EECS Upper Division Requirement",
+   "Engineering Units",
+   "Courses",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Ethics"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Students must complete one course, which may be taken for a letter grade or pass/no pass."
+  ]
+ },
+ "R7GK397hLDIKdTjHeVoj": {
+  "topics": [
+   "M.E.T.",
+   "Preparatory Subject Matter",
+   "Physics",
+   "Computer Science",
+   "EECS",
+   "Advanced Subject Matter",
+   "M.E.T. Special Topics",
+   "UGBA Elective",
+   "Requirements",
+   "Natural Science: Option 1",
+   "Natural Science: Option 2",
+   "Natural Science: Option 3",
+   "Natural Science: Option 4",
+   "Natural Science: Option 5",
+   "Natural Science: Option 6",
+   "Natural Science: Option 7",
+   "Ethics",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": []
+ },
+ "16333U": {
+  "topics": [
+   "Math/Physics",
+   "Engineering",
+   "Probability Elective",
+   "Science Elective Option (One Course)",
+   "ECE Major Breadth",
+   "Technical Electives: Design",
+   "Technical Electives",
+   "Ethics",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements."
+  ]
+ },
+ "10I178U": {
+  "topics": [
+   "Core"
+  ],
+  "lines": [
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "Students must consult with their college/school for information regarding overlap of courses between their majors and minors."
+  ]
+ },
+ "16I013U": {
+  "topics": [
+   "Thermodynamics",
+   "Introduction to Electric Power Systems",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "A minimum overall grade point average (GPA) of 3.0 and a minimum GPA of 3.0 in the prerequisite courses is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "Students must complete each course with a letter grade."
+  ]
+ },
+ "162C6U": {
+  "topics": [
+   "Math",
+   "Physics",
+   "Chemistry",
+   "Programming",
+   "Energy and Thermodynamics",
+   "Lower Division Prep",
+   "Economics",
+   "Energy & Resources Group",
+   "Mathematics & Statistics Analysis",
+   "Sustainability",
+   "Upper Division Engineering",
+   "Mechanics",
+   "Upper Division Engineering Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements."
+  ]
+ },
+ "04I002U": {
+  "topics": [
+   "Courses",
+   "Core",
+   "Natural Science",
+   "Social Sciences",
+   "Electives"
+  ],
+  "lines": [
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "All courses for the minor must be completed with a grade of C- or better.",
+   "Students must complete each course with a letter grade of C- or higher. At least three upper division courses must be ENERES."
+  ]
+ },
+ "16312U": {
+  "topics": [
+   "Math",
+   "Chemistry",
+   "Physics",
+   "Computer Science",
+   "Technical Electives",
+   "Core",
+   "Probability Elective",
+   "Statistics Elective",
+   "Mathematics Elective",
+   "Additional Math/Statistics Elective",
+   "Upper Division Engineering Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements."
+  ]
+ },
+ "16315U": {
+  "topics": [
+   "Math",
+   "Physics: Option 1",
+   "Physics: Option 2",
+   "Chemistry",
+   "Computer Programming",
+   "Technical Electives",
+   "Thermodynamics",
+   "Mechanics",
+   "ELENG 143, NUCENG 104, PHYSICS 111A",
+   "Continuum/Fluid Mechanics",
+   "MATSCI 111, PHYSICS 141A",
+   "Advanced Math 1",
+   "Advanced Math 2",
+   "Electromagnetism and Optics Option 1",
+   "Electromagnetism and Optics Option 2",
+   "Quantum Mechanics",
+   "Engineering",
+   "Physics",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": []
+ },
+ "25345U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Literature in English",
+   "Shakespeare",
+   "Practices of Literary Study",
+   "Seminar in Criticism",
+   "Pre-1800",
+   "Literatures in English",
+   "Research Seminar Course",
+   "Remaining English Electives"
+  ],
+  "lines": []
+ },
+ "25I039U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "19I023U": {
+  "topics": [
+   "Prerequisite",
+   "List 1: CED Courses",
+   "List 2: Specialized Area Studies"
+  ],
+  "lines": [
+   "All minors must be declared no later than one semester before a student's Expected Graduation Term (EGT).",
+   "A letter grade of C- or higher in ENV DES 1 is required to declare the minor. To declare, students must submit the CED Minor Declaration Form , available on the CED website.",
+   "Each course used to fulfill minor requirements must be completed with a letter grade of C- or above.",
+   "Students must earn a 2.0 GPA in the upper division requirements for the minor."
+  ]
+ },
+ "25I132U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "04779U": {
+  "topics": [
+   "Economics",
+   "Mathematics",
+   "Statistics",
+   "Microeconomics",
+   "Environmental Economics or Natural Resources Economics",
+   "Quantitative Methods",
+   "Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in upper division major requirements is required.",
+   "Remember you must complete at least 5 Upper Division ENVECON courses for the entire major. Only courses taken for 3 or more units will satisfy this requirement."
+  ]
+ },
+ "04I003U": {
+  "topics": [
+   "Intermediate Microeconomics",
+   "Environmental Economics and Natural Resource Economics",
+   "Quantitative Methods",
+   "Natural Resource Analysis and Policy"
+  ],
+  "lines": [
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "16384U": {
+  "topics": [
+   "Math",
+   "Biology and Physics",
+   "Chemistry",
+   "Engineering",
+   "Data Science",
+   "Basic Science Elective",
+   "Environmental Engineering Core",
+   "Climate Change Elective",
+   "Environmental Justice Elective",
+   "Project Management / Environmental Policy Elective",
+   "Environmental Humanities Elective",
+   "Geotechnical Elective",
+   "Upper Division Technical Elective",
+   "Capstone Design Requirement",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements."
+  ]
+ },
+ "16I014U": {
+  "topics": [
+   "Mathematics",
+   "Physics",
+   "Chemistry",
+   "Engineering",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "A minimum overall grade point average (GPA) of 3.0 and a minimum GPA of 3.0 in the prerequisite courses is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "160M0U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Math",
+   "Chemistry",
+   "Physics and Engineering",
+   "Science Electives",
+   "Advanced Science Sequence",
+   "Mathematics/Computing Elective",
+   "Fluid Mechanics",
+   "Thermodynamics",
+   "Environmental Engineering",
+   "Water Chemistry/Hydrology",
+   "Cluster courses: Select any 12 units from the clusters listed below.",
+   "Air Pollution and Climate Change",
+   "Biotechnology",
+   "Ecosystems and Ecological Engineering",
+   "Environmental Fluid Mechanics",
+   "Geoengineering",
+   "Water Quality"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements."
+  ]
+ },
+ "04351U": {
+  "topics": [
+   "Mathematics, Part 1",
+   "Mathematics Part 2",
+   "Chemistry",
+   "Biology",
+   "Physics",
+   "Mathmatics, Part 1",
+   "Mathematics, Part 2",
+   "Biology, Option 1",
+   "Biology, Option 2",
+   "Chemistry, Part 1",
+   "Chemistry, Part 2",
+   "Environmental Science Core",
+   "Social Science Core",
+   "Environmental Economics",
+   "Breadth",
+   "Statistics",
+   "Methods and Seminiars",
+   "Biological Sciences Concentration",
+   "Physical Sciences Concentration",
+   "Social Sciences Concentration",
+   "Environmental Modeling",
+   "Human Environment Interactions",
+   "University of California Requirements",
+   "Berkeley Campus Requirements"
+  ],
+  "lines": [
+   "All courses taken to fulfill major requirements must be passed with a C- or better letter grade.",
+   "A minimum GPA of 2.0 in upper division major requirements is required.",
+   "A minimum of 30 upper division units is required in the Environmental Sciences major. 15 of the required upper division units must be taken in the College of Natural Resources."
+  ]
+ },
+ "25I079U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25360U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Requirement",
+   "Core",
+   "Electives",
+   "190 Seminar",
+   "Departmental Electives",
+   "Outside Electives"
+  ],
+  "lines": [
+   "Students must complete each lower division course with a letter grade."
+  ]
+ },
+ "25379U": {
+  "topics": [
+   "History of Film Core",
+   "History of Film Elective",
+   "Theory",
+   "Courses",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Requirements"
+  ],
+  "lines": [
+   "In order to declare in Film, students must complete Film 10 or 20 with a C or higher."
+  ]
+ },
+ "04I122U": {
+  "topics": [
+   "Areas",
+   "Natural Sciences",
+   "Social Sciences",
+   "Food and Community Health",
+   "Categories",
+   "Community Engagement Project"
+  ],
+  "lines": []
+ },
+ "04I004U": {
+  "topics": [],
+  "lines": [
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "25I040U": {
+  "topics": [
+   "Reading and Writing",
+   "Core",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25387U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "French Language",
+   "Note:",
+   "Advanced Grammar & Composition",
+   "Culture",
+   "Literature and Genre",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "259A1U": {
+  "topics": [
+   "Lower Division",
+   "Requirement",
+   "Core",
+   "Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25I080U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "04746U": {
+  "topics": [
+   "Major Requirements",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in upper division major requirements is required."
+  ]
+ },
+ "25396U": {
+  "topics": [
+   "Areas",
+   "Basic Physical Geography",
+   "Regional Geography",
+   "World Geography",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Research Area Requirements",
+   "A. Earth System Science",
+   "B. Political Economies",
+   "C. Racial Geographies",
+   "D. Critical Environments",
+   "E. Geospatial Representation",
+   "Electives"
+  ],
+  "lines": [
+   "To declare, make an appointment with the Undergraduate Major Advisor .",
+   "GPA Requirements: At least 2.0 in all courses for the major.",
+   "Students are required to take each course for a letter grade."
+  ]
+ },
+ "25I081U": {
+  "topics": [
+   "General Guidelines",
+   "Research Areas",
+   "A. Earth System Science",
+   "B. Political Economies",
+   "C. Racial Geographies",
+   "D. Critical Environments",
+   "E. Geospatial Representation",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I133U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "25I134U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "25I176U": {
+  "topics": [
+   "Electives"
+  ],
+  "lines": []
+ },
+ "16I015U": {
+  "topics": [
+   "Mathematics, Chemistry, Physics",
+   "Engineering",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "A minimum overall grade point average (GPA) of 3.0 and a minimum GPA of 3.0 in the prerequisite courses is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "25408U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "German Language Requirement",
+   "Requirements",
+   "Core",
+   "German-Taught Electives",
+   "German Major Electives"
+  ],
+  "lines": []
+ },
+ "25I044U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Requirements",
+   "Electives"
+  ],
+  "lines": [
+   "GERMAN 3 and GERMAN 4 must be taken for a letter grade."
+  ]
+ },
+ "16I180U": {
+  "topics": [
+   "Core",
+   "Focus"
+  ],
+  "lines": [
+   "A minimum technical grade point average of 3.0 (math, science & engineering courses) is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "25I092U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Global and Area Studies Elective",
+   "Sectors and Methods Elective"
+  ],
+  "lines": []
+ },
+ "96I137U": {
+  "topics": [
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25492U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Global Studies",
+   "Economics",
+   "Survey of World History",
+   "Statistics",
+   "Foreign Language",
+   "Concentration",
+   "Disciplinary Course: Anthropology",
+   "Disciplinary Course: Economics",
+   "Disciplinary Course - Environmental Economics & Policy",
+   "Disciplinary Course - Geography",
+   "Disciplinary Course - Political Economy",
+   "Disciplinary Course - Political Science",
+   "Disciplinary Course - Sociology",
+   "Critical Thinking/Methodology",
+   "Geographic Focus: Asia",
+   "Geographic Focus: Africa",
+   "Geographic Focus: Europe & Russia",
+   "Geographic Focus: The Americas"
+  ],
+  "lines": [
+   "The language must be connected, in either the past or present, to the student's geographic region of specialization. Course must be completed with a letter grade of C- or better."
+  ]
+ },
+ "25I126U": {
+  "topics": [
+   "General Guidelines",
+   "Africa",
+   "Area Courses",
+   "Disciplinary Course"
+  ],
+  "lines": []
+ },
+ "25I127U": {
+  "topics": [
+   "General Guidelines",
+   "Asia",
+   "Area Courses",
+   "Disciplinary Course"
+  ],
+  "lines": []
+ },
+ "25I130U": {
+  "topics": [
+   "General Guidelines",
+   "Europe and Russia",
+   "Area Courses",
+   "Disciplinary Course"
+  ],
+  "lines": []
+ },
+ "25I128U": {
+  "topics": [
+   "General Guidelines",
+   "The Americas",
+   "Area Courses",
+   "Disciplinary Course"
+  ],
+  "lines": []
+ },
+ "25I129U": {
+  "topics": [
+   "General Guidelines",
+   "Middle East and North Africa",
+   "Area Courses",
+   "Disciplinary Course"
+  ],
+  "lines": []
+ },
+ "25414U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Greek & Roman Civilization",
+   "Introductory Greek Courses",
+   "Intermediate Greek",
+   "Greek Senior Reading Courses"
+  ],
+  "lines": [
+   "A total of 48 units are required for this major. Courses may be needed in addition to the requirements listed here. See advisor for details."
+  ]
+ },
+ "25I045U": {
+  "topics": [
+   "General Guidelines",
+   "Greek",
+   "Core"
+  ],
+  "lines": []
+ },
+ "25625U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Greek and Roman Civilization",
+   "Introductory Language Courses",
+   "Intermediate Language Courses",
+   "Senior Reading",
+   "Greek & Roman Civilization"
+  ],
+  "lines": []
+ },
+ "25I165U": {
+  "topics": [
+   "General Guidelines",
+   "Intro to Health & Wellness",
+   "Physical Education",
+   "Psychology",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I046U": {
+  "topics": [
+   "Core",
+   "Literature",
+   "Culture & History",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25I066U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25429U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "World Regions and Elective",
+   "Africa",
+   "Asia",
+   "Europe",
+   "Latin America & The Caribbean",
+   "Near & Middle East",
+   "North America",
+   "Elective",
+   "Core Courses",
+   "Senior Thesis Research Seminar: Option 1",
+   "Electives",
+   "Premodern History"
+  ],
+  "lines": [
+   "Each course must be taken for a letter grade."
+  ]
+ },
+ "25I082U": {
+  "topics": [
+   "General Guidelines",
+   "History Core",
+   "Africa",
+   "Asia",
+   "Europe",
+   "Latin America",
+   "Near & Middle East",
+   "United States",
+   "Comparative"
+  ],
+  "lines": []
+ },
+ "25430U": {
+  "topics": [
+   "Major Requirements",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": [
+   "Students in the major are required to complete 8 units of seminar study, of which 4 units (incorporating a research paper or project) must be from one seminar. The remaining 4 units may be taken as follows:",
+   "1. All courses to be counted toward completion of the Major, with the exception of the Art Practice requirement which may be taken Pass/Not Pass, must be taken for a letter grade, earning a C- minus or higher.",
+   "3. A minimum grade point average (GPA) of 2.0 must be maintained in both upper and lower division courses used to fulfill the major requirements."
+  ]
+ },
+ "25I047U": {
+  "topics": [
+   "General Guidelines",
+   "Minor Requirements"
+  ],
+  "lines": [
+   "All minors must be declared prior to the first day of classes of a student's expected graduation term (EGT). For Summer graduates, minors must be declared prior to the first day of Summer Session A. To declare a minor, contact the department advisor for information on requirements, and the declaration process.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "All minor requirements must be completed within the unit ceiling. (For further information regarding the unit ceiling, please see the College Requirements tab.)"
+  ]
+ },
+ "19I025U": {
+  "topics": [
+   "Prerequisites",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "All minors must be declared no later than one semester before a student's Expected Graduation Term (EGT).",
+   "A letter grade of C- or higher in ENV DES 1 is required to declare the minor.o declare, students must submit the CED Minor Declaration Form, available on the CED website.",
+   "Each course used to fulfill minor requirements must be completed with a letter grade of C- or above.",
+   "Students must earn a 2.0 GPA in the upper division requirements for the minor."
+  ]
+ },
+ "25I083U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives",
+   "Internship or Elective"
+  ],
+  "lines": []
+ },
+ "16324U": {
+  "topics": [
+   "Math",
+   "Physics",
+   "Chemistry/Biology",
+   "Engineering",
+   "Computer Science",
+   "Engineering Breadth",
+   "Core",
+   "Statistics",
+   "Electives",
+   "Ethics",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "All courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Students must complete one course, which may be taken for a letter grade or pass/no pass."
+  ]
+ },
+ "16I016U": {
+  "topics": [
+   "List A",
+   "List B",
+   "List C"
+  ],
+  "lines": [
+   "To be considered for the minor, students must have a declared major other than IEOR or ORMS and submit the Minor Petition in IEOR.",
+   "Submit the Petition form (to the IEOR Student Services Office) when you have at least four (4) of the minor requirements completed. Minor petitions are accepted year-round on a rolling basis. • A minimum overall grade point average (GPA) of 3.0 and a minimum GPA of 3.0 in the prerequisite courses is required for acceptance into the minor program."
+  ]
+ },
+ "W6MfSZuhUsGbItNWH6T8": {
+  "topics": [
+   "M.E.T.",
+   "Preparatory Subject Matter",
+   "Physics",
+   "Chemistry/Biology",
+   "Engineering",
+   "Computer Science",
+   "Engineering Breadth",
+   "Core",
+   "Advanced Subject Matter",
+   "M.E.T. Special Topics",
+   "UGBA Elective",
+   "IND ENG Elective",
+   "Ethics",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "IND ENG 171 is REQUIRED for M.E.T. students and will be used to fulfill the UGBA 105 requirement for the Business major and will count as 3 units of upper division UGBA coursework."
+  ]
+ },
+ "25975U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Requirements",
+   "Math List A",
+   "Math List B",
+   "Math List C",
+   "Chemistry",
+   "Biology",
+   "Physics A Series",
+   "Integrative Human Biology",
+   "Group A",
+   "Group B",
+   "Group C",
+   "Field Lab",
+   "Additional Lab",
+   "Electives and Upper Division Units",
+   "Lab"
+  ],
+  "lines": [
+   "Students must complete each course with a letter grade.",
+   "Students must complete a minimum of 24 upper division units in the major. Additional elective units may be needed to bring total to 24 required upper division units. A maximum of two elective courses may be taken outside of the Department of Integrative Biology."
+  ]
+ },
+ "25628U": {
+  "topics": [
+   "Declaration Requirements",
+   "Disciplines",
+   "Comparative Horizons",
+   "Cross-Disciplines",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Social Theory",
+   "Theory and Practice",
+   "Research Methodology",
+   "Course of Study",
+   "Senior Thesis"
+  ],
+  "lines": [
+   "Students must complete two classes, taken from two of the following three categories, with a grade of C or higher and have a 2.0 or higher GPA in all courses that apply to the major requirements to declare the major. Students may use courses from another institution upon approval by the advisor."
+  ]
+ },
+ "25I174U": {
+  "topics": [
+   "General Guidelines",
+   "Requirements",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "Students must complete the following requirements for the minor in Israel Studies. They consist of at least 17 total units of two upper division core courses and three upper division electives.",
+   "Prerequisites for Prof. Ron Hassner’s courses will be waived for students in the Israel Studies minor."
+  ]
+ },
+ "25479U": {
+  "topics": [
+   "Italian Language",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Advanced Italian Language",
+   "Readings in Cultural Studies or Literature",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I048U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "One course with primary readings and discussion in English may be counted toward the minor unit requirement."
+  ]
+ },
+ "25I049U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25470U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Placement and Proficiency Exams",
+   "Elementary Japanese",
+   "Intermediate Japanese",
+   "Advanced Japanese",
+   "Upper Division",
+   "Introduction to Classical Japanese",
+   "Classical Literature",
+   "Modern Literature",
+   "East Asian Comparative Culture",
+   "EALC Electives"
+  ],
+  "lines": [
+   "Students who place out of both the Elementary and Intermediate levels must still complete 8 units of East Asian-related coursework (upper or lower division) within the EALC Department to fulfill major requirements. Courses outside the department may be used in consultation with the undergraduate major advisor."
+  ]
+ },
+ "25I050U": {
+  "topics": [
+   "Core",
+   "Electives",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "71I121U": {
+  "topics": [
+   "Minor Requirements",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "Students must declare the Journalism minor prior to the first day of classes in their Estimated Graduation Term (EGT)."
+  ]
+ },
+ "25I051U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "250M1U": {
+  "topics": [
+   "Elementary Korean",
+   "Intermediate Korean",
+   "Introduction to Korean Literature & Culture",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Advanced Korean",
+   "Premodern Korean Language and Literature",
+   "Modern Korean Literature and Media",
+   "EALC Electives"
+  ],
+  "lines": []
+ },
+ "19489U": {
+  "topics": [
+   "Physical Science",
+   "Biological Science",
+   "Landscape Architecture",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Core",
+   "Core Courses for Transfer Students Only",
+   "Electives"
+  ],
+  "lines": [
+   "All lower division courses taken in fulfillment of major requirements must be completed with a grade of C- or better.",
+   "Upper division major courses used to fulfill the major requirements must be completed with a letter grade.",
+   "A minimum grade point average (GPA) of 2.0 must be maintained in upper division major courses used to fulfill the major requirements."
+  ]
+ },
+ "25495U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Introductory Latin Courses",
+   "Greek and Roman Civilization",
+   "Intermediate Latin Courses",
+   "Latin Senior Reading Courses"
+  ],
+  "lines": [
+   "Students must complete each course with a letter grade."
+  ]
+ },
+ "25I052U": {
+  "topics": [
+   "Latin",
+   "Roman Civilization and Culture"
+  ],
+  "lines": [
+   "All minors must be declared before the first day of classes in your Expected Graduation Term (EGT). For summer graduates, minors must be declared prior to the first day of Summer Session A.",
+   "All upper-division courses must be taken for a letter grade.",
+   "A minimum C grade point average (2.000) is required in the upper-division courses to fulfill the minor requirements.",
+   "All minor requirements must be completed within the unit ceiling ."
+  ]
+ },
+ "25497U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Statistics",
+   "Philosophy",
+   "History",
+   "Social/Behavioral Science",
+   "Humanities",
+   "Social Science",
+   "Humanities/Social Science",
+   "Course Requirements",
+   "Area I: Crime, Law, & Social Control",
+   "Area II: Law & Culture",
+   "Area III: Law & Mark",
+   "Area IV: Law, Rights & Social Change",
+   "Area V: Law & Sovereignty"
+  ],
+  "lines": []
+ },
+ "dacFCYznXfFet1QCRxAU": {
+  "topics": [
+   "Mathematics",
+   "Additional Mathematics",
+   "Economics",
+   "Statistics: Option 1",
+   "Statistics: Option 2",
+   "Business Principles",
+   "Advanced Subject Matter",
+   "Chemistry",
+   "Biology",
+   "Physics",
+   "Integrative Human Biology",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "Requirements",
+   "Group A",
+   "Group B",
+   "Group C",
+   "Field Lab",
+   "Additional Lab",
+   "Electives and Upper Division Units",
+   "Lab"
+  ],
+  "lines": [
+   "Please note that the Haas Breadth Requirements cannot be satisfied by UGBA courses or Business Administration major prerequisite courses.",
+   "Students must complete a minimum of 24 upper division units in the major. Additional elective units may be needed to bring total to 24 required upper division units. A maximum of two elective courses may be taken outside of the Department of Integrative Biology."
+  ]
+ },
+ "25510U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Intro to Linguistics",
+   "Lower Division Courses",
+   "Students must complete 1 course from 4 of the 5 bins, each with a letter grade.",
+   "Language and Mind",
+   "Sociolinguistics and Historical Linguistics",
+   "Phonetics and Phonology",
+   "Morphosyntax",
+   "Meaning",
+   "Electives"
+  ],
+  "lines": [
+   "Students must earn a C or better in LINGUIS 100/LINGUIS W100 to declare the major.",
+   "Students may need to complete additional units beyond the minimum 10 required to meet the 30-unit upper division unit minimum required for the major. Linguistics H195 A/B, Linguistics 197 (P/NP) and Linguistics 198 (P/NP) units may not count toward the minimum 30 upper division units requirement."
+  ]
+ },
+ "25I085U": {
+  "topics": [
+   "General Guidelines",
+   "Prerequisite Course",
+   "Lower Division Courses",
+   "Students must complete 1 course from 2 of the 5 bins, each with a letter grade.",
+   "Language and Mind",
+   "Sociolinguistics and Historical Linguistics",
+   "Phonetics and Phonology",
+   "Morphosyntax",
+   "Meaning",
+   "Elective Courses"
+  ],
+  "lines": [
+   "Students must complete course with a letter grade."
+  ]
+ },
+ "25I138U": {
+  "topics": [
+   "General Guidelines",
+   "Mathematical Logic",
+   "Computability and Logic",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I135U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "16328U": {
+  "topics": [
+   "Math and Physics",
+   "Chemistry, Part A",
+   "Chemistry, Part B",
+   "Engineering",
+   "Core",
+   "Elective #1",
+   "Elective #2",
+   "Math/Stat/Data Elective",
+   "Engineering Elective",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "COE Requirements"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Complete a course from the options below. Please note that the course must be 3 units or more in value and cannot overlap with other major requirements."
+  ]
+ },
+ "16I017U": {
+  "topics": [
+   "Lower Division Prerequisites",
+   "Upper Division Requirements",
+   "Electives"
+  ],
+  "lines": [
+   "A minimum overall grade point average (GPA) of 2.5 and a minimum GPA of 2.5 in the prerequisite courses is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.5 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "JHbdnKFVpcEq13grTsic": {
+  "topics": [
+   "M.E.T.",
+   "Preparatory Subject Matter",
+   "Physics",
+   "Chemistry: A Series",
+   "Chemistry: B Series",
+   "Engineering",
+   "Option 1",
+   "Option 2",
+   "Advanced Subject Matter",
+   "M.E.T. Special Topics",
+   "UGBA Elective",
+   "Core",
+   "Materials Lifecycle, Sustainability, and Recycling Elective #1",
+   "Materials Lifecycle, Sustainability, and Recycling Elective #2",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Course Requirement"
+  ],
+  "lines": [
+   "PHYSICS 89 replaces MATH 54. As such, students should be well prepared for any class listing MATH 54 as a prerequisite.",
+   "Note that the enrollment system enforces prerequisites for C100; therefore, MSE students who have not completed C8 will be unable to enroll in the course."
+  ]
+ },
+ "162B7U": {
+  "topics": [
+   "Requirements",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "COE Requirement",
+   "Mechanical Engineering and Materials Science and Engineering Core",
+   "Circuits",
+   "Mechanical Engineering Design",
+   "Materials Lifecycle, Sustainability, and Recycling Elective",
+   "Mechanical Engineering Technical Elective"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Technical courses cannot double-count towards multiple requirements.",
+   "ENGIN 26 is not required for transfer students; however, experience in three-dimensional solid modeling is a prerequisite for ENGIN 29, which is required."
+  ]
+ },
+ "162B8U": {
+  "topics": [
+   "Major Requirements",
+   "Chemistry",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "COE Requirements",
+   "Engineering",
+   "Nuclear Engineering",
+   "Materials Lifecycle, Sustainability, and Recycling Elective",
+   "Technical Electives",
+   "Ethics"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Students are not allowed to double-count the courses they use for technical major requirements.",
+   "Students must complete one course, which may be taken for a letter grade or pass/no pass. PBHLTH 116 can fulfill both the Ethics requirement and the Humanities and Social Science requirement, if taken for 3 units."
+  ]
+ },
+ "25540U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Calculus I",
+   "Calculus II",
+   "Multivariable Calculus",
+   "Linear Algebra and Differential Equations",
+   "Discrete Math",
+   "Core",
+   "Requirement",
+   "Computing",
+   "Geometry",
+   "Logic & Foundations",
+   "Courses",
+   "Requirements",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I071U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "16330U": {
+  "topics": [
+   "Math, Physics, and Chemistry",
+   "Engineering",
+   "University of California Requirements",
+   "Campus Requirement",
+   "COE Requirements",
+   "Core",
+   "Technical Elective Units",
+   "Technical Design",
+   "Quantitative Science",
+   "Upper Division Mechanical Engineering Units",
+   "Technical Electives"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all upper division technical courses taken in satisfaction of major requirements.",
+   "Students cannot overlap technical courses for multiple requirements."
+  ]
+ },
+ "16I018U": {
+  "topics": [
+   "Core",
+   "Introduction to Solid Mechanics",
+   "Electives"
+  ],
+  "lines": [
+   "A minimum overall grade point average (GPA) of 3.0 and a minimum GPA of 3.0 in the prerequisite courses is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "Tqx3rktbkoWOvjBatqi1": {
+  "topics": [
+   "M.E.T.",
+   "Preparatory Subject Matter",
+   "Physics",
+   "Chemistry",
+   "Engineering",
+   "Advanced Subject Matter",
+   "M.E.T. Special Topics",
+   "UGBA Elective",
+   "Core",
+   "Technical Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements"
+  ],
+  "lines": [
+   "​​ENGIN 178 will fulfill the Statistics prerequisite for Haas. The course must be completed by spring semester, sophomore year."
+  ]
+ },
+ "162C0U": {
+  "topics": [
+   "Math, Physics, Chemistry, and Engineering",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "COE Requirements",
+   "Mechanical Engineering Core",
+   "Nuclear Engineering Core",
+   "Electives",
+   "Ethics"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements.",
+   "Students cannot double-count their courses towards our technical requirements."
+  ]
+ },
+ "252A9U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Requirements",
+   "Introduction to Media Studies",
+   "Post Civil War U.S. History",
+   "American Institutions",
+   "Introduction to Social Sciences and Humanities",
+   "Media History",
+   "Media Theories and Processes",
+   "Media and Democracy",
+   "Media and Globalization",
+   "DS.1 Research Methodologies",
+   "DS. 2 Virtual Communities and Social Media",
+   "DS 3: Digital Projects and Digital Storytelling",
+   "GCS.1 Research Methodologies",
+   "GCS.2 Visual Culture",
+   "GCS.3 Popular Culture",
+   "MLP.1 Research Methodologies",
+   "MLP.2 Institutions",
+   "MLP.3 Citizenship"
+  ],
+  "lines": [
+   "Students must complete each lower division course with a letter grade."
+  ]
+ },
+ "25I054U": {
+  "topics": [
+   "General Guidelines",
+   "Minor Requirements"
+  ],
+  "lines": []
+ },
+ "045A7U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Math and Statistics",
+   "Chemistry",
+   "Biology",
+   "Physics",
+   "Breadth Requirements",
+   "Biochemistry",
+   "Microbiology",
+   "Core Electives",
+   "Choose Option 1 or Option 2",
+   "Host-Pathogen Interactions",
+   "Evolution/Computational Genomics",
+   "Ecology & Environmental Microbiology",
+   "Microbial Biotechnology"
+  ],
+  "lines": []
+ },
+ "25I163U": {
+  "topics": [
+   "General Guidelines",
+   "Culture and History"
+  ],
+  "lines": []
+ },
+ "tOjk97DmMV1K3NLmM6uC": {
+  "topics": [
+   "Lower Division Core",
+   "Ancient Middle Eastern Worlds",
+   "Core",
+   "Modern Middle Eastern Worlds",
+   "Prerequisite: Elementary Arabic",
+   "Prerequisite: Intermediate Arabic",
+   "Lower Division: Introduction to the Middle East",
+   "Language",
+   "Language & Literature",
+   "Culture & History",
+   "Prerequisites: Hebrew",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Prerequisites: Elementary Persian",
+   "Prerequisites: Intermediate Persian"
+  ],
+  "lines": [
+   "Complete each course with a letter grade."
+  ]
+ },
+ "25I179U": {
+  "topics": [
+   "General Guidelines",
+   "Language & Literature",
+   "Culture/History Elective"
+  ],
+  "lines": []
+ },
+ "04847U": {
+  "topics": [
+   "Chemistry",
+   "Biology",
+   "Physics",
+   "Environmental Science Core",
+   "Social Science Core",
+   "Breadth",
+   "Quantitative: Part 1",
+   "Quantitative: Part 2",
+   "Area A",
+   "Area B",
+   "Options",
+   "Independent Study and Research (Option 1)",
+   "Laboratory (Option 1)",
+   "Laboratory (Option 2)",
+   "Area of Concentration",
+   "Animal Health and Behavior",
+   "Biodiversity",
+   "Ecology",
+   "Environment and Human Health",
+   "Global Change Biology",
+   "Insect Biology",
+   "University of California Requirements",
+   "Berkeley Campus Requirement"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in upper division major requirements is required.",
+   "At least 15 of the 36 required upper division units must be taken in the Rausser College of Natural Resources (except for students majoring in environmental economics and policy; please see the EEP major adviser for further information).",
+   "Students must complete two upper division laboratory courses. These courses are selected from the Upper Division Biological Sciences Core (Area A or Area B) or Area of Concentration requirements. Courses must be completed with a letter grade of C- or higher. If the course is only offered P/NP, then the course must be completed with a P.",
+   "Students must complete 12 units in one concentration. Each course must be completed with a letter grade of C- or higher. If the course is only offered P/NP, then the course must be completed with a P. Up to four units of independent study may be applied towards the requirement."
+  ]
+ },
+ "25974U": {
+  "topics": [
+   "Mathematics Options",
+   "Mathematics: Option 1",
+   "Mathematics: Option 2",
+   "Mathematics: Option 3",
+   "General Chemistry",
+   "Organic Chemistry: Part 1",
+   "Organic Chemistry: Part 2",
+   "Biology",
+   "Physics",
+   "Core",
+   "Genetics",
+   "Lab",
+   "Electives",
+   "Genetics or Cell Biology",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25579U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Students must complete each course with a letter grade of C- or higher.",
+   "Musicology",
+   "Ethnomusicology",
+   "Making Music",
+   "A maxiumum of 1 course is allowed from MUSIC 151A–D for all requirements.",
+   "Performance Ensemble",
+   "Electives",
+   "MUSIC 195",
+   "Additional Capstone Project Course"
+  ],
+  "lines": [
+   "Students must complete a minimum of 24 upper division units for the major. Additional elective courses may be required to reach the total units required."
+  ]
+ },
+ "25I055U": {
+  "topics": [
+   "General Guidelines",
+   "Lower Division 1",
+   "Lower Division 2",
+   "A minimum of 5 upper division courses from the lists below is required.",
+   "Performance Ensemble",
+   "Non-Performance Ensemble"
+  ],
+  "lines": []
+ },
+ "25587U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Core",
+   "Program Course",
+   "Electives",
+   "Field Study"
+  ],
+  "lines": [
+   "Students must complete each course with a letter grade."
+  ]
+ },
+ "25I086U": {
+  "topics": [
+   "General Guidelines",
+   "Minor Requirements"
+  ],
+  "lines": []
+ },
+ "25594U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Chemistry, Biology",
+   "Math, Part 1",
+   "Math, Part 2",
+   "Physics, Part 1",
+   "Physics, Part 2",
+   "Core Neuroscience Sequence",
+   "Scientific Communication",
+   "Neuroscience Lab",
+   "Neuroscience Electives",
+   "Outside Perspectives"
+  ],
+  "lines": []
+ },
+ "16342U": {
+  "topics": [
+   "Math, Physics, Engineering",
+   "Chemistry",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Electronic Circuits Elective",
+   "Core",
+   "Nuclear Engineering",
+   "Technical Electives",
+   "Statistics/Data Analysis Elective",
+   "Ethics"
+  ],
+  "lines": [
+   "All technical courses taken in satisfaction of major requirements must be taken for a letter grade.",
+   "A minimum GPA of 2.0 is required for all technical courses taken in satisfaction of major requirements."
+  ]
+ },
+ "16I019U": {
+  "topics": [
+   "Math, Physics, Engineering",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "A minimum overall grade point average (GPA) of 3.0 and a minimum GPA of 3.0 in the prerequisite courses is required for acceptance into the minor program.",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements.",
+   "Students must attain a minimum 2.00 GPA in the minor."
+  ]
+ },
+ "040KGU": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Chemistry",
+   "Organic Chemistry",
+   "Biological Science",
+   "Physiology",
+   "Physics",
+   "Breadth: Humanities/Social Science",
+   "Option 1: Math 10 Series",
+   "Option 2: Math A Series",
+   "Option 2: Math B Series",
+   "Option 2: Statistics",
+   "Core Courses",
+   "Upper Division Nutrition",
+   "Upper Division Research or Lab",
+   "Upper Division Electives"
+  ],
+  "lines": [
+   "199 courses may be taken for a P grade. All other courses must be taken for a letter grade."
+  ]
+ },
+ "04I006U": {
+  "topics": [
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I056U": {
+  "topics": [
+   "Core",
+   "Language & Literature",
+   "Culture"
+  ],
+  "lines": [
+   "All minors must be declared before the first day of classes in your Expected Graduation Term (EGT). For summer graduates, minors must be declared prior to the first day of Summer Session A.",
+   "All upper-division courses must be taken for a letter grade.",
+   "A minimum C grade point average (2.000) is required in the upper-division courses to fulfill the minor requirements.",
+   "All minor requirements must be completed within the unit ceiling ."
+  ]
+ },
+ "25651U": {
+  "topics": [
+   "Logic",
+   "Ancient Philosophy",
+   "Modern Philosophy",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Methods",
+   "Ethics",
+   "History I",
+   "History II",
+   "Epistemology/Metaphysics Group A",
+   "Epistemology/Metaphysics Group B",
+   "Epistemology/Metaphysics Group C",
+   "Epistemology/Metaphysics Group D",
+   "Electives"
+  ],
+  "lines": [
+   "Students may complete a maximum of one course for the major as P/NP. Students must complete all other courses with a letter grade."
+  ]
+ },
+ "25I057U": {
+  "topics": [
+   "General Guidelines",
+   "Ethics",
+   "Epistemology/Metaphysics",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25666U": {
+  "topics": [
+   "Mathematics: MATH 51",
+   "Mathematics: MATH 52",
+   "Mathematics: MATH 53",
+   "Mathematical Physics",
+   "Physics: A Series",
+   "Physics Series",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Core",
+   "Lab",
+   "Electives"
+  ],
+  "lines": [
+   "Students may use MATH 54 instead of PHYSICS 89 if they are double-majoring in Physics and Math."
+  ]
+ },
+ "25I072U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "Students must complete each course with a letter grade of C- or higher."
+  ]
+ },
+ "25I177U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "25I136U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "252B2U": {
+  "topics": [
+   "International & Area Studies",
+   "Economics",
+   "Statistics",
+   "Courses",
+   "Political Economy",
+   "Conceptual Tools 1",
+   "Conceptual Tools 2",
+   "Historical Context",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": [
+   "Students must complete the following requirements for a BA in Political Economy. Political Economy is a capped major. Students must have an overall GPA of 2.7 or higher, have earned a B- or better in GLOBAL 45/GLOBAL N45/POLECON C45 on the first attempt, and be eligible to declare the major prior to earning 80 units."
+  ]
+ },
+ "25I123U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives",
+   "Globalization",
+   "Poverty, Inequality, and Policy",
+   "Science, Technology, and Economics"
+  ],
+  "lines": []
+ },
+ "25699U": {
+  "topics": [
+   "Prerequisites",
+   "Methods: Option 1",
+   "Methods: Option 2",
+   "History",
+   "American Politics",
+   "Comparative Politics",
+   "Empirical Theory & Quantitative Methods",
+   "Political Theory",
+   "International Relations",
+   "American Politics: Lower Division",
+   "American Politics: Upper Division",
+   "Comparative Politics: Lower Division",
+   "Comparative Politics: Upper Division",
+   "Empirical Theory & Quantitative Methods: Lower Division",
+   "Empirical Theory & Quantitative Methods: Upper Division",
+   "Political Theory: Lower Division",
+   "Political Theory Upper Division",
+   "International Relations Lower Division",
+   "International Relations Upper Division",
+   "Courses",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth"
+  ],
+  "lines": []
+ },
+ "25I161U": {
+  "topics": [
+   "General Guidelines",
+   "Minor Requirements"
+  ],
+  "lines": [
+   "(e) All courses for the Minor must be taken for a letter grade, and the student must have an overall average of 3.3 or higher for all courses for the Minor. An exception will be made for students who complete the Capstone requirement with a 199 (ungraded) course."
+  ]
+ },
+ "25I053U": {
+  "topics": [
+   "General Guidelines",
+   "Portuguese Language",
+   "Core",
+   "Upper Division"
+  ],
+  "lines": []
+ },
+ "25780U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "General Psychology",
+   "Biological Science",
+   "Quantitative",
+   "Social Science",
+   "Psychology Research & Data",
+   "Biological Survey",
+   "Clinical Survey",
+   "Cognition & Development Survey",
+   "Social/Personality Survey",
+   "Additional Survey",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25789U": {
+  "topics": [
+   "Note",
+   "Biological Sciences",
+   "Mathematics Part 1",
+   "Mathematics Part 2",
+   "Social Sciences",
+   "Courses",
+   "Core: Introduction to Probability and Stats in Public Health",
+   "Core: Introduction to Epidemiology",
+   "Core: Introduction Human Health and the Environment",
+   "Core: Introduction to Health Policy and Management",
+   "Core: Urban and Community Health",
+   "Upper Division Electives",
+   "Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "82I100U": {
+  "topics": [
+   "Core",
+   "Public Policy and Outside Electives"
+  ],
+  "lines": [
+   "All courses used to fulfill minor requirements must be completed with a grade of C- or higher, and must be at least 3 units each.",
+   "All courses must be taken for a letter grade, except PUB POL 199, and PUB POL 98/PUB POL 198, both of which are offered on a Pass/No Pass basis only.",
+   "A limit of two, PP 98/198 (DeCal) courses equaling a total of 3 or 4 units may count as one course towards the minor; only one of these can be PP 98. Exception: If a PP 198 is offered for 3 or 4 units, it will count as one full course."
+  ]
+ },
+ "25I084U": {
+  "topics": [
+   "General Guidelines",
+   "Theory and Praxis",
+   "Elective 1",
+   "Elective 2",
+   "Elective 3"
+  ],
+  "lines": []
+ },
+ "25I151U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25807U": {
+  "topics": [
+   "Core",
+   "History and Theory Concentration",
+   "Public Discourse Concentration",
+   "Narrative and The Image Concentration",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25I059U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "Students must complete one of the following with a letter grade."
+  ]
+ },
+ "25I061U": {
+  "topics": [
+   "General Guidelines",
+   "Russian Language"
+  ],
+  "lines": []
+ },
+ "25I060U": {
+  "topics": [
+   "General Guidelines",
+   "Advanced Russian Language",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I062U": {
+  "topics": [
+   "General Guidelines",
+   "Prerequisites",
+   "Minor Requirements"
+  ],
+  "lines": [
+   "Students must complete one course with a letter grade."
+  ]
+ },
+ "25834U": {
+  "topics": [
+   "Lower Division",
+   "Upper Division",
+   "Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Languages",
+   "Requirements",
+   "Language",
+   "Medieval Culture",
+   "Readings in Old Norse"
+  ],
+  "lines": []
+ },
+ "25I063U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "79I099U": {
+  "topics": [
+   "Requirement"
+  ],
+  "lines": [
+   "To learn more, schedule or plan, and to declare the minor please schedule an appointment with the Cal Teach Student Services Coordinator ."
+  ]
+ },
+ "25I166U": {
+  "topics": [
+   "General Guidelines",
+   "Minor Requirements"
+  ],
+  "lines": [
+   "All minors must be declared before the first day of classes in your Expected Graduation Term (EGT). For summer graduates, minors must be declared prior to the first day of Summer Session A.",
+   "All upper-division courses must be taken for a letter grade.",
+   "A minimum grade point average (GPA) of 2.0 is required in the upper-division courses to fulfill the minor requirements.",
+   "All minor requirements must be completed within the unit ceiling. (For further information regarding the unit ceiling, please see the College Requirements tab.)",
+   "Students have the option to choose one of four pathways through the Minor, selecting their four electives from among the approved courses in that pathway, or to design their own pathway in consultation with the Minor Advisor. Each elective may be no fewer than 3 units. See below for a list of approved upper-division elective courses.",
+   "Students must take all five minor courses for a letter grade, and maintain an average of 2.0 in those courses, to fulfill the minor. There is no overall minimum GPA requirement to declaring or completing the minor.",
+   "Students may use a single course from a single major to satisfy a minor requirement. The overlapping course must not exceed four units.",
+   "Upper-division and graduate-level STS-related courses not currently on the list of approved electives can be approved by petition to the STS Minor advisor. Students must submit the syllabus of the course with their petition. Eligible courses must be at least three units and be taken for a letter grade."
+  ]
+ },
+ "lGbzq1dRlrsI9hRKhf4v": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Dual Degrees"
+  ],
+  "lines": []
+ },
+ "25849U": {
+  "topics": [
+   "Literature and Culture",
+   "Elementary Target Language",
+   "Seminar",
+   "Intermediate Target Language",
+   "Electives",
+   "Introduction to Russian, East European and Eurasian Cultures",
+   "Language",
+   "Slavic Literature and Culture",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Russian Language",
+   "Advanced Russian Language",
+   "Readings in Russian",
+   "Russian Literature"
+  ],
+  "lines": [
+   "Each course must be completed with a letter grade."
+  ]
+ },
+ "19I026U": {
+  "topics": [
+   "Prerequisite",
+   "Core",
+   "Electives"
+  ],
+  "lines": [
+   "All minors must be declared no later than one semester before a student's Expected Graduation Term (EGT).",
+   "A letter grade of C- or higher is required in ENV DES 1 to declare the minor. To declare, students must submit the CED Minor Declaration Form, available on the CED website.",
+   "Each course used to fulfill minor requirements must be completed with a letter grade of C- or above.",
+   "Students must earn a 2.0 GPA in the upper division requirements for the minor."
+  ]
+ },
+ "25864U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Students must complete each course with a letter grade.",
+   "Psychology",
+   "Sociology",
+   "Statistics",
+   "Core",
+   "Social Welfare Topics",
+   "Social Science Electives"
+  ],
+  "lines": []
+ },
+ "043A2U": {
+  "topics": [
+   "Mathematics or Statistics",
+   "Economics",
+   "ESPM Environmental Science Core",
+   "ESPM Social Science Core",
+   "Breadth",
+   "Environmental Economics / Political Economics / Skills or Methods",
+   "ESPM Courses",
+   "Additional Thematic Area Courses",
+   "Course Requirements",
+   "University of California Requirements",
+   "Berkeley Campus Requirements"
+  ],
+  "lines": [
+   "A minimum GPA of 2.0 in upper-division major requirements is required.",
+   "At least 15 of the 36 required upper-division units must be taken in the Rausser departments (ENVECON, ENE,RES, ESPM, NATRES, NUSCTX, PLANTBI), and at least 12 of the 15 units within RCNR must be upper division ESPM units from the approved ESPM course list for the S&E major.",
+   "These courses cannot overlap with breadth requirements."
+  ]
+ },
+ "25867U": {
+  "topics": [
+   "Core",
+   "Statistics & Logic",
+   "Theory",
+   "Capstone Experience",
+   "Survey",
+   "Electives",
+   "Research Methods Capstone",
+   "Concentration Electives",
+   "Sociology Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines"
+  ],
+  "lines": [
+   "Students will earn zero units towards the major if taken after SOCIOL 3/3AC."
+  ]
+ },
+ "25I064U": {
+  "topics": [
+   "General Guidelines",
+   "South and Southeast Asian Studies Courses"
+  ],
+  "lines": []
+ },
+ "25877U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Gateway",
+   "Language",
+   "Electives"
+  ],
+  "lines": [
+   "Taking one of these courses is a prerequisite for declaring the major."
+  ]
+ },
+ "25I065U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "25881U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "Spanish Language",
+   "Spanish and Spanish American Literature: Parts 1 and 2",
+   "Hispanic Literature",
+   "Literature and Culture Electives",
+   "Electives",
+   "Portuguese Language",
+   "Core",
+   "Advanced Portuguese",
+   "Brazilian Literature",
+   "Spanish and Spanish American Literature",
+   "Advanced Spanish",
+   "Spanish & Portuguese Electives",
+   "Core 1",
+   "Core 2",
+   "Core 3",
+   "Hispanic Linguistics Electives",
+   "Spanish, Portuguese, Catalan Topics Electives"
+  ],
+  "lines": []
+ },
+ "A5891U": {
+  "topics": [
+   "Prerequisites",
+   "Core: Concepts of Probability",
+   "Core: Concepts of Statistics",
+   "Core: Concepts in Computing with Data",
+   "Electives with Lab",
+   "Electives with or without Lab",
+   "Requirement",
+   "Approved Cluster Courses",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units"
+  ],
+  "lines": [
+   "A minimum grade point average (GPA) of 2.0 must be maintained in both upper and lower division courses used to fulfill the major requirements.",
+   "Courses must be: upper division courses, at least 3 units, and must be taken for a letter grade.",
+   "Courses with statistics prerequisites are often acceptable. Courses that are similar to Statistics courses are not acceptable.",
+   "If an approved cluster course has a credit restriction with another approved course, both cannot be used for the applied cluster (refer to the Berkeley Academic Guide for credit restrictions, click on “read more” under the course description).",
+   "Generally, to be an acceptable cluster course, a course should meet at least one of the following three criteria:",
+   "Below is a list of sample clusters for students to consider if they would like an idea of courses to combine for their cluster based on a topic of interest.",
+   "Of the three applied cluster courses required for the major, at least two must be approved courses from the same department. This is not an exhaustive list.",
+   "If Math 110 or H110 has been used to satisfy math prerequisite requirement, course cannot be used for applied cluster."
+  ]
+ },
+ "A5I173U": {
+  "topics": [
+   "Concepts of Probability",
+   "Concepts of Statistics",
+   "Electives with Lab",
+   "Electives with or without Lab"
+  ],
+  "lines": [
+   "All minors must be declared before the first day of instruction of their Expected Graduation Term (EGT).",
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "16I020U": {
+  "topics": [
+   "Mathematics Options",
+   "Phyics and Engineering",
+   "Structural Electives"
+  ],
+  "lines": [
+   "Students must attain a minimum 2.00 GPA in the minor."
+  ]
+ },
+ "04I155U": {
+  "topics": [
+   "Core",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "07I171U": {
+  "topics": [
+   "Upper Division"
+  ],
+  "lines": [
+   "A minimum grade point average (GPA) of 2.0 is required for courses used to fulfill the minor requirements."
+  ]
+ },
+ "19I027U": {
+  "topics": [
+   "Prerequisite",
+   "List 1: CED Courses",
+   "List 2: Non-CED Courses"
+  ],
+  "lines": [
+   "All minors must be declared no later than one semester before a student's Expected Graduation Term (EGT).",
+   "A letter grade of C- or higher in ENV DES 1, LD ARCH 1, or LD ARCH 12 (or a 3 or higher in AP Env Sci) is required to declare the minor. To declare, students must submit the CED Minor Declaration Form , available on the CED website.",
+   "Each course used to fulfill minor requirements must be completed with a letter grade of C- or above.",
+   "Students must earn a 2.0 GPA in the upper division requirements for the minor."
+  ]
+ },
+ "192D9U": {
+  "topics": [
+   "Mathematics",
+   "Physics",
+   "Statistics",
+   "Economics",
+   "Landscape Architecture",
+   "Environmental Design",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Sustainability Colloquium",
+   "Planning for Sustainability or Urban Design: City Building & Place-Making",
+   "Social & Cultural Factors in Open Space Design",
+   "Geographic Information Systems",
+   "Additional Required Core"
+  ],
+  "lines": [
+   "All lower division courses taken in fulfillment of major requirements must be completed with a grade of C- or better.",
+   "Upper division major courses used to fulfill the major requirements must be completed with a letter grade.",
+   "A minimum grade point average (GPA) of 2.0 must be maintained in upper division major courses used to fulfill the major requirements."
+  ]
+ },
+ "25I152U": {
+  "topics": [
+   "General Guidelines",
+   "Core"
+  ],
+  "lines": []
+ },
+ "259A2U": {
+  "topics": [
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Practice Courses",
+   "Performance Studies",
+   "Performance History",
+   "Technical Theater",
+   "Production and Design",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I067U": {
+  "topics": [
+   "General Guidelines"
+  ],
+  "lines": []
+ },
+ "25I125U": {
+  "topics": [
+   "General Guidelines",
+   "Tibetan",
+   "Electives"
+  ],
+  "lines": []
+ },
+ "25I167U": {
+  "topics": [
+   "General Guidelines",
+   "Language",
+   "Italian Literature/Culture",
+   "Electives"
+  ],
+  "lines": [
+   "Students must complete the equivalent of one year of Italian language to declare the Transnational Italian Studies minor."
+  ]
+ },
+ "25I068U": {
+  "topics": [
+   "General Guidelines",
+   "Core",
+   "Culture"
+  ],
+  "lines": []
+ },
+ "WcOMqISTJjhA3geDPyHD": {
+  "topics": [
+   "Berkeley Campus Requirements",
+   "Essential Skills",
+   "Seven-Course Breadth",
+   "Units",
+   "General Guidelines",
+   "Dual Degrees"
+  ],
+  "lines": []
+ },
+ "19912U": {
+  "topics": [
+   "Major Requirements",
+   "Statistics",
+   "Lower Division Major Electives",
+   "University of California Requirements",
+   "Berkeley Campus Requirements",
+   "Course Requirements",
+   "Urban Studies Core",
+   "Major Electives List One",
+   "Major Elective List Two",
+   "Capstone Experience"
+  ],
+  "lines": [
+   "All lower division courses taken in fulfillment of major requirements must be completed with a grade of C- or better.",
+   "Upper division major courses used to fulfill the major requirements must be completed with a letter grade.",
+   "A minimum grade point average (GPA) of 2.0 must be maintained in upper division major courses used to fulfill the major requirements.",
+   "Courses taken to fulfill the Capstone Experience requirement cannot overlap with another college or major requirement:",
+   "Thesis: This option requires ENV DES 195B (note: ENV DES 199 or 195A is a prerequisite). Whether a thesis is written or a project is produced, this option should be pursued with a faculty advisor."
+  ]
+ }
+}

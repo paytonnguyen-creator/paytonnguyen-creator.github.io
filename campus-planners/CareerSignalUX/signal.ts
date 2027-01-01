@@ -1,3 +1,4 @@
+import { enrich, namedSchools } from "./knowledge";
 import { rank, Profile } from "./engine";
 import schools from "./schools.json";
 import records from "./berkeley.json";
@@ -53,7 +54,7 @@ const roleAliases: Record<string, string> = {
 export function research(p: Profile, context: Thread, question: string): Turn {
   const q = clean(question);
   const school =
-    schools.find((x) => has(q, x.name) || has(q, x.full)) ||
+    namedSchools(q)[0] ||
     schools.find(
       (x) => x.name === (has(q, "berkeley") ? "UC Berkeley" : context.school),
     ) ||
@@ -276,16 +277,24 @@ export function research(p: Profile, context: Thread, question: string): Turn {
     "O*NET · " + ref.title,
     "https://www.onetonline.org/link/summary/" + ref.code,
   );
-  return {
-    question,
-    context: { school: school.name, role: role.name, subjects },
-    links,
-    notes: bits.join("\n\n"),
-    tasks,
-    done: [],
-    answer: "",
-    mode: "Research tools",
-  };
+  return enrich(
+    {
+      question,
+      context: { school: school.name, role: role.name, subjects },
+      links,
+      notes: bits.join("\n\n"),
+      tasks,
+      done: [],
+      answer: "",
+      mode: "Research tools",
+    },
+    [
+      ...named.map((r) => r.name),
+      ...Object.entries(roleAliases)
+        .filter(([name]) => has(q, name))
+        .map(([, v]) => v),
+    ],
+  );
 }
 function relevance(title: string, target: string) {
   return clean(target)
