@@ -5,6 +5,7 @@ import { Profile, Match, roles } from "../engine";
 import schools from "../schools.json";
 import { Turn, Thread, research } from "../signal";
 import "./signal.css";
+import { connect, login, advise } from "../hosted";
 import { decide } from "../decision";
 import { native, onDevice, brief } from "../advisorModel";
 import { searchLive, summary } from "../live";
@@ -47,6 +48,26 @@ export default function Signal({
     [warning, warn] = useState(""),
     [draft, stream] = useState(""),
     [ready, start] = useState(false);
+  const [access, authorize] = useState("Connect Puter");
+  const hosted = mode === "Cloud AI";
+  const locked = hosted && access !== "Connected";
+  async function setup() {
+    warn("");
+    status("Connecting…");
+    try {
+      authorize(
+        (await (access === "Connect Puter" ? connect() : login()))
+          ? "Connected"
+          : "Sign in to Puter",
+      );
+    } catch {
+      warn(
+        "Couldn’t connect. Check your connection and allow the Puter sign-in popup.",
+      );
+    } finally {
+      status("");
+    }
+  }
   const [builtIn, available] = useState(false);
   const ctrl = useRef<AbortController | null>(null),
     last = useRef<HTMLDivElement>(null);
@@ -121,7 +142,7 @@ export default function Signal({
   }
   async function ask(raw: string) {
     const q = raw.trim().slice(0, 600);
-    if (!q || busy || (mode === "Device AI" && !loaded)) return;
+    if (locked || !q || busy || (mode === "Device AI" && !loaded)) return;
     const t = research(p, ctx, q);
     const decision = decide(p, ctx, t);
     if (decision) t.replies = decision.replies;
@@ -151,7 +172,11 @@ export default function Signal({
     type("");
     stream("");
     try {
-      if (mode === "Research tools" && decision) {
+      if (hosted) {
+        status("GPT-5.4 mini · preparing advice…");
+        t.answer = await advise(brief(p, turns, t), signal);
+        t.mode = "Cloud AI · GPT-5.4 mini";
+      } else if (mode === "Research tools" && decision) {
         t.answer = decision.text;
         t.mode = "Decision guide · rules";
       } else if (mode === "Browser AI") {
@@ -221,6 +246,16 @@ export default function Signal({
         ];
       }
     } catch {
+      if (hosted) {
+        type(q);
+        if (!signal.aborted) {
+          authorize("Connect Puter");
+          warn(
+            "No answer received. Check Puter access, credits and connectivity before retrying.",
+          );
+        }
+        return;
+      }
       if (decision) {
         t.answer = decision.text;
         t.mode = "Decision guide · rules";
@@ -314,6 +349,7 @@ export default function Signal({
       <div className="sgModes">
         {[
           "Research tools",
+          "Cloud AI",
           "Live research",
           ...(builtIn ? ["Browser AI"] : []),
           "Device AI",
@@ -323,13 +359,37 @@ export default function Signal({
             key={m}
             disabled={!!busy}
             aria-pressed={mode === m}
-            onClick={() => switchMode(m)}
+            onClick={() => {
+              switchMode(m);
+              warn("");
+              authorize("Connect Puter");
+            }}
           >
             {m}
           </button>
         ))}
       </div>
-      {mode === "Device AI" ? (
+      {hosted ? (
+        <div className="sgDownload">
+          <b>GPT-5.4 mini · Web search available</b>
+          <p>
+            Connecting loads Puter’s SDK here. Each send shares your question,
+            profile details, research notes and up to six prior exchanges with
+            Puter and its AI provider. Searches may share terms online. Puter
+            may charge your account, separate from ChatGPT. Stopping only hides
+            the result.
+          </p>
+          {locked ? (
+            <button disabled={!!busy} onClick={setup}>
+              {access}
+            </button>
+          ) : (
+            <small>
+              Connected · Use the arrow to send via Puter. Verify AI citations.
+            </small>
+          )}
+        </div>
+      ) : mode === "Device AI" ? (
         loaded ? (
           <small>
             Qwen 2.5 · On this device. Verify generated advice against the
@@ -390,7 +450,11 @@ export default function Signal({
                   ]
                 : []),
             ].map((q) => (
-              <button key={q} disabled={!!busy} onClick={() => ask(q)}>
+              <button
+                key={q}
+                disabled={!!busy}
+                onClick={() => (hosted ? type(q) : ask(q))}
+              >
                 {q}
               </button>
             ))}
@@ -493,7 +557,32 @@ export default function Signal({
               {" "}
               {t.answer ? (
                 <>
-                  <p>{t.answer}</p>
+                  <p style={{ overflowWrap: "anywhere" }}>
+                    {t.mode.startsWith("Cloud AI")
+                      ? t.answer
+                          .split(/(https:\/\/[^\s<>\]]+[^\s<>\].,;)])/g)
+                          .map((v, i) =>
+                            i % 2 ? (
+                              <a
+                                key={i}
+                                href={v}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {v}
+                              </a>
+                            ) : (
+                              v
+                            ),
+                          )
+                      : t.answer}
+                  </p>
+                  {t.mode.startsWith("Cloud AI") && (
+                    <small>
+                      AI-generated advice · Check citations. Saved references
+                      below may differ from sources used.
+                    </small>
+                  )}
                   <details>
                     <summary>Research notes</summary>
                     <p>{t.notes}</p>
@@ -558,7 +647,7 @@ export default function Signal({
           <button
             key={q}
             disabled={!!busy || (mode === "Device AI" && !loaded)}
-            onClick={() => ask(q)}
+            onClick={() => (hosted ? type(q) : ask(q))}
           >
             {q}
           </button>
@@ -571,6 +660,7 @@ export default function Signal({
         }}
       >
         <textarea
+          readOnly={hosted && !!busy}
           aria-label="Ask Signal AI"
           rows={2}
           placeholder="Ask about your major, career or next step…"
@@ -584,14 +674,17 @@ export default function Signal({
               !e.nativeEvent.isComposing
             ) {
               e.preventDefault();
-              e.currentTarget.form?.requestSubmit();
+              if (!hosted) e.currentTarget.form?.requestSubmit();
             }
           }}
         />
         <button
           aria-label="Send question"
           disabled={
-            !input.trim() || !!busy || (mode === "Device AI" && !loaded)
+            locked ||
+            !input.trim() ||
+            !!busy ||
+            (mode === "Device AI" && !loaded)
           }
         >
           <ArrowUp />

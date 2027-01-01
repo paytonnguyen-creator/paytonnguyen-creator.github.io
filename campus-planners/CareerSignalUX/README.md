@@ -74,3 +74,9 @@ Signal AI’s Research tools mode includes a local evidence lookup. Choose **Exp
 
 ### Rebuilding the snapshot
 Run `python build_knowledge.py INPUT` from this directory. Place the linked O*NET ZIP at INPUT/onet.zip, the BLS table HTML at INPUT/bls, and the Scorecard API schools response at INPUT/colleges.json. Use the IDs in schools.json and the fields in collegeStats.json with the latest. prefix plus id. Save the official /programs/{id}/requirements-ZFjjs HTML from undergraduate.catalog.berkeley.edu under INPUT/req/{id} for each berkeley.json ID. Confirm the catalog edition, selectors and BLS table structure before a new release. Recheck the year labels in knowledge.ts and run npm test.
+
+### Cloud AI on GitHub Pages
+
+Select Cloud AI, connect Puter, sign in if prompted, then use the arrow to send. Each request uses the visitor’s Puter account and may cost credits or money. No site API key is needed. The third-party SDK loads on demand and remains on the page until reload. Changing modes resets the connection prompt but does not sign out of Puter.
+
+The client sends the current question, profile fields, inferred context, saved notes and up to six recent exchanges through Puter to GPT-5.4 mini. The web search tool is available to the model. Search use and citation accuracy aren't guaranteed. Saved references and action checklists come from the local engine. Stopping discards late responses and cannot guarantee cancellation of provider billing. Provider access, quotas and model availability can change. See [Puter chat documentation](https://docs.puter.com/AI/chat/).
